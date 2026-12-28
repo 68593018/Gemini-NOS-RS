@@ -18,3 +18,4 @@
 - [RS-T3 数据订阅与变化集合](docs/architecture/data/RS-T3-design.md)
 - [RS-T4 单表批量访问](docs/architecture/data/RS-T4-design.md) · Linux 上独立运行 `./scripts/data-bench.sh`，结果见 `target/data-bench/`。
 - [RS-T5 强类型配置中心](docs/architecture/config/RS-T5-design.md)
+- RS-T6.1 性能工具只在 Linux Release 环境独立执行，不加入日常 CI。用 `./scripts/core-bench.sh --mode quick` 冒烟，`./scripts/core-bench.sh --mode standard --history` 执行 P1～P7 和 RS-T4 回放。可用 `--scenario P2-B --size 100000 --batch 64 --subscribers 4 --repeat 3` 选择负载。P8 单独运行 `./scripts/core-soak.sh 600 100000 256`。两者首行打印结果目录，使用 `python3 scripts/core-check.py <标准结果目录> --soak <P8目录>` 复核。

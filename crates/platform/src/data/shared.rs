@@ -217,9 +217,22 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B>
         let mut batch;
         #[cfg(any(test, feature = "bench-metrics"))]
         super::metrics::increment(1);
+        #[cfg(feature = "bench-profile")]
+        let wait = std::time::Instant::now();
         let mut state = self.0.data.write().map_err(|_| Poisoned)?;
+        #[cfg(feature = "bench-profile")]
+        let held = std::time::Instant::now();
+        #[cfg(feature = "bench-profile")]
+        super::metrics::add(0, wait.elapsed().as_nanos() as u64);
+        #[cfg(feature = "bench-profile")]
+        let registry = std::time::Instant::now();
         batch = self.0.subscribers.batch()?;
-        Ok(apply(&mut state, &mut batch))
+        #[cfg(feature = "bench-profile")]
+        super::metrics::add(2, registry.elapsed().as_nanos() as u64);
+        let result = apply(&mut state, &mut batch);
+        #[cfg(feature = "bench-profile")]
+        super::metrics::add(1, held.elapsed().as_nanos() as u64);
+        Ok(result)
     }
 
     fn modify<Q: std::borrow::Borrow<S::Key>, R>(
@@ -265,7 +278,13 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B>
                 if !matches!(outcome, Rejected(_) | MissingRemove) {
                     state.version = state.version.wrapping_add(1);
                     wrapped |= state.version == 0;
+                    #[cfg(feature = "bench-profile")]
+                    let old_capacity = changes.capacity();
                     changes.extend(saved);
+                    #[cfg(feature = "bench-profile")]
+                    if old_capacity != changes.capacity() {
+                        super::metrics::add(8, 1);
+                    }
                 }
                 results.push(outcome);
             }

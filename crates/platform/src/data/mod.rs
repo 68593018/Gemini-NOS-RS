@@ -196,4 +196,25 @@ pub mod metrics {
     pub fn take() -> [u64; 5] {
         COUNTS.take()
     }
+
+    #[cfg(feature = "bench-profile")]
+    thread_local! {
+        static PROFILE: Cell<[u64; 9]> = const { Cell::new([0; 9]) };
+    }
+
+    #[cfg(feature = "bench-profile")]
+    pub(super) fn add(index: usize, delta: u64) {
+        PROFILE.with(|counts| {
+            let mut values = counts.get();
+            values[index] += delta;
+            counts.set(values);
+        });
+    }
+
+    /// Wait, held, registry, publish and notify ns, inserts, growths,
+    /// growth insert ns and temporary changes-vector capacity increases.
+    #[cfg(feature = "bench-profile")]
+    pub fn profile() -> [u64; 9] {
+        PROFILE.take()
+    }
 }

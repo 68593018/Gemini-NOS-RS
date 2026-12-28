@@ -50,7 +50,20 @@ impl<K: Clone + Eq + Hash> Slot<K> {
                     *pending = None;
                     break;
                 }
+                #[cfg(feature = "bench-profile")]
+                let growth = (keys.len() == keys.capacity())
+                    .then(|| (keys.capacity(), std::time::Instant::now()));
                 keys.insert(key.clone());
+                #[cfg(feature = "bench-profile")]
+                {
+                    if let Some((old, start)) = growth
+                        && keys.capacity() > old
+                    {
+                        super::metrics::add(7, start.elapsed().as_nanos() as u64);
+                        super::metrics::add(6, 1);
+                    }
+                    super::metrics::add(5, 1);
+                }
             }
         }
     }
@@ -111,17 +124,23 @@ impl<K> Batch<K> {
     }
 
     pub(super) fn publish(&mut self, changes: &[K], wrapped: bool) {
+        #[cfg(feature = "bench-profile")]
+        let publish = std::time::Instant::now();
         if !changes.is_empty() {
             for slot in &self.slots {
                 (slot.record)(slot, changes, wrapped);
             }
             self.wake = true;
         }
+        #[cfg(feature = "bench-profile")]
+        super::metrics::add(3, publish.elapsed().as_nanos() as u64);
     }
 }
 
 impl<K> Drop for Batch<K> {
     fn drop(&mut self) {
+        #[cfg(feature = "bench-profile")]
+        let notify = std::time::Instant::now();
         if self.wake || std::thread::panicking() {
             for slot in &self.slots {
                 #[cfg(any(test, feature = "bench-metrics"))]
@@ -129,6 +148,8 @@ impl<K> Drop for Batch<K> {
                 slot.notify.notify_one();
             }
         }
+        #[cfg(feature = "bench-profile")]
+        super::metrics::add(4, notify.elapsed().as_nanos() as u64);
     }
 }
 
