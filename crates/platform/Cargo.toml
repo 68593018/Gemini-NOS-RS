@@ -34,3 +34,7 @@ required-features = ["bench-metrics"]
 name = "core-bench"
 path = "../../tools/core/main.rs"
 required-features = ["bench-metrics"]
+
+[[example]]
+name = "subscription-bench"
+path = "../../tools/subscription/main.rs"
