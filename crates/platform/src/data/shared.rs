@@ -1,4 +1,4 @@
-use super::subscription::Subscribers;
+use super::subscription::{Changes, Subscribers};
 use super::{Storage, Table, TableSpec, WriteError};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock, RwLockReadGuard};
@@ -245,7 +245,9 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B>
             let (result, changed) = apply(&mut state.table, key);
             if changed {
                 state.version = state.version.wrapping_add(1);
-                batch.publish(saved.as_slice(), state.version == 0);
+                if let Some(key) = saved {
+                    batch.publish(Changes::Single(key), state.version == 0);
+                }
             }
             result
         })
@@ -288,7 +290,7 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B>
                 }
                 results.push(outcome);
             }
-            batch.publish(&changes, wrapped);
+            batch.publish(Changes::Batch(changes), wrapped);
             results
         })
     }

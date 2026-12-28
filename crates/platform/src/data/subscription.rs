@@ -21,18 +21,30 @@ pub enum SubscriptionUpdate<K> {
     Closed,
 }
 
+struct Pending<K> {
+    // This set covers exactly the changes after this acknowledged version.
+    since: u64,
+    keys: HashSet<K>,
+}
+
+pub(super) enum Changes<'a, K> {
+    Shared(&'a [K]),
+    Batch(Vec<K>),
+    Single(K),
+}
+
 struct Slot<K> {
     // None is a sticky resync request. No keys accumulate in this state.
-    pending: Mutex<Option<HashSet<K>>>,
+    pending: Mutex<Option<Pending<K>>>,
     notify: Notify,
     capacity: usize,
     // Only subscription construction needs the extra key bounds.
     clone_key: fn(&K) -> K,
-    record: fn(&Self, &[K], bool),
+    record: fn(&Self, Changes<'_, K>, bool, &mut Option<u64>),
 }
 
 impl<K: Clone + Eq + Hash> Slot<K> {
-    fn record(&self, changes: &[K], wrapped: bool) {
+    fn record(&self, changes: Changes<'_, K>, wrapped: bool, fresh_since: &mut Option<u64>) {
         #[cfg(any(test, feature = "bench-metrics"))]
         super::metrics::increment(3);
         let mut pending = self
@@ -41,31 +53,66 @@ impl<K: Clone + Eq + Hash> Slot<K> {
             .expect("pending lock failed during write");
         if wrapped {
             *pending = None;
-        } else if let Some(keys) = pending.as_mut() {
-            for key in changes {
-                if keys.contains(key) {
-                    continue;
-                }
-                if keys.len() == self.capacity {
-                    *pending = None;
-                    break;
-                }
-                #[cfg(feature = "bench-profile")]
-                let growth = (keys.len() == keys.capacity())
-                    .then(|| (keys.capacity(), std::time::Instant::now()));
-                keys.insert(key.clone());
-                #[cfg(feature = "bench-profile")]
+            return;
+        }
+        let Some(Pending { since, keys }) = pending.as_mut() else {
+            return;
+        };
+        let result = match changes {
+            Changes::Shared(slice) => {
+                // All slots end at the same pre-batch version. A later start
+                // is a subset. Reuse proof of absence, never a hash or a set.
+                let proven = fresh_since.is_some_and(|start| start <= *since);
+                self.extend(keys, slice, !proven, K::clone)
+            }
+            Changes::Batch(owned) => self.extend(keys, owned, false, std::convert::identity),
+            Changes::Single(key) => self.extend(keys, [key], false, std::convert::identity),
+        };
+        match result {
+            None => *pending = None,
+            Some(true) => {
+                *fresh_since = Some(fresh_since.map_or(*since, |start| start.min(*since)))
+            }
+            Some(false) => {}
+        }
+    }
+
+    // None means overflow. True means every key was new, including within
+    // this batch. A borrowed key is cloned only when needed for insertion.
+    fn extend<Q: std::borrow::Borrow<K>>(
+        &self,
+        keys: &mut HashSet<K>,
+        changes: impl IntoIterator<Item = Q>,
+        check: bool,
+        own: fn(Q) -> K,
+    ) -> Option<bool> {
+        let mut all_new = true;
+        for key in changes {
+            let full = keys.len() == self.capacity;
+            if (check || full) && keys.contains(key.borrow()) {
+                all_new = false;
+                continue;
+            }
+            if full {
+                return None;
+            }
+            #[cfg(feature = "bench-profile")]
+            let growth = (keys.len() == keys.capacity())
+                .then(|| (keys.capacity(), std::time::Instant::now()));
+            let inserted = keys.insert(own(key));
+            all_new &= inserted;
+            #[cfg(feature = "bench-profile")]
+            {
+                if let Some((old, start)) = growth
+                    && keys.capacity() > old
                 {
-                    if let Some((old, start)) = growth
-                        && keys.capacity() > old
-                    {
-                        super::metrics::add(7, start.elapsed().as_nanos() as u64);
-                        super::metrics::add(6, 1);
-                    }
-                    super::metrics::add(5, 1);
+                    super::metrics::add(7, start.elapsed().as_nanos() as u64);
+                    super::metrics::add(6, 1);
                 }
+                super::metrics::add(5, u64::from(inserted));
             }
         }
+        Some(all_new)
     }
 }
 
@@ -123,15 +170,27 @@ impl<K> Batch<K> {
         self.slots.first().map(|slot| (slot.clone_key)(key))
     }
 
-    pub(super) fn publish(&mut self, changes: &[K], wrapped: bool) {
+    pub(super) fn publish(&mut self, changes: Changes<'_, K>, wrapped: bool) {
         #[cfg(feature = "bench-profile")]
         let publish = std::time::Instant::now();
-        if !changes.is_empty() {
-            for slot in &self.slots {
-                (slot.record)(slot, changes, wrapped);
-            }
-            self.wake = true;
+        let Some((last, others)) = self.slots.split_last() else {
+            return;
+        };
+        let slice = match &changes {
+            Changes::Shared(s) => *s,
+            Changes::Single(k) => std::slice::from_ref(k),
+            Changes::Batch(v) => v.as_slice(),
+        };
+        if slice.is_empty() {
+            return;
         }
+        let mut fresh_since = None;
+        for slot in others {
+            (slot.record)(slot, Changes::Shared(slice), wrapped, &mut fresh_since);
+        }
+        // The last slot can try insertion directly without any extra Clone.
+        (last.record)(last, changes, wrapped, &mut fresh_since);
+        self.wake = true;
         #[cfg(feature = "bench-profile")]
         super::metrics::add(3, publish.elapsed().as_nanos() as u64);
     }
@@ -222,7 +281,10 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> Subscription<S, B
             .pending
             .lock()
             .map_err(|_| Poisoned)?
-            .replace(HashSet::new());
+            .replace(Pending {
+                since: state.version,
+                keys: HashSet::new(),
+            });
         let version = state.version;
         drop(state);
         drop(old);
@@ -242,10 +304,13 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> Subscription<S, B
         let mut pending = self.slot.pending.lock().map_err(|_| Poisoned)?;
         Ok(match pending.as_mut() {
             None => Some(SubscriptionUpdate::ResyncRequired),
-            Some(keys) if !keys.is_empty() => Some(SubscriptionUpdate::Changes {
-                keys: std::mem::take(keys),
-                version: state.version,
-            }),
+            Some(Pending { since, keys }) if !keys.is_empty() => {
+                *since = state.version;
+                Some(SubscriptionUpdate::Changes {
+                    keys: std::mem::take(keys),
+                    version: state.version,
+                })
+            }
             Some(_) if closed => Some(SubscriptionUpdate::Closed),
             Some(_) => None,
         })
@@ -302,7 +367,17 @@ mod tests {
             let weak = Arc::downgrade(&sub.slot);
             sub.resync(|_, _| {}).unwrap();
             writer.upsert(1, n).unwrap();
-            assert_eq!(sub.slot.pending.lock().unwrap().as_ref().unwrap().len(), 1);
+            assert_eq!(
+                sub.slot
+                    .pending
+                    .lock()
+                    .unwrap()
+                    .as_ref()
+                    .unwrap()
+                    .keys
+                    .len(),
+                1
+            );
             writer.upsert(2, n).unwrap();
             assert!(sub.slot.pending.lock().unwrap().is_none());
             drop(sub);

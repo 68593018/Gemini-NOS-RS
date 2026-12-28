@@ -1,0 +1,127 @@
+use nos_platform::data::{Mutation::*, *};
+use std::cell::Cell;
+use std::hash::{Hash, Hasher};
+use std::num::NonZeroUsize;
+use std::task::{Context, Poll, Waker};
+
+thread_local! {
+    static CLONES:Cell<usize>=const{Cell::new(0)};
+    static HASHES:Cell<usize>=const{Cell::new(0)};
+}
+
+// Payload distinguishes equal keys. The first representative must survive.
+#[derive(Debug)]
+struct Key(u32, u32);
+impl PartialEq for Key {
+    fn eq(&self, other: &Self) -> bool {
+        self.0 == other.0
+    }
+}
+impl Eq for Key {}
+impl Hash for Key {
+    fn hash<H: Hasher>(&self, state: &mut H) {
+        HASHES.set(HASHES.get() + 1);
+        self.0.hash(state);
+    }
+}
+impl Clone for Key {
+    fn clone(&self) -> Self {
+        CLONES.set(CLONES.get() + 1);
+        Self(self.0, self.1)
+    }
+}
+struct Rows;
+impl TableSpec for Rows {
+    type Key = Key;
+    type Entry = u32;
+    const NAME: &'static str = "rows";
+}
+
+fn subscribe(r: &ReadHandle<Rows>, limit: usize) -> Subscription<Rows> {
+    let mut s = r.subscribe(NonZeroUsize::new(limit).unwrap()).unwrap();
+    s.resync(|_, _| {}).unwrap();
+    s
+}
+
+fn next(s: &mut Subscription<Rows>) -> SubscriptionUpdate<Key> {
+    let Poll::Ready(Ok(update)) =
+        std::pin::pin!(s.next()).poll(&mut Context::from_waker(Waker::noop()))
+    else {
+        panic!("expected ready")
+    };
+    update
+}
+
+fn check(s: &mut Subscription<Rows>, version: u64, expected: &[(u32, u32)]) {
+    let SubscriptionUpdate::Changes { keys, version: v } = next(s) else {
+        panic!()
+    };
+    let mut got: Vec<_> = keys.into_iter().map(|k| (k.0, k.1)).collect();
+    got.sort_unstable();
+    assert_eq!(v, version);
+    assert_eq!(got, expected);
+}
+
+#[test]
+fn owned_key_one_hash_and_no_duplicate_replacement() {
+    let (mut w, r) = share_table(Table::<Rows>::new());
+    let mut s = subscribe(&r, 3);
+    w.upsert(Key(1, 10), 1).unwrap();
+    HASHES.take();
+    CLONES.take();
+    w.upsert(Key(2, 20), 2).unwrap();
+    // No growth here: one lookup in the table and one insertion in the slot.
+    assert_eq!(HASHES.take(), 2);
+    assert_eq!(CLONES.take(), 1);
+    w.upsert(Key(1, 11), 3).unwrap();
+    assert_eq!(CLONES.take(), 1);
+    check(&mut s, 3, &[(1, 10), (2, 20)]);
+}
+
+#[test]
+fn full_slot_duplicate_new_key_and_recovery() {
+    let (mut w, r) = share_table(Table::<Rows>::new());
+    let mut small = subscribe(&r, 3);
+    let mut full = subscribe(&r, 3);
+    let mut large = subscribe(&r, 5);
+    w.apply_batch((0..3).map(|k| Insert(Key(k, k), k)).collect())
+        .unwrap();
+    w.apply_batch(vec![Update(Key(1, 8), 8), Remove(Key(2, 9))])
+        .unwrap();
+    check(&mut small, 5, &[(0, 0), (1, 1), (2, 2)]);
+    w.apply_batch(vec![Upsert(Key(3, 3), 3), Remove(Key(0, 7))])
+        .unwrap();
+    assert!(matches!(
+        next(&mut full),
+        SubscriptionUpdate::ResyncRequired
+    ));
+    check(&mut small, 7, &[(0, 7), (3, 3)]);
+    check(&mut large, 7, &[(0, 0), (1, 1), (2, 2), (3, 3)]);
+    let mut values = Vec::new();
+    assert_eq!(full.resync(|k, v| values.push((k.0, *v))), Ok(7));
+    values.sort_unstable();
+    assert_eq!(values, [(1, 8), (3, 3)]);
+    w.remove(&Key(1, 99)).unwrap();
+    check(&mut full, 8, &[(1, 99)]);
+}
+
+#[test]
+fn newer_window_does_not_prove_absence_in_an_older_window() {
+    let (mut w, r) = share_table(Table::<Rows>::new());
+    let mut first = subscribe(&r, 8);
+    let mut older = subscribe(&r, 8);
+    let mut third = subscribe(&r, 8);
+    let mut last = subscribe(&r, 8);
+    w.upsert(Key(7, 0), 0).unwrap();
+    check(&mut first, 1, &[(7, 0)]);
+    third.resync(|_, _| {}).unwrap();
+    CLONES.take();
+    w.apply_batch(vec![Upsert(Key(7, 1), 1), Upsert(Key(8, 2), 2)])
+        .unwrap();
+    // Two saved keys, then 2 + 1 + 2 fresh keys. Last consumes saved keys.
+    assert_eq!(CLONES.take(), 7);
+    check(&mut first, 3, &[(7, 1), (8, 2)]);
+    check(&mut older, 3, &[(7, 0), (8, 2)]);
+    check(&mut third, 3, &[(7, 1), (8, 2)]);
+    check(&mut last, 3, &[(7, 0), (8, 2)]);
+}
