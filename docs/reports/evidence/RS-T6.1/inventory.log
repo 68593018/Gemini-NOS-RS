@@ -1,0 +1,53 @@
+c2a0018066f36dc86bef552a61910721fc85d429
+c2a0018066f36dc86bef552a61910721fc85d429
+c2a0018066f36dc86bef552a61910721fc85d429	refs/heads/main
+category       base    head   delta
+production      839     895     +56
+comments        178     180      +2
+unit            454     454      +0
+integration    1467    1467      +0
+doctest         102     102      +0
+generated         0       0      +0
+  178 tools/core-soak.rs
+  259 tools/core/config.rs
+  108 tools/core/main.rs
+  464 tools/core/stream.rs
+  304 tools/core/tables.rs
+  172 scripts/core-bench.py
+   36 scripts/core-bench.sh
+  104 scripts/core-check.py
+   24 scripts/core-soak.sh
+ 1649 total
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── serde v1.0.230
+│   └── serde_core v1.0.230
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
+│       ├── proc-macro2 v1.0.113
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.113 (*)
+│       └── syn v3.0.12
+│           ├── proc-macro2 v1.0.113 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+[dev-dependencies]
+├── serde v1.0.230 (*)
+└── tokio v1.55.1 (*)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s

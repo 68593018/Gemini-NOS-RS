@@ -1,0 +1,6 @@
+Verified 1240 raw rows and 310 medians including trial counts
+Verified 57 histograms including all reported percentiles
+Verified mixed load {'elapsed_ms': 600011, 'writes': 4094667979, 'reads': 733210966, 'fast_version': 4094667979, 'lag': 0, 'commits': 40907, 'churn': 40907, 'overflows': 40907, 'recoveries': 40907, 'rss_kib': 9360, 'max_cycle_us': 49697, 'drained_batches': 9456526}
+rss_kib min/median/max 9232 9232.0 11280 first/last 10 median 9232.0 9232.0
+max_cycle_us min/median/max 16830 25532.5 81252 first/last 10 median 20867.0 35365.0
+lag min/median/max 0 0.0 100097 first/last 10 median 0.0 0.0

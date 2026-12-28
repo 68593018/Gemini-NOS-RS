@@ -1,0 +1,216 @@
+Mon Dec 28 14:00:44 UTC 2026
+10cb2b58e47250be2c998e7b85ab72e320fea421
+## main...origin/main
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  1113182208  3901509632   105496576  7829479424 11390500864
+Swap:     4294963200   190291968  4104671232
+Filesystem     Type 1K-blocks     Used Available Use% Mounted on
+/dev/sda1      ext4 100476656 78959428  21500844  79% /
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+Python 3.14.4
+args: --mode standard --history
+4
+perf stat -e cycles true
+Error:
+No supported events found.
+Access to performance monitoring and observability operations is limited.
+Consider adjusting /proc/sys/kernel/perf_event_paranoid setting to open
+access to performance monitoring and observability operations for processes
+without CAP_PERFMON, CAP_SYS_PTRACE or CAP_SYS_ADMIN Linux capability.
+More information can be found at 'Perf events and tool security' document:
+https://www.kernel.org/doc/html/latest/admin-guide/perf-security.html
+perf_event_paranoid setting is 4:
+  -1: Allow use of (almost) all events by all users
+      Ignore mlock limit after perf_event_mlock_kb without CAP_IPC_LOCK
+>= 0: Disallow raw and ftrace function tracepoint access
+>= 1: Disallow CPU event access
+>= 2: Disallow kernel profiling
+To make the adjusted perf_event_paranoid setting permanent preserve it
+in /etc/sysctl.conf (e.g. kernel.perf_event_paranoid = <setting>)
+unavailable: cycles
+perf stat -e task-clock true
+Error:
+No supported events found.
+Access to performance monitoring and observability operations is limited.
+Consider adjusting /proc/sys/kernel/perf_event_paranoid setting to open
+access to performance monitoring and observability operations for processes
+without CAP_PERFMON, CAP_SYS_PTRACE or CAP_SYS_ADMIN Linux capability.
+More information can be found at 'Perf events and tool security' document:
+https://www.kernel.org/doc/html/latest/admin-guide/perf-security.html
+perf_event_paranoid setting is 4:
+  -1: Allow use of (almost) all events by all users
+      Ignore mlock limit after perf_event_mlock_kb without CAP_IPC_LOCK
+>= 0: Disallow raw and ftrace function tracepoint access
+>= 1: Disallow CPU event access
+>= 2: Disallow kernel profiling
+To make the adjusted perf_event_paranoid setting permanent preserve it
+in /etc/sysctl.conf (e.g. kernel.perf_event_paranoid = <setting>)
+unavailable: task-clock
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+T4 replay: target/data-bench/20261228T140044Z-KgA3Vw 40
+1 / 107 P1-hash 10000 1 0 ok 0.018
+2 / 107 P1-typed 10000 1 0 ok 0.016
+3 / 107 P1-single 10000 1 0 ok 0.026
+4 / 107 P1-batch 10000 64 0 ok 0.021
+5 / 107 P1-hash 100000 1 0 ok 0.14
+6 / 107 P1-typed 100000 1 0 ok 0.153
+7 / 107 P1-single 100000 1 0 ok 0.269
+8 / 107 P1-batch 100000 64 0 ok 0.203
+9 / 107 P1-hash 1000000 1 0 ok 3.941
+10 / 107 P1-typed 1000000 1 0 ok 4.137
+11 / 107 P1-single 1000000 1 0 ok 5.44
+12 / 107 P1-batch 1000000 64 0 ok 4.406
+13 / 107 P2-A 100000 1 0 ok 0.141
+14 / 107 P2-A 100000 1 1 ok 0.314
+15 / 107 P2-A 100000 1 4 ok 0.781
+16 / 107 P2-A 100000 1 8 ok 1.485
+17 / 107 P2-A 100000 1 16 ok 3.012
+18 / 107 P2-A 100000 64 0 ok 0.072
+19 / 107 P2-A 100000 64 1 ok 0.203
+20 / 107 P2-A 100000 64 4 ok 0.563
+21 / 107 P2-A 100000 64 8 ok 1.068
+22 / 107 P2-A 100000 64 16 ok 2.142
+23 / 107 P2-A 100000 256 0 ok 0.079
+24 / 107 P2-A 100000 256 1 ok 0.211
+25 / 107 P2-A 100000 256 4 ok 0.601
+26 / 107 P2-A 100000 256 8 ok 1.114
+27 / 107 P2-A 100000 256 16 ok 2.102
+28 / 107 P2-B 100000 1 0 ok 0.161
+29 / 107 P2-B 100000 1 1 ok 0.361
+30 / 107 P2-B 100000 1 4 ok 0.86
+31 / 107 P2-B 100000 1 8 ok 1.18
+32 / 107 P2-B 100000 1 16 ok 1.931
+33 / 107 P2-B 100000 64 0 ok 0.084
+34 / 107 P2-B 100000 64 1 ok 0.199
+35 / 107 P2-B 100000 64 4 ok 0.444
+36 / 107 P2-B 100000 64 8 ok 0.83
+37 / 107 P2-B 100000 64 16 ok 1.603
+38 / 107 P2-B 100000 256 0 ok 0.081
+39 / 107 P2-B 100000 256 1 ok 0.186
+40 / 107 P2-B 100000 256 4 ok 0.443
+41 / 107 P2-B 100000 256 8 ok 0.827
+42 / 107 P2-B 100000 256 16 ok 1.58
+43 / 107 P2-C 100000 1 0 ok 0.162
+44 / 107 P2-C 100000 1 1 ok 0.23
+45 / 107 P2-C 100000 1 4 ok 0.616
+46 / 107 P2-C 100000 1 8 ok 1.178
+47 / 107 P2-C 100000 1 16 ok 2.119
+48 / 107 P2-C 100000 64 0 ok 0.09
+49 / 107 P2-C 100000 64 1 ok 0.103
+50 / 107 P2-C 100000 64 4 ok 0.394
+51 / 107 P2-C 100000 64 8 ok 0.775
+52 / 107 P2-C 100000 64 16 ok 1.546
+53 / 107 P2-C 100000 256 0 ok 0.083
+54 / 107 P2-C 100000 256 1 ok 0.09
+55 / 107 P2-C 100000 256 4 ok 0.371
+56 / 107 P2-C 100000 256 8 ok 0.7
+57 / 107 P2-C 100000 256 16 ok 1.434
+58 / 107 P3-profile 100000 1 0 ok 0.83
+59 / 107 P3-profile 100000 1 4 ok 1.902
+60 / 107 P3-hot 100000 1 4 ok 0.336
+61 / 107 P3-profile 100000 1 16 ok 6.138
+62 / 107 P3-hot 100000 1 16 ok 0.702
+63 / 107 P3-temp 100000 1 0 ok 0.041
+64 / 107 P3-profile 100000 64 0 ok 0.22
+65 / 107 P3-profile 100000 64 4 ok 0.872
+66 / 107 P3-hot 100000 64 4 ok 0.075
+67 / 107 P3-profile 100000 64 16 ok 3.015
+68 / 107 P3-hot 100000 64 16 ok 0.158
+69 / 107 P3-temp 100000 64 0 ok 0.03
+70 / 107 P3-profile 100000 256 0 ok 0.209
+71 / 107 P3-profile 100000 256 4 ok 0.838
+72 / 107 P3-hot 100000 256 4 ok 0.066
+73 / 107 P3-profile 100000 256 16 ok 2.956
+74 / 107 P3-hot 100000 256 16 ok 0.151
+75 / 107 P3-temp 100000 256 0 ok 0.032
+76 / 107 P4-int 100000 64 0 ok 0.209
+77 / 107 P4-int 100000 64 4 ok 0.829
+78 / 107 P4-v4 100000 64 0 ok 0.288
+79 / 107 P4-v4 100000 64 4 ok 1.053
+80 / 107 P4-v6 100000 64 0 ok 0.376
+81 / 107 P4-v6 100000 64 4 ok 1.43
+82 / 107 P4-mac 100000 64 0 ok 0.232
+83 / 107 P4-mac 100000 64 4 ok 0.917
+84 / 107 P4-large 100000 64 0 ok 1.01
+85 / 107 P4-large 100000 64 4 ok 1.65
+86 / 107 P5-read 100000 1 0 ok 0.626
+87 / 107 P5-lock 100000 1 0 ok 0.788
+88 / 107 P5-random 100000 1 4 ok 0.908
+89 / 107 P5-hot 100000 1 4 ok 0.606
+90 / 107 P5-read 100000 64 0 ok 0.379
+91 / 107 P5-lock 100000 64 0 ok 0.386
+92 / 107 P5-random 100000 64 4 ok 0.575
+93 / 107 P5-hot 100000 64 4 ok 0.141
+94 / 107 P5-read 100000 256 0 ok 0.385
+95 / 107 P5-lock 100000 256 0 ok 0.371
+96 / 107 P5-random 100000 256 4 ok 0.532
+97 / 107 P5-hot 100000 256 4 ok 0.1
+98 / 107 P5-sync 100000 64 0 ok 4.577
+99 / 107 P5-sync 100000 256 0 ok 0.774
+100 / 107 P6-config 100 1 8 ok 0.431
+101 / 107 P6-config 10000 1 8 ok 0.417
+102 / 107 P6-config 100000 1 8 ok 0.699
+103 / 107 P7-one 100000 64 1 ok 0.227
+104 / 107 P7-two 100000 64 1 ok 0.452
+105 / 107 P7-hot 100000 64 1 ok 0.082
+106 / 107 P7-slow 100000 64 1 ok 0.461
+107 / 107 P7-two 100000 1 1 ok 0.401
+Complete 107 cases 3 measured rounds 1240 rows
+Mon Dec 28 14:02:31 UTC 2026
