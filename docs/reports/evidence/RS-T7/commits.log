@@ -1,0 +1,27 @@
+25560fd3e31e8feb27de57c7ee74f0e4a2cbf492 Initial commit
+c1122591cdc4e35919c402d6bdd222669d56c2fc RS-T0: initialize Rust workspace and Linux verification workflow
+8bd1894374d037d10938abefca9aa9afb947ac77 RS-T0: document NOS architecture, decisions and development milestones
+3ca58e023281fb923a91947c7d80f53fa6c35d67 RS-T0: archive verification evidence and acceptance report
+546b8466f2bf4fecc08c55af004ee754985697e4 RS-T1: implement synchronous typed tables and verify storage and ownership contracts
+951f59bf5c38bdbe84823ec23f22c05531b3ba81 RS-T1: archive acceptance report and unmodified verification log
+69695e67f14481f9122b83eba626d245290fcbbb RS-T2: share typed tables through scoped readers and a movable exclusive writer
+1b1f6b54df3d8af1d9d11ade90d13e2fe0acc474 RS-T2: archive verification log, Platform line counts and acceptance results
+6d2f1fa47cc7062d0051721679487775a7f26e6f RS-T3: add versioned state subscriptions with bounded key sets and resynchronization
+a713ff9a01f8a250aae54fc515c41ca497a18c11 RS-T3: archive subscription acceptance results and original verification log
+cf23ddc8ec4ba290f8d7b65cbca1210a9f12fca0 RS-T4: batch typed table reads, ordered mutations and bounded subscription publication
+af8194bea266b4ccd0d40a2df31649017ad8e5c8 RS-T4: archive acceptance, dual-architecture CI and two release benchmark runs
+6f272813d32452b9c412aa951bddb29486abadb4 RS-T5: publish validated typed configuration snapshots and persist explicit Startup revisions
+038b35705800396a1456d4215528038077cd12ed RS-T5: archive acceptance, dependency inventory and verification on both architectures
+112d719f583a1b81d65289cde41e4e304d0cc31a RS-T6.1: add release mixed load soak with progress and recovery checks
+b6ba5e20a3a4d2a7a5aaad5489d4b7abfdd569a1 RS-T6.1: measure data paths, subscriber scaling, latency, models and configuration in release mode
+69967bad92970b45bedb88359f212fc90bb9061a RS-T6.1: sample benchmark VmHWM separately from launcher wait4 high water
+10cb2b58e47250be2c998e7b85ab72e320fea421 RS-T6.1: preserve trials with resync-only delivery and omit unavailable latency ranks
+c2a0018066f36dc86bef552a61910721fc85d429 RS-T6.1: expose optional lock profiling for targeted stream reproductions
+021389c949481fa6b82e436857fd0aa48d1f72d2 RS-T6.1: archive ARM64 baselines, tail diagnostics and optimization trade-offs
+5148fb74754b86305d291f36d923cb5f95e063f0 RS-T6.2: add paired subscription runs with uninstrumented release binaries
+1b99ac0985d4a8377654a42db4e3e555816b174c RS-T6.2 A: move saved keys into final slot and reuse absence across nested windows
+a9b8be7cd5260fc5c381b76a5027a4307b439be6 RS-T6.2 B: compact verified short cycles before fan-out
+4c0b8476b88b83e118f7bb669463235da76cae3f RS-T6.2 C: isolate bounded full-sync and detached-view comparisons in tools
+b58468cc6a77cf0edee7f88de131c6a1c3e1807c RS-T6.2: archive ARM64 comparisons, verification and design review
+180fedaca9c51dbd78d4db893aec867beb87ec3b RS-T6.3: archive stability, lifecycle and isolated dual-architecture acceptance evidence
+42ded814f63862f20e80f4589f4d3b996e87322e RS-T6.3: freeze measured baselines and close performance acceptance for review

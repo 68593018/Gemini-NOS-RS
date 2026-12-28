@@ -1,0 +1,28 @@
++ rustc --edition=2024 target/t7-example.rs -L dependency=target/t7-clean/release/deps --extern nos_platform=target/t7-clean/release/libnos_platform.rlib -o target/t7-example
+error[E0463]: can't find crate for `nos_platform`
+ --> target/t7-example.rs:1:5
+  |
+1 | use nos_platform::data::{Table, TableSpec, share_table};
+  |     ^^^^^^^^^^^^ can't find crate
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0463`.
+Cargo run in temporary archive with extracted ports.rs
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling serde_derive v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling tokio v1.55.1
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t7-example-src/crates/platform)
+    Finished `release` profile [optimized] target(s) in 11.65s
+     Running `target/t7-example-src/target/release/examples/ports`
+PASS

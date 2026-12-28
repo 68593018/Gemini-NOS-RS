@@ -1,0 +1,108 @@
+[workspace]
+members = ["crates/platform"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+[package]
+name = "nos-platform"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+tokio = { version = "1", default-features = false, features = ["sync"] }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "time"] }
+
+[features]
+bench-metrics = []
+bench-profile = ["bench-metrics"]
+
+[[example]]
+name = "data-bench"
+path = "../../tools/data-bench.rs"
+required-features = ["bench-metrics"]
+
+[[example]]
+name = "core-soak"
+path = "../../tools/core-soak.rs"
+required-features = ["bench-metrics"]
+
+[[example]]
+name = "core-bench"
+path = "../../tools/core/main.rs"
+required-features = ["bench-metrics"]
+
+[[example]]
+name = "subscription-bench"
+path = "../../tools/subscription/main.rs"
+[toolchain]
+channel = "stable"
+profile = "minimal"
+components = ["rustfmt", "clippy"]
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
+│       ├── proc-macro2 v1.0.113
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.113 (*)
+│       └── syn v3.0.12
+│           ├── proc-macro2 v1.0.113 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+[dev-dependencies]
+├── serde v1.0.230 (*)
+└── tokio v1.55.1 (*)
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── serde v1.0.230
+│   └── serde_core v1.0.230
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── serde feature "default"
+│   ├── serde v1.0.230
+│   └── serde feature "std"
+├── serde_json feature "default"
+│   ├── serde_json v1.0.157
+│   └── serde_json feature "std"
+├── serde_json feature "float_roundtrip"
+│   └── serde_json v1.0.157 (*)
+└── tokio feature "sync"
+    └── tokio v1.55.1
+[dev-dependencies]
+├── serde feature "default" (*)
+├── serde feature "derive"
+│   ├── serde v1.0.230 (*)
+│   └── serde feature "serde_derive"
+├── tokio feature "rt-multi-thread"
+│   ├── tokio v1.55.1 (*)
+│   └── tokio feature "rt"
+└── tokio feature "time"
+    └── tokio v1.55.1 (*)

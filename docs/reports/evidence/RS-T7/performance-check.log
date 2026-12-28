@@ -1,0 +1,63 @@
+Verified 1240 raw rows and 310 medians including trial counts
+Verified 57 histograms including all reported percentiles
+Verified mixed load {'elapsed_ms': 600011, 'writes': 4094667979, 'reads': 733210966, 'fast_version': 4094667979, 'lag': 0, 'commits': 40907, 'churn': 40907, 'overflows': 40907, 'recoveries': 40907, 'rss_kib': 9360, 'max_cycle_us': 49697, 'drained_batches': 9456526}
+rss_kib min/median/max 9232 9232.0 11280 first/last 10 median 9232.0 9232.0
+max_cycle_us min/median/max 16830 25532.5 81252 first/last 10 median 20867.0 35365.0
+lag min/median/max 0 0.0 100097 first/last 10 median 0.0 0.0
+base-A identical
+A-B identical
+base-B identical
+C-light identical
+C-copy identical
+Verified 36 raw rows and 9 medians including trial counts
+Verified 6 histograms including all reported percentiles
+diagnostic-median.csv: OK
+diagnostic.csv: OK
+standard-median.csv: OK
+standard.csv: OK
+median.csv: OK
+raw.csv: OK
+diagnostic-median.csv: OK
+diagnostic.csv: OK
+standard-median.csv: OK
+standard.csv: OK
+median.csv: OK
+raw.csv: OK
+diagnostic-median.csv: OK
+diagnostic.csv: OK
+standard-median.csv: OK
+standard.csv: OK
+median.csv: OK
+raw.csv: OK
+diagnostic-median.csv: OK
+diagnostic.csv: OK
+standard-median.csv: OK
+standard.csv: OK
+median.csv: OK
+raw.csv: OK
+arm64/021389c/core 36 rows verified
+arm64/b58468c/core 36 rows verified
+arm64 P2 min median max 0.9877106712717145 1.0360222984072793 1.1250066772952685
+arm64 P3 min median max 1.0025698978674538 1.0568211586270027 1.1140493816469164
+arm64 P4 min median max 0.9530727074684489 1.0528180036678987 1.1209173994026782
+arm64 P6 min median max 0.9639117873976376 2.697509920885069 5.722578653925406
+arm64 P9 min median max 0.890178497524573 1.036109671045696 1.1159979162631257
+x86_64/021389c/core 36 rows verified
+x86_64/b58468c/core 36 rows verified
+x86_64 P2 min median max 1.2015546673580393 1.328262864770016 1.4439294837203596
+x86_64 P3 min median max 1.209290990640508 1.3500065038078763 1.5116872569740727
+x86_64 P4 min median max 1.2844454625226545 1.4649627333640134 1.711012293227454
+x86_64 P6 min median max 0.9777359966678149 2.960889980792987 6.858410619816758
+x86_64 P9 min median max 1.0799766338439563 1.1422598812971292 1.2173950724034093
+soak1 {'elapsed_ms': 300000, 'writes': 2144378031, 'reads': 291180001, 'fast_version': 2144378031, 'lag': 0, 'commits': 21423, 'churn': 21423, 'overflows': 21423, 'recoveries': 21423, 'rss_kib': 10100, 'max_cycle_us': 16515, 'drained_batches': 3383909}
+rss_kib 9972 9972.0 12020 first/last five 9972 9972
+lag 0 0.0 71937 first/last five 1 0
+max_cycle_us 16513 24879.0 40445 first/last five 30080 20453
+M/s first/last five full intervals 7.023297751124438 7.170501448696173
+soak2 {'elapsed_ms': 300008, 'writes': 2089424778, 'reads': 350887954, 'fast_version': 2089424778, 'lag': 0, 'commits': 20874, 'churn': 20874, 'overflows': 20874, 'recoveries': 20874, 'rss_kib': 9624, 'max_cycle_us': 27291, 'drained_batches': 4657932}
+rss_kib 9496 9496.0 11544 first/last five 9496 9496
+lag 0 0.0 97793 first/last five 0 0
+max_cycle_us 16529 23374.0 54589 first/last five 19114 19047
+M/s first/last five full intervals 7.056132886711329 6.936028497150285
+local 36 rows verified
+RS-T6.3 comparisons and review identical
