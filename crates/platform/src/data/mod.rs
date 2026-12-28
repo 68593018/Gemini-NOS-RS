@@ -25,15 +25,7 @@ use std::marker::PhantomData;
 pub use storage::Storage;
 pub use subscription::{Subscription, SubscriptionUpdate};
 
-/// Associates a table identity with its key and entry types.
-pub trait TableSpec {
-    /// Exact lookup key.
-    type Key;
-    /// Owned value associated with one key.
-    type Entry;
-    /// Diagnostic label only.
-    const NAME: &'static str;
-}
+pub use nos_contract::TableSpec;
 
 /// A rejected conditional write returns the unconsumed entry to the caller.
 #[derive(Debug, PartialEq, Eq)]

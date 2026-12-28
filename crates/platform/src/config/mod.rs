@@ -5,12 +5,7 @@ pub use persistence::StartupError;
 use std::sync::{Arc, Mutex};
 use tokio::sync::watch;
 
-/// Implement on value-like models. Shared references must be immutable and
-/// clones independently editable. Validation must be read-only and deterministic.
-pub trait Validate {
-    type Error;
-    fn validate(&self) -> Result<(), Self::Error>;
-}
+pub use nos_contract::Validate;
 
 /// A complete running revision. Readers share this object through Arc.
 #[derive(Debug)]

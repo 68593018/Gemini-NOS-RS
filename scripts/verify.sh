@@ -30,12 +30,17 @@ run() {
     cargo -V
     cargo fmt --version
     cargo clippy --version
+    run python3 scripts/check-workspace.py
     run cargo fmt --all -- --check
     run cargo check --workspace --all-targets --locked
     run cargo clippy --workspace --all-targets --locked -- -D warnings
+    run cargo check --workspace --all-targets --all-features --locked
+    run cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
     run timeout 180s cargo test --workspace --locked
     run cargo test --workspace --doc --locked
     run cargo build --workspace --release --locked
+    run timeout 180s cargo test --workspace --release --locked
+    run cargo run --locked --release -p nos-router
     run cargo doc --workspace --no-deps --locked
     echo "Verification complete"
 } 2>&1 | tee "$log"

@@ -17,7 +17,7 @@ batch=${3:-256}
     free -b
     rustc -Vv
     cargo -V
-    cargo build --locked --release --features bench-metrics --example core-soak
+    cargo build -p nos-platform --locked --release --features bench-metrics --example core-soak
     echo "seconds=$seconds n=$n batch=$batch"
     /usr/bin/time -v timeout "$((seconds+90))" target/release/examples/core-soak "$n" "$batch" "$seconds" | tee "$out/series.csv"
     date -u

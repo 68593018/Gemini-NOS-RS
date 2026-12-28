@@ -16,6 +16,6 @@ echo "$out"
     rustc -Vv
     cargo -V
     python3 --version
-    cargo build --release --locked --example data-bench --features bench-metrics
+    cargo build -p nos-platform --release --locked --example data-bench --features bench-metrics
     timeout 600s python3 scripts/data-bench.py "$out"
 } 2>&1 | tee "$out/run.log"

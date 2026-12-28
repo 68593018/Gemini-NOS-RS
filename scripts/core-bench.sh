@@ -28,7 +28,7 @@ echo "$out"
         perf stat -e "$event" true || echo "unavailable: $event"
     done
     for feature in bench-metrics bench-profile; do
-        cargo build --release --example core-bench --features "$feature" --locked
+        cargo build -p nos-platform --release --example core-bench --features "$feature" --locked
         cp target/release/examples/core-bench "$bin/$feature"
     done
     python3 scripts/core-bench.py "$out" "$bin" "$@"
