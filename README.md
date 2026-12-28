@@ -1,6 +1,6 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 网络操作系统工程。RS-T2 在 `nos-platform` 中提供强类型表、HashMap 后端与进程内共享读写句柄，尚无可运行的 NOS。
+面向 Linux ARM64 和 x86_64 的 Rust 网络操作系统工程。RS-T3 在 `nos-platform` 中提供强类型表、进程内共享读写句柄与有界状态订阅，尚无可运行的 NOS。
 
 安装 Git、Bash、rustup 和系统 C 链接器后，在仓库根目录执行：
 
@@ -15,3 +15,4 @@
 - [RS-T0 交付报告](docs/reports/RS-T0-summary.md) · [持续验证](https://github.com/68593018/Gemini-NOS-RS/actions/workflows/verify.yml)
 - [RS-T1 强类型表设计](docs/architecture/data/RS-T1-design.md)
 - [RS-T2 公共数据共享与所有权](docs/architecture/data/RS-T2-design.md)
+- [RS-T3 数据订阅与变化集合](docs/architecture/data/RS-T3-design.md)

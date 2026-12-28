@@ -15,11 +15,13 @@
 
 mod shared;
 mod storage;
+mod subscription;
 
 pub use shared::{Poisoned, ReadHandle, SharedWriteError, WriteHandle, share_table};
 use std::collections::HashMap;
 use std::marker::PhantomData;
 pub use storage::Storage;
+pub use subscription::{Subscription, SubscriptionUpdate};
 
 /// Associates a table identity with its key and entry types.
 pub trait TableSpec {

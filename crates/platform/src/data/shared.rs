@@ -1,6 +1,17 @@
+use super::subscription::Subscribers;
 use super::{Storage, Table, TableSpec, WriteError};
 use std::collections::HashMap;
-use std::sync::{Arc, RwLock, RwLockReadGuard, RwLockWriteGuard};
+use std::sync::{Arc, RwLock, RwLockReadGuard};
+
+pub(super) struct Shared<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> {
+    data: RwLock<Versioned<S, B>>,
+    pub(super) subscribers: Subscribers<S::Key>,
+}
+
+pub(super) struct Versioned<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> {
+    pub(super) table: Table<S, B>,
+    pub(super) version: u64,
+}
 
 /// An exclusive operation panicked. Further access to this table is refused.
 #[derive(Debug, PartialEq, Eq)]
@@ -32,7 +43,10 @@ where
     S: TableSpec,
     B: Storage<Key = S::Key, Entry = S::Entry>,
 {
-    let shared = Arc::new(RwLock::new(table));
+    let shared = Arc::new(Shared {
+        data: RwLock::new(Versioned { table, version: 0 }),
+        subscribers: Subscribers::new(),
+    });
     (WriteHandle(Arc::clone(&shared)), ReadHandle(shared))
 }
 
@@ -60,7 +74,7 @@ where
 /// }
 /// ```
 pub struct ReadHandle<S: TableSpec, B = HashMap<<S as TableSpec>::Key, <S as TableSpec>::Entry>>(
-    Arc<RwLock<Table<S, B>>>,
+    pub(super) Arc<Shared<S, B>>,
 )
 where
     B: Storage<Key = S::Key, Entry = S::Entry>;
@@ -72,8 +86,13 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> Clone for ReadHan
 }
 
 impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> ReadHandle<S, B> {
-    fn read(&self) -> Result<RwLockReadGuard<'_, Table<S, B>>, Poisoned> {
-        self.0.read().map_err(|_| Poisoned)
+    pub(super) fn read(&self) -> Result<RwLockReadGuard<'_, Versioned<S, B>>, Poisoned> {
+        self.0.data.read().map_err(|_| Poisoned)
+    }
+
+    /// Table-local count of committed changes, initially zero.
+    pub fn version(&self) -> Result<u64, Poisoned> {
+        Ok(self.read()?.version)
     }
 
     /// Runs a short callback while holding the read lock, also for a missing key.
@@ -90,23 +109,23 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> ReadHandle<S, B> 
         key: &S::Key,
         f: impl FnOnce(Option<&S::Entry>) -> R,
     ) -> Result<R, Poisoned> {
-        let table = self.read()?;
-        Ok(f(table.get(key)))
+        let state = self.read()?;
+        Ok(f(state.table.get(key)))
     }
 
     /// Checks membership under a read lock.
     pub fn contains(&self, key: &S::Key) -> Result<bool, Poisoned> {
-        Ok(self.read()?.contains(key))
+        Ok(self.read()?.table.contains(key))
     }
 
     /// Returns the number of entries at the time of this read.
     pub fn len(&self) -> Result<usize, Poisoned> {
-        Ok(self.read()?.len())
+        Ok(self.read()?.table.len())
     }
 
     /// Checks whether the table is empty at the time of this read.
     pub fn is_empty(&self) -> Result<bool, Poisoned> {
-        Ok(self.read()?.is_empty())
+        Ok(self.read()?.table.is_empty())
     }
 }
 
@@ -128,14 +147,28 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> ReadHandle<S, B> 
 /// }
 /// ```
 pub struct WriteHandle<S: TableSpec, B = HashMap<<S as TableSpec>::Key, <S as TableSpec>::Entry>>(
-    Arc<RwLock<Table<S, B>>>,
+    Arc<Shared<S, B>>,
 )
 where
     B: Storage<Key = S::Key, Entry = S::Entry>;
 
 impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B> {
-    fn write(&mut self) -> Result<RwLockWriteGuard<'_, Table<S, B>>, Poisoned> {
-        self.0.write().map_err(|_| Poisoned)
+    // Declaration order ensures the data lock drops before any wake, even on unwind.
+    fn modify<Q: std::borrow::Borrow<S::Key>, R>(
+        &mut self,
+        key: Q,
+        apply: impl FnOnce(&mut Table<S, B>, Q) -> (R, bool),
+    ) -> Result<R, Poisoned> {
+        let mut batch;
+        let mut state = self.0.data.write().map_err(|_| Poisoned)?;
+        batch = self.0.subscribers.batch()?;
+        let saved = batch.save_key(key.borrow());
+        let (result, changed) = apply(&mut state.table, key);
+        if changed {
+            state.version = state.version.wrapping_add(1);
+            batch.publish(saved, state.version == 0);
+        }
+        Ok(result)
     }
 
     /// Inserts only when absent. The check and write share one exclusive lock.
@@ -144,10 +177,13 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B>
         key: S::Key,
         entry: S::Entry,
     ) -> Result<(), SharedWriteError<S::Entry>> {
-        self.write()
-            .map_err(|_| SharedWriteError::Poisoned)?
-            .insert(key, entry)
-            .map_err(SharedWriteError::Rejected)
+        self.modify(key, |table, key| {
+            let result = table.insert(key, entry);
+            let changed = result.is_ok();
+            (result, changed)
+        })
+        .map_err(|_| SharedWriteError::Poisoned)?
+        .map_err(SharedWriteError::Rejected)
     }
 
     /// Replaces only when present. The old entry is dropped under the lock.
@@ -156,20 +192,33 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B>
         key: S::Key,
         entry: S::Entry,
     ) -> Result<(), SharedWriteError<S::Entry>> {
-        self.write()
-            .map_err(|_| SharedWriteError::Poisoned)?
-            .update(key, entry)
-            .map_err(SharedWriteError::Rejected)
+        self.modify(key, |table, key| {
+            let result = table.update(key, entry);
+            let changed = result.is_ok();
+            (result, changed)
+        })
+        .map_err(|_| SharedWriteError::Poisoned)?
+        .map_err(SharedWriteError::Rejected)
     }
 
     /// Inserts or replaces, returning the old entry if present.
     pub fn upsert(&mut self, key: S::Key, entry: S::Entry) -> Result<Option<S::Entry>, Poisoned> {
-        Ok(self.write()?.upsert(key, entry))
+        self.modify(key, |table, key| (table.upsert(key, entry), true))
     }
 
     /// Removes and returns the entry, or None if absent.
     pub fn remove(&mut self, key: &S::Key) -> Result<Option<S::Entry>, Poisoned> {
-        Ok(self.write()?.remove(key))
+        self.modify(key, |table, key| {
+            let removed = table.remove(key);
+            let changed = removed.is_some();
+            (removed, changed)
+        })
+    }
+}
+
+impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> Drop for WriteHandle<S, B> {
+    fn drop(&mut self) {
+        self.0.subscribers.close();
     }
 }
 
@@ -241,7 +290,7 @@ mod tests {
                 // insert and update each perform one lookup and one mutation.
                 std::array::from_fn::<_, 4, _>(|_| {
                     step.wait();
-                    let blocked = matches!(reader.0.try_read(), Err(TryLockError::WouldBlock));
+                    let blocked = matches!(reader.0.data.try_read(), Err(TryLockError::WouldBlock));
                     step.wait();
                     blocked
                 })
@@ -252,5 +301,35 @@ mod tests {
         });
         assert_eq!(reader.len(), Ok(1));
         assert_eq!(writer.remove(&Key), Ok(Some(2)));
+    }
+}
+
+#[cfg(test)]
+mod version_tests {
+    use super::*;
+    use crate::data::SubscriptionUpdate;
+    use std::num::NonZeroUsize;
+
+    struct Numbers;
+    impl TableSpec for Numbers {
+        type Key = u32;
+        type Entry = u32;
+        const NAME: &'static str = "numbers";
+    }
+
+    #[test]
+    fn version_wrap_requires_full_sync() {
+        let (mut w, r) = share_table(Table::<Numbers>::new());
+        r.0.data.write().unwrap().version = u64::MAX;
+        let mut sub = r.subscribe(NonZeroUsize::MIN).unwrap();
+        assert_eq!(sub.resync(|_, _| {}), Ok(u64::MAX));
+        w.insert(1, 2).unwrap();
+        assert_eq!(r.version(), Ok(0));
+        let mut next = std::pin::pin!(sub.next());
+        let mut cx = std::task::Context::from_waker(std::task::Waker::noop());
+        assert!(matches!(
+            next.as_mut().poll(&mut cx),
+            std::task::Poll::Ready(Ok(SubscriptionUpdate::ResyncRequired))
+        ));
     }
 }
