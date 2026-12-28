@@ -13,8 +13,10 @@
 //! assert_eq!(labels.get(&1).map(String::as_str), Some("first"));
 //! ```
 
+mod shared;
 mod storage;
 
+pub use shared::{Poisoned, ReadHandle, SharedWriteError, WriteHandle, share_table};
 use std::collections::HashMap;
 use std::marker::PhantomData;
 pub use storage::Storage;
