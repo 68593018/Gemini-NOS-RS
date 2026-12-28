@@ -1,0 +1,133 @@
+Mon Dec 28 12:01:29 UTC 2026
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+69695e67f14481f9122b83eba626d245290fcbbb
+## main...origin/main
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)
+clippy 0.1.101 (4fe83d837d 2026-12-22)
+
+$ cargo fmt --all -- --check
+PASS cargo fmt --all -- --check
+
+$ cargo check --workspace --all-targets --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+PASS cargo check --workspace --all-targets --locked
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+PASS cargo clippy --workspace --all-targets --locked -- -D warnings
+
+$ cargo test --workspace --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/c557e07ac885ee56/out/nos_platform-c557e07ac885ee56)
+
+running 2 tests
+test tests::version_includes_cargo_release_components ... ok
+test data::shared::tests::conditional_writes_exclude_readers_during_check_and_change ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shared_table.rs (target/debug/build/nos-platform/1cef59ed42a1cfe4/out/shared_table-1cef59ed42a1cfe4)
+
+running 8 tests
+test last_handle_releases_each_table_independently ... ok
+test existing_non_clone_entries_are_borrowed_from_one_table ... ok
+test read_panic_releases_without_poisoning ... ok
+test simultaneous_readers_and_independent_tables ... ok
+test racing_reads_and_writer_transfer ... ok
+test write_panic_poisons_only_its_table ... ok
+test writes_keep_table_semantics ... ok
+test three_readers_check_every_one_of_100000_entries ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+     Running tests/table.rs (target/debug/build/nos-platform/98d01f9826697a98/out/table-98d01f9826697a98)
+
+running 9 tests
+test drop_follows_ownership ... ok
+test conditional_writes_preserve_original_on_failure ... ok
+test empty_and_missing ... ok
+test independent_models_and_instances ... ok
+test interchangeable_storage_without_hash_or_default ... ok
+test iteration_matches_contents_in_any_order ... ok
+test non_clone_entry_is_borrowed_in_place ... ok
+test upsert_and_remove_return_owned_entries ... ok
+test hundred_thousand_entries ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+
+   Doc-tests nos_platform
+
+running 3 tests
+test crates/platform/src/data/shared.rs - data::shared::share_table (line 21) ... ok
+test crates/platform/src/data/mod.rs - data (line 3) ... ok
+test crates/platform/src/lib.rs - VERSION (line 7) ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test crates/platform/src/data/mod.rs - data::Table (line 46) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 55) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 64) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 73) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 83) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 41) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 48) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 55) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entry (line 82) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 123) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 116) - compile fail ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+all doctests ran in 0.60s; merged doctests compilation took 0.37s
+PASS cargo test --workspace --locked
+
+$ cargo test --workspace --doc --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+   Doc-tests nos_platform
+
+running 3 tests
+test crates/platform/src/data/shared.rs - data::shared::share_table (line 21) ... ok
+test crates/platform/src/data/mod.rs - data (line 3) ... ok
+test crates/platform/src/lib.rs - VERSION (line 7) ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test crates/platform/src/data/mod.rs - data::Table (line 46) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 55) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 64) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 73) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 83) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 41) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 48) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 55) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entry (line 82) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 123) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 116) - compile fail ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+all doctests ran in 0.59s; merged doctests compilation took 0.36s
+PASS cargo test --workspace --doc --locked
+
+$ cargo build --workspace --release --locked
+    Finished `release` profile [optimized] target(s) in 0.00s
+PASS cargo build --workspace --release --locked
+
+$ cargo doc --workspace --no-deps --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+   Generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/doc/nos_platform/index.html
+PASS cargo doc --workspace --no-deps --locked
+Verification complete
