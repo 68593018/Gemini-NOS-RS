@@ -1,6 +1,6 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 网络操作系统工程。RS-T0 建立架构和构建基线，目前只有 `nos-platform` 库和版本信息测试，尚无可运行的 NOS。
+面向 Linux ARM64 和 x86_64 的 Rust 网络操作系统工程。RS-T1 在 `nos-platform` 中提供同步强类型表及 HashMap 后端，尚无可运行的 NOS。
 
 安装 Git、Bash、rustup 和系统 C 链接器后，在仓库根目录执行：
 
@@ -13,3 +13,4 @@
 - [总体架构](docs/architecture/software-architecture.md) · [架构决策](docs/architecture/architecture-decisions.md)
 - [开发规范](docs/development/development-guide.md) · [研发路线](docs/development/roadmap.md)
 - [RS-T0 交付报告](docs/reports/RS-T0-summary.md) · [持续验证](https://github.com/68593018/Gemini-NOS-RS/actions/workflows/verify.yml)
+- [RS-T1 强类型表设计](docs/architecture/data/RS-T1-design.md)
