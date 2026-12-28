@@ -1,6 +1,6 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 网络操作系统工程。RS-T4 在 `nos-platform` 中提供强类型表、进程内共享读写句柄、有界状态订阅与单表批量访问，尚无可运行的 NOS。
+面向 Linux ARM64 和 x86_64 的 Rust 网络操作系统工程。RS-T5 在 `nos-platform` 中提供强类型表、进程内共享读写句柄、有界状态订阅、单表批量访问与强类型配置中心，尚无可运行的 NOS。
 
 安装 Git、Bash、rustup 和系统 C 链接器后，在仓库根目录执行：
 
@@ -17,3 +17,4 @@
 - [RS-T2 公共数据共享与所有权](docs/architecture/data/RS-T2-design.md)
 - [RS-T3 数据订阅与变化集合](docs/architecture/data/RS-T3-design.md)
 - [RS-T4 单表批量访问](docs/architecture/data/RS-T4-design.md) · Linux 上独立运行 `./scripts/data-bench.sh`，结果见 `target/data-bench/`。
+- [RS-T5 强类型配置中心](docs/architecture/config/RS-T5-design.md)

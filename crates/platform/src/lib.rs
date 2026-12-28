@@ -1,5 +1,6 @@
 //! Shared infrastructure for Gemini-NOS-RS, independent of network models.
 
+pub mod config;
 pub mod data;
 
 /// Package version embedded by Cargo at build time.
