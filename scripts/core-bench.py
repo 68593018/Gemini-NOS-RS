@@ -100,6 +100,7 @@ def run(case, trial):
                 raise RuntimeError((case, trial, proc.returncode))
         stdout.seek(0)
         rows = [json.loads(line) for line in stdout]
+    high_water = rows.pop()["peak_kib"]
     if not rows or len({r["op"] for r in rows}) != len(rows):
         raise ValueError(case)
     if hist.exists():
@@ -112,7 +113,7 @@ def run(case, trial):
         hist.unlink()
     common = dict(case=mode, n=length, batch=size, subs=readers, profile=int(profile), trial=trial,
                   process_cpu_us=round((usage.ru_utime + usage.ru_stime) * 1e6),
-                  peak_kib=usage.ru_maxrss, voluntary=usage.ru_nvcsw, involuntary=usage.ru_nivcsw)
+                  peak_kib=high_water, wait4_kib=usage.ru_maxrss, voluntary=usage.ru_nvcsw, involuntary=usage.ru_nivcsw)
     return [common | row for row in rows]
 
 

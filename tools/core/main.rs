@@ -27,13 +27,18 @@ fn main() {
         "P6" => config::run(mode, case),
         _ => panic!("unknown scenario"),
     }
+    // wait4 high-water RSS can include the Python launcher's pre-exec image.
+    println!("{}", json!({"peak_kib":memory("VmHWM:")}));
 }
 
 fn rss() -> u64 {
+    memory("VmRSS:")
+}
+fn memory(label: &str) -> u64 {
     fs::read_to_string("/proc/self/status")
         .unwrap()
         .lines()
-        .find(|l| l.starts_with("VmRSS:"))
+        .find(|l| l.starts_with(label))
         .unwrap()
         .split_whitespace()
         .nth(1)
