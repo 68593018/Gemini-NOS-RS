@@ -21,6 +21,7 @@ parser.add_argument("--size", type=int, help="keys or configuration items")
 parser.add_argument("--batch", type=int, help="batch APIs only")
 parser.add_argument("--subscribers", type=int, help="P2, P3-profile/hot, P4, P5-random/hot and P6")
 parser.add_argument("--repeat", type=int, help="measured trials in addition to warmup")
+parser.add_argument("--profile", action="store_true", help="also instrument lock phases on selected stream workloads")
 parser.add_argument("--history", action="store_true", help="also replay and compare the RS-T4 matrix")
 args = parser.parse_args()
 quick = args.mode == "quick"
@@ -79,7 +80,7 @@ def save(name, rows):
 
 def run(case, trial):
     mode, length, size, readers = case
-    profile = mode in ("P3-profile", "P3-hot", "P5-lock")
+    profile = mode in ("P3-profile", "P3-hot", "P5-lock") or (args.profile and mode.startswith(("P2", "P5", "P7")))
     feature = "bench-profile" if profile else "bench-metrics"
     command = [str((args.bin / feature).resolve()), *map(str, case)]
     env = os.environ.copy()
