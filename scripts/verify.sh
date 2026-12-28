@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if ! command -v cargo >/dev/null && [[ -f "$HOME/.cargo/env" ]]; then
+    source "$HOME/.cargo/env"
+fi
+
+mkdir -p target/verification
+log=$(mktemp "target/verification/$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX.log")
+echo "Log: $log"
+
+run() {
+    printf '\n$ %s\n' "$*"
+    if "$@"; then
+        echo "PASS $*"
+    else
+        local status=$?
+        echo "FAIL ($status) $*"
+        return "$status"
+    fi
+}
+
+{
+    date -u
+    uname -a
+    if [[ -r /etc/os-release ]]; then grep '^PRETTY_NAME=' /etc/os-release; fi
+    git rev-parse HEAD
+    git status --short --branch
+    rustc -Vv
+    cargo -V
+    cargo fmt --version
+    cargo clippy --version
+    run cargo fmt --all -- --check
+    run cargo check --workspace --all-targets --locked
+    run cargo clippy --workspace --all-targets --locked -- -D warnings
+    run cargo test --workspace --locked
+    run cargo test --workspace --doc --locked
+    run cargo build --workspace --release --locked
+    run cargo doc --workspace --no-deps --locked
+    echo "Verification complete"
+} 2>&1 | tee "$log"
