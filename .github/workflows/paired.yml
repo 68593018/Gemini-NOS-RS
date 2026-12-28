@@ -11,6 +11,7 @@ jobs:
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
         rev: [021389c, b58468c]
+        section: [core, sub]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v6
@@ -21,14 +22,12 @@ jobs:
       - name: Publish verified trial files
         shell: python
         run: |
-          import hashlib, pathlib
-          root = pathlib.Path("${{ matrix.rev }}")
-          for file in [*sorted(root.glob("sub/*.csv")), *sorted(root.glob("core/*.csv"))]:
-              data = file.read_text().replace("%","%25").replace("\n","%0A")
-              print(f"::notice::{file} 0%0A{data}", flush=True)
-          for file in [root/"sub.log",root/"core.log"]:
-              data = file.read_text().replace("%","%25").replace("\n","%0A")
-              print(f"::notice::{file} 0%0A{data}", flush=True)
-          for folder in ("sub","core"):
-              hashes = [hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.name for f in sorted((root/folder).glob("*.csv"))]
-              print(f"::notice::{root}/{folder}/SHA256SUMS 0%0A"+"%0A".join(hashes), flush=True)
+          import pathlib
+          root = pathlib.Path("${{ matrix.rev }}/${{ matrix.section }}")
+          for file in sorted(root.glob("*.csv")):
+              if file.name in ("median.csv","standard-median.csv"):
+                  continue
+              data = file.read_text()
+              for start in range(0,len(data),3900):
+                  chunk = data[start:start+3900].replace("%","%25").replace("\n","%0A")
+                  print(f"::notice::{file} {start}%0A{chunk}END",flush=True)
