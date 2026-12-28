@@ -1,0 +1,36 @@
+name: RS-T6.3 paired
+on:
+  push:
+    branches: [rs-t6-3-acceptance]
+permissions:
+  contents: read
+jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: bash docs/reports/evidence/RS-T6.3/paired.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: paired-${{ matrix.runner }}
+          path: target/paired
+      - name: Publish trial records for review
+        shell: python
+        run: |
+          from pathlib import Path
+          root = Path("target/paired")
+          for file in [root/"host.log", *sorted(root.glob("*/sub/*.csv")), *sorted(root.glob("*/core/*.csv"))]:
+              lines = file.read_text().splitlines(True)
+              for i in range(0, len(lines), 20):
+                  data = "".join(lines[i:i+20]).replace("%","%25").replace("\n","%0A")
+                  print(f"::notice::{file.relative_to(root)} {i}%0A{data}", flush=True)
