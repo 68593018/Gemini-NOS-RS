@@ -33,7 +33,7 @@ run() {
     run cargo fmt --all -- --check
     run cargo check --workspace --all-targets --locked
     run cargo clippy --workspace --all-targets --locked -- -D warnings
-    run cargo test --workspace --locked
+    run timeout 180s cargo test --workspace --locked
     run cargo test --workspace --doc --locked
     run cargo build --workspace --release --locked
     run cargo doc --workspace --no-deps --locked

@@ -17,7 +17,9 @@ mod shared;
 mod storage;
 mod subscription;
 
-pub use shared::{Poisoned, ReadHandle, SharedWriteError, WriteHandle, share_table};
+pub use shared::{
+    Mutation, Outcome, Poisoned, ReadHandle, SharedWriteError, WriteHandle, share_table,
+};
 use std::collections::HashMap;
 use std::marker::PhantomData;
 pub use storage::Storage;
@@ -172,5 +174,26 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry> + Default> Table<S
 impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry> + Default> Default for Table<S, B> {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+/// Per-thread diagnostics for the release benchmark and lock-count tests.
+#[cfg(any(test, feature = "bench-metrics"))]
+#[doc(hidden)]
+pub mod metrics {
+    use std::cell::Cell;
+    thread_local! {
+        static COUNTS: Cell<[u64; 5]> = const { Cell::new([0; 5]) };
+    }
+    pub(super) fn increment(index: usize) {
+        COUNTS.with(|counts| {
+            let mut values = counts.get();
+            values[index] += 1;
+            counts.set(values);
+        });
+    }
+    /// Reset and return reads, writes, registry snapshots, slot records and notify calls.
+    pub fn take() -> [u64; 5] {
+        COUNTS.take()
     }
 }

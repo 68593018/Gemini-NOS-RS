@@ -28,19 +28,28 @@ struct Slot<K> {
     capacity: usize,
     // Only subscription construction needs the extra key bounds.
     clone_key: fn(&K) -> K,
-    record: fn(&Self, &K, bool),
+    record: fn(&Self, &[K], bool),
 }
 
 impl<K: Clone + Eq + Hash> Slot<K> {
-    fn record(&self, key: &K, wrapped: bool) {
+    fn record(&self, changes: &[K], wrapped: bool) {
+        #[cfg(any(test, feature = "bench-metrics"))]
+        super::metrics::increment(3);
         let mut pending = self
             .pending
             .lock()
             .expect("pending lock failed during write");
-        if let Some(keys) = pending.as_mut() {
-            if wrapped || (keys.len() == self.capacity && !keys.contains(key)) {
-                *pending = None;
-            } else if !keys.contains(key) {
+        if wrapped {
+            *pending = None;
+        } else if let Some(keys) = pending.as_mut() {
+            for key in changes {
+                if keys.contains(key) {
+                    continue;
+                }
+                if keys.len() == self.capacity {
+                    *pending = None;
+                    break;
+                }
                 keys.insert(key.clone());
             }
         }
@@ -68,6 +77,8 @@ impl<K> Subscribers<K> {
     }
 
     pub(super) fn batch(&self) -> Result<Batch<K>, Poisoned> {
+        #[cfg(any(test, feature = "bench-metrics"))]
+        super::metrics::increment(2);
         let registry = self.registry.lock().map_err(|_| Poisoned)?;
         Ok(Batch {
             slots: registry.slots.iter().filter_map(Weak::upgrade).collect(),
@@ -99,10 +110,10 @@ impl<K> Batch<K> {
         self.slots.first().map(|slot| (slot.clone_key)(key))
     }
 
-    pub(super) fn publish(&mut self, key: Option<K>, wrapped: bool) {
-        if let Some(key) = key {
+    pub(super) fn publish(&mut self, changes: &[K], wrapped: bool) {
+        if !changes.is_empty() {
             for slot in &self.slots {
-                (slot.record)(slot, &key, wrapped);
+                (slot.record)(slot, changes, wrapped);
             }
             self.wake = true;
         }
@@ -113,6 +124,8 @@ impl<K> Drop for Batch<K> {
     fn drop(&mut self) {
         if self.wake || std::thread::panicking() {
             for slot in &self.slots {
+                #[cfg(any(test, feature = "bench-metrics"))]
+                super::metrics::increment(4);
                 slot.notify.notify_one();
             }
         }

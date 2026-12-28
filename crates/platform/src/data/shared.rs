@@ -87,6 +87,8 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> Clone for ReadHan
 
 impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> ReadHandle<S, B> {
     pub(super) fn read(&self) -> Result<RwLockReadGuard<'_, Versioned<S, B>>, Poisoned> {
+        #[cfg(any(test, feature = "bench-metrics"))]
+        super::metrics::increment(0);
         self.0.data.read().map_err(|_| Poisoned)
     }
 
@@ -113,6 +115,40 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> ReadHandle<S, B> 
         Ok(f(state.table.get(key)))
     }
 
+    /// Visits keys in input order, including repeats and misses (None).
+    /// Returns the matching version. Keep callbacks short and nonblocking,
+    /// without re-entering this table. One read lock spans all visits.
+    ///
+    /// ```compile_fail
+    /// use nos_platform::data::{ReadHandle, TableSpec};
+    /// fn escape<S: TableSpec<Key=u32, Entry=String>>(r: &ReadHandle<S>) -> &String {
+    ///     let mut found = None;
+    ///     r.with_entries(&[1], |_, v| found = v).unwrap();
+    ///     found.unwrap()
+    /// }
+    /// ```
+    pub fn with_entries(
+        &self,
+        keys: &[S::Key],
+        mut visit: impl FnMut(&S::Key, Option<&S::Entry>),
+    ) -> Result<u64, Poisoned> {
+        let state = self.read()?;
+        for key in keys {
+            visit(key, state.table.get(key));
+        }
+        Ok(state.version)
+    }
+
+    /// Visits all pairs in storage order and returns the matching version.
+    /// The entire scan blocks writers. Do not block, await or re-enter.
+    pub fn with_all(&self, mut visit: impl FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
+        let state = self.read()?;
+        for (key, value) in state.table.iter() {
+            visit(key, value);
+        }
+        Ok(state.version)
+    }
+
     /// Checks membership under a read lock.
     pub fn contains(&self, key: &S::Key) -> Result<bool, Poisoned> {
         Ok(self.read()?.table.contains(key))
@@ -127,6 +163,26 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> ReadHandle<S, B> 
     pub fn is_empty(&self) -> Result<bool, Poisoned> {
         Ok(self.read()?.table.is_empty())
     }
+}
+
+/// Owned operations executed in input order under one table write lock.
+#[derive(Debug)]
+pub enum Mutation<K, V> {
+    Insert(K, V),
+    Update(K, V),
+    Upsert(K, V),
+    Remove(K),
+}
+
+/// One result per operation, preserving rejected values and returned old values.
+#[derive(Debug, PartialEq, Eq)]
+pub enum Outcome<V> {
+    Inserted,
+    Updated,
+    Upserted(Option<V>),
+    Removed(V),
+    MissingRemove,
+    Rejected(WriteError<V>),
 }
 
 /// The sole write capability. Send and Sync follow the underlying shared table.
@@ -153,22 +209,84 @@ where
     B: Storage<Key = S::Key, Entry = S::Entry>;
 
 impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> WriteHandle<S, B> {
-    // Declaration order ensures the data lock drops before any wake, even on unwind.
+    // Drop the guard before Batch wakes waiters, including during unwind.
+    fn commit<R>(
+        &mut self,
+        apply: impl FnOnce(&mut Versioned<S, B>, &mut super::subscription::Batch<S::Key>) -> R,
+    ) -> Result<R, Poisoned> {
+        let mut batch;
+        #[cfg(any(test, feature = "bench-metrics"))]
+        super::metrics::increment(1);
+        let mut state = self.0.data.write().map_err(|_| Poisoned)?;
+        batch = self.0.subscribers.batch()?;
+        Ok(apply(&mut state, &mut batch))
+    }
+
     fn modify<Q: std::borrow::Borrow<S::Key>, R>(
         &mut self,
         key: Q,
         apply: impl FnOnce(&mut Table<S, B>, Q) -> (R, bool),
     ) -> Result<R, Poisoned> {
-        let mut batch;
-        let mut state = self.0.data.write().map_err(|_| Poisoned)?;
-        batch = self.0.subscribers.batch()?;
-        let saved = batch.save_key(key.borrow());
-        let (result, changed) = apply(&mut state.table, key);
-        if changed {
-            state.version = state.version.wrapping_add(1);
-            batch.publish(saved, state.version == 0);
-        }
-        Ok(result)
+        self.commit(|state, batch| {
+            let saved = batch.save_key(key.borrow());
+            let (result, changed) = apply(&mut state.table, key);
+            if changed {
+                state.version = state.version.wrapping_add(1);
+                batch.publish(saved.as_slice(), state.version == 0);
+            }
+            result
+        })
+    }
+
+    /// Applies all operations in order. Rejections do not roll back prior
+    /// changes. Poison discards input. Panic unwinds and drops remaining items.
+    pub fn apply_batch(
+        &mut self,
+        operations: Vec<Mutation<S::Key, S::Entry>>,
+    ) -> Result<Vec<Outcome<S::Entry>>, Poisoned> {
+        use Mutation::*;
+        use Outcome::*;
+        let mut results = Vec::with_capacity(operations.len());
+        self.commit(move |state, batch| {
+            let mut changes = Vec::new();
+            let mut wrapped = false;
+            for op in operations {
+                let key = match &op {
+                    Insert(k, _) | Update(k, _) | Upsert(k, _) | Remove(k) => k,
+                };
+                let saved = batch.save_key(key);
+                let table = &mut state.table;
+                let outcome = match op {
+                    Insert(k, v) => table.insert(k, v).map_or_else(Rejected, |_| Inserted),
+                    Update(k, v) => table.update(k, v).map_or_else(Rejected, |_| Updated),
+                    Upsert(k, v) => Upserted(table.upsert(k, v)),
+                    Remove(k) => table.remove(&k).map_or(MissingRemove, Removed),
+                };
+                if !matches!(outcome, Rejected(_) | MissingRemove) {
+                    state.version = state.version.wrapping_add(1);
+                    wrapped |= state.version == 0;
+                    changes.extend(saved);
+                }
+                results.push(outcome);
+            }
+            batch.publish(&changes, wrapped);
+            results
+        })
+    }
+
+    /// Returns true on insertion or replacement. Equality runs under the write
+    /// lock and must not block or re-enter. A panic poisons the table.
+    pub fn upsert_if_changed(&mut self, key: S::Key, entry: S::Entry) -> Result<bool, Poisoned>
+    where
+        S::Entry: PartialEq,
+    {
+        self.modify(key, |table, key| {
+            if table.get(&key) == Some(&entry) {
+                return (false, false);
+            }
+            table.upsert(key, entry);
+            (true, true)
+        })
     }
 
     /// Inserts only when absent. The check and write share one exclusive lock.
@@ -301,6 +419,26 @@ mod tests {
         });
         assert_eq!(reader.len(), Ok(1));
         assert_eq!(writer.remove(&Key), Ok(Some(2)));
+        thread::scope(|scope| {
+            let observer = scope.spawn(|| {
+                for _ in 0..2 {
+                    step.wait();
+                    assert!(matches!(
+                        reader.0.data.try_read(),
+                        Err(TryLockError::WouldBlock)
+                    ));
+                    step.wait();
+                }
+            });
+            let result = writer
+                .apply_batch(vec![Mutation::Upsert(Key, 3), Mutation::Upsert(Key, 4)])
+                .unwrap();
+            assert_eq!(
+                result,
+                [Outcome::Upserted(None), Outcome::Upserted(Some(3))]
+            );
+            observer.join().unwrap();
+        });
     }
 }
 
@@ -331,5 +469,56 @@ mod version_tests {
             next.as_mut().poll(&mut cx),
             std::task::Poll::Ready(Ok(SubscriptionUpdate::ResyncRequired))
         ));
+    }
+}
+
+#[cfg(test)]
+mod batch_tests {
+    use super::*;
+    use crate::data::{SubscriptionUpdate, metrics};
+    use std::num::NonZeroUsize;
+    use std::task::{Context, Poll, Waker};
+
+    struct Numbers;
+    impl TableSpec for Numbers {
+        type Key = u32;
+        type Entry = u32;
+        const NAME: &'static str = "numbers";
+    }
+
+    #[test]
+    fn locks_registration_notifications_and_mid_batch_wrap() {
+        let (mut w, r) = share_table(Table::<Numbers>::new());
+        r.0.data.write().unwrap().version = u64::MAX - 1;
+        let mut subs = [(); 2].map(|_| {
+            let mut sub = r.subscribe(NonZeroUsize::new(8).unwrap()).unwrap();
+            sub.resync(|_, _| {}).unwrap();
+            sub
+        });
+        metrics::take();
+        w.apply_batch((0..3).map(|k| Mutation::Insert(k, k)).collect())
+            .unwrap();
+        assert_eq!(metrics::take(), [0, 1, 1, 2, 2]);
+        assert_eq!(r.with_entries(&[1, 2, 1], |_, _| {}), Ok(1));
+        assert_eq!(metrics::take(), [1, 0, 0, 0, 0]);
+        assert_eq!(r.with_all(|_, _| {}), Ok(1));
+        assert_eq!(metrics::take(), [1, 0, 0, 0, 0]);
+        for sub in &mut subs {
+            let mut cx = Context::from_waker(Waker::noop());
+            assert!(matches!(
+                std::pin::pin!(sub.next()).poll(&mut cx),
+                Poll::Ready(Ok(SubscriptionUpdate::ResyncRequired))
+            ));
+            sub.resync(|_, _| {}).unwrap();
+        }
+        metrics::take();
+        w.apply_batch(vec![Mutation::Insert(0, 9), Mutation::Remove(9)])
+            .unwrap();
+        w.apply_batch(vec![]).unwrap();
+        assert_eq!(w.upsert_if_changed(1, 1), Ok(false));
+        assert_eq!(metrics::take(), [0, 3, 3, 0, 0]);
+        assert_eq!(w.upsert_if_changed(1, 9), Ok(true));
+        assert_eq!(metrics::take(), [0, 1, 1, 2, 2]);
+        assert_eq!(r.version(), Ok(2));
     }
 }
