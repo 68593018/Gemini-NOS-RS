@@ -1,0 +1,107 @@
+6f272813d32452b9c412aa951bddb29486abadb4
+6f272813d32452b9c412aa951bddb29486abadb4
+6f272813d32452b9c412aa951bddb29486abadb4	refs/heads/main
+category       base    head   delta
+production      563     839    +276
+comments        149     178     +29
+unit            214     454    +240
+integration    1159    1467    +308
+doctest          92     102     +10
+generated         0       0      +0
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── serde v1.0.230
+│   └── serde_core v1.0.230
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── serde feature "default"
+│   ├── serde v1.0.230
+│   │   ├── serde_core feature "result"
+│   │   │   └── serde_core v1.0.230
+│   │   └── serde_derive feature "default"
+│   │       └── serde_derive v1.0.230 (proc-macro)
+│   │           ├── proc-macro2 feature "proc-macro"
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident feature "default"
+│   │           │           └── unicode-ident v1.0.27
+│   │           ├── quote feature "proc-macro"
+│   │           │   ├── quote v1.0.47
+│   │           │   │   └── proc-macro2 v1.0.113 (*)
+│   │           │   └── proc-macro2 feature "proc-macro" (*)
+│   │           ├── syn feature "clone-impls"
+│   │           │   └── syn v3.0.12
+│   │           │       ├── proc-macro2 v1.0.113 (*)
+│   │           │       ├── quote v1.0.47 (*)
+│   │           │       └── unicode-ident feature "default" (*)
+│   │           ├── syn feature "derive"
+│   │           │   └── syn v3.0.12 (*)
+│   │           ├── syn feature "parsing"
+│   │           │   └── syn v3.0.12 (*)
+│   │           ├── syn feature "printing"
+│   │           │   └── syn v3.0.12 (*)
+│   │           └── syn feature "proc-macro"
+│   │               ├── syn v3.0.12 (*)
+│   │               ├── proc-macro2 feature "proc-macro" (*)
+│   │               └── quote feature "proc-macro" (*)
+│   └── serde feature "std"
+│       ├── serde v1.0.230 (*)
+│       └── serde_core feature "std"
+│           └── serde_core v1.0.230
+├── serde_json feature "default"
+│   ├── serde_json v1.0.157
+│   │   ├── memchr v2.8.4
+│   │   ├── serde_core v1.0.230
+│   │   ├── itoa feature "default"
+│   │   │   └── itoa v1.0.19
+│   │   └── zmij feature "default"
+│   │       └── zmij v1.0.23
+│   └── serde_json feature "std"
+│       ├── serde_json v1.0.157 (*)
+│       ├── serde_core feature "std" (*)
+│       └── memchr feature "std"
+│           ├── memchr v2.8.4
+│           └── memchr feature "alloc"
+│               └── memchr v2.8.4
+├── serde_json feature "float_roundtrip"
+│   └── serde_json v1.0.157 (*)
+└── tokio feature "sync"
+    └── tokio v1.55.1
+        └── pin-project-lite feature "default"
+            └── pin-project-lite v0.2.19
+[dev-dependencies]
+├── serde feature "default" (*)
+├── serde feature "derive"
+│   ├── serde v1.0.230 (*)
+│   └── serde feature "serde_derive"
+│       └── serde v1.0.230 (*)
+├── tokio feature "rt-multi-thread"
+│   ├── tokio v1.55.1 (*)
+│   └── tokio feature "rt"
+│       └── tokio v1.55.1 (*)
+└── tokio feature "time"
+    └── tokio v1.55.1 (*)
+pub trait Validate {
+pub struct Snapshot<C> {
+    pub fn version(&self) -> u64 {
+    pub fn value(&self) -> &C {
+pub struct Transaction<C> {
+    pub fn base_version(&self) -> u64 {
+    pub fn edit(&mut self) -> &mut C {
+pub enum CommitError<E> {
+pub struct Config<C> {
+    pub fn new(value: C) -> Result<Self, C::Error> {
+    pub fn snapshot(&self) -> Arc<Snapshot<C>> {
+    pub fn subscribe(&self) -> Subscription<C> {
+    pub fn begin(&self) -> Transaction<C>
+    pub fn commit(&self, tx: Transaction<C>) -> Result<Arc<Snapshot<C>>, CommitError<C::Error>> {
+    pub fn rollback(
+pub struct Subscription<C>(watch::Receiver<Arc<Snapshot<C>>>);
+    pub async fn next(&mut self) -> Option<Arc<Snapshot<C>>> {
+pub enum StartupError<E> {
+    pub fn load(path: &Path, default: Option<C>) -> Result<Self, StartupError<C::Error>> {
+    pub fn save(&self, path: &Path) -> Result<u64, StartupError<C::Error>> {

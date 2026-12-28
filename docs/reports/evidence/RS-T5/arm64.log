@@ -1,0 +1,253 @@
+Log: target/verification/20261228T131433Z-nkXoh7.log
+Mon Dec 28 13:14:33 UTC 2026
+Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6f272813d32452b9c412aa951bddb29486abadb4
+## main...origin/main
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)
+clippy 0.1.101 (4fe83d837d 2026-12-22)
+
+$ cargo fmt --all -- --check
+PASS cargo fmt --all -- --check
+
+$ cargo check --workspace --all-targets --locked
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded unicode-ident v1.0.27
+  Downloaded itoa v1.0.19
+  Downloaded quote v1.0.47
+  Downloaded pin-project-lite v0.2.19
+  Downloaded zmij v1.0.23
+  Downloaded serde_core v1.0.230
+  Downloaded memchr v2.8.4
+  Downloaded serde_json v1.0.157
+  Downloaded serde v1.0.230
+  Downloaded serde_derive v1.0.230
+  Downloaded tokio v1.55.1
+  Downloaded proc-macro2 v1.0.113
+  Downloaded syn v3.0.12
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+    Checking pin-project-lite v0.2.19
+    Checking memchr v2.8.4
+   Compiling syn v3.0.12
+    Checking itoa v1.0.19
+    Checking tokio v1.55.1
+   Compiling serde_derive v1.0.230
+    Checking nos-platform v0.1.0 (/home/runner/work/Gemini-NOS-RS/Gemini-NOS-RS/crates/platform)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.74s
+PASS cargo check --workspace --all-targets --locked
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+    Checking nos-platform v0.1.0 (/home/runner/work/Gemini-NOS-RS/Gemini-NOS-RS/crates/platform)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+PASS cargo clippy --workspace --all-targets --locked -- -D warnings
+
+$ timeout 180s cargo test --workspace --locked
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling pin-project-lite v0.2.19
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling tokio v1.55.1
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling nos-platform v0.1.0 (/home/runner/work/Gemini-NOS-RS/Gemini-NOS-RS/crates/platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.77s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/63ada02de77d3afc/out/nos_platform-63ada02de77d3afc)
+
+running 11 tests
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+
+running 1 test
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... ok
+test data::shared::batch_tests::locks_registration_notifications_and_mid_batch_wrap ... ok
+test data::shared::version_tests::version_wrap_requires_full_sync ... ok
+test data::shared::tests::conditional_writes_exclude_readers_during_check_and_change ... ok
+test data::subscription::tests::dropped_subscribers_release_pending_keys_and_registry_entries ... ok
+test tests::version_includes_cargo_release_components ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/batch.rs (target/debug/build/nos-platform/a9cd501471289588/out/batch-a9cd501471289588)
+
+running 7 tests
+test mixed_results_borrow_non_clone_and_scan ... ok
+test explicit_suppression_preserves_original_and_plain_upsert_still_changes ... ok
+test panic_wakes_waiter_and_drops_unexecuted_inputs ... ok
+test resync_holding_read_lock_then_batch_wakes_after_unlock ... ok
+test readers_registration_and_resync_during_batch ... ok
+test independent_tokio_consumers_and_slow_overflow ... ok
+test million_exact_values ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.21s
+
+     Running tests/config.rs (target/debug/build/nos-platform/f8d71cb353ee51ea/out/config-f8d71cb353ee51ea)
+
+running 7 tests
+test closing_wakes_already_waiting_consumer ... ok
+test latest_cancel_rollback_close_and_release ... ok
+test initial_candidate_cancel_commit_and_foreign_identity ... ok
+test validation_and_conflict_leave_running_and_watch_unchanged ... ok
+test rollback_revalidates_before_publishing ... ok
+test publication_during_validation_rejects_stale_candidate ... ok
+test concurrent_readers_only_see_complete_revisions ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/config_dataflow.rs (target/debug/build/nos-platform/41f3963a41d7ba77/out/config_dataflow-41f3963a41d7ba77)
+
+running 1 test
+test successful_commit_precedes_business_and_public_state ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shared_table.rs (target/debug/build/nos-platform/325cb939eabfa8ec/out/shared_table-325cb939eabfa8ec)
+
+running 8 tests
+test last_handle_releases_each_table_independently ... ok
+test existing_non_clone_entries_are_borrowed_from_one_table ... ok
+test read_panic_releases_without_poisoning ... ok
+test write_panic_poisons_only_its_table ... ok
+test writes_keep_table_semantics ... ok
+test simultaneous_readers_and_independent_tables ... ok
+test racing_reads_and_writer_transfer ... ok
+test three_readers_check_every_one_of_100000_entries ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests/subscription.rs (target/debug/build/nos-platform/421b65676e95d2aa/out/subscription-421b65676e95d2aa)
+
+running 10 tests
+test concurrent_writes_while_consuming_detached_batch ... ok
+test cancel_before_and_after_wakeup_then_wait_again ... ok
+test independent_consumers_coalesce_and_read_latest_non_clone_values ... ok
+test independent_versions_and_close_after_drain_or_resync ... ok
+test successful_and_rejected_writes_have_exact_versions ... ok
+test overflow_is_local_sticky_and_recoverable ... ok
+test write_panic_wakes_waiters_and_invalidates_pending_changes ... ok
+test registration_gap_and_sync_races_preserve_final_state ... ok
+test tokio_waiter_wakes_to_overflow_not_an_event_count ... ok
+test hundred_thousand_keys_converge ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running tests/table.rs (target/debug/build/nos-platform/12e3ab605c469844/out/table-12e3ab605c469844)
+
+running 9 tests
+test drop_follows_ownership ... ok
+test conditional_writes_preserve_original_on_failure ... ok
+test independent_models_and_instances ... ok
+test empty_and_missing ... ok
+test interchangeable_storage_without_hash_or_default ... ok
+test non_clone_entry_is_borrowed_in_place ... ok
+test iteration_matches_contents_in_any_order ... ok
+test upsert_and_remove_return_owned_entries ... ok
+test hundred_thousand_entries ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+   Doc-tests nos_platform
+
+running 4 tests
+test crates/platform/src/data/mod.rs - data (line 3) ... ok
+test crates/platform/src/data/shared.rs - data::shared::share_table (line 32) ... ok
+test crates/platform/src/lib.rs - VERSION (line 8) ... ok
+test crates/platform/src/data/subscription.rs - data::subscription::ReadHandle<S,B>::subscribe (line 151) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 14 tests
+test crates/platform/src/config/mod.rs - config::Transaction<C>::edit (line 54) - compile fail ... ok
+test crates/platform/src/config/mod.rs - config::Snapshot<C>::value (line 30) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 59) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 50) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 68) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 77) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 87) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 55) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 62) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 69) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entries (line 122) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entry (line 103) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 198) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 191) - compile fail ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+all doctests ran in 0.40s; merged doctests compilation took 0.31s
+PASS timeout 180s cargo test --workspace --locked
+
+$ cargo test --workspace --doc --locked
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+   Doc-tests nos_platform
+
+running 4 tests
+test crates/platform/src/lib.rs - VERSION (line 8) ... ok
+test crates/platform/src/data/mod.rs - data (line 3) ... ok
+test crates/platform/src/data/shared.rs - data::shared::share_table (line 32) ... ok
+test crates/platform/src/data/subscription.rs - data::subscription::ReadHandle<S,B>::subscribe (line 151) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 14 tests
+test crates/platform/src/config/mod.rs - config::Snapshot<C>::value (line 30) - compile fail ... ok
+test crates/platform/src/config/mod.rs - config::Transaction<C>::edit (line 54) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 50) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 59) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 77) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 68) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 87) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 55) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entries (line 122) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 69) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 62) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entry (line 103) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 198) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 191) - compile fail ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+all doctests ran in 0.40s; merged doctests compilation took 0.31s
+PASS cargo test --workspace --doc --locked
+
+$ cargo build --workspace --release --locked
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling tokio v1.55.1
+   Compiling nos-platform v0.1.0 (/home/runner/work/Gemini-NOS-RS/Gemini-NOS-RS/crates/platform)
+    Finished `release` profile [optimized] target(s) in 1.85s
+PASS cargo build --workspace --release --locked
+
+$ cargo doc --workspace --no-deps --locked
+   Compiling serde v1.0.230
+    Checking tokio v1.55.1
+ Documenting nos-platform v0.1.0 (/home/runner/work/Gemini-NOS-RS/Gemini-NOS-RS/crates/platform)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.44s
+   Generated /home/runner/work/Gemini-NOS-RS/Gemini-NOS-RS/target/doc/nos_platform/index.html
+PASS cargo doc --workspace --no-deps --locked
+Verification complete
