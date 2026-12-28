@@ -23,3 +23,8 @@ bench-metrics = []
 name = "data-bench"
 path = "../../tools/data-bench.rs"
 required-features = ["bench-metrics"]
+
+[[example]]
+name = "core-soak"
+path = "../../tools/core-soak.rs"
+required-features = ["bench-metrics"]
