@@ -1,0 +1,28 @@
++ python3 scripts/check-workspace.py
+nos-contract lib
+nos-management lib
+nos-model lib
+   normal nos-contract optional
+nos-network lib
+nos-platform lib
+   normal nos-contract required
+   normal serde required
+   normal serde_json required
+   normal tokio required
+   dev serde required
+   dev tokio required
+nos-router bin
+   dev nos-model required
+   dev nos-platform required
+++ mktemp -d target/t8-reject-XXXXXX
++ dir=target/t8-reject-XPUMBt
++ git archive 0bd9856 Cargo.lock Cargo.toml crates products scripts tools
++ tar -x -C target/t8-reject-XPUMBt
++ cd target/t8-reject-XPUMBt
++ printf '\n[dev-dependencies]\nnos-platform = { path = "../platform" }\n'
++ python3 scripts/check-workspace.py
+nos-contract lib
+nos-management lib
+nos-model lib
+   normal nos-contract optional
+forbidden local edge: nos-model -> nos-platform

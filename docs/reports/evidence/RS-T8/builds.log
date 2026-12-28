@@ -1,0 +1,147 @@
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-contract
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-model
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-platform
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-management
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-network
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-router
+    Finished `release` profile [optimized] target(s) in 0.01s
++ cargo tree --workspace --locked -e normal
+nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+
+nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/management)
+
+nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/model)
+
+nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/network)
+
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/platform)
+├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+├── serde v1.0.230
+│   └── serde_core v1.0.230
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+
+nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/products/router)
++ cargo tree -p nos-model --locked --all-features
+nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/model)
+└── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
++ cargo tree -p nos-router --locked --depth 2
+nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/products/router)
+[dev-dependencies]
+├── nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/model)
+│   └── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+└── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/platform)
+    ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+    ├── serde v1.0.230
+    ├── serde_json v1.0.157
+    └── tokio v1.55.1
++ timeout 10 target/release/nos-router
+nos-router 0.1.0
++ stat -c '%n %s' target/release/libnos_contract.rlib target/release/libnos_management.rlib target/release/libnos_model.rlib target/release/libnos_network.rlib target/release/libnos_platform.rlib target/release/nos-router
+target/release/libnos_contract.rlib 6006
+target/release/libnos_management.rlib 4594
+target/release/libnos_model.rlib 4624
+target/release/libnos_network.rlib 4540
+target/release/libnos_platform.rlib 310802
+target/release/nos-router 468096
++ cargo build --release -p nos-platform --example data-bench --features bench-metrics --locked
+    Finished `release` profile [optimized] target(s) in 0.01s
++ timeout 30 target/release/examples/data-bench batch 100000 64 4 0
+36669025,8190210,80,160,240,9872,100000,1563,1563,6252,6252,4,4
++ ./scripts/core-soak.sh 3 10000 256
+target/core/P8-XfyKQU
+Mon Dec 28 23:13:27 UTC 2026
+0bd9856304812c3256ae05eca7cafd578a0ac3d7
+## HEAD (no branch)
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  1157730304  1811865600   105492480  9874575360 11345952768
+Swap:     4294963200   176320512  4118642688
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/platform)
+    Finished `release` profile [optimized] target(s) in 1.40s
+seconds=3 n=10000 batch=256
+elapsed_ms,writes,reads,fast_version,lag,commits,churn,overflows,recoveries,rss_kib,max_cycle_us,drained_batches
+3003,38076038,2923819,38076038,0,3718,3718,3718,3718,7152,8923,4816
+	Command being timed: "timeout 93 target/release/examples/core-soak 10000 256 3"
+	User time (seconds): 3.24
+	System time (seconds): 0.57
+	Percent of CPU this job got: 127%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7208
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 725
+	Voluntary context switches: 280450
+	Involuntary context switches: 3864
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Mon Dec 28 23:13:32 UTC 2026

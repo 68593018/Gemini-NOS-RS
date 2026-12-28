@@ -1,10 +1,39 @@
-# Gemini-NOS-RS 第一阶段软件架构
+# Gemini-NOS-RS 软件架构
 
-第一阶段交付 Linux ARM64、x86_64 上可独立构建的进程内 Rust 库。目标是用强类型模型表达配置意图、私有计算和公共状态，让读写权限、版本与恢复行为可验证。以下实现对应 `42ded81`。[架构决策](architecture-decisions.md)中的产品能力按原始规划保留在文末。
+## 当前实现 · RS-T8
+
+Cargo Workspace 使用 edition 2024 和 resolver 3，共六个成员。Contract 只定义 TableSpec 与 Validate，Platform 保留旧路径的同一 Trait 重导出。表、存储、访问权限、订阅和配置中心均由 Platform 提供。Model 仅有可选测试样例，Network 和 Management 仅说明职责。Router 是同步入口，打印产品与版本后退出。详见[契约和依赖设计](../reports/RS-T8-design.md)。
+
+```text
+默认生产编译图
+nos-platform ──→ nos-contract
+nos-model        nos-network        nos-management        nos-router
+测试附加关系
+nos-router ──→ nos-platform
+           └─→ nos-model (test-model) ──→ nos-contract
+```
+
+### M2 已确认的设计方向
+
+Product 负责创建和管理 Tokio Runtime、配置中心与公共表，组装业务对象，显式注入依赖并组织启动退出。业务使用普通 Rust 对象和 Tokio Task。Contract 定义最小契约，Model 定义公共业务类型、表规格及配置规则。私有运行状态留在业务内部。Platform 承担通用数据管理与后续 Linux 适配，保持对业务模型无感知。
+
+Network 拥有业务查询语义。Management 调用业务 Query API，避免绑定业务表的存储布局。查询可直接调用普通方法，无须统一 Query Trait、任务转发、Actor 或服务注册。允许的依赖方向与已用依赖分开管理，见[依赖检查](../../scripts/check-workspace.py)。
+
+### 规划与未实现范围
+
+[RS-T9～T16](../development/roadmap.md) 仅为任务规划。尚未建立 Linux Access、接口与路由业务、转发、CLI、业务 Task、运行时组装和设备接入。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
+
+### 延续的限制
+
+[RS-T6.3](../reports/RS-T6.3-summary.md) 与 [RS-T7](../reports/RS-T7-summary.md) 的已知限制仍适用。写入与消费吞吐含义不同，读写争锁和全量扫描会影响尾延迟。订阅保证状态收敛，不保证事件历史。既有分钟级长测不能证明多日生产稳定性。[本次配对复测](../reports/RS-T8-migration-report.md) 只评估重构影响。
+
+## 已实现的数据核心
+
+第一阶段交付 Linux ARM64、x86_64 上可独立构建的进程内 Rust 库。目标是用强类型模型表达配置意图、私有计算和公共状态，让读写权限、版本与恢复行为可验证。以下核心行为沿用第一阶段实现，两个基础 Trait 的定义现已移至 Contract。[架构决策](architecture-decisions.md)中的产品能力按原始规划保留在文末。
 
 ## 组成与数据流
 
-Cargo Workspace 只有 `crates/platform`，包名 `nos-platform`，Rust 导入名 `nos_platform`。根模块公开 VERSION、config 和 data。库只依赖 Tokio sync、Serde 和 serde_json。宿主负责线程与运行时。四个性能示例在 tools 下，诊断特性默认关闭。
+平台库位于 `crates/platform`，包名 `nos-platform`，Rust 导入名 `nos_platform`。根模块公开 VERSION、config 和 data。平台库依赖 nos-contract、Tokio sync、Serde 和 serde_json。宿主负责线程与运行时。四个性能示例在 tools 下，诊断特性默认关闭。
 
 ```mermaid
 flowchart LR
@@ -77,7 +106,7 @@ fn main() -> Result<(), nos_platform::data::Poisoned> {
 
 ## RS-T0 原始目标架构（历史规划）
 
-以下内容为工程初始化时的目标与备选机制，保留用于决策追溯。第一阶段已实现能力以上文和对应设计为准。产品、协议、硬件、监管与跨节点能力均未在本库交付。
+以下内容为工程初始化时的目标与备选机制，保留用于决策追溯。当前能力以上文和对应设计为准。产品仅有入口骨架，协议、硬件、监管与跨节点能力均未交付。
 
 ### 定位与边界
 

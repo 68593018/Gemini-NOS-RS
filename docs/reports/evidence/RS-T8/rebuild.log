@@ -1,0 +1,15 @@
+b9be2b0b05f763c73c7844a4cd061465f532bc9b
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-before/crates/platform)
+    Finished `release` profile [optimized] target(s) in 2.63s
+166d4c1ed7ffd1423ad1127dc8f7acb57fea7c0d8fcdd0ad44b7f113b3af9785  target/metrics
+bf9f3580e9ac62740be58b59731ef3ecaf1beb3bc3ce5aee63c458eea4d4f582  target/profile
+05555e72f18f99d61f8e6053c1d11cc568edfe019f48606c18120a98c422a4a5  target/standard
+0bd9856304812c3256ae05eca7cafd578a0ac3d7
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+b651ce6a42346272be4d3522f422a66a32d5ffcc6494322f023cb8f9e3e17bc2  target/metrics
+55ddf3c2eb89e24a3fa389cf69808dd86fb3357625e4bd0ff5bc87a8ce020840  target/profile
+3bcef24ab1ebb89c3c50b6f2d6a781433dc88bed98f690ba5226f1bc74ea3e51  target/standard

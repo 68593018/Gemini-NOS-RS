@@ -1,0 +1,70 @@
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-contract
+    Finished `release` profile [optimized] target(s) in 0.02s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-model
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-platform
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-management
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-network
+    Finished `release` profile [optimized] target(s) in 0.01s
++ for name in contract model platform management network router
++ cargo build --release --locked -p nos-router
+    Finished `release` profile [optimized] target(s) in 0.01s
++ cargo tree --workspace --locked -e normal
+nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+
+nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/management)
+
+nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/model)
+
+nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/network)
+
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/platform)
+├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+├── serde v1.0.230
+│   └── serde_core v1.0.230
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+
+nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/products/router)
++ cargo tree -p nos-model --locked --all-features
+nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/model)
+└── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
++ cargo tree -p nos-router --locked --depth 2
+nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/products/router)
+[dev-dependencies]
+├── nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/model)
+│   └── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+└── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/platform)
+    ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/contract)
+    ├── serde v1.0.230
+    ├── serde_json v1.0.157
+    └── tokio v1.55.1
++ timeout 10 target/release/nos-router
+nos-router 0.1.0
++ stat -c '%n %s' target/release/libnos_contract.rlib target/release/libnos_management.rlib target/release/libnos_model.rlib target/release/libnos_network.rlib target/release/libnos_platform.rlib target/release/nos-router
+target/release/libnos_contract.rlib 6006
+target/release/libnos_management.rlib 4594
+target/release/libnos_model.rlib 4624
+target/release/libnos_network.rlib 4540
+target/release/libnos_platform.rlib 310802
+target/release/nos-router 468096
++ cargo build --release -p nos-platform --example data-bench --features bench-metrics --locked
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/crates/platform)
+    Finished `release` profile [optimized] target(s) in 1.54s
++ timeout 30 target/release/examples/data-bench batch 100000 64 4 100000 0
+
+thread 'main' (2906770) panicked at /rustc/4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25/library/std/src/thread/scoped.rs:206:46:
+failed to spawn thread: Os { code: 11, kind: WouldBlock, message: "Resource temporarily unavailable" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

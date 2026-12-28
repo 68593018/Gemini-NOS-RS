@@ -1,0 +1,37 @@
+Unchanged registry entries incl. checksums and dependency lists: 13
+itoa 1.0.19
+memchr 2.8.4
+pin-project-lite 0.2.19
+proc-macro2 1.0.113
+quote 1.0.47
+serde 1.0.230
+serde_core 1.0.230
+serde_derive 1.0.230
+serde_json 1.0.157
+syn 3.0.12
+tokio 1.55.1
+unicode-ident 1.0.27
+zmij 1.0.23
+b9be2b0 b9be2b0b05f763c73c7844a4cd061465f532bc9b
+crates/contract {'code': 0, 'tests': 0, 'docs': 0, 'comments': 0}
+crates/platform {'code': 971, 'tests': 2101, 'docs': 102, 'comments': 194}
+crates/model {'code': 0, 'tests': 0, 'docs': 0, 'comments': 0}
+crates/network {'code': 0, 'tests': 0, 'docs': 0, 'comments': 0}
+crates/management {'code': 0, 'tests': 0, 'docs': 0, 'comments': 0}
+products/router {'code': 0, 'tests': 0, 'docs': 0, 'comments': 0}
+scripts {'code': 624, 'tests': 0, 'docs': 0, 'comments': 18}
+tools {'code': 1853, 'tests': 0, 'docs': 0, 'comments': 17}
+0bd9856 0bd9856304812c3256ae05eca7cafd578a0ac3d7
+crates/contract {'code': 9, 'tests': 0, 'docs': 0, 'comments': 7}
+crates/platform {'code': 964, 'tests': 2129, 'docs': 102, 'comments': 189}
+crates/model {'code': 0, 'tests': 18, 'docs': 0, 'comments': 3}
+crates/network {'code': 0, 'tests': 0, 'docs': 0, 'comments': 2}
+crates/management {'code': 0, 'tests': 0, 'docs': 0, 'comments': 2}
+products/router {'code': 3, 'tests': 28, 'docs': 0, 'comments': 1}
+scripts {'code': 666, 'tests': 0, 'docs': 0, 'comments': 22}
+tools {'code': 1853, 'tests': 0, 'docs': 0, 'comments': 17}
+crates/platform/src/data/mod.rs TableSpec exact definition + documentation moved; only re-export replaces it
+crates/platform/src/config/mod.rs Validate exact definition + documentation moved; only re-export replaces it
+Tracked platform sources, tests, tools and history; exhaustive delta: ['crates/platform/src/config/mod.rs', 'crates/platform/src/data/mod.rs', 'crates/platform/tests/contracts.rs']
+debug 79 missing [] added ['legacy_and_contract_paths_are_interchangeable', 'model_contracts_work_with_platform', 'router_prints_identity_and_exits']
+release 79 missing [] added ['legacy_and_contract_paths_are_interchangeable', 'model_contracts_work_with_platform', 'router_prints_identity_and_exits']

@@ -1,0 +1,2 @@
+case,n,batch,subs,delivered,drain_keys_s,max,p50,p95,p99,p999,peak_kib,resyncs,samples,write_ns,writes_s
+P6,10000,256,16,256,59259259.25925926,100880,77921,90320,100880,100880,2620,0,40,3120779,3204328.150118929

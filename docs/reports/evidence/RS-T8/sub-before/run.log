@@ -1,0 +1,101 @@
+Mon Dec 28 23:10:55 UTC 2026
+platform=b9be2b0b05f763c73c7844a4cd061465f532bc9b driver=0bd9856304812c3256ae05eca7cafd578a0ac3d7
+## HEAD (no branch)
+args: --scenarios P2,P3,P6,P9 --sizes 100000 --batches 64,256
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  1161269248  2388840448   105492480  9294065664 11342413824
+Swap:     4294963200   183189504  4111773696
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+Python 3.14.4
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling serde_derive v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling tokio v1.55.1
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/target/subscription/src-gSiacJ/crates/platform)
+    Finished `release` profile [optimized] target(s) in 14.09s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/t8-after/target/subscription/src-gSiacJ/crates/platform)
+    Finished `release` profile [optimized] target(s) in 2.52s
+standard 1 / 8 P2 100000 64 1 0.086
+standard 2 / 8 P2 100000 256 1 0.078
+standard 3 / 8 P3 100000 64 4 0.199
+standard 4 / 8 P3 100000 256 4 0.204
+standard 5 / 8 P6 100000 64 16 0.074
+standard 6 / 8 P6 100000 256 16 0.044
+standard 7 / 8 P9 100000 64 4 0.236
+standard 8 / 8 P9 100000 256 4 0.221
+standard complete 32 rows
+diagnostic 1 / 8 P2 100000 64 1 0.024
+diagnostic 2 / 8 P2 100000 256 1 0.023
+diagnostic 3 / 8 P3 100000 64 4 0.054
+diagnostic 4 / 8 P3 100000 256 4 0.055
+diagnostic 5 / 8 P6 100000 64 16 0.021
+diagnostic 6 / 8 P6 100000 256 16 0.014
+diagnostic 7 / 8 P9 100000 64 4 0.061
+diagnostic 8 / 8 P9 100000 256 4 0.062
+diagnostic complete 8 rows
+Mon Dec 28 23:11:13 UTC 2026

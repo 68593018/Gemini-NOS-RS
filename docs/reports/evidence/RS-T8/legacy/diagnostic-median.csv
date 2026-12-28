@@ -1,0 +1,2 @@
+case,n,batch,subs,clone,delivered,drain_keys_s,growth_ns,growths,hash,held_ns,inserted,max,notify,notify_ns,p50,p95,p99,p999,peak_kib,publish_ns,records,registry_ns,resyncs,samples,temp_growths,wait_ns,write_ns,writes_s
+P6,10000,256,16,10256,256,41290322.58064516,14481,64,170624,3153620,256,252762,640,152201,79361,94320,252762,252762,2612,2819020,640,12400,0,40,276,2960,3334901,2998589.763234351

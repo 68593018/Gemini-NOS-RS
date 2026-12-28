@@ -1,0 +1,130 @@
+ Cargo.lock                         | 28 ++++++++++++++++++++++++++++
+ Cargo.toml                         |  9 ++++++++-
+ crates/contract/Cargo.toml         |  8 ++++++++
+ crates/contract/src/lib.rs         | 18 ++++++++++++++++++
+ crates/management/Cargo.toml       |  8 ++++++++
+ crates/management/src/lib.rs       |  2 ++
+ crates/model/Cargo.toml            | 14 ++++++++++++++
+ crates/model/src/lib.rs            | 27 +++++++++++++++++++++++++++
+ crates/network/Cargo.toml          |  8 ++++++++
+ crates/network/src/lib.rs          |  2 ++
+ crates/platform/Cargo.toml         |  1 +
+ crates/platform/src/config/mod.rs  |  7 +------
+ crates/platform/src/data/mod.rs    | 10 +---------
+ crates/platform/tests/contracts.rs | 31 +++++++++++++++++++++++++++++++
+ products/router/Cargo.toml         | 12 ++++++++++++
+ products/router/src/main.rs        |  4 ++++
+ products/router/tests/identity.rs  | 13 +++++++++++++
+ products/router/tests/model.rs     | 17 +++++++++++++++++
+ scripts/check-workspace.py         | 35 +++++++++++++++++++++++++++++++++++
+ scripts/core-bench.sh              |  2 +-
+ scripts/core-soak.sh               |  2 +-
+ scripts/data-bench.sh              |  2 +-
+ scripts/subscription-bench.sh      | 17 ++++++++++++-----
+ scripts/verify.sh                  |  5 +++++
+ 24 files changed, 258 insertions(+), 24 deletions(-)
+diff --git a/Cargo.lock b/Cargo.lock
+index ded44ba..76e9bbb 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -14,15 +14,43 @@ version = "2.8.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+
++[[package]]
++name = "nos-contract"
++version = "0.1.0"
++
++[[package]]
++name = "nos-management"
++version = "0.1.0"
++
++[[package]]
++name = "nos-model"
++version = "0.1.0"
++dependencies = [
++ "nos-contract",
++]
++
++[[package]]
++name = "nos-network"
++version = "0.1.0"
++
+ [[package]]
+ name = "nos-platform"
+ version = "0.1.0"
+ dependencies = [
++ "nos-contract",
+  "serde",
+  "serde_json",
+  "tokio",
+ ]
+
++[[package]]
++name = "nos-router"
++version = "0.1.0"
++dependencies = [
++ "nos-model",
++ "nos-platform",
++]
++
+ [[package]]
+ name = "pin-project-lite"
+ version = "0.2.19"
+diff --git a/crates/platform/src/config/mod.rs b/crates/platform/src/config/mod.rs
+index 6734df4..744fe15 100644
+--- a/crates/platform/src/config/mod.rs
++++ b/crates/platform/src/config/mod.rs
+@@ -5,12 +5,7 @@ pub use persistence::StartupError;
+ use std::sync::{Arc, Mutex};
+ use tokio::sync::watch;
+
+-/// Implement on value-like models. Shared references must be immutable and
+-/// clones independently editable. Validation must be read-only and deterministic.
+-pub trait Validate {
+-    type Error;
+-    fn validate(&self) -> Result<(), Self::Error>;
+-}
++pub use nos_contract::Validate;
+
+ /// A complete running revision. Readers share this object through Arc.
+ #[derive(Debug)]
+diff --git a/crates/platform/src/data/mod.rs b/crates/platform/src/data/mod.rs
+index 5385bbb..2516bf1 100644
+--- a/crates/platform/src/data/mod.rs
++++ b/crates/platform/src/data/mod.rs
+@@ -25,15 +25,7 @@ use std::marker::PhantomData;
+ pub use storage::Storage;
+ pub use subscription::{Subscription, SubscriptionUpdate};
+
+-/// Associates a table identity with its key and entry types.
+-pub trait TableSpec {
+-    /// Exact lookup key.
+-    type Key;
+-    /// Owned value associated with one key.
+-    type Entry;
+-    /// Diagnostic label only.
+-    const NAME: &'static str;
+-}
++pub use nos_contract::TableSpec;
+
+ /// A rejected conditional write returns the unconsumed entry to the caller.
+ #[derive(Debug, PartialEq, Eq)]
+category       base    head   delta
+production      971     964      -7
+comments        194     189      -5
+unit            464     464      +0
+integration    1637    1665     +28
+doctest         102     102      +0
+generated         0       0      +0
+scripts/check-workspace.py:9:    "nos-platform": {"nos-contract"},
+scripts/check-workspace.py:11:    "nos-network": {"nos-model", "nos-platform"},
+scripts/check-workspace.py:12:    "nos-management": {"nos-network", "nos-model", "nos-platform"},
+scripts/check-workspace.py:13:    "nos-router": {"nos-management", "nos-network", "nos-model", "nos-platform"},
+scripts/core-bench.sh:31:        cargo build -p nos-platform --release --example core-bench --features "$feature" --locked
+scripts/core-soak.sh:20:    cargo build -p nos-platform --locked --release --features bench-metrics --example core-soak
+scripts/data-bench.sh:19:    cargo build -p nos-platform --release --locked --example data-bench --features bench-metrics
+scripts/platform-lines.py:14:    paths = git("ls-tree", "-r", "--name-only", revision, "--", "crates/platform")
+scripts/subscription-bench.sh:29:    manifest="$src/crates/platform/Cargo.toml"
+scripts/subscription-bench.sh:40:        cargo build -p nos-platform --manifest-path "$src/Cargo.toml" --locked --release --example subscription-bench "${flags[@]}"
+scripts/verify.sh:41:    run cargo build --workspace --release --locked
