@@ -1,12 +1,41 @@
-name: RS-T6.3 trial export
+name: RS-T6.3 paired
 on:
   push:
     branches: [rs-t6-3-acceptance]
 permissions:
-  actions: read
   contents: read
 jobs:
+  bench:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: bash docs/reports/evidence/RS-T6.3/paired.sh
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: paired-${{ matrix.runner }}
+          path: target/paired
+      - shell: python
+        run: |
+          import pathlib,hashlib
+          root=pathlib.Path("target/paired")
+          host=(root/"host.log").read_text()
+          for n in range(0,len(host),3800):
+              chunk=host[n:n+3800].replace("%","%25").replace("\n","%0A")
+              print(f"::notice::host.log {n}%0A{chunk}END")
+          for f in root.glob("*/*/SHA256SUMS"):
+              print(f"::notice::{f.relative_to(root)} 0%0A"+f.read_text().replace("\n","%0A")+"END")
   export:
+    needs: bench
     strategy:
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
@@ -17,16 +46,11 @@ jobs:
       - uses: actions/download-artifact@v6
         with:
           name: paired-${{ matrix.runner }}
-          github-token: ${{ github.token }}
-          run-id: 52316355328
-      - name: Publish verified trial files
-        shell: python
+      - shell: python
         run: |
           import pathlib
           root = pathlib.Path("${{ matrix.rev }}/${{ matrix.section }}")
           for file in sorted(root.glob("*.csv")):
-              if file.name in ("median.csv","standard-median.csv"):
-                  continue
               data = file.read_text()
               for start in range(0,len(data),3900):
                   chunk = data[start:start+3900].replace("%","%25").replace("\n","%0A")
