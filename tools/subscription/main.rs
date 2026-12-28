@@ -1,4 +1,5 @@
 //! RS-T6.2. No bench feature is enabled for the throughput binary.
+mod sync;
 use nos_platform::data::*;
 use serde_json::{Value, json};
 use std::{
@@ -267,6 +268,9 @@ fn main() {
     let (mut w, r) = share_table(Table::<Rows>::with_storage(initial));
     let mut row = match mode.as_str() {
         "P1" | "P2" | "P3" | "P4" | "P5" | "P6" => backlog(c, &mut w, &r),
+        "P7" | "P8" | "P7-work" | "P8-work" | "P7-copy" | "P8-copy" => {
+            sync::run(c, &mut w, &r, mode)
+        }
         "P9" => live(c, &mut w, &r),
         _ => panic!(),
     };

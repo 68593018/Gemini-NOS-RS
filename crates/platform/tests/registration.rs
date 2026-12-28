@@ -157,3 +157,30 @@ fn repeated_cycles_keep_first_key_and_last_delete_and_detect_a_new_tail() {
         r.with_all(|k, _| assert_ne!(k.0, 15)).unwrap();
     }
 }
+
+#[test]
+fn detached_view_and_following_changes_cover_deletions() {
+    let (mut w, r) = share_table(Table::<Rows>::new());
+    let mut s = subscribe(&r, 2);
+    w.upsert(Key(1, 0), 10).unwrap();
+    w.upsert(Key(2, 0), 20).unwrap();
+    let mut view = Vec::new();
+    let v = s.resync(|k, value| view.push((k.clone(), *value))).unwrap();
+    // While this consumer owns its snapshot, the writer and another
+    // subscriber can both proceed to the next version.
+    let mut fast = subscribe(&r, 2);
+    std::thread::scope(|scope| {
+        scope.spawn(|| {
+            w.apply_batch(vec![Remove(Key(1, 1)), Update(Key(2, 1), 21)])
+                .unwrap();
+            check(&mut fast, 4, &[(1, 1), (2, 1)]);
+        });
+    });
+    view.sort_by_key(|(k, _)| k.0);
+    assert_eq!(v, 2);
+    assert_eq!(view, [(Key(1, 0), 10), (Key(2, 0), 20)]);
+    check(&mut s, 4, &[(1, 1), (2, 1)]);
+    let mut fresh = Vec::new();
+    assert_eq!(s.resync(|k, value| fresh.push((k.clone(), *value))), Ok(4));
+    assert_eq!(fresh, [(Key(2, 0), 21)]);
+}
