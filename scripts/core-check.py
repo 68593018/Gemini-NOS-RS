@@ -80,6 +80,8 @@ for row in summary:
     group = groups[key(row)]
     check([int(r["trial"]) for r in group] == list(range(args.repeat + 1)), key(row))
     for field, value in row.items():
+        if field in ("p50", "p95", "p99", "p999", "max"):
+            check(bool(value) == all(r[field] for r in group[1:]), (key(row), field))
         if value and field not in ("case", "op"):
             check(float(value) == median(float(r[field]) for r in group[1:]), (key(row), field))
 print("Verified", len(raw), "raw rows and", len(summary), "medians including trial counts")

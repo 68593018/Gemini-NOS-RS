@@ -156,13 +156,16 @@ for index, case in enumerate(cases, 1):
             raw.append(row)
             if trial:
                 groups.setdefault(row["op"], []).append(row)
+    save("raw.csv", raw)
     for op, rows in groups.items():
         if len(rows) != trials:
             raise ValueError((case, op))
+        # A slow subscriber can recover exclusively by resync. Never impute
+        # latency or summarize a percentile absent from any measured trial.
+        complete = [k for k in rows[0] if k != "trial" and all(k in r for r in rows)]
         med = {k: (op if k == "op" else case[0] if k == "case" else
-                   statistics.median(r[k] for r in rows)) for k in rows[0] if k != "trial"}
+                   statistics.median(r[k] for r in rows)) for k in complete}
         summary.append(med)
-    save("raw.csv", raw)
     save("median.csv", summary)
     print(index, "/", len(cases), *case, "ok", round(time.monotonic() - start, 3), flush=True)
 print("Complete", len(cases), "cases", trials, "measured rounds", len(raw), "rows")
