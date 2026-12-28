@@ -40,10 +40,23 @@ struct Slot<K> {
     capacity: usize,
     // Only subscription construction needs the extra key bounds.
     clone_key: fn(&K) -> K,
+    compact: fn(&mut Vec<K>),
     record: fn(&Self, Changes<'_, K>, bool, &mut Option<u64>),
 }
 
 impl<K: Clone + Eq + Hash> Slot<K> {
+    // A short repeated cycle is common in round-robin updates. Only omit
+    // a suffix after proving every element equals its earlier representative.
+    fn compact(keys: &mut Vec<K>) {
+        let Some(offset) = keys[1..=32].iter().position(|k| k == &keys[0]) else {
+            return;
+        };
+        let period = offset + 1;
+        if keys[period..] == keys[..keys.len() - period] {
+            keys.truncate(period);
+        }
+    }
+
     fn record(&self, changes: Changes<'_, K>, wrapped: bool, fresh_since: &mut Option<u64>) {
         #[cfg(any(test, feature = "bench-metrics"))]
         super::metrics::increment(3);
@@ -170,12 +183,19 @@ impl<K> Batch<K> {
         self.slots.first().map(|slot| (slot.clone_key)(key))
     }
 
-    pub(super) fn publish(&mut self, changes: Changes<'_, K>, wrapped: bool) {
+    pub(super) fn publish(&mut self, mut changes: Changes<'_, K>, wrapped: bool) {
         #[cfg(feature = "bench-profile")]
         let publish = std::time::Instant::now();
         let Some((last, others)) = self.slots.split_last() else {
             return;
         };
+        if !wrapped
+            && !others.is_empty()
+            && let Changes::Batch(keys) = &mut changes
+            && keys.len() >= 64
+        {
+            (last.compact)(keys);
+        }
         let slice = match &changes {
             Changes::Shared(s) => *s,
             Changes::Single(k) => std::slice::from_ref(k),
@@ -251,6 +271,7 @@ where
             notify: Notify::new(),
             capacity: capacity.get(),
             clone_key: S::Key::clone,
+            compact: Slot::compact,
             record: Slot::record,
         });
         self.0

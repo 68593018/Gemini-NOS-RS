@@ -125,3 +125,35 @@ fn newer_window_does_not_prove_absence_in_an_older_window() {
     check(&mut third, 3, &[(7, 1), (8, 2)]);
     check(&mut last, 3, &[(7, 0), (8, 2)]);
 }
+
+#[test]
+fn repeated_cycles_keep_first_key_and_last_delete_and_detect_a_new_tail() {
+    for tail in [false, true] {
+        let (mut w, r) = share_table(Table::<Rows>::new());
+        let mut full = subscribe(&r, 16);
+        let mut other = subscribe(&r, 17);
+        let mut ops: Vec<_> = (0..63).map(|i| Upsert(Key(i % 16, i), i)).collect();
+        ops.push(Remove(Key(15, 63)));
+        if tail {
+            ops.push(Upsert(Key(16, 64), 64));
+        }
+        HASHES.take();
+        assert_eq!(w.apply_batch(ops).unwrap().len(), 64 + usize::from(tail));
+        let hashes = HASHES.take();
+        let mut expected: Vec<_> = (0..16).map(|i| (i, i)).collect();
+        if tail {
+            assert!(matches!(
+                next(&mut full),
+                SubscriptionUpdate::ResyncRequired
+            ));
+            expected.push((16, 64));
+        } else {
+            // Uncompacted registration would require at least 64 + 2 * 64 hashes.
+            assert!(hashes < 192);
+            check(&mut full, 64, &expected);
+        }
+        check(&mut other, 64 + u64::from(tail), &expected);
+        assert_eq!(r.len().unwrap(), 15 + usize::from(tail));
+        r.with_all(|k, _| assert_ne!(k.0, 15)).unwrap();
+    }
+}
