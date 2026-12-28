@@ -1,0 +1,173 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 161808260547,
+      "run_id": 52318902218,
+      "workflow_name": "Verify",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52318902218",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrIYdww",
+      "head_sha": "180fedaca9c51dbd78d4db893aec867beb87ec3b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161808260547",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52318902218/job/161808260547",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:48:33Z",
+      "started_at": "2026-12-28T14:48:38Z",
+      "completed_at": "2026-12-28T14:49:10Z",
+      "name": "verify (ubuntu-24.04-arm)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:48:38Z",
+          "completed_at": "2026-12-28T14:48:39Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:48:39Z",
+          "completed_at": "2026-12-28T14:48:41Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:48:41Z",
+          "completed_at": "2026-12-28T14:48:47Z"
+        },
+        {
+          "name": "Run ./scripts/verify.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:48:47Z",
+          "completed_at": "2026-12-28T14:49:06Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-28T14:49:06Z",
+          "completed_at": "2026-12-28T14:49:07Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-28T14:49:07Z",
+          "completed_at": "2026-12-28T14:49:08Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-28T14:49:08Z",
+          "completed_at": "2026-12-28T14:49:08Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161808260547",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": 1000003119,
+      "runner_name": "GitHub Actions 1000003119",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161808260986,
+      "run_id": 52318902218,
+      "workflow_name": "Verify",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52318902218",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrIYfeg",
+      "head_sha": "180fedaca9c51dbd78d4db893aec867beb87ec3b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161808260986",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52318902218/job/161808260986",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:48:33Z",
+      "started_at": "2026-12-28T14:48:35Z",
+      "completed_at": "2026-12-28T14:49:10Z",
+      "name": "verify (ubuntu-24.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:48:36Z",
+          "completed_at": "2026-12-28T14:48:37Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:48:37Z",
+          "completed_at": "2026-12-28T14:48:39Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:48:39Z",
+          "completed_at": "2026-12-28T14:48:49Z"
+        },
+        {
+          "name": "Run ./scripts/verify.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:48:49Z",
+          "completed_at": "2026-12-28T14:49:06Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-28T14:49:06Z",
+          "completed_at": "2026-12-28T14:49:08Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-28T14:49:08Z",
+          "completed_at": "2026-12-28T14:49:08Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-28T14:49:08Z",
+          "completed_at": "2026-12-28T14:49:08Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161808260986",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003120,
+      "runner_name": "GitHub Actions 1000003120",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
