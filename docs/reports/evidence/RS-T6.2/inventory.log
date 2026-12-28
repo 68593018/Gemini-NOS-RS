@@ -1,0 +1,29 @@
+ crates/platform/Cargo.toml               |   4 +
+ crates/platform/src/data/shared.rs       |   8 +-
+ crates/platform/src/data/subscription.rs | 168 ++++++++++++++----
+ crates/platform/tests/registration.rs    | 186 ++++++++++++++++++++
+ scripts/subscription-bench.py            |  57 ++++++
+ scripts/subscription-bench.sh            |  38 ++++
+ scripts/subscription-compare.py          |  95 ++++++++++
+ tools/subscription/clone.rs              |  29 +++
+ tools/subscription/main.rs               | 291 +++++++++++++++++++++++++++++++
+ tools/subscription/sync.rs               | 109 ++++++++++++
+ 10 files changed, 946 insertions(+), 39 deletions(-)
+category       base    head   delta
+production      895     971     +76
+comments        180     194     +14
+unit            454     464     +10
+integration    1467    1637    +170
+doctest         102     102      +0
+generated         0       0      +0
+   29 tools/subscription/clone.rs
+  291 tools/subscription/main.rs
+  109 tools/subscription/sync.rs
+   57 scripts/subscription-bench.py
+   38 scripts/subscription-bench.sh
+   95 scripts/subscription-compare.py
+  619 total
+4c0b847 RS-T6.2 C: isolate bounded full-sync and detached-view comparisons in tools
+a9b8be7 RS-T6.2 B: compact verified short cycles before fan-out
+1b99ac0 RS-T6.2 A: move saved keys into final slot and reuse absence across nested windows
+5148fb7 RS-T6.2: add paired subscription runs with uninstrumented release binaries

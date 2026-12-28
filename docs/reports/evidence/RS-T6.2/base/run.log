@@ -1,0 +1,169 @@
+Mon Dec 28 14:12:49 UTC 2026
+platform=021389c949481fa6b82e436857fd0aa48d1f72d2 driver=5148fb74754b86305d291f36d923cb5f95e063f0
+## main...origin/main [ahead 1]
+args:
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  1106173952  3850899456   105512960  7887089664 11397509120
+Swap:     4294963200   190291968  4104671232
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+Python 3.14.4
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling serde_derive v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.55.1
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/subscription/src-pyy2bb/crates/platform)
+    Finished `release` profile [optimized] target(s) in 12.97s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/subscription/src-pyy2bb/crates/platform)
+    Finished `release` profile [optimized] target(s) in 2.20s
+standard 1 / 42 P1 100000 1 0 0.112
+standard 2 / 42 P1 100000 64 0 0.046
+standard 3 / 42 P1 100000 256 0 0.047
+standard 4 / 42 P2 100000 1 1 0.187
+standard 5 / 42 P2 100000 64 1 0.092
+standard 6 / 42 P2 100000 256 1 0.088
+standard 7 / 42 P3 100000 1 4 0.445
+standard 8 / 42 P3 100000 64 4 0.229
+standard 9 / 42 P3 100000 256 4 0.213
+standard 10 / 42 P4 100000 1 16 1.712
+standard 11 / 42 P4 100000 64 16 0.834
+standard 12 / 42 P4 100000 256 16 0.818
+standard 13 / 42 P5 100000 1 4 0.198
+standard 14 / 42 P5 100000 64 4 0.068
+standard 15 / 42 P5 100000 256 4 0.065
+standard 16 / 42 P6 100000 1 16 0.51
+standard 17 / 42 P6 100000 64 16 0.155
+standard 18 / 42 P6 100000 256 16 0.17
+standard 19 / 42 P9 100000 1 4 0.65
+standard 20 / 42 P9 100000 64 4 0.253
+standard 21 / 42 P9 100000 256 4 0.251
+standard 22 / 42 P1 1000000 1 0 1.558
+standard 23 / 42 P1 1000000 64 0 0.921
+standard 24 / 42 P1 1000000 256 0 0.908
+standard 25 / 42 P2 1000000 1 1 2.744
+standard 26 / 42 P2 1000000 64 1 1.584
+standard 27 / 42 P2 1000000 256 1 1.536
+standard 28 / 42 P3 1000000 1 4 6.54
+standard 29 / 42 P3 1000000 64 4 3.586
+standard 30 / 42 P3 1000000 256 4 3.52
+standard 31 / 42 P4 1000000 1 16 24.018
+standard 32 / 42 P4 1000000 64 16 13.431
+standard 33 / 42 P4 1000000 256 16 12.932
+standard 34 / 42 P5 1000000 1 4 1.992
+standard 35 / 42 P5 1000000 64 4 0.704
+standard 36 / 42 P5 1000000 256 4 0.659
+standard 37 / 42 P6 1000000 1 16 5.633
+standard 38 / 42 P6 1000000 64 16 1.751
+standard 39 / 42 P6 1000000 256 16 1.507
+standard 40 / 42 P9 1000000 1 4 20.501
+standard 41 / 42 P9 1000000 64 4 3.999
+standard 42 / 42 P9 1000000 256 4 4.019
+standard complete 168 rows
+diagnostic 1 / 42 P1 100000 1 0 0.072
+diagnostic 2 / 42 P1 100000 64 0 0.011
+diagnostic 3 / 42 P1 100000 256 0 0.013
+diagnostic 4 / 42 P2 100000 1 1 0.091
+diagnostic 5 / 42 P2 100000 64 1 0.025
+diagnostic 6 / 42 P2 100000 256 1 0.026
+diagnostic 7 / 42 P3 100000 1 4 0.157
+diagnostic 8 / 42 P3 100000 64 4 0.064
+diagnostic 9 / 42 P3 100000 256 4 0.062
+diagnostic 10 / 42 P4 100000 1 16 0.504
+diagnostic 11 / 42 P4 100000 64 16 0.234
+diagnostic 12 / 42 P4 100000 256 16 0.229
+diagnostic 13 / 42 P5 100000 1 4 0.094
+diagnostic 14 / 42 P5 100000 64 4 0.019
+diagnostic 15 / 42 P5 100000 256 4 0.017
+diagnostic 16 / 42 P6 100000 1 16 0.187
+diagnostic 17 / 42 P6 100000 64 16 0.041
+diagnostic 18 / 42 P6 100000 256 16 0.039
+diagnostic 19 / 42 P9 100000 1 4 0.287
+diagnostic 20 / 42 P9 100000 64 4 0.077
+diagnostic 21 / 42 P9 100000 256 4 0.068
+diagnostic 22 / 42 P1 1000000 1 0 0.818
+diagnostic 23 / 42 P1 1000000 64 0 0.247
+diagnostic 24 / 42 P1 1000000 256 0 0.254
+diagnostic 25 / 42 P2 1000000 1 1 1.135
+diagnostic 26 / 42 P2 1000000 64 1 0.417
+diagnostic 27 / 42 P2 1000000 256 1 0.396
+diagnostic 28 / 42 P3 1000000 1 4 2.076
+diagnostic 29 / 42 P3 1000000 64 4 0.963
+diagnostic 30 / 42 P3 1000000 256 4 0.912
+diagnostic 31 / 42 P4 1000000 1 16 6.485
+diagnostic 32 / 42 P4 1000000 64 16 3.599
+diagnostic 33 / 42 P4 1000000 256 16 3.47
+diagnostic 34 / 42 P5 1000000 1 4 0.927
+diagnostic 35 / 42 P5 1000000 64 4 0.183
+diagnostic 36 / 42 P5 1000000 256 4 0.17
+diagnostic 37 / 42 P6 1000000 1 16 1.839
+diagnostic 38 / 42 P6 1000000 64 16 0.403
+diagnostic 39 / 42 P6 1000000 256 16 0.384
+diagnostic 40 / 42 P9 1000000 1 4 6.202
+diagnostic 41 / 42 P9 1000000 64 4 1.034
+diagnostic 42 / 42 P9 1000000 256 4 0.985
+diagnostic complete 42 rows
+Mon Dec 28 14:15:41 UTC 2026

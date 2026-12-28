@@ -1,0 +1,22 @@
+[
+  {
+    "run_id": 52314452342,
+    "id": 161792983811,
+    "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52314452342/job/161792983811",
+    "name": "verify (ubuntu-24.04-arm)",
+    "head_sha": "4c0b8476b88b83e118f7bb669463235da76cae3f",
+    "conclusion": "success",
+    "started_at": "2026-12-28T14:23:26Z",
+    "completed_at": "2026-12-28T14:23:55Z"
+  },
+  {
+    "run_id": 52314452342,
+    "id": 161792984369,
+    "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52314452342/job/161792984369",
+    "name": "verify (ubuntu-24.04)",
+    "head_sha": "4c0b8476b88b83e118f7bb669463235da76cae3f",
+    "conclusion": "success",
+    "started_at": "2026-12-28T14:23:23Z",
+    "completed_at": "2026-12-28T14:23:55Z"
+  }
+]
