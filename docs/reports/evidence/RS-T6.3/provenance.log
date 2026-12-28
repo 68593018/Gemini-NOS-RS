@@ -1,0 +1,41 @@
+diff --git a/scripts/core-bench.py b/scripts/core-bench.py
+index 205fb23..5f9cff4 100644
+--- a/scripts/core-bench.py
++++ b/scripts/core-bench.py
+@@ -21,6 +21,7 @@ parser.add_argument("--size", type=int, help="keys or configuration items")
+ parser.add_argument("--batch", type=int, help="batch APIs only")
+ parser.add_argument("--subscribers", type=int, help="P2, P3-profile/hot, P4, P5-random/hot and P6")
+ parser.add_argument("--repeat", type=int, help="measured trials in addition to warmup")
++parser.add_argument("--profile", action="store_true", help="also instrument lock phases on selected stream workloads")
+ parser.add_argument("--history", action="store_true", help="also replay and compare the RS-T4 matrix")
+ args = parser.parse_args()
+ quick = args.mode == "quick"
+@@ -79,7 +80,7 @@ def save(name, rows):
+
+ def run(case, trial):
+     mode, length, size, readers = case
+-    profile = mode in ("P3-profile", "P3-hot", "P5-lock")
++    profile = mode in ("P3-profile", "P3-hot", "P5-lock") or (args.profile and mode.startswith(("P2", "P5", "P7")))
+     feature = "bench-profile" if profile else "bench-metrics"
+     command = [str((args.bin / feature).resolve()), *map(str, case)]
+     env = os.environ.copy()
+diff --git a/tools/subscription/main.rs b/tools/subscription/main.rs
+index 00d5e3e..309b0c6 100644
+--- a/tools/subscription/main.rs
++++ b/tools/subscription/main.rs
+@@ -1,4 +1,5 @@
+ //! RS-T6.2. No bench feature is enabled for the throughput binary.
++mod sync;
+ use nos_platform::data::*;
+ use serde_json::{Value, json};
+ use std::{
+@@ -267,6 +268,9 @@ fn main() {
+     let (mut w, r) = share_table(Table::<Rows>::with_storage(initial));
+     let mut row = match mode.as_str() {
+         "P1" | "P2" | "P3" | "P4" | "P5" | "P6" => backlog(c, &mut w, &r),
++        "P7" | "P8" | "P7-work" | "P8-work" | "P7-copy" | "P8-copy" => {
++            sync::run(c, &mut w, &r, mode)
++        }
+         "P9" => live(c, &mut w, &r),
+         _ => panic!(),
+     };

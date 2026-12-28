@@ -1,0 +1,49 @@
+b58468cc6a77cf0edee7f88de131c6a1c3e1807c	refs/heads/main
+b58468cc6a77cf0edee7f88de131c6a1c3e1807c
+b58468cc6a77cf0edee7f88de131c6a1c3e1807c
+b58468cc6a77cf0edee7f88de131c6a1c3e1807c
+## main...origin/main
+ crates/platform/Cargo.toml               |   4 +
+ crates/platform/src/data/shared.rs       |   8 +-
+ crates/platform/src/data/subscription.rs | 168 ++++++++++++++----
+ crates/platform/tests/registration.rs    | 186 ++++++++++++++++++++
+ docs/reports/RS-T6.2-design.md           |  23 +++
+ docs/reports/RS-T6.2-performance.md      |  64 +++++++
+ docs/reports/RS-T6.2-summary.md          |  36 ++++
+ scripts/subscription-bench.py            |  57 ++++++
+ scripts/subscription-bench.sh            |  38 ++++
+ scripts/subscription-compare.py          |  95 ++++++++++
+ tools/subscription/clone.rs              |  29 +++
+ tools/subscription/main.rs               | 291 +++++++++++++++++++++++++++++++
+ tools/subscription/sync.rs               | 109 ++++++++++++
+ 13 files changed, 1069 insertions(+), 39 deletions(-)
+100644 blob 38eb91f32aebed4a5e78e6e00055c719a2639151	docs/reports/evidence/RS-T6.2/A-B.csv
+100644 blob d62c5d867fd8f4cdb34c2e24e6c833dcc8904141	docs/reports/evidence/RS-T6.2/A/diagnostic-median.csv
+100644 blob 4c9ba7fd8f81ca1e437919d100973274c59660e8	docs/reports/evidence/RS-T6.2/A/diagnostic.csv
+100644 blob 0646b7bf84bd915140ec002b8e5a451c210f1e69	docs/reports/evidence/RS-T6.2/A/run.log
+100644 blob 3fa5d7507ddc3626a03f48a5d745984e36c5dba1	docs/reports/evidence/RS-T6.2/A/standard-median.csv
+100644 blob 4dec5d9be281cdec82a66e47ccc0c10ce57881ba	docs/reports/evidence/RS-T6.2/A/standard.csv
+100644 blob af99e16de5c6b21e7a8177e679c87fc1a3759f72	docs/reports/evidence/RS-T6.2/B/diagnostic-median.csv
+100644 blob 0e3ab325fd3cb71af024db046039650376c08ce8	docs/reports/evidence/RS-T6.2/B/diagnostic.csv
+100644 blob 064c1ef9b6019c0990d1d0119d30fc9c3eb908e8	docs/reports/evidence/RS-T6.2/B/run.log
+100644 blob 80cd665f4d0fd0b37d2df87747907e71cfdbfd3a	docs/reports/evidence/RS-T6.2/B/standard-median.csv
+100644 blob f4da761192c855adf94732bf591a73eaa43425ff	docs/reports/evidence/RS-T6.2/B/standard.csv
+100644 blob 2ce40e56120270c6d16ce5023a46daebc1399f5d	docs/reports/evidence/RS-T6.2/C-copy.csv
+100644 blob d1ef008dd9b0e161510fc266ac041754dc5d7773	docs/reports/evidence/RS-T6.2/C-light.csv
+100644 blob 01afa0599bb2226bed094a5752c534abba828eaa	docs/reports/evidence/RS-T6.2/C/diagnostic-median.csv
+100644 blob e4309c5625b6cba1f3ca25de888411947ae95165	docs/reports/evidence/RS-T6.2/C/diagnostic.csv
+100644 blob 480a6cadfce2208c9ad155743675912ae8c3a856	docs/reports/evidence/RS-T6.2/C/run.log
+100644 blob 1664b0deba8725d7e87af746507549036505aa4a	docs/reports/evidence/RS-T6.2/C/standard-median.csv
+100644 blob 5ca754a5d5edc2b3848f05df66f9e33c2285b8ac	docs/reports/evidence/RS-T6.2/C/standard.csv
+100644 blob f4db6fe67f22fb67f3c839e75bd85497acee63a1	docs/reports/evidence/RS-T6.2/base-A.csv
+100644 blob 76a58d33f3811c407c1647f1a7082b7fcaa20017	docs/reports/evidence/RS-T6.2/base-B.csv
+100644 blob cbbddf4804394bf02dc6b611d4d99fc8c910b691	docs/reports/evidence/RS-T6.2/base/diagnostic-median.csv
+100644 blob 34fb680a28534058af5f2611bdb1905320f08b51	docs/reports/evidence/RS-T6.2/base/diagnostic.csv
+100644 blob 3e50354b83b38b04b897051552f356abb46631e1	docs/reports/evidence/RS-T6.2/base/run.log
+100644 blob f131a90cc14b6cae7b5728e10822f5fb8a23641f	docs/reports/evidence/RS-T6.2/base/standard-median.csv
+100644 blob dc6a497abf1ae19e845e23d8cbbff857354d724f	docs/reports/evidence/RS-T6.2/base/standard.csv
+100644 blob 1a0560f44d46f4c62a07f7518d2eae7317594aee	docs/reports/evidence/RS-T6.2/ci.json
+100644 blob 2ab2775714b0610534ef21f4b0216ee50d452545	docs/reports/evidence/RS-T6.2/clippy.log
+100644 blob 869fc880fb06b11a88b59a7dfa5150f90c9f054e	docs/reports/evidence/RS-T6.2/clone.csv
+100644 blob 642bb6de4dc86beca95b38c1a19357eb0c525c9a	docs/reports/evidence/RS-T6.2/inventory.log
+100644 blob 2894869a767bbc25561efcdf12982b903d19b359	docs/reports/evidence/RS-T6.2/verify.log

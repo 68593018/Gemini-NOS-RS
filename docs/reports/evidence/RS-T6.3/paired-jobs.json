@@ -1,0 +1,669 @@
+{
+  "total_count": 10,
+  "jobs": [
+    {
+      "id": 161804249384,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrEjpKA",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161804249384",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161804249384",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:41:51Z",
+      "started_at": "2026-12-28T14:41:53Z",
+      "completed_at": "2026-12-28T14:46:40Z",
+      "name": "bench (ubuntu-24.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:41:54Z",
+          "completed_at": "2026-12-28T14:41:55Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:41:55Z",
+          "completed_at": "2026-12-28T14:41:57Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:41:57Z",
+          "completed_at": "2026-12-28T14:42:06Z"
+        },
+        {
+          "name": "Run bash docs/reports/evidence/RS-T6.3/paired.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:42:06Z",
+          "completed_at": "2026-12-28T14:46:36Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-28T14:46:36Z",
+          "completed_at": "2026-12-28T14:46:38Z"
+        },
+        {
+          "name": "Run import pathlib,hashlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-28T14:46:38Z",
+          "completed_at": "2026-12-28T14:46:38Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-28T14:46:38Z",
+          "completed_at": "2026-12-28T14:46:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-28T14:46:38Z",
+          "completed_at": "2026-12-28T14:46:38Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161804249384",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003109,
+      "runner_name": "GitHub Actions 1000003109",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161804250047,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrEjrvw",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161804250047",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161804250047",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:41:51Z",
+      "started_at": "2026-12-28T14:41:55Z",
+      "completed_at": "2026-12-28T14:47:35Z",
+      "name": "bench (ubuntu-24.04-arm)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:41:56Z",
+          "completed_at": "2026-12-28T14:41:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:41:57Z",
+          "completed_at": "2026-12-28T14:41:58Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:41:58Z",
+          "completed_at": "2026-12-28T14:42:04Z"
+        },
+        {
+          "name": "Run bash docs/reports/evidence/RS-T6.3/paired.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:42:04Z",
+          "completed_at": "2026-12-28T14:47:31Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-28T14:47:31Z",
+          "completed_at": "2026-12-28T14:47:33Z"
+        },
+        {
+          "name": "Run import pathlib,hashlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-28T14:47:33Z",
+          "completed_at": "2026-12-28T14:47:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-28T14:47:33Z",
+          "completed_at": "2026-12-28T14:47:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-28T14:47:33Z",
+          "completed_at": "2026-12-28T14:47:33Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161804250047",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": 1000003110,
+      "runner_name": "GitHub Actions 1000003110",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807695985,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2AcQ",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807695985",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807695985",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:38Z",
+      "completed_at": "2026-12-28T14:47:43Z",
+      "name": "export (ubuntu-24.04-arm, b58468c, sub)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:38Z",
+          "completed_at": "2026-12-28T14:47:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:39Z",
+          "completed_at": "2026-12-28T14:47:41Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:41Z",
+          "completed_at": "2026-12-28T14:47:41Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:41Z",
+          "completed_at": "2026-12-28T14:47:41Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807695985",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003112,
+      "runner_name": "GitHub Actions 1000003112",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807695996,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2AfA",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807695996",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807695996",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:38Z",
+      "completed_at": "2026-12-28T14:47:43Z",
+      "name": "export (ubuntu-24.04, b58468c, core)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:38Z",
+          "completed_at": "2026-12-28T14:47:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:39Z",
+          "completed_at": "2026-12-28T14:47:41Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:41Z",
+          "completed_at": "2026-12-28T14:47:41Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:41Z",
+          "completed_at": "2026-12-28T14:47:41Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807695996",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003116,
+      "runner_name": "GitHub Actions 1000003116",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807696024,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2AmA",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807696024",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807696024",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:38Z",
+      "completed_at": "2026-12-28T14:47:47Z",
+      "name": "export (ubuntu-24.04, 021389c, core)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:39Z",
+          "completed_at": "2026-12-28T14:47:40Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:40Z",
+          "completed_at": "2026-12-28T14:47:45Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:45Z",
+          "completed_at": "2026-12-28T14:47:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:45Z",
+          "completed_at": "2026-12-28T14:47:45Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807696024",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003115,
+      "runner_name": "GitHub Actions 1000003115",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807696060,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2AvA",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807696060",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807696060",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:38Z",
+      "completed_at": "2026-12-28T14:47:41Z",
+      "name": "export (ubuntu-24.04, 021389c, sub)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:38Z",
+          "completed_at": "2026-12-28T14:47:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:39Z",
+          "completed_at": "2026-12-28T14:47:40Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:40Z",
+          "completed_at": "2026-12-28T14:47:40Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:40Z",
+          "completed_at": "2026-12-28T14:47:40Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807696060",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003111,
+      "runner_name": "GitHub Actions 1000003111",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807696094,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2A3g",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807696094",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807696094",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:38Z",
+      "completed_at": "2026-12-28T14:47:55Z",
+      "name": "export (ubuntu-24.04-arm, 021389c, sub)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:38Z",
+          "completed_at": "2026-12-28T14:47:51Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:51Z",
+          "completed_at": "2026-12-28T14:47:53Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:53Z",
+          "completed_at": "2026-12-28T14:47:53Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:53Z",
+          "completed_at": "2026-12-28T14:47:53Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807696094",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003114,
+      "runner_name": "GitHub Actions 1000003114",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807696106,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2A6g",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807696106",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807696106",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:37Z",
+      "completed_at": "2026-12-28T14:47:40Z",
+      "name": "export (ubuntu-24.04-arm, 021389c, core)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:38Z",
+          "completed_at": "2026-12-28T14:47:39Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:39Z",
+          "completed_at": "2026-12-28T14:47:39Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:39Z",
+          "completed_at": "2026-12-28T14:47:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:39Z",
+          "completed_at": "2026-12-28T14:47:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807696106",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003113,
+      "runner_name": "GitHub Actions 1000003113",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807696239,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2Bbw",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807696239",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807696239",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:38Z",
+      "completed_at": "2026-12-28T14:47:48Z",
+      "name": "export (ubuntu-24.04, b58468c, sub)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:38Z",
+          "completed_at": "2026-12-28T14:47:40Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:40Z",
+          "completed_at": "2026-12-28T14:47:47Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:47Z",
+          "completed_at": "2026-12-28T14:47:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:47Z",
+          "completed_at": "2026-12-28T14:47:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807696239",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003118,
+      "runner_name": "GitHub Actions 1000003118",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 161807696333,
+      "run_id": 52317733145,
+      "workflow_name": "RS-T6.3 paired",
+      "head_branch": "rs-t6-3-acceptance",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52317733145",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAlrH2BzQ",
+      "head_sha": "eaa0a1e4625016b529edb929a5f1a4d5c2dea38b",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/161807696333",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52317733145/job/161807696333",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-28T14:47:36Z",
+      "started_at": "2026-12-28T14:47:38Z",
+      "completed_at": "2026-12-28T14:47:44Z",
+      "name": "export (ubuntu-24.04-arm, b58468c, core)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-28T14:47:38Z",
+          "completed_at": "2026-12-28T14:47:40Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-28T14:47:40Z",
+          "completed_at": "2026-12-28T14:47:42Z"
+        },
+        {
+          "name": "Run import pathlib",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-28T14:47:42Z",
+          "completed_at": "2026-12-28T14:47:42Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-28T14:47:42Z",
+          "completed_at": "2026-12-28T14:47:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/161807696333",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003117,
+      "runner_name": "GitHub Actions 1000003117",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

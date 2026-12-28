@@ -1,0 +1,107 @@
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling serde_derive v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling tokio v1.55.1
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/stress-tzzyOr/crates/platform)
+    Finished `release` profile [optimized] target(s) in 12.54s
+Mon Dec 28 14:43:27 UTC 2026
+trial=1
+staggered rounds=20000 full=40000 fast=60000
+hot readers=1
+t=5 total=115462400 VmRSS:	    6476 kB
+t=10 total=231099392 VmRSS:	    6476 kB
+t=15 total=347169536 VmRSS:	    6476 kB
+t=20 total=463045120 VmRSS:	    6476 kB
+t=25 total=578355456 VmRSS:	    6476 kB
+t=30 total=693726976 VmRSS:	    6476 kB
+closed last=693726976 sets=8949
+hot readers=4
+t=5 total=134624768 VmRSS:	    8672 kB
+t=10 total=270532864 VmRSS:	    8672 kB
+t=15 total=400006144 VmRSS:	    8672 kB
+t=20 total=535366144 VmRSS:	    8672 kB
+t=25 total=670658560 VmRSS:	    8672 kB
+t=30 total=805843456 VmRSS:	    8672 kB
+closed last=805843456 sets=51326
+closed last=805843456 sets=49630
+closed last=805843456 sets=40564
+closed last=805843456 sets=34579
+registration cycles=50856
+	Command being timed: "timeout 100 /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/stress-build/release/examples/stress"
+	User time (seconds): 64.12
+	System time (seconds): 22.98
+	Percent of CPU this job got: 145%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8788
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 590
+	Voluntary context switches: 11658057
+	Involuntary context switches: 55690
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Mon Dec 28 14:44:27 UTC 2026
+trial=2
+staggered rounds=20000 full=40000 fast=60000
+hot readers=1
+t=5 total=115752960 VmRSS:	    6472 kB
+t=10 total=230774016 VmRSS:	    6472 kB
+t=15 total=344950528 VmRSS:	    6472 kB
+t=20 total=460568064 VmRSS:	    6472 kB
+t=25 total=575828224 VmRSS:	    6472 kB
+t=30 total=691558144 VmRSS:	    6472 kB
+closed last=691558144 sets=2981
+hot readers=4
+t=5 total=128629248 VmRSS:	    8668 kB
+t=10 total=261789184 VmRSS:	    8668 kB
+t=15 total=395889408 VmRSS:	    8668 kB
+t=20 total=531549952 VmRSS:	    8668 kB
+t=25 total=659735040 VmRSS:	    8668 kB
+t=30 total=793382656 VmRSS:	    8668 kB
+closed last=793382656 sets=60248
+closed last=793382656 sets=57203
+closed last=793382656 sets=43244
+closed last=793382656 sets=40919
+registration cycles=61545
+	Command being timed: "timeout 100 /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/stress-build/release/examples/stress"
+	User time (seconds): 64.37
+	System time (seconds): 22.56
+	Percent of CPU this job got: 144%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:00.06
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8732
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 588
+	Voluntary context switches: 11530278
+	Involuntary context switches: 57395
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

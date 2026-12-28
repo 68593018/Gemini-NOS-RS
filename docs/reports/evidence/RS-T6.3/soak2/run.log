@@ -1,0 +1,108 @@
+Mon Dec 28 14:38:10 UTC 2026
+b58468cc6a77cf0edee7f88de131c6a1c3e1807c
+## main...origin/main
+?? docs/reports/evidence/RS-T6.3/
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  1104379904  3474931712   105480192  8264859648 11399303168
+Swap:     4294963200   183537664  4111425536
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+    Finished `release` profile [optimized] target(s) in 0.03s
+seconds=300 n=100000 batch=256
+elapsed_ms,writes,reads,fast_version,lag,commits,churn,overflows,recoveries,rss_kib,max_cycle_us,drained_batches
+10007,68666542,13436931,68596397,70145,686,686,686,686,11544,19114,0
+20011,139835509,24015575,139835509,0,1397,1397,1397,1397,9496,19642,0
+30020,207701275,35461380,207701274,1,2075,2075,2075,2075,9496,35618,0
+40021,278269660,46199022,278269660,0,2780,2780,2780,2780,9496,16584,0
+50028,348137366,57694362,348137366,0,3478,3478,3478,3478,9496,17405,0
+60034,419206236,67510973,419206236,0,4188,4188,4188,4188,9496,17217,0
+70045,490175009,79015735,490175009,0,4897,4897,4897,4897,9496,16801,0
+80057,560443103,90407981,560443103,0,5599,5599,5599,5599,9496,16529,0
+90062,630110615,102575223,630028182,82433,6295,6295,6295,6295,11544,19219,0
+100072,701379679,113571822,701379679,0,7007,7007,7007,7007,9496,19197,0
+110072,771447579,125188084,771447579,0,7707,7707,7707,7707,9496,31202,0
+120079,841014994,136969609,841014994,0,8402,8402,8402,8402,9496,18776,0
+130080,909581439,149366946,909581439,0,9087,9087,9087,9087,9496,27276,0
+140083,979749436,160713581,979737915,11521,9788,9788,9788,9788,9496,26499,0
+150099,1049316851,171686219,1049316851,0,10483,10483,10483,10483,9496,54589,0
+160112,1118583975,183654619,1118583975,0,11175,11175,11175,11175,9496,28675,0
+170112,1188051293,195053439,1188051293,0,11869,11869,11869,11869,9496,25166,0
+180113,1256417544,207867918,1256417544,0,12552,12552,12552,12552,9496,39399,0
+190117,1325684668,219406245,1325684667,1,13244,13244,13244,13244,9496,36768,0
+200119,1395552374,231198838,1395552374,0,13942,13942,13942,13942,9496,25614,0
+210132,1464719401,243173522,1464719401,0,14633,14633,14633,14633,9496,21582,0
+220146,1533586137,255232000,1533586137,0,15321,15321,15321,15321,9496,40964,0
+230150,1602552970,267380111,1602552970,0,16010,16010,16010,16010,9496,30111,0
+240158,1673321549,278525555,1673237068,84481,16717,16717,16717,16717,11544,34715,0
+250172,1743089158,290707321,1743073541,15617,17414,17414,17414,17414,9496,16696,0
+260172,1814057931,300673502,1814057931,0,18123,18123,18123,18123,9496,28933,0
+270173,1883425152,312472469,1883327359,97793,18816,18816,18816,18816,11544,20137,0
+280179,1953693246,324227847,1953693246,0,19518,19518,19518,19518,9496,17785,0
+290194,2021859303,338216037,2021859303,0,20199,20199,20199,20199,9496,19047,0
+300008,2089424778,350887954,2089424778,0,20874,20874,20874,20874,9624,27291,4657932
+	Command being timed: "timeout 390 target/release/examples/core-soak 100000 256 300"
+	User time (seconds): 312.01
+	System time (seconds): 42.85
+	Percent of CPU this job got: 118%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:00.01
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 11544
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 12312
+	Voluntary context switches: 15875699
+	Involuntary context switches: 4658445
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+Mon Dec 28 14:43:11 UTC 2026
