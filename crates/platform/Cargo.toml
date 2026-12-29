@@ -18,6 +18,7 @@ serde = { version = "1", features = ["derive"] }
 tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "time"] }
 
 [features]
+linux-access = ["dep:rtnetlink", "tokio/net", "tokio/time"]
 bench-metrics = []
 bench-profile = ["bench-metrics"]
 
@@ -39,3 +40,11 @@ required-features = ["bench-metrics"]
 [[example]]
 name = "subscription-bench"
 path = "../../tools/subscription/main.rs"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+rtnetlink = { version = "0.24", optional = true }
+
+[[example]]
+name = "linux-check"
+path = "../../tools/linux-check.rs"
+required-features = ["linux-access"]

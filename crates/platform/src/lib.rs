@@ -26,3 +26,6 @@ mod tests {
         assert_eq!(VERSION.split(['-', '+']).next(), Some(release));
     }
 }
+
+#[cfg(all(target_os = "linux", feature = "linux-access"))]
+pub mod linux;

@@ -38,9 +38,16 @@ run() {
     run cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
     run timeout 180s cargo test --workspace --locked
     run cargo test --workspace --doc --locked
+    run cargo build --locked -p nos-platform --features linux-access
+    run cargo test --locked -p nos-platform --features linux-access
+    run timeout 300s cargo test --workspace --all-features --locked
     run cargo build --workspace --release --locked
     run timeout 180s cargo test --workspace --release --locked
+    run cargo build --workspace --all-features --release --locked
+    run timeout 300s cargo test --workspace --all-features --release --locked
+    run cargo doc --workspace --all-features --no-deps --locked
     run cargo run --locked --release -p nos-router
     run cargo doc --workspace --no-deps --locked
+    run python3 scripts/check-linux.py "$log"
     echo "Verification complete"
 } 2>&1 | tee "$log"
