@@ -1,0 +1,5 @@
+functional
+cycles 2 conflict checks 4
+link12 up probe ms median/max 22.699 22.699
+link32 up probe ms median/max 26.682 26.682
+PASS functional

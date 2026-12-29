@@ -1,0 +1,30 @@
+verify scripts/verify.sh
+PASS verify
+linux scripts/linux-test.sh functional
+PASS linux
+interface scripts/interface-test.sh functional
+PASS interface
+route scripts/route-test.sh functional
+PASS route
+forwarding scripts/forwarding-test.sh functional
+PASS forwarding
+management scripts/management-test.sh functional
+PASS management
+check-forwarding python3 scripts/check-forwarding.py docs/reports/evidence/RS-T16/forwarding.log
+PASS check-forwarding
+check-management python3 scripts/check-management.py docs/reports/evidence/RS-T16/management.log
+PASS check-management
+router scripts/verify-router.sh functional
+PASS router
+router-1 sudo -n python3 -Bu -c import sys; sys.path.insert(0,"scripts"); import runtime_lab, verify_router; runtime_lab.configure(sys.argv.pop()); verify_router.main() functional 1
+PASS router-1
+router-2 sudo -n python3 -Bu -c import sys; sys.path.insert(0,"scripts"); import runtime_lab, verify_router; runtime_lab.configure(sys.argv.pop()); verify_router.main() functional 2
+PASS router-2
+router-4 sudo -n python3 -Bu -c import sys; sys.path.insert(0,"scripts"); import runtime_lab, verify_router; runtime_lab.configure(sys.argv.pop()); verify_router.main() functional 4
+PASS router-4
+router-auto sudo -n python3 -Bu -c import sys; sys.path.insert(0,"scripts"); import runtime_lab, verify_router; runtime_lab.configure(sys.argv.pop()); verify_router.main() functional auto
+PASS router-auto
+network sudo -n python3 -Bu scripts/runtime_lab.py network 2
+PASS network
+previous python3 -B scripts/runtime_check.py docs/reports/evidence/RS-T15.1
+PASS previous

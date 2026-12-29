@@ -1,0 +1,20 @@
+.github 60 58 58 0
+crates/contract/src 18 16 9 0
+crates/management/src 1011 999 990 0
+crates/model/src 408 380 372 0
+crates/network/src 1906 1873 1837 0
+crates/platform/src 2607 2433 2136 0
+crates/platform/tests 1767 1677 1665 0
+products/router/src 518 502 494 0
+products/router/tests 121 116 115 0
+scripts 4712 4294 4251 0
+tools 4099 4049 4023 0
+aarch64 router normal+build external 40
+x86_64 router normal+build external 40
+nos-contract normal edges []
+nos-management normal edges ['nos-model', 'nos-network', 'nos-platform', 'serde', 'serde_json', 'tokio']
+nos-model normal edges ['nos-contract', 'serde']
+nos-network normal edges ['nos-model', 'nos-platform', 'tokio']
+nos-platform normal edges ['nos-contract', 'rtnetlink', 'serde', 'serde_json', 'tokio']
+nos-router normal edges ['nos-management', 'nos-model', 'nos-network', 'nos-platform', 'tokio']
+external 44 Counter({'MIT OR Apache-2.0': 25, 'MIT': 13, 'BSD-2-Clause OR Apache-2.0 OR MIT': 2, 'Unlicense OR MIT': 1, 'Apache-2.0 OR MIT': 1, '(MIT OR Apache-2.0) AND Unicode-3.0': 1, 'Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT': 1})

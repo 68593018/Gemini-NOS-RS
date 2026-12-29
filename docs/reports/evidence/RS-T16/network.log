@@ -1,0 +1,305 @@
+DATA {"at": 1798532187.125661, "mode": "2", "affinity": [0, 1]}
+iperf 3.20 (cJSON 1.7.15)
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64
+Optional features available: CPU affinity setting, IPv6 flow label, SCTP, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing, authentication, bind to device, support IPv4 don't fragment, POSIX threads
+namespaces {'a': 't14-248e556046d24d72b4222ecdcc792b99a', 'r1': 't14-248e556046d24d72b4222ecdcc792b99r1', 'r2': 't14-248e556046d24d72b4222ecdcc792b99r2', 'r3': 't14-248e556046d24d72b4222ecdcc792b99r3', 'b': 't14-248e556046d24d72b4222ecdcc792b99b'}
+DATA {"at": 1798532188.5084255, "case": "tcp", "mode": "idle", "top": 1, "trial": 0, "reads": [], "mbps": 15917.825035022528, "reverse_mbps": 0.0, "loss_pct": null, "rtt": [0.026, 0.03, 0.029, 0.03, 0.028, 0.027, 0.027, 0.028, 0.039, 0.04], "total_s": 1.9699999999720603, "kernel_s": 1.1600000000034925, "router_s": 0, "cpu_per_gb": 0.9878997782535386, "end": {"streams": [{"sender": {"socket": 5, "start": 0, "end": 1.00199, "seconds": 1.00199, "bytes": 1993998336, "bits_per_second": 15920305280.491823, "retransmits": 0, "reorder": 0, "max_snd_cwnd": 4216576, "max_snd_wnd": 20276224, "max_rtt": 160, "min_rtt": 160, "mean_rtt": 160, "sender": true}, "receiver": {"socket": 5, "start": 0, "end": 1.002212, "seconds": 1.00199, "bytes": 1994129408, "bits_per_second": 15917825035.022528, "sender": true}}], "sum_sent": {"start": 0, "end": 1.00199, "seconds": 1.00199, "bytes": 1993998336, "bits_per_second": 15920305280.491823, "retransmits": 0, "sender": true}, "sum_received": {"start": 0, "end": 1.002212, "seconds": 1.002212, "bytes": 1994129408, "bits_per_second": 15917825035.022528, "sender": true}, "cpu_utilization_percent": {"host_total": 44.85040078594457, "host_user": 0.5734329632877487, "host_system": 44.27696782265682, "remote_total": 28.1363464476109, "remote_user": 0.6113300094488252, "remote_system": 27.52501643816208}, "sender_tcp_congestion": "cubic", "receiver_tcp_congestion": "cubic"}}
+DATA {"at": 1798532189.5889854, "case": "udp100", "mode": "idle", "top": 1, "trial": 0, "reads": [], "mbps": 99.92676900530795, "reverse_mbps": 0.0, "loss_pct": 0, "rtt": [0.023, 0.031, 0.029, 0.029, 0.033, 0.031, 0.033, 0.033, 0.028, 0.029], "total_s": 1.4700000000011642, "kernel_s": 0.5199999999967986, "router_s": 0, "cpu_per_gb": 117.48563478376923, "end": {"streams": [{"udp": {"socket": 5, "start": 0, "end": 1.001638, "seconds": 1.001638, "bytes": 12512168, "bits_per_second": 99933652.6769152, "jitter_ms": 0.0197359175170853, "lost_packets": 0, "packets": 8641, "lost_percent": 0, "out_of_order": 0, "sender": true}}], "sum": {"start": 0, "end": 1.001707, "seconds": 1.001707, "bytes": 12512168, "bits_per_second": 99933652.6769152, "jitter_ms": 0.0197359175170853, "lost_packets": 0, "packets": 8641, "lost_percent": 0, "sender": true}, "sum_sent": {"start": 0, "end": 1.001638, "seconds": 1.001638, "bytes": 12512168, "bits_per_second": 99933652.6769152, "jitter_ms": 0, "lost_packets": 0, "packets": 8641, "lost_percent": 0, "sender": true}, "sum_received": {"start": 0, "end": 1.001707, "seconds": 1.001707, "bytes": 12512168, "bits_per_second": 99926769.00530794, "jitter_ms": 0.0197359175170853, "lost_packets": 0, "packets": 8641, "lost_percent": 0, "sender": false}, "cpu_utilization_percent": {"host_total": 12.671565450611682, "host_user": 0.809396093602002, "host_system": 11.862368764768636, "remote_total": 4.666803096627352, "remote_user": 0.4337474481774122, "remote_system": 4.23305564844994}}}
+iperf3: interrupt - the server has terminated by signal Terminated(15)
+removed namespaces t14-248e556046d24d72b4222ecdcc792b99
+namespaces {'a': 't14-d73c738b50cd45feb2e45e2b0f990788a', 'r1': 't14-d73c738b50cd45feb2e45e2b0f990788r1', 'r2': 't14-d73c738b50cd45feb2e45e2b0f990788r2', 'r3': 't14-d73c738b50cd45feb2e45e2b0f990788r3', 'b': 't14-d73c738b50cd45feb2e45e2b0f990788b'}
+r1 pid 163364 nos-router 0.1.0 started_unix=1798532189 startup=empty initial_version=0 cli_ms 12.532
+ping both True
+DATA {"at": 1798532191.0677521, "case": "tcp", "mode": "idle", "top": 2, "trial": 0, "reads": [], "mbps": 17830.104976193445, "reverse_mbps": 0.0, "loss_pct": null, "rtt": [0.027, 0.03, 0.029, 0.027, 0.028, 0.03, 0.032, 0.031, 0.028, 0.029], "total_s": 2.0, "kernel_s": 1.25, "router_s": 0.0, "cpu_per_gb": 0.8947861996422917, "end": {"streams": [{"sender": {"socket": 5, "start": 0, "end": 1.001869, "seconds": 1.001869, "bytes": 2235039744, "bits_per_second": 17846961980.059273, "retransmits": 0, "reorder": 0, "max_snd_cwnd": 4181824, "max_snd_wnd": 7768064, "max_rtt": 138, "min_rtt": 138, "mean_rtt": 138, "sender": true}, "receiver": {"socket": 5, "start": 0, "end": 1.002875, "seconds": 1.001869, "bytes": 2235170816, "bits_per_second": 17830104976.193443, "sender": true}}], "sum_sent": {"start": 0, "end": 1.001869, "seconds": 1.001869, "bytes": 2235039744, "bits_per_second": 17846961980.059273, "retransmits": 0, "sender": true}, "sum_received": {"start": 0, "end": 1.002875, "seconds": 1.002875, "bytes": 2235170816, "bits_per_second": 17830104976.193443, "sender": true}, "cpu_utilization_percent": {"host_total": 50.887468620828216, "host_user": 0.7202788022008187, "host_system": 50.16738873572273, "remote_total": 34.65654499936217, "remote_user": 0.9691127694859037, "remote_system": 33.68733256792959}, "sender_tcp_congestion": "cubic", "receiver_tcp_congestion": "cubic"}}
+DATA {"at": 1798532192.151405, "case": "udp100", "mode": "idle", "top": 2, "trial": 0, "reads": [], "mbps": 99.93945761114021, "reverse_mbps": 0.0, "loss_pct": 0, "rtt": [0.03, 0.032, 0.036, 0.033, 0.437, 0.03, 0.031, 0.052, 0.032, 0.366], "total_s": 1.3999999999941792, "kernel_s": 0.6599999999962165, "router_s": 0.0, "cpu_per_gb": 111.91698445714341, "end": {"streams": [{"udp": {"socket": 5, "start": 0, "end": 1.001131, "seconds": 1.001131, "bytes": 12509272, "bits_per_second": 99961119.9733102, "jitter_ms": 0.05318263896000074, "lost_packets": 0, "packets": 8639, "lost_percent": 0, "out_of_order": 0, "sender": true}}], "sum": {"start": 0, "end": 1.001348, "seconds": 1.001348, "bytes": 12509272, "bits_per_second": 99961119.9733102, "jitter_ms": 0.05318263896000074, "lost_packets": 0, "packets": 8639, "lost_percent": 0, "sender": true}, "sum_sent": {"start": 0, "end": 1.001131, "seconds": 1.001131, "bytes": 12509272, "bits_per_second": 99961119.9733102, "jitter_ms": 0, "lost_packets": 0, "packets": 8639, "lost_percent": 0, "sender": true}, "sum_received": {"start": 0, "end": 1.001348, "seconds": 1.001348, "bytes": 12509272, "bits_per_second": 99939457.6111402, "jitter_ms": 0.05318263896000074, "lost_packets": 0, "packets": 8639, "lost_percent": 0, "sender": false}, "cpu_utilization_percent": {"host_total": 15.979861068126135, "host_user": 0.9648157725015525, "host_system": 15.015145131693759, "remote_total": 4.9654271573573645, "remote_user": 0.36909655230265914, "remote_system": 4.596330605054706}}}
+iperf3: interrupt - the server has terminated by signal Terminated(15)
+r1 stopped SIGTERM
+removed namespaces t14-d73c738b50cd45feb2e45e2b0f990788
+namespaces {'a': 't14-a0f96d707cf1442dacc28bd916a5954da', 'r1': 't14-a0f96d707cf1442dacc28bd916a5954dr1', 'r2': 't14-a0f96d707cf1442dacc28bd916a5954dr2', 'r3': 't14-a0f96d707cf1442dacc28bd916a5954dr3', 'b': 't14-a0f96d707cf1442dacc28bd916a5954db'}
+r1 pid 163538 nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0 cli_ms 16.024
+r2 pid 163542 nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0 cli_ms 16.088
+r3 pid 163546 nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0 cli_ms 13.737
+r1 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r2 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r3 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r1
+CLI
+configure terminal
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.1.1/24
+exit
+interface link12
+no shutdown
+mtu 1500
+ip address 10.0.12.1/30
+exit
+ip route 192.168.3.0/24 10.0.12.2
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.1.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link12
++ interface link12 ip address 10.0.12.1/30
++ interface link12 mtu 1500
++ interface link12 no shutdown
++ ip route 192.168.3.0/24 10.0.12.2
+candidate discarded
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r2
+CLI
+configure terminal
+interface link21
+no shutdown
+mtu 1500
+ip address 10.0.12.2/30
+exit
+interface link23
+no shutdown
+mtu 1500
+ip address 10.0.23.1/30
+exit
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Running=0 Candidate base=0
++ interface link21
++ interface link21 ip address 10.0.12.2/30
++ interface link21 mtu 1500
++ interface link21 no shutdown
++ interface link23
++ interface link23 ip address 10.0.23.1/30
++ interface link23 mtu 1500
++ interface link23 no shutdown
++ ip route 192.168.1.0/24 10.0.12.1
++ ip route 192.168.3.0/24 10.0.23.2
+candidate discarded
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Committed Running version=1 (application asynchronous)
+r3
+CLI
+configure terminal
+interface link32
+no shutdown
+mtu 1500
+ip address 10.0.23.2/30
+exit
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.3.1/24
+exit
+ip route 192.168.1.0/24 10.0.23.1
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.3.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link32
++ interface link32 ip address 10.0.23.2/30
++ interface link32 mtu 1500
++ interface link32 no shutdown
++ ip route 192.168.1.0/24 10.0.23.1
+candidate discarded
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r1
+Running version=1
+nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 12, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=9e:84:c2:4b:5b:fc ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=66:29:80:0e:c9:44 ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link12 ifindex=3
+192.168.1.0/24 Connected via - dev lan ifindex=2
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.12.0/30 Connected via - dev link12 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Connected via - dev lan ifindex=2 table=254 protocol=2 metric=0
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link12', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.1', 'flags': []}, {'dst': '192.168.1.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.1.1', 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.12.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r1 3
+r1 Saved Running version=1
+r2
+Running version=1
+nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+RIB sync=Ready version=8 config=Some(1) interface=Some(7)
+Forwarding sync=Ready route=Ready rib=Some(8) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 15, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=8a:b5:37:3a:ce:72 ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=02:96:49:9e:1d:22 ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=8 config=Some(1) interface=Some(7)
+10.0.12.0/30 Connected via - dev link21 ifindex=2
+10.0.23.0/30 Connected via - dev link23 ifindex=3
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(8)
+10.0.12.0/30 Connected via - dev link21 ifindex=2 table=254 protocol=2 metric=0
+10.0.23.0/30 Connected via - dev link23 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link21', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.2', 'flags': []}, {'dst': '10.0.23.0/30', 'dev': 'link23', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.1', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.12.1', 'dev': 'link21', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.23.2', 'dev': 'link23', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r2 4
+r2 Saved Running version=1
+r3
+Running version=1
+nos-router 0.1.0 started_unix=1798532192 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=7e:3b:28:17:5c:18 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=46:a1:09:7e:1a:d0 ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+10.0.23.0/30 Connected via - dev link32 ifindex=2
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2
+192.168.3.0/24 Connected via - dev lan ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.23.0/30 Connected via - dev link32 ifindex=2 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Connected via - dev lan ifindex=3 table=254 protocol=2 metric=0
+[{'dst': '10.0.23.0/30', 'dev': 'link32', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.2', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.23.1', 'dev': 'link32', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.3.1', 'flags': []}]
+consistent r3 3
+r3 Saved Running version=1
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+DATA {"at": 1798532194.050023, "case": "tcp", "mode": "idle", "top": 3, "trial": 0, "reads": [], "mbps": 16444.230787264503, "reverse_mbps": 0.0, "loss_pct": null, "rtt": [0.031, 0.032, 0.033, 0.034, 0.033, 0.033, 0.052, 0.043, 0.042, 0.03], "total_s": 1.7200000000011642, "kernel_s": 1.1900000000023283, "router_s": 0.0, "cpu_per_gb": 0.8347683583816082, "end": {"streams": [{"sender": {"socket": 5, "start": 0, "end": 1.001514, "seconds": 1.001514, "bytes": 2060451840, "bits_per_second": 16458696253.871637, "retransmits": 0, "reorder": 1, "max_snd_cwnd": 4294768, "max_snd_wnd": 16069632, "max_rtt": 50, "min_rtt": 50, "mean_rtt": 50, "sender": true}, "receiver": {"socket": 5, "start": 0, "end": 1.002395, "seconds": 1.001514, "bytes": 2060451840, "bits_per_second": 16444230787.264503, "sender": true}}], "sum_sent": {"start": 0, "end": 1.001514, "seconds": 1.001514, "bytes": 2060451840, "bits_per_second": 16458696253.871637, "retransmits": 0, "sender": true}, "sum_received": {"start": 0, "end": 1.002395, "seconds": 1.002395, "bytes": 2060451840, "bits_per_second": 16444230787.264503, "sender": true}, "cpu_utilization_percent": {"host_total": 50.61966457957085, "host_user": 1.017956449444281, "host_system": 49.601509232813285, "remote_total": 35.7510317315433, "remote_user": 0.824188156709472, "remote_system": 34.92684357483383}, "sender_tcp_congestion": "cubic", "receiver_tcp_congestion": "cubic"}}
+DATA {"at": 1798532195.1303275, "case": "udp100", "mode": "idle", "top": 3, "trial": 0, "reads": [], "mbps": 99.95705938306835, "reverse_mbps": 0.0, "loss_pct": 0, "rtt": [0.041, 0.05, 0.04, 0.037, 0.046, 0.037, 0.054, 0.039, 0.04, 0.039], "total_s": 1.1000000000058208, "kernel_s": 0.5599999999976717, "router_s": 0.0, "cpu_per_gb": 87.96532055249105, "end": {"streams": [{"udp": {"socket": 5, "start": 0, "end": 1.000604, "seconds": 1.000604, "bytes": 12504928, "bits_per_second": 99979036.66185623, "jitter_ms": 0.010160309246070245, "lost_packets": 0, "packets": 8636, "lost_percent": 0, "out_of_order": 0, "sender": true}}], "sum": {"start": 0, "end": 1.000824, "seconds": 1.000824, "bytes": 12504928, "bits_per_second": 99979036.66185623, "jitter_ms": 0.010160309246070245, "lost_packets": 0, "packets": 8636, "lost_percent": 0, "sender": true}, "sum_sent": {"start": 0, "end": 1.000604, "seconds": 1.000604, "bytes": 12504928, "bits_per_second": 99979036.66185623, "jitter_ms": 0, "lost_packets": 0, "packets": 8636, "lost_percent": 0, "sender": true}, "sum_received": {"start": 0, "end": 1.000824, "seconds": 1.000824, "bytes": 12504928, "bits_per_second": 99957059.38306835, "jitter_ms": 0.010160309246070245, "lost_packets": 0, "packets": 8636, "lost_percent": 0, "sender": false}, "cpu_utilization_percent": {"host_total": 15.279421709082591, "host_user": 0.45836966629609543, "host_system": 14.821052042786494, "remote_total": 4.678560651931074, "remote_user": 0.2641775624923814, "remote_system": 4.414383089438693}}}
+iperf3: interrupt - the server has terminated by signal Terminated(15)
+r1 stopped SIGTERM
+r2 stopped SIGTERM
+r3 stopped SIGTERM
+removed namespaces t14-a0f96d707cf1442dacc28bd916a5954d
+namespaces {'a': 't14-abc831b38ee24a3190a684ef801a8766a', 'r1': 't14-abc831b38ee24a3190a684ef801a8766r1', 'r2': 't14-abc831b38ee24a3190a684ef801a8766r2', 'r3': 't14-abc831b38ee24a3190a684ef801a8766r3', 'b': 't14-abc831b38ee24a3190a684ef801a8766b'}
+r1 pid 163855 nos-router 0.1.0 started_unix=1798532195 startup=empty initial_version=0 cli_ms 9.556
+r1 stopped SIGTERM
+r1 pid 163866 nos-router 0.1.0 started_unix=1798532195 startup=file initial_version=1 cli_ms 10.107
+DATA {"at": 1798532195.5567217, "case": "backlog", "trial": 0, "ms": 108.07982401456684, "status": "Running version=1\nnos-router 0.1.0 started_unix=1798532195 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=1\nlan Applied\nlink12 Applied\nRIB sync=Ready version=306 config=Some(1) interface=Some(12)\nForwarding sync=Ready route=Ready rib=Some(306) owned=100 last_loss=Some(\"Resync(\\\"ENOBUFS (105)\\\")\") Stats { writes: 300, dumps: 9, losses: 1, rejected: 0, overflows: 0, events: 200, passes: 6 }\nReady indicates observation only", "before": "Running version=1\nnos-router 0.1.0 started_unix=1798532195 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=0\nlan Applied\nlink12 Applied\nRIB sync=Ready version=102 config=Some(1) interface=Some(4)\nForwarding sync=Ready route=Ready rib=Some(102) owned=100 last_loss=None Stats { writes: 100, dumps: 4, losses: 0, rejected: 0, overflows: 0, events: 100, passes: 3 }\nReady indicates observation only", "Rss": 8236, "Pss": 6567, "Private_Dirty": 4396, "threads": 3, "switches": 150, "fd": 14, "cpu_s": 0.0, "scheduled_ns": 13352440, "wait_ns": 14715040, "slices": 150}
+r1 stopped SIGTERM
+removed namespaces t14-abc831b38ee24a3190a684ef801a8766
+namespaces {'a': 't14-45932017022c4edc97b98b43b5de6f8ca', 'r1': 't14-45932017022c4edc97b98b43b5de6f8cr1', 'r2': 't14-45932017022c4edc97b98b43b5de6f8cr2', 'r3': 't14-45932017022c4edc97b98b43b5de6f8cr3', 'b': 't14-45932017022c4edc97b98b43b5de6f8cb'}
+r1 pid 163923 nos-router 0.1.0 started_unix=1798532195 startup=empty initial_version=0 cli_ms 8.935
+r1 stopped SIGTERM
+r1 pid 163935 nos-router 0.1.0 started_unix=1798532195 startup=file initial_version=1 cli_ms 9.13
+DATA {"at": 1798532195.9472747, "case": "backlog", "trial": 1, "ms": 116.70707701705396, "status": "Running version=1\nnos-router 0.1.0 started_unix=1798532195 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=1\nlan Applied\nlink12 Applied\nRIB sync=Ready version=306 config=Some(1) interface=Some(12)\nForwarding sync=Ready route=Ready rib=Some(306) owned=100 last_loss=Some(\"Resync(\\\"ENOBUFS (105)\\\")\") Stats { writes: 300, dumps: 9, losses: 1, rejected: 0, overflows: 0, events: 200, passes: 6 }\nReady indicates observation only", "before": "Running version=1\nnos-router 0.1.0 started_unix=1798532195 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=0\nlan Applied\nlink12 Applied\nRIB sync=Ready version=102 config=Some(1) interface=Some(4)\nForwarding sync=Ready route=Ready rib=Some(102) owned=100 last_loss=None Stats { writes: 100, dumps: 4, losses: 0, rejected: 0, overflows: 0, events: 100, passes: 3 }\nReady indicates observation only", "Rss": 8236, "Pss": 6570, "Private_Dirty": 4396, "threads": 3, "switches": 417, "fd": 14, "cpu_s": 0.01, "scheduled_ns": 15474360, "wait_ns": 12340640, "slices": 417}
+r1 stopped SIGTERM
+removed namespaces t14-45932017022c4edc97b98b43b5de6f8c
+namespaces {'a': 't14-9adc18861e1646109c2eccc40fca74ffa', 'r1': 't14-9adc18861e1646109c2eccc40fca74ffr1', 'r2': 't14-9adc18861e1646109c2eccc40fca74ffr2', 'r3': 't14-9adc18861e1646109c2eccc40fca74ffr3', 'b': 't14-9adc18861e1646109c2eccc40fca74ffb'}
+r1 pid 164031 nos-router 0.1.0 started_unix=1798532196 startup=empty initial_version=0 cli_ms 10.155
+r1 stopped SIGTERM
+r1 pid 164047 nos-router 0.1.0 started_unix=1798532196 startup=file initial_version=1 cli_ms 19.594
+DATA {"at": 1798532196.4106421, "case": "backlog", "trial": 2, "ms": 114.1185819869861, "status": "Running version=1\nnos-router 0.1.0 started_unix=1798532196 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=1\nlan Applied\nlink12 Applied\nRIB sync=Ready version=306 config=Some(1) interface=Some(12)\nForwarding sync=Ready route=Ready rib=Some(306) owned=100 last_loss=Some(\"Resync(\\\"ENOBUFS (105)\\\")\") Stats { writes: 100, dumps: 7, losses: 1, rejected: 0, overflows: 0, events: 100, passes: 4 }\nReady indicates observation only", "before": "Running version=1\nnos-router 0.1.0 started_unix=1798532196 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=0\nlan Applied\nlink12 Applied\nRIB sync=Ready version=102 config=Some(1) interface=Some(4)\nForwarding sync=Ready route=Ready rib=Some(102) owned=100 last_loss=None Stats { writes: 100, dumps: 4, losses: 0, rejected: 0, overflows: 0, events: 100, passes: 3 }\nReady indicates observation only", "Rss": 8244, "Pss": 6575, "Private_Dirty": 4396, "threads": 3, "switches": 289, "fd": 14, "cpu_s": 0.0, "scheduled_ns": 14395840, "wait_ns": 13379920, "slices": 289}
+r1 stopped SIGTERM
+removed namespaces t14-9adc18861e1646109c2eccc40fca74ff
+namespaces {'a': 't14-1288c8993a324666bd285504bae788ada', 'r1': 't14-1288c8993a324666bd285504bae788adr1', 'r2': 't14-1288c8993a324666bd285504bae788adr2', 'r3': 't14-1288c8993a324666bd285504bae788adr3', 'b': 't14-1288c8993a324666bd285504bae788adb'}
+r1 pid 164115 nos-router 0.1.0 started_unix=1798532196 startup=empty initial_version=0 cli_ms 9.529
+r1 stopped SIGTERM
+r1 pid 164126 nos-router 0.1.0 started_unix=1798532196 startup=file initial_version=1 cli_ms 10.923
+DATA {"at": 1798532196.8521736, "case": "backlog", "trial": 3, "ms": 112.05028800759465, "status": "Running version=1\nnos-router 0.1.0 started_unix=1798532196 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=1\nlan Applied\nlink12 Applied\nRIB sync=Ready version=306 config=Some(1) interface=Some(12)\nForwarding sync=Ready route=Ready rib=Some(306) owned=100 last_loss=Some(\"Resync(\\\"ENOBUFS (105)\\\")\") Stats { writes: 300, dumps: 9, losses: 1, rejected: 0, overflows: 0, events: 200, passes: 6 }\nReady indicates observation only", "before": "Running version=1\nnos-router 0.1.0 started_unix=1798532196 startup=file initial_version=1\nInterface sync=Ready config=Some(1) writes=0 recoveries=0\nlan Applied\nlink12 Applied\nRIB sync=Ready version=102 config=Some(1) interface=Some(4)\nForwarding sync=Ready route=Ready rib=Some(102) owned=100 last_loss=None Stats { writes: 100, dumps: 4, losses: 0, rejected: 0, overflows: 0, events: 100, passes: 3 }\nReady indicates observation only", "Rss": 8236, "Pss": 6581, "Private_Dirty": 4396, "threads": 3, "switches": 188, "fd": 14, "cpu_s": 0.0, "scheduled_ns": 13657440, "wait_ns": 9832120, "slices": 188}
+r1 stopped SIGTERM
+removed namespaces t14-1288c8993a324666bd285504bae788ad
