@@ -68,3 +68,7 @@ check-route.py 验证已归档的原始文件及架构范围，带 ID 时还核�
 |V44|PASS（实现提交）|最终归档 SHA、工作区及双架构作业另用 check-route.py 带 ID 核实，见最终交付附件|
 
 signals 场景使用真实 Data Core 与受控 watch 数据，规模测试使用内存接口。其余联动由真实 Linux 驱动。历史 T9 自测会在另一个隔离空间验证原有路由访问 API，Route Manager 与 RS-T11 联动不执行 Linux 路由写入。V37 的运行证据是多个时间点内核状态核对，未做系统调用跟踪。
+
+## V42 追加回归发现的测试目录冲突
+
+代码和报告归档后，追加回归在 Platform 的持久化单测创建目录时出现 EEXIST，见[失败记录](evidence/RS-T11/fixture-failure.log)。原夹具使用进程号与系统时间戳，同进程并行测试可能取得相同值。[默认并发复现](evidence/RS-T11/fixture-before.log) 20 轮有 2 轮失败，[单线程对照](evidence/RS-T11/fixture-serial.log) 5 轮均成功。修复只在 #[cfg(test)] 的 Dir::new 为目录名追加进程内原子序号。未更改持久化逻辑、测试断言或并发度。[修复后复测](evidence/RS-T11/fixture-after.log) 使用默认并发度连续 100 轮，每轮 6 项全部通过。check-route.py 对比 Platform 生产代码及原有测试主体。最终全量回归和 V44 以修复提交为准。

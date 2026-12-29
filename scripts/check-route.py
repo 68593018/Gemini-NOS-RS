@@ -73,7 +73,13 @@ roadmap = Path("docs/development/roadmap.md").read_text()
 for key in ("M5", "13.6%", "1.9%", "38.98", "72.40", "RS-T10", "|RS-T12|Forwarding 业务|未启动|"):
     assert key in roadmap
 for file in git("diff", "--name-only", base, "--", "crates", "products", "Cargo.toml").splitlines():
-    assert file.startswith(("crates/network/", "crates/model/")), file
+    if file == "crates/platform/src/config/persistence.rs":
+        original = git("show", f"{base}:{file}")
+        current = Path(file).read_text()
+        assert original.split("#[cfg(test)]")[0] == current.split("#[cfg(test)]")[0]
+        assert original.split("        fn path(&self)", 1)[1] == current.strip().split("        fn path(&self)", 1)[1]
+    else:
+        assert file.startswith(("crates/network/", "crates/model/")), file
 for file in Path("crates/network/src/route").rglob("*.rs"):
     code = file.read_text().split("#[cfg(test)]")[0]
     assert not re.search(r"\b(unsafe|Command|Runtime|spawn|linux|rtnetlink|ForwardingManager|FibTable)\b", code)

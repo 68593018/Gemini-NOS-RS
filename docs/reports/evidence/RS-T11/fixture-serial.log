@@ -1,0 +1,75 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/d4954ae5955ce15a/out/nos_platform-d4954ae5955ce15a)
+
+running 6 tests
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... 
+running 1 test
+ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.06s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/d4954ae5955ce15a/out/nos_platform-d4954ae5955ce15a)
+
+running 6 tests
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... 
+running 1 test
+ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.06s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/d4954ae5955ce15a/out/nos_platform-d4954ae5955ce15a)
+
+running 6 tests
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... 
+running 1 test
+ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.06s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/d4954ae5955ce15a/out/nos_platform-d4954ae5955ce15a)
+
+running 6 tests
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... 
+running 1 test
+ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.06s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/d4954ae5955ce15a/out/nos_platform-d4954ae5955ce15a)
+
+running 6 tests
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... 
+running 1 test
+ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.06s
+

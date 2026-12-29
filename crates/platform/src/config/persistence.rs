@@ -174,11 +174,16 @@ mod tests {
     struct Dir(PathBuf);
     impl Dir {
         fn new() -> Self {
+            // Concurrent tests can observe the same SystemTime tick.
+            use std::sync::atomic::{AtomicUsize, Ordering};
+            static NEXT: AtomicUsize = AtomicUsize::new(0);
+            let sequence = NEXT.fetch_add(1, Ordering::Relaxed);
             let id = time::SystemTime::now()
                 .duration_since(time::UNIX_EPOCH)
                 .unwrap()
                 .as_nanos();
-            let path = env::temp_dir().join(format!("nos-config-{}-{id}", process::id()));
+            let path =
+                env::temp_dir().join(format!("nos-config-{}-{id}-{sequence}", process::id()));
             fs::create_dir(&path).unwrap();
             Self(path)
         }
