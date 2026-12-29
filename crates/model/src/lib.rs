@@ -1,5 +1,5 @@
 //! Public configuration and state models, table specifications and validation rules.
-//! Private business state belongs to its owner. No production models are defined yet.
+//! Private business state belongs to its owner.
 
 /// Test fixture enabled only for cross-crate verification.
 #[cfg(feature = "test-model")]
@@ -25,3 +25,6 @@ pub mod fixture {
         const NAME: &'static str = "test-numbers";
     }
 }
+
+#[cfg(feature = "interface")]
+pub mod interface;

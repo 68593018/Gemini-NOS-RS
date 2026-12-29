@@ -27,6 +27,8 @@ for package in sorted(packages, key=lambda p: p["name"]):
     print(name, kind)
     for dep in package["dependencies"]:
         target = dep["name"]
+        if name != "nos-platform" and "netlink" in target:
+            raise SystemExit(f"Netlink access outside Platform: {name} -> {target}")
         if "path" in dep:
             if paths.get(Path(dep["path"])) != target or target not in allowed[name]:
                 raise SystemExit(f"forbidden local edge: {name} -> {target}")

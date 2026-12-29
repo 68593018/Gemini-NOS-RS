@@ -22,15 +22,17 @@ def cases(log, flags):
     return Counter(re.findall(r"^test (.+) \.\.\. ok$", block, re.M))
 
 
-base = Path("docs/reports/evidence/RS-T9/baseline.log").read_text()
+base = Path("docs/reports/evidence/RS-T10/baseline.log").read_text()
 now = Path(sys.argv[1]).read_text()
 for profile in ("", "--release "):
     original = cases(base, profile)
     assert original.total() == 79
     for features in ("", "--all-features "):
+        original = cases(base, features + profile)
+        assert original.total() == (84 if features else 79)
         current = cases(now, features + profile)
         assert not original - current, original - current
-        print("V1 V29", features, profile, "79 preserved,", current.total(), "passed")
+        print("V1 V37", features, profile, original.total(), "preserved,", current.total(), "passed")
 
 default = packages("-p", "nos-platform")
 enabled = packages("-p", "nos-platform", "--features", "linux-access")

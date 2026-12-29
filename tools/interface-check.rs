@@ -1,0 +1,514 @@
+use nos_model::interface::*;
+use nos_network::interface::*;
+use nos_platform::{
+    config::Config,
+    data::{self, SubscriptionUpdate as Update},
+    linux::{self, Events, Linux},
+};
+use std::{
+    fs,
+    process::Command,
+    time::{Duration, Instant},
+};
+use tokio::{
+    sync::oneshot,
+    task::JoinHandle,
+    time::{sleep, timeout},
+};
+
+const NAME: &str = "veth_nos";
+type Sub = data::Subscription<InterfaceTable>;
+fn sockets() -> linux::Result<(Linux, Events)> {
+    Ok((Linux::connect()?, Events::subscribe()?))
+}
+fn addr(ip: &str) -> Address {
+    Address {
+        ip: ip.parse().unwrap(),
+        length: 24,
+    }
+}
+fn base() -> Settings {
+    Settings {
+        admin: Some(Admin::Up),
+        mtu: Some(1500),
+        addresses: vec![addr("192.0.2.1")],
+    }
+}
+fn ip(args: &str) -> String {
+    let out = Command::new("ip")
+        .args(args.split_whitespace())
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{args} {:?}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    String::from_utf8(out.stdout).unwrap()
+}
+struct Rig {
+    q: Query,
+    fast: Sub,
+    slow: Sub,
+    stop: oneshot::Sender<()>,
+    task: JoinHandle<Result<(), Error>>,
+}
+impl Rig {
+    fn start(c: &Config<Interfaces>) -> Self {
+        let (w, r) = data::share_table(data::Table::<InterfaceTable>::new());
+        let fast = r.subscribe(16.try_into().unwrap()).unwrap();
+        let slow = r.subscribe(1.try_into().unwrap()).unwrap();
+        let (manager, q) = Manager::new(c.subscribe(), w, r, sockets).unwrap();
+        let (stop, rx) = oneshot::channel();
+        let task = tokio::spawn(manager.run(rx));
+        Self {
+            q,
+            fast,
+            slow,
+            stop,
+            task,
+        }
+    }
+    async fn stop(self) {
+        self.stop.send(()).unwrap();
+        timeout(Duration::from_secs(2), self.task)
+            .await
+            .unwrap()
+            .unwrap()
+            .unwrap();
+        assert_eq!(self.q.report().sync, SyncState::Stopped);
+        assert!(self.q.all().unwrap().is_empty());
+    }
+    fn row(&self) -> State {
+        self.q.get(NAME).unwrap().unwrap()
+    }
+    async fn wait(&self, condition: impl Fn() -> bool) {
+        timeout(Duration::from_secs(6), async {
+            while !condition() {
+                sleep(Duration::from_millis(1)).await;
+            }
+        })
+        .await
+        .unwrap_or_else(|_| panic!("timeout {:?} {:?}", self.q.report(), self.q.all()));
+    }
+    async fn settled(&self, v: u64) -> Report {
+        self.wait(|| {
+            let r = self.q.report();
+            r.sync == SyncState::Ready
+                && r.version == Some(v)
+                && !r.applications.values().any(|a| *a == Application::Pending)
+        })
+        .await;
+        self.q.report()
+    }
+    async fn applied(&self, v: u64) {
+        let r = self.settled(v).await;
+        assert_eq!(
+            r.applications.get(NAME),
+            Some(&Application::Applied),
+            "{r:?}"
+        );
+    }
+}
+fn commit(c: &Config<Interfaces>, s: Settings) -> u64 {
+    let mut tx = c.begin();
+    tx.edit().0.insert(NAME.into(), s);
+    c.commit(tx).unwrap().version()
+}
+fn resources() -> usize {
+    let n = fs::read_dir("/proc/self/fd").unwrap().count();
+    println!(
+        "fd={n} tasks={} {}",
+        tokio::runtime::Handle::current()
+            .metrics()
+            .num_alive_tasks(),
+        fs::read_to_string("/proc/self/status")
+            .unwrap()
+            .lines()
+            .filter(|s| s.starts_with("VmRSS") || s.starts_with("Threads"))
+            .collect::<Vec<_>>()
+            .join(" ")
+    );
+    n
+}
+async fn next(sub: &mut Sub) -> Update<String> {
+    timeout(Duration::from_secs(3), sub.next())
+        .await
+        .unwrap()
+        .unwrap()
+}
+async fn stress() {
+    let c = Config::new(Interfaces::default()).unwrap();
+    let before = resources();
+    for _ in 0..50 {
+        let r = Rig::start(&c);
+        r.settled(0).await;
+        r.stop().await;
+    }
+    assert_eq!(before, resources());
+    println!("PASS V33 50 start/stop");
+    let mut r = Rig::start(&c);
+    r.settled(0).await;
+    r.fast.resync(|_, _| {}).unwrap();
+    r.slow.resync(|_, _| {}).unwrap();
+    let start = Instant::now();
+    let mut delays = Vec::new();
+    let mut notices = 0;
+    let mut rounds = 0;
+    while rounds < 100 || start.elapsed() < Duration::from_secs(300) {
+        for up in [false, true] {
+            let setting = if up {
+                base()
+            } else {
+                Settings {
+                    admin: Some(Admin::Down),
+                    mtu: Some(1420),
+                    addresses: vec![],
+                }
+            };
+            let t = Instant::now();
+            let version = commit(&c, setting);
+            r.applied(version).await;
+            delays.push(t.elapsed().as_micros());
+            assert!(
+                matches!(next(&mut r.fast).await,Update::Changes{keys,..} if keys.contains(NAME))
+            );
+            notices += 1;
+        }
+        ip(if rounds % 2 == 0 {
+            "link set lo mtu 65535"
+        } else {
+            "link set lo mtu 65536"
+        });
+        r.wait(|| {
+            r.q.get("lo").unwrap().unwrap().mtu == if rounds % 2 == 0 { 65535 } else { 65536 }
+        })
+        .await;
+        assert!(matches!(next(&mut r.fast).await,Update::Changes{keys,..} if keys.contains("lo")));
+        notices += 1;
+        rounds += 1;
+        if rounds % 250 == 0 {
+            println!("{rounds} {:?} {:?}", start.elapsed(), r.q.report());
+            resources();
+        }
+        sleep(Duration::from_millis(100)).await;
+    }
+    assert!(matches!(next(&mut r.slow).await, Update::ResyncRequired));
+    let mut snapshot = Vec::new();
+    r.slow.resync(|_, row| snapshot.push(row.clone())).unwrap();
+    snapshot.sort_by(|a, b| a.name.cmp(&b.name));
+    assert_eq!(snapshot, r.q.all().unwrap());
+    assert_eq!(r.row().addresses, [addr("192.0.2.1")].into());
+    assert_eq!(r.row().mtu, 1500);
+    assert_eq!(r.row().admin, Admin::Up);
+    assert_eq!(c.snapshot().value().0[NAME], base());
+    let report = r.q.report();
+    assert_eq!(report.recoveries, 0);
+    delays.sort_unstable();
+    let n = delays.len();
+    println!(
+        "elapsed={:?} rounds={rounds} commits={n} applied={n} failed=0 notifications={notices} subscriber_resync=1 {report:?}",
+        start.elapsed()
+    );
+    println!(
+        "confirmation_us P50={} P95={} P99={} max={}",
+        delays[n / 2],
+        delays[n * 95 / 100],
+        delays[n * 99 / 100],
+        delays[n - 1]
+    );
+    r.stop().await;
+    assert_eq!(resources(), before);
+    println!("PASS V34")
+}
+fn main() {
+    assert_eq!(
+        fs::read_link("/proc/self/ns/net").unwrap().to_str(),
+        Some(std::env::var("T10_NETNS").unwrap().as_str())
+    );
+    let runtime = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    runtime.block_on(async {
+        if std::env::args().nth(1).as_deref() == Some("stress") {
+            stress().await
+        } else {
+            functional().await
+        }
+    });
+}
+fn manager(
+    c: &Config<Interfaces>,
+    open: fn() -> linux::Result<(Linux, Events)>,
+) -> (Manager, Query) {
+    let (w, r) = data::share_table(data::Table::<InterfaceTable>::new());
+    Manager::new(c.subscribe(), w, r, open).unwrap()
+}
+fn overflow() {
+    use std::{io::Write, process::Stdio};
+    let mut process = Command::new("ip")
+        .args(["-batch", "-"])
+        .stdin(Stdio::piped())
+        .spawn()
+        .unwrap();
+    let mut input = process.stdin.take().unwrap();
+    for i in 0..2048 {
+        writeln!(input, "link set lo mtu {}", 65535 + i % 2).unwrap();
+    }
+    drop(input);
+    assert!(process.wait().unwrap().success());
+}
+async fn initial(c: &Config<Interfaces>) {
+    let (m, q) = manager(c, || {
+        Err(linux::Error::Connection("injected open failure".into()))
+    });
+    let (_tx, rx) = oneshot::channel();
+    assert!(matches!(m.run(rx).await, Err(Error::Linux(_))));
+    assert_eq!(q.report().sync, SyncState::Stopped);
+    for flood in [true, false] {
+        let (m, q) = manager(c, sockets);
+        let (tx, rx) = oneshot::channel();
+        let mut run = Box::pin(m.run(rx));
+        tokio::select! {biased; result=&mut run=>panic!("{result:?}"),_=std::future::ready(())=>{}}
+        assert_eq!(q.report().sync, SyncState::Starting);
+        if flood {
+            overflow();
+            let err = run.await.unwrap_err();
+            println!("initial overflow {err:?}");
+            assert!(matches!(err, Error::Linux(linux::Error::Resync(_))));
+            assert_eq!(q.report().sync, SyncState::Stopped);
+            continue;
+        }
+        ip("link add ephemeral type dummy");
+        ip("link del ephemeral");
+        ip("link add race index 77 type dummy");
+        ip("link set race mtu 1301");
+        ip("addr add 203.0.113.8/24 dev race");
+        let task = tokio::spawn(run);
+        timeout(Duration::from_secs(3), async {
+            while q.report().sync != SyncState::Ready {
+                tokio::task::yield_now().await;
+            }
+        })
+        .await
+        .unwrap();
+        assert!(q.get("ephemeral").unwrap().is_none());
+        let race = q.get("race").unwrap().unwrap();
+        assert_eq!(race.mtu, 1301);
+        assert!(race.addresses.contains(&addr("203.0.113.8")));
+        tx.send(()).unwrap();
+        task.await.unwrap().unwrap();
+    }
+    println!("PASS V5 V7 real dump race and overflow, injected open failure");
+}
+async fn cancel(c: &Config<Interfaces>) {
+    // Poll exactly one manager step at a time. Drop after kernel mutation, before confirmation.
+    let v = commit(
+        c,
+        Settings {
+            mtu: Some(1477),
+            ..Default::default()
+        },
+    );
+    let (m, q) = manager(c, sockets);
+    let (_tx, rx) = oneshot::channel();
+    let mut run = Box::pin(m.run(rx));
+    timeout(Duration::from_secs(3),async{
+ loop{
+ tokio::select!{biased; result=&mut run=>panic!("{result:?}"),_=std::future::ready(())=>{}}
+ if ip("link show veth_nos").contains("mtu 1477"){break}
+ tokio::task::yield_now().await;
+ }
+ }).await.unwrap();
+    assert_eq!(q.report().applications[NAME], Application::Pending);
+    drop(run);
+    let r = Rig::start(c);
+    r.applied(v).await;
+    assert_eq!(r.row().mtu, 1477);
+    assert_eq!(r.q.report().writes, 0);
+    r.stop().await;
+    println!(
+        "PASS V28 controlled cancellation after real kernel write, fresh sockets and readback"
+    );
+}
+async fn change(sub: &mut Sub, name: &str) {
+    assert!(matches!(next(sub).await,Update::Changes{keys,..} if keys.contains(name)));
+}
+async fn functional() {
+    let c = Config::new(Interfaces::default()).unwrap();
+    initial(&c).await;
+    cancel(&c).await;
+    let mut r = Rig::start(&c);
+    r.applied(c.snapshot().version()).await;
+    assert_eq!(r.q.all().unwrap().len(), 3);
+    assert_eq!(r.row().admin, Admin::Down);
+    assert!(r.row().addresses.is_empty());
+    assert_eq!(r.row().mac.unwrap().len(), 6);
+    assert_eq!(r.q.get("race").unwrap().unwrap().index, 77);
+    for s in [&mut r.fast, &mut r.slow] {
+        assert!(matches!(next(s).await, Update::ResyncRequired));
+        let mut n = 0;
+        s.resync(|_, _| n += 1).unwrap();
+        assert_eq!(n, 3);
+    }
+    println!("PASS V3 V6 V31 initial states {:?}", r.q.all().unwrap());
+    let mut tx = c.begin();
+    tx.edit().0.insert(NAME.into(), base());
+    drop(tx);
+    let old = c.snapshot();
+    let mut bad = c.begin();
+    bad.edit().0.insert("bad/name".into(), base());
+    assert!(c.commit(bad).is_err());
+    assert_eq!(c.snapshot().version(), old.version());
+    println!("PASS V13");
+    let v = commit(&c, base());
+    r.applied(v).await;
+    assert!(ip("-4 addr show veth_nos").contains("192.0.2.1/24"));
+    assert!(ip("link show veth_nos").contains("mtu 1500"));
+    change(&mut r.fast, NAME).await;
+    change(&mut r.slow, NAME).await;
+    let good = c.snapshot();
+    let extra = addr("198.51.100.1");
+    let mut two = base();
+    two.addresses.push(extra);
+    two.admin = Some(Admin::Down);
+    two.mtu = Some(1410);
+    r.applied(commit(&c, two.clone())).await;
+    assert_eq!(r.row().admin, Admin::Down);
+    assert_eq!(r.row().mtu, 1410);
+    assert_eq!(r.row().addresses.len(), 2);
+    change(&mut r.fast, NAME).await;
+    let before = r.q.report();
+    r.applied(commit(&c, two)).await;
+    assert_eq!(before.writes, r.q.report().writes);
+    assert_eq!(before.updates, r.q.report().updates);
+    r.applied(c.rollback(&good).unwrap().version()).await;
+    assert_eq!(r.row().admin, Admin::Up);
+    assert!(!ip("-4 addr show veth_nos").contains("198.51.100.1"));
+    change(&mut r.fast, NAME).await;
+    println!("PASS V8 V9 V10 V11 V12 V16 V18 V29");
+    let before = r.q.report().writes;
+    for mtu in 1300..1400 {
+        commit(
+            &c,
+            Settings {
+                mtu: Some(mtu),
+                ..base()
+            },
+        );
+    }
+    r.applied(c.snapshot().version()).await;
+    assert_eq!(r.row().mtu, 1399);
+    assert_eq!(r.q.report().writes, before + 1);
+    println!("PASS V17 100 commits one write");
+    let mut failed = c.begin();
+    failed.edit().0.insert("not_present".into(), base());
+    let v = c.commit(failed).unwrap().version();
+    let status = r.settled(v).await;
+    assert!(matches!(
+        status.applications["not_present"],
+        Application::Failed(_)
+    ));
+    assert!(c.snapshot().value().0.contains_key("not_present"));
+    assert!(r.q.get("not_present").unwrap().is_none());
+    r.applied(c.rollback(&good).unwrap().version()).await;
+    // Force Linux's primary/secondary protection while another field succeeds.
+    ip("addr add 192.0.2.9/24 dev veth_nos");
+    r.wait(|| r.row().addresses.len() == 2).await;
+    let partial = Settings {
+        mtu: Some(1440),
+        ..Default::default()
+    };
+    let status = r.settled(commit(&c, partial.clone())).await;
+    println!("partial {status:?}");
+    assert!(matches!(&status.applications[NAME],Application::Failed(s) if s.contains("secondary")));
+    assert_eq!(r.row().mtu, 1440);
+    assert_eq!(r.row().addresses.len(), 2);
+    assert_eq!(c.snapshot().value().0[NAME], partial);
+    ip("addr del 192.0.2.9/24 dev veth_nos");
+    r.wait(|| r.row().addresses.len() == 1).await;
+    r.applied(commit(&c, base())).await;
+    println!("PASS V14 V15 V25");
+    ip("addr add 203.0.113.12/24 dev veth_nos");
+    r.wait(|| r.row().addresses.len() == 2).await;
+    let mut borrowed = base();
+    borrowed.addresses.push(addr("203.0.113.12"));
+    r.applied(commit(&c, borrowed)).await;
+    r.applied(commit(&c, base())).await;
+    assert!(ip("-4 addr show veth_nos").contains("203.0.113.12"));
+    ip("addr del 203.0.113.12/24 dev veth_nos");
+    r.wait(|| r.row().addresses.len() == 1).await;
+    let writes = r.q.report().writes;
+    ip("link set veth_nos down");
+    ip("link set veth_nos mtu 1405");
+    r.wait(|| r.row().admin == Admin::Down && r.row().mtu == 1405)
+        .await;
+    assert!(matches!(
+        r.q.report().applications[NAME],
+        Application::Failed(_)
+    ));
+    assert_eq!(r.q.report().writes, writes);
+    r.applied(commit(&c, base())).await;
+    println!("PASS V20 V21 V24");
+    ip("link set race name renamed");
+    r.wait(|| r.q.get("renamed").unwrap().is_some() && r.q.get("race").unwrap().is_none())
+        .await;
+    while matches!(next(&mut r.fast).await,Update::Changes{keys,..} if !keys.contains("race")) {}
+    ip("link del renamed");
+    r.wait(|| r.q.get("renamed").unwrap().is_none()).await;
+    change(&mut r.fast, "renamed").await;
+    ip("link add newdev index 77 type dummy");
+    r.wait(|| r.q.get("newdev").unwrap().is_some()).await;
+    let new = r.q.get("newdev").unwrap().unwrap();
+    assert_eq!(new.index, 77);
+    assert!(new.addresses.is_empty());
+    change(&mut r.fast, "newdev").await;
+    assert!(matches!(next(&mut r.slow).await, Update::ResyncRequired));
+    let mut rows = Vec::new();
+    r.slow.resync(|_, s| rows.push(s.clone())).unwrap();
+    rows.sort_by(|a, b| a.name.cmp(&b.name));
+    assert_eq!(rows, r.q.all().unwrap());
+    let updates = r.q.report().updates;
+    ip("link set newdev mtu 1401");
+    ip("link set newdev mtu 1500");
+    sleep(Duration::from_millis(30)).await;
+    assert_eq!(updates, r.q.report().updates);
+    println!("PASS V22 V23 V26 V30");
+    overflow();
+    r.wait(|| matches!(r.q.report().sync, SyncState::Lost(_)))
+        .await;
+    println!("lost {:?}", r.q.report());
+    assert!(r.q.all().unwrap().is_empty());
+    change(&mut r.fast, NAME).await;
+    ip("link del newdev");
+    r.applied(c.snapshot().version()).await;
+    assert!(r.q.get("newdev").unwrap().is_none());
+    assert!(r.q.report().recoveries >= 1);
+    change(&mut r.fast, NAME).await;
+    println!("PASS V27");
+    let path = std::path::PathBuf::from(std::env::var("T10_STARTUP").unwrap());
+    let v = c.save(&path).unwrap();
+    r.stop().await;
+    commit(
+        &c,
+        Settings {
+            mtu: Some(1299),
+            ..base()
+        },
+    );
+    assert!(ip("link show veth_nos").contains("mtu 1500"));
+    ip("link set veth_nos mtu 1333");
+    let startup = Config::<Interfaces>::load(&path, None).unwrap();
+    let restarted = Rig::start(&startup);
+    restarted.applied(v).await;
+    assert_eq!(restarted.row().mtu, 1500);
+    let mut remove = startup.begin();
+    remove.edit().0.clear();
+    restarted
+        .settled(startup.commit(remove).unwrap().version())
+        .await;
+    assert!(restarted.row().addresses.contains(&addr("192.0.2.1")));
+    restarted.stop().await;
+    println!("PASS V19 V33 startup restored, pre-existing address retained");
+}

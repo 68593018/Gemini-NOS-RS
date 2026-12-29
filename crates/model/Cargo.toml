@@ -8,7 +8,9 @@ publish.workspace = true
 workspace = true
 
 [features]
+interface = ["dep:nos-contract", "dep:serde"]
 test-model = ["dep:nos-contract"]
 
 [dependencies]
 nos-contract = { path = "../contract", optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
