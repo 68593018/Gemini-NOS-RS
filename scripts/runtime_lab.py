@@ -58,8 +58,8 @@ def performance(mode):
                 # Hold concurrent RIB readers while committing one route.
                 from perf_lab import background
                 with background(lab, 4) as reads, connect(lab.file(R, "sock")) as s:
+                    call(s, "configure terminal")
                     for i in range(10):
-                        call(s, "configure terminal")
                         call(s, routes(n, n+1, bool(i%2)).strip())
                         before = resources(lab)
                         t = clock()

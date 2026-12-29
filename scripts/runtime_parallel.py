@@ -21,8 +21,12 @@ def intersect(events, tids):
     assert not active
     best = 0
     witness = None
+    runs.sort()
     for i, a in enumerate(runs):
-        for b in runs[i+1:]:
+        for j in range(i+1, len(runs)):
+            b = runs[j]
+            if b[0] >= a[1]:
+                break
             if b[2] == a[2] or b[3] == a[3]:
                 continue
             overlap = min(a[1], b[1])-max(a[0], b[0])
@@ -68,14 +72,19 @@ tracepoint:sched:sched_switch {{
         with sp.Popen(["bpftrace", "-q", "-B", "none", "-e", script], stdout=output) as p:
             try:
                 from runtime_lab import wait
-                wait(lambda: p.poll() is not None or os.fstat(output.fileno()).st_size > 0)
+                wait(lambda: p.poll() is not None or b"armed\n" in os.pread(output.fileno(), 8192, 0))
                 assert p.poll() is None
                 measure(lab, dict(variant="2", n=10000), 8, 12)
             finally:
                 p.send_signal(signal.SIGINT)
                 assert p.wait(timeout=15) == 0
         output.seek(0)
-        assert output.readline().strip() == "armed"
+        for line in output:
+            if line.strip() == "armed":
+                break
+            print("trace preamble", line.rstrip())
+        else:
+            raise RuntimeError("missing trace readiness")
         events = [list(map(int, row.split())) for row in output if row.strip()]
         emit(case="events", rows=events)
         intersect(events, tids)
