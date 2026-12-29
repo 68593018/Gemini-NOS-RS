@@ -1,0 +1,36 @@
+ delete mode 100644 crates/management/Cargo.toml
+ delete mode 100644 crates/model/Cargo.toml
+ create mode 100644 crates/model/network/interface/Cargo.toml
+ rename crates/model/{src/interface.rs => network/interface/src/lib.rs} (99%)
+ rename crates/{network/src/interface_status.rs => model/network/interface/src/status.rs} (100%)
+ create mode 100644 crates/model/router/forwarding/Cargo.toml
+ rename crates/model/{src/forwarding.rs => router/forwarding/src/lib.rs} (93%)
+ create mode 100644 crates/model/router/route/Cargo.toml
+ rename crates/model/{src/route.rs => router/route/src/lib.rs} (100%)
+ delete mode 100644 crates/model/src/lib.rs
+ delete mode 100644 crates/network/Cargo.toml
+ create mode 100644 crates/network/interface/Cargo.toml
+ rename crates/network/{src/interface/mod.rs => interface/src/lib.rs} (98%)
+ rename crates/network/{src/interface => interface/src}/reconcile.rs (99%)
+ delete mode 100644 crates/network/src/lib.rs
+ create mode 100644 crates/router/forwarding/Cargo.toml
+ rename crates/{network/src/forwarding => router/forwarding/src}/kernel.rs (99%)
+ rename crates/{network/src/forwarding/mod.rs => router/forwarding/src/lib.rs} (98%)
+ rename crates/{network/src/forwarding => router/forwarding/src}/lifecycle.rs (95%)
+ create mode 100644 crates/router/route/Cargo.toml
+ rename crates/{network/src/route/mod.rs => router/route/src/lib.rs} (93%)
+ rename crates/{network/src/route => router/route/src}/select.rs (97%)
+ create mode 100644 crates/syscomp/management/Cargo.toml
+ rename crates/{ => syscomp}/management/src/bin/nos-cli.rs (100%)
+ rename crates/{ => syscomp}/management/src/cli/config.rs (98%)
+ rename crates/{ => syscomp}/management/src/cli/forwarding.rs (94%)
+ rename crates/{ => syscomp}/management/src/cli/interface.rs (97%)
+ rename crates/{ => syscomp}/management/src/cli/mod.rs (100%)
+ rename crates/{ => syscomp}/management/src/cli/path.rs (93%)
+ rename crates/{ => syscomp}/management/src/cli/route.rs (96%)
+ rename crates/{ => syscomp}/management/src/lib.rs (74%)
+ create mode 100644 crates/syscomp/management/src/running.rs
+ rename crates/{ => syscomp}/management/src/server.rs (97%)
+ rename crates/{ => syscomp}/management/src/session.rs (99%)
+ rename crates/{ => syscomp}/management/src/transport.rs (100%)
+ create mode 100644 products/router/tests/fixture/mod.rs

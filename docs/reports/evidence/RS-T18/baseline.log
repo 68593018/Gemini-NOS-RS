@@ -1,0 +1,14 @@
+https://github.com/68593018/Gemini-NOS-RS
+b1b9607533990d139d96be11f864a15f2836ad94	refs/heads/main
+e653d896997b6a36e86ce02c6fb2d4f67d3c6877	refs/heads/rs-t17
+90800c45be019718786faf5a4f142d5157099b0f	refs/heads/rs-t18
+b1b9607533990d139d96be11f864a15f2836ad94
+e653d896997b6a36e86ce02c6fb2d4f67d3c6877
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux

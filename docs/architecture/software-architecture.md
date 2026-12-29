@@ -1,43 +1,47 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · RS-T14
+## 当前实现 · M3 RS-T18
 
-Cargo Workspace 使用 edition 2024 和 resolver 3，共六个成员。Contract 只定义 TableSpec 与 Validate，Platform 保留旧路径的同一 Trait 重导出。表、存储、访问权限、订阅和配置中心均由 Platform 提供。Model、Network 已提供可选 Interface、Route、Forwarding 模型与业务，Management 提供可选 UDS 服务及独立 nos-cli。Router 在一个 Tokio current_thread Runtime 中运行四个主任务，持久化 I/O 沿用阻塞线程池。详见[契约和依赖设计](../reports/RS-T8-design.md)。
+Cargo Workspace 使用 edition 2024 和 resolver 3，共十个成员。Router 在单进程中显式装配四个主任务，使用单个 Tokio Runtime，支持 current 和多线程模式。CLI 客户端独立编译。目录与职责见[工程结构](../reports/RS-T18-crate-structure.md)。
+
+下图省略 nos- 前缀和第三方库，列出全功能产品的直接依赖。Management 到业务 Query 的可选依赖保留到 RS-T33。Running 暂由服务端托管，Router 选择业务并注入 Config。
 
 ```text
-Router 产品依赖
-nos-router → nos-management → nos-network
-nos-router → nos-network, nos-model, nos-platform, tokio
-nos-management, nos-network → nos-model, nos-platform
-nos-model, nos-platform → nos-contract
-独立 nos-cli → nos-management (client)
+router → management, platform, interface, route, forwarding, 三个 Model
+management → contract, platform, model-interface, model-route, interface, route, forwarding
+interface → platform (linux-access), model-interface
+route → platform, model-interface, model-route
+forwarding → platform (linux-access), route, model-route, model-forwarding
+model-forwarding → model-route, contract
+model-interface, model-route, platform → contract
+nos-cli → management (client)
 ```
 
 ### M2 已确认的设计方向
 
 Product 负责创建和管理 Tokio Runtime、配置中心与公共表，组装业务对象，显式注入依赖并组织启动退出。业务使用普通 Rust 对象和 Tokio Task。Contract 定义最小契约，Model 定义公共业务类型、表规格及配置规则。私有运行状态留在业务内部。Platform 承担通用数据管理与可选 Linux 适配，保持对业务模型无感知。
 
-Network 拥有业务查询语义。Management 调用业务 Query API，避免绑定业务表的存储布局。查询可直接调用普通方法，无须统一 Query Trait、任务转发、Actor 或服务注册。允许的依赖方向与已用依赖分开管理，见[依赖检查](../../scripts/check-workspace.py)。
+各业务 Crate 拥有业务查询语义。Management 调用业务 Query API，避免绑定业务表的存储布局。查询可直接调用普通方法，无须统一 Query Trait、任务转发、Actor 或服务注册。允许的依赖方向与已用依赖分开管理，见[依赖检查](../../scripts/check-workspace.py)。
 
 ### Linux Access
 
-Platform 内部的 linux-access 特性提供 Linux 接口、IPv4 地址与单路径路由读写、组播事件和 ip_forward。调用方控制命名空间、运行时及退出。请求和订阅各占用一个独立 socket，无后台 Task。事件可能重复或丢失，初始读与事件不构成原子快照。失同步后调用方重新订阅和查询。Linux ifindex、协议号与表号仅描述内核对象。业务状态、配置编排、下一跳解析和路由优选留给 Network。详见[连接与错误契约](../reports/RS-T9-design.md)。
+Platform 内部的 linux-access 特性提供 Linux 接口、IPv4 地址与单路径路由读写、组播事件和 ip_forward。调用方控制命名空间、运行时及退出。请求和订阅各占用一个独立 socket，无后台 Task。事件可能重复或丢失，初始读与事件不构成原子快照。失同步后调用方重新订阅和查询。Linux ifindex、协议号与表号仅描述内核对象。业务状态、配置编排、下一跳解析和路由优选留给各业务 Crate。详见[连接与错误契约](../reports/RS-T9-design.md)。
 
 ### Interface 业务
 
-Linux 上启用 nos-network/interface 引用 nos-model/interface 与 nos-platform/linux-access。Model 通过 Contract 定义 Interfaces 校验与 InterfaceTable。Network 的单个 Manager Task 消费最新 Running Config，串行修改、回读内核，按差异发布状态。接口名关联配置，ifindex 仅为运行属性。外部漂移可见于应用结果，独立模式下可重复提交恢复，统一事务下需接口域变化或重启。删除只针对本次运行中有新增成功依据的 IPv4 地址。
+Linux 上启用 nos-interface 引用 nos-model-interface 与 nos-platform/linux-access。Model 通过 Contract 定义 Interfaces 校验与 InterfaceTable。Interface 的单个 Manager Task 消费最新 Running Config，串行修改、回读内核，按差异发布状态。接口名关联配置，ifindex 仅为运行属性。外部漂移可见于应用结果，独立模式下可重复提交恢复，统一事务下需接口域变化或重启。删除只针对本次运行中有新增成功依据的 IPv4 地址。
 
 订阅者从 ReadHandle 消费变化集合，使用 Query::report 检查同步有效性。失同步时撤回公共表行并重建两个 socket。Management 依赖 Query 的业务查询语义。测试组装见 [interface-check](../../tools/interface-check.rs)，正式入口见 [产品组装](../../products/router/src/product.rs)。[详细设计](../reports/RS-T10-design.md)。
 
 ### Route 业务
 
-Linux 上 nos-network/route 可以脱离 Linux Access 构建。其依赖为 Model 的接口与路由契约、Platform 数据与配置能力、Tokio。集成测试在一个 Config 中聚合两个域，两个 Task 分别投影相同版本的配置快照。Interface 经 watch 发布状态有效性，Route 同时订阅 InterfaceTable 的变更集合。接口失效时撤回路由，恢复时按最新实际数据重新计算。
+Linux 上 nos-route 可以脱离 Linux Access 构建。其依赖为 Model 的接口与路由契约、Platform 数据与配置能力、Tokio。集成测试在一个 Config 中聚合两个域，两个 Task 分别投影相同版本的配置快照。Interface 经 watch 发布状态有效性，Route 同时订阅 InterfaceTable 的变更集合。接口失效时撤回路由，恢复时按最新实际数据重新计算。
 
 Route 独占 RibTable 写句柄。一个目的前缀仅发布一个优选结果，直连优先于静态。Query 分别提供 RIB 和候选解析状态。只读使用方需检查有效性，表版本与配置版本独立。Route 只输出 RIB 和选路状态。[RS-T11 设计](../reports/RS-T11-design.md)给出生命周期、优选规则和一致性边界。
 
 ### Forwarding 业务
 
-Linux 上 nos-network/forwarding 引用 route、nos-model/forwarding 和 Platform linux-access。每个实例的一个 Task 同时订阅 RibTable 和 Route 状态。在 Ready 且版本相符时协调静态路由，观察内核直连并回读 main。仅 Forwarding 写 FibTable。Query 分别提供已确认路径、应用状态、差异、撤回错误和统计。Route 重启时调用方整体替换表和状态源。
+Linux 上 nos-forwarding 引用 route、nos-model-forwarding 和 Platform linux-access。每个实例的一个 Task 同时订阅 RibTable 和 Route 状态。在 Ready 且版本相符时协调静态路由，观察内核直连并回读 main。仅 Forwarding 写 FibTable。Query 分别提供已确认路径、应用状态、差异、撤回错误和统计。Route 重启时调用方整体替换表和状态源。
 
 调用者显式控制 ip_forward。实际报文由 Linux 转发。协议号 242 加实例内写入记录及实际路径匹配界定静态路由所有权，未知行保持不变。跨对象读取最终一致，停止需等待清理结果。详见 [RS-T12 设计](../reports/RS-T12-design.md)。
 

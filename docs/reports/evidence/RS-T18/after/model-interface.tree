@@ -1,0 +1,13 @@
+nos-model-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/network/interface)
+├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+└── serde v1.0.230
+    ├── serde_core v1.0.230
+    └── serde_derive v1.0.230 (proc-macro)
+        ├── proc-macro2 v1.0.113
+        │   └── unicode-ident v1.0.27
+        ├── quote v1.0.47
+        │   └── proc-macro2 v1.0.113 (*)
+        └── syn v3.0.12
+            ├── proc-macro2 v1.0.113 (*)
+            ├── quote v1.0.47 (*)
+            └── unicode-ident v1.0.27

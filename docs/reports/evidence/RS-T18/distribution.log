@@ -1,0 +1,52 @@
+memory-repeat min q25 median q75 max
+10000 after 1651048.57 3206752.14 8480275.3 9654317.51 12045798.12
+100000 after 1148865.64 2915420.19 3645503.91 4587691.54 6461093.62
+10000 before 1021239.74 3472972.29 9453886.78 9887617.34 15135828.93
+100000 before 1021722.99 2860963.72 3527922.23 4106447.16 7299288.72
+interface-repeat min q25 median q75 max
+up after 17.51 18.36 19.42 20.59 127.5
+addr after 18.41 91.03 118.24 119.64 130.64
+flush after 14.36 15.36 17.89 113.04 119.82
+up before 17.08 17.99 18.7 19.86 117.27
+addr before 15.99 25.14 115.87 121.45 134.74
+flush before 13.57 15.63 76.97 113.66 118.18
+product min q25 median q75 max
+up before 18.11 18.31 18.62 19.21 37.09
+addr before 32.29 117.49 117.82 118.21 119.88
+flush before 14.72 14.88 28.8 112.86 116.31
+1000 before 117.03 117.58 117.64 118.6 123.07
+10000 before 255.78 256.37 257.31 259.09 306.58
+up after 17.34 19.46 26.45 29.72 48.81
+addr after 18.55 25.62 35.92 64.95 123.54
+flush after 14.1 16.21 22.91 28.2 30.37
+1000 after 116.97 117.13 119.14 120.94 122.0
+10000 after 255.78 256.18 269.28 275.68 289.31
+product recovered count median_ms
+addr after False 4 30.77
+addr after True 1 123.54
+addr before False 1 32.29
+addr before True 4 118.01
+down after False 5 21.54
+down before False 5 20.17
+flush after False 5 22.91
+flush before False 3 14.88
+flush before True 2 114.58
+up after False 5 26.45
+up before False 5 18.62
+interface-repeat recovered count median_ms
+addr after False 7 20.57
+addr after True 13 119.46
+addr before False 10 23.86
+addr before True 10 119.88
+down after False 18 21.5
+down after True 2 121.89
+down before False 18 21.17
+down before True 2 126.07
+flush after False 13 15.93
+flush after True 7 113.9
+flush before False 10 15.58
+flush before True 10 113.72
+up after False 18 19.14
+up after True 2 122.18
+up before False 19 18.68
+up before True 1 117.27

@@ -1,0 +1,1050 @@
+release /tmp/t16/target/release
+DATA {"at": 1798556950.0108738, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 1596010, "entry_bytes": 8, "growth_ns": 398363, "growths": 13, "held_ns": 1525690, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7400, "op": "insert", "publish_ns": 784207, "rate_s": 6265624.902099611, "reads": 0, "records": 157, "registry_ns": 11200, "rss_kib": 5176, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1630520, "vector_growths": 783, "wait_ns": 11000, "writes": 157}
+DATA {"at": 1798556950.0109658, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 1457409, "entry_bytes": 8, "growth_ns": 305921, "growths": 13, "held_ns": 1371568, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7240, "op": "update", "publish_ns": 762684, "rate_s": 6861491.8667306155, "reads": 0, "records": 157, "registry_ns": 10520, "rss_kib": 5176, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1404200, "vector_growths": 783, "wait_ns": 11521, "writes": 157}
+DATA {"at": 1798556950.011001, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 197321, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 50678843.10336964, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 5176, "samples": 0, "snapshots": 0, "thread_cpu_ns": 200560, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.0110312, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 1257888, "entry_bytes": 8, "growth_ns": 307962, "growths": 13, "held_ns": 1182408, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "delete", "publish_ns": 702245, "rate_s": 7949833.371492534, "reads": 0, "records": 157, "registry_ns": 10880, "rss_kib": 5176, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1261840, "vector_growths": 783, "wait_ns": 10920, "writes": 157}
+DATA {"at": 1798556950.0110524, "case": "P1-batch", "n": 10000, "trial": 0, "peak_kib": 5176}
+DATA {"at": 1798556950.0240803, "case": "P5-read", "n": 10000, "trial": 0, "elapsed_ns": 719364, "held_ns": 635124, "items": 10000, "max": 23480, "modified": 10000, "notify": 0, "op": "write", "p50": 4360, "p95": 5320, "p99": 6000, "p999": 23480, "publish_ns": 0, "rate_s": 13901168.254180081, "records": 0, "rss_kib": 18448, "samples": 157, "snapshots": 157, "wait_ns": 23880, "writes": 157}
+DATA {"at": 1798556950.024145, "case": "P5-read", "n": 10000, "trial": 0, "elapsed_ns": 7321925, "items": 45559, "max": 5032231, "op": "read", "p50": 80, "p95": 280, "p99": 320, "p999": 480, "rate_s": 6222270.782615228, "rss_kib": 18448, "samples": 45559}
+DATA {"at": 1798556950.0241652, "case": "P5-read", "n": 10000, "trial": 0, "peak_kib": 18448}
+DATA {"at": 1798556950.1196313, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 15239054, "entry_bytes": 8, "growth_ns": 3396260, "growths": 16, "held_ns": 14559733, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70600, "op": "insert", "publish_ns": 7886575, "rate_s": 6562087.121680913, "reads": 0, "records": 1563, "registry_ns": 106240, "rss_kib": 7268, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15091280, "vector_growths": 7814, "wait_ns": 108720, "writes": 1563}
+DATA {"at": 1798556950.1197064, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 18050352, "entry_bytes": 8, "growth_ns": 2914619, "growths": 16, "held_ns": 17185028, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70360, "op": "update", "publish_ns": 7390006, "rate_s": 5540058.166178699, "reads": 0, "records": 1563, "registry_ns": 109441, "rss_kib": 8892, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17889400, "vector_growths": 7814, "wait_ns": 123881, "writes": 1563}
+DATA {"at": 1798556950.119738, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 4477788, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 22332455.221194036, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 6844, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4466440, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.1197836, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 15348616, "entry_bytes": 8, "growth_ns": 2680656, "growths": 16, "held_ns": 14585453, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69840, "op": "delete", "publish_ns": 6853208, "rate_s": 6515245.413658144, "reads": 0, "records": 1563, "registry_ns": 118482, "rss_kib": 8892, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15269840, "vector_growths": 7814, "wait_ns": 109280, "writes": 1563}
+DATA {"at": 1798556950.119805, "case": "P1-batch", "n": 100000, "trial": 0, "peak_kib": 8828}
+DATA {"at": 1798556950.21783, "case": "P5-read", "n": 100000, "trial": 0, "elapsed_ns": 78197445, "held_ns": 11790591, "items": 100000, "max": 16018979, "modified": 100000, "notify": 0, "op": "write", "p50": 7760, "p95": 9200, "p99": 26200, "p999": 14451929, "publish_ns": 0, "rate_s": 1278814.1607439988, "records": 0, "rss_kib": 27388, "samples": 1563, "snapshots": 1563, "wait_ns": 3728784, "writes": 1563}
+DATA {"at": 1798556950.2179022, "case": "P5-read", "n": 100000, "trial": 0, "elapsed_ns": 83621440, "items": 420994, "max": 10022942, "op": "read", "p50": 120, "p95": 280, "p99": 360, "p999": 520, "rate_s": 5034522.2469261475, "rss_kib": 27388, "samples": 420994}
+DATA {"at": 1798556950.217923, "case": "P5-read", "n": 100000, "trial": 0, "peak_kib": 27296}
+memory static_routes=1000 direct=1
+Pss:                1004 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2456 kB Threads:	1
+build us=687 changes=1001 size=1001 rib_version=1001
+Pss:                1648 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3100 kB Threads:	1
+commit us=595 changes=1 size=1001 rib_version=1002
+Pss:                1752 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3204 kB Threads:	1
+pct1 us=569 changes=10 size=1001 rib_version=1012
+Pss:                1760 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3212 kB Threads:	1
+pct10 us=596 changes=100 size=1001 rib_version=1112
+Pss:                1768 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3220 kB Threads:	1
+full us=782 changes=1000 size=1001 rib_version=2112
+Pss:                3876 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5328 kB Threads:	1
+withdraw us=294 changes=1001 size=0 rib_version=3113
+Pss:                3876 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5328 kB Threads:	1
+restore us=411 changes=1001 size=1001 rib_version=4114
+Pss:                3876 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5328 kB Threads:	1
+Pss:                3876 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    5328 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556950.2295957, "case": "route", "n": 1000, "trial": 0, "build": 687, "commit": 595, "pct1": 569, "pct10": 596, "full": 782, "withdraw": 294, "restore": 411}
+memory static_routes=10000 direct=1
+Pss:                1288 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2740 kB Threads:	1
+build us=6337 changes=10001 size=10001 rib_version=10001
+Pss:                7496 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    8948 kB Threads:	1
+commit us=6471 changes=1 size=10001 rib_version=10002
+Pss:                9544 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   10996 kB Threads:	1
+pct1 us=6328 changes=100 size=10001 rib_version=10102
+Pss:                9544 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10996 kB Threads:	1
+pct10 us=6443 changes=1000 size=10001 rib_version=11102
+Pss:                9544 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10996 kB Threads:	1
+full us=7842 changes=10000 size=10001 rib_version=21102
+Pss:                9544 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10996 kB Threads:	1
+withdraw us=3203 changes=10001 size=0 rib_version=31103
+Pss:                9544 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10996 kB Threads:	1
+restore us=4300 changes=10001 size=10001 rib_version=41104
+Pss:                9544 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10996 kB Threads:	1
+Pss:                9544 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   10996 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556950.2912438, "case": "route", "n": 10000, "trial": 0, "build": 6337, "commit": 6471, "pct1": 6328, "pct10": 6443, "full": 7842, "withdraw": 3203, "restore": 4300}
+release /tmp/full/release
+DATA {"at": 1798556950.302645, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 1630130, "entry_bytes": 8, "growth_ns": 385562, "growths": 13, "held_ns": 1536049, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "insert", "publish_ns": 756565, "rate_s": 6134480.072141485, "reads": 0, "records": 157, "registry_ns": 11040, "rss_kib": 3348, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1655040, "vector_growths": 783, "wait_ns": 11000, "writes": 157}
+DATA {"at": 1798556950.3027186, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 1403368, "entry_bytes": 8, "growth_ns": 335882, "growths": 13, "held_ns": 1318006, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "update", "publish_ns": 710683, "rate_s": 7125714.709185331, "reads": 0, "records": 157, "registry_ns": 11000, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1394800, "vector_growths": 783, "wait_ns": 10840, "writes": 157}
+DATA {"at": 1798556950.3027492, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 199081, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 50230810.57459024, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3364, "samples": 0, "snapshots": 0, "thread_cpu_ns": 202760, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.3027778, "case": "P1-batch", "n": 10000, "trial": 0, "elapsed_ns": 1255648, "entry_bytes": 8, "growth_ns": 302801, "growths": 13, "held_ns": 1179808, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6960, "op": "delete", "publish_ns": 677764, "rate_s": 7964015.392848952, "reads": 0, "records": 157, "registry_ns": 10400, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1258800, "vector_growths": 783, "wait_ns": 11000, "writes": 157}
+DATA {"at": 1798556950.3027978, "case": "P1-batch", "n": 10000, "trial": 0, "peak_kib": 3364}
+DATA {"at": 1798556950.3216913, "case": "P5-read", "n": 10000, "trial": 0, "elapsed_ns": 2634176, "held_ns": 563243, "items": 10000, "max": 2007372, "modified": 10000, "notify": 0, "op": "write", "p50": 4000, "p95": 4320, "p99": 4480, "p999": 2007372, "publish_ns": 0, "rate_s": 3796253.553293326, "records": 0, "rss_kib": 18932, "samples": 157, "snapshots": 157, "wait_ns": 2007132, "writes": 157}
+DATA {"at": 1798556950.3218732, "case": "P5-read", "n": 10000, "trial": 0, "elapsed_ns": 14327689, "items": 106261, "max": 9034776, "op": "read", "p50": 80, "p95": 120, "p99": 120, "p999": 360, "rate_s": 7416478.679848509, "rss_kib": 18932, "samples": 106261}
+DATA {"at": 1798556950.3218942, "case": "P5-read", "n": 10000, "trial": 0, "peak_kib": 18932}
+DATA {"at": 1798556950.418382, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 16051140, "entry_bytes": 8, "growth_ns": 3755181, "growths": 16, "held_ns": 15363937, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69121, "op": "insert", "publish_ns": 8201129, "rate_s": 6230087.084157262, "reads": 0, "records": 1563, "registry_ns": 106320, "rss_kib": 7264, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15616680, "vector_growths": 7814, "wait_ns": 108960, "writes": 1563}
+DATA {"at": 1798556950.4184597, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 18946278, "entry_bytes": 8, "growth_ns": 2784096, "growths": 16, "held_ns": 18074316, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69440, "op": "update", "publish_ns": 7077488, "rate_s": 5278081.531369908, "reads": 0, "records": 1563, "registry_ns": 105840, "rss_kib": 8668, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17464520, "vector_growths": 7814, "wait_ns": 109520, "writes": 1563}
+DATA {"at": 1798556950.4185057, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 4500508, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 22219713.863412753, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 6620, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4495800, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.4185357, "case": "P1-batch", "n": 100000, "trial": 0, "elapsed_ns": 15740338, "entry_bytes": 8, "growth_ns": 2570855, "growths": 16, "held_ns": 14981736, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69721, "op": "delete", "publish_ns": 6697558, "rate_s": 6353103.726235104, "reads": 0, "records": 1563, "registry_ns": 130040, "rss_kib": 8668, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15649240, "vector_growths": 7814, "wait_ns": 109720, "writes": 1563}
+DATA {"at": 1798556950.418556, "case": "P1-batch", "n": 100000, "trial": 0, "peak_kib": 8604}
+DATA {"at": 1798556950.5073936, "case": "P5-read", "n": 100000, "trial": 0, "elapsed_ns": 72550090, "held_ns": 12164792, "items": 100000, "max": 8019570, "modified": 100000, "notify": 0, "op": "write", "p50": 6880, "p95": 11080, "p99": 31560, "p999": 8015569, "publish_ns": 0, "rate_s": 1378358.0420093208, "records": 0, "rss_kib": 27004, "samples": 1563, "snapshots": 1563, "wait_ns": 4550909, "writes": 1563}
+DATA {"at": 1798556950.5074627, "case": "P5-read", "n": 100000, "trial": 0, "elapsed_ns": 74568903, "items": 402584, "max": 12017394, "op": "read", "p50": 120, "p95": 200, "p99": 320, "p999": 480, "rate_s": 5398818.861529986, "rss_kib": 27004, "samples": 402584}
+DATA {"at": 1798556950.5074835, "case": "P5-read", "n": 100000, "trial": 0, "peak_kib": 27412}
+memory static_routes=1000 direct=1
+Pss:                1004 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2456 kB Threads:	1
+build us=737 changes=1001 size=1001 rib_version=1001
+Pss:                1648 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3100 kB Threads:	1
+commit us=596 changes=1 size=1001 rib_version=1002
+Pss:                1752 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3204 kB Threads:	1
+pct1 us=587 changes=10 size=1001 rib_version=1012
+Pss:                1760 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3212 kB Threads:	1
+pct10 us=571 changes=100 size=1001 rib_version=1112
+Pss:                1768 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3220 kB Threads:	1
+full us=731 changes=1000 size=1001 rib_version=2112
+Pss:                1864 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3316 kB Threads:	1
+withdraw us=289 changes=1001 size=0 rib_version=3113
+Pss:                1864 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3316 kB Threads:	1
+restore us=387 changes=1001 size=1001 rib_version=4114
+Pss:                1864 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3316 kB Threads:	1
+Pss:                1864 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    3316 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556950.5177615, "case": "route", "n": 1000, "trial": 0, "build": 737, "commit": 596, "pct1": 587, "pct10": 571, "full": 731, "withdraw": 289, "restore": 387}
+memory static_routes=10000 direct=1
+Pss:                1288 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2740 kB Threads:	1
+build us=5829 changes=10001 size=10001 rib_version=10001
+Pss:                6876 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    8328 kB Threads:	1
+commit us=6524 changes=1 size=10001 rib_version=10002
+Pss:                8924 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   10376 kB Threads:	1
+pct1 us=6417 changes=100 size=10001 rib_version=10102
+Pss:                8924 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10376 kB Threads:	1
+pct10 us=6442 changes=1000 size=10001 rib_version=11102
+Pss:                8924 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10376 kB Threads:	1
+full us=9493 changes=10000 size=10001 rib_version=21102
+Pss:                8924 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10376 kB Threads:	1
+withdraw us=3138 changes=10001 size=0 rib_version=31103
+Pss:                8924 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10376 kB Threads:	1
+restore us=4405 changes=10001 size=10001 rib_version=41104
+Pss:                8924 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10376 kB Threads:	1
+Pss:                8924 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   10376 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556950.5796225, "case": "route", "n": 10000, "trial": 0, "build": 5829, "commit": 6524, "pct1": 6417, "pct10": 6442, "full": 9493, "withdraw": 3138, "restore": 4405}
+release /tmp/t16/target/release
+DATA {"at": 1798556950.5879312, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 1370608, "entry_bytes": 8, "growth_ns": 301561, "growths": 13, "held_ns": 1301407, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6960, "op": "insert", "publish_ns": 688482, "rate_s": 7296032.125888657, "reads": 0, "records": 157, "registry_ns": 10760, "rss_kib": 4860, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1396160, "vector_growths": 783, "wait_ns": 11040, "writes": 157}
+DATA {"at": 1798556950.5880077, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 1353968, "entry_bytes": 8, "growth_ns": 325842, "growths": 13, "held_ns": 1269968, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6880, "op": "update", "publish_ns": 713043, "rate_s": 7385698.9234605245, "reads": 0, "records": 157, "registry_ns": 10920, "rss_kib": 4860, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1352560, "vector_growths": 783, "wait_ns": 11120, "writes": 157}
+DATA {"at": 1798556950.5880384, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 255162, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 39190788.59704815, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 4860, "samples": 0, "snapshots": 0, "thread_cpu_ns": 259640, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.588066, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 1269128, "entry_bytes": 8, "growth_ns": 315603, "growths": 13, "held_ns": 1193208, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6960, "op": "delete", "publish_ns": 718086, "rate_s": 7879425.873513152, "reads": 0, "records": 157, "registry_ns": 10480, "rss_kib": 4860, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1269120, "vector_growths": 783, "wait_ns": 11160, "writes": 157}
+DATA {"at": 1798556950.5880868, "case": "P1-batch", "n": 10000, "trial": 1, "peak_kib": 4860}
+DATA {"at": 1798556950.6063125, "case": "P5-read", "n": 10000, "trial": 1, "elapsed_ns": 11093988, "held_ns": 684963, "items": 10000, "max": 7009963, "modified": 10000, "notify": 0, "op": "write", "p50": 6641, "p95": 8440, "p99": 3013539, "p999": 7009963, "publish_ns": 0, "rate_s": 901389.1127338519, "records": 0, "rss_kib": 18628, "samples": 157, "snapshots": 157, "wait_ns": 2108014, "writes": 157}
+DATA {"at": 1798556950.6063857, "case": "P5-read", "n": 10000, "trial": 1, "elapsed_ns": 14031487, "items": 68541, "max": 7034003, "op": "read", "p50": 80, "p95": 320, "p99": 400, "p999": 17560, "rate_s": 4884799.451405257, "rss_kib": 18628, "samples": 68541}
+DATA {"at": 1798556950.6064057, "case": "P5-read", "n": 10000, "trial": 1, "peak_kib": 18628}
+DATA {"at": 1798556950.694521, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 15472056, "entry_bytes": 8, "growth_ns": 3299302, "growths": 16, "held_ns": 14776253, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 68880, "op": "insert", "publish_ns": 7806723, "rate_s": 6463265.127789093, "reads": 0, "records": 1563, "registry_ns": 106480, "rss_kib": 7268, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15409120, "vector_growths": 7814, "wait_ns": 109041, "writes": 1563}
+DATA {"at": 1798556950.6946099, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 17109467, "entry_bytes": 8, "growth_ns": 2745056, "growths": 16, "held_ns": 16244898, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 68800, "op": "update", "publish_ns": 7025920, "rate_s": 5844717.430414402, "reads": 0, "records": 1563, "registry_ns": 116880, "rss_kib": 8472, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17120160, "vector_growths": 7814, "wait_ns": 109161, "writes": 1563}
+DATA {"at": 1798556950.694641, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 4465307, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 22394876.768831346, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 6424, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4476520, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.6946688, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 16205341, "entry_bytes": 8, "growth_ns": 2582457, "growths": 16, "held_ns": 15421294, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 84400, "op": "delete", "publish_ns": 6720685, "rate_s": 6170805.045077423, "reads": 0, "records": 1563, "registry_ns": 105840, "rss_kib": 8472, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16214840, "vector_growths": 7814, "wait_ns": 109721, "writes": 1563}
+DATA {"at": 1798556950.6946883, "case": "P1-batch", "n": 100000, "trial": 1, "peak_kib": 8408}
+DATA {"at": 1798556950.7842946, "case": "P5-read", "n": 100000, "trial": 1, "elapsed_ns": 74139980, "held_ns": 11446432, "items": 100000, "max": 10015263, "modified": 100000, "notify": 0, "op": "write", "p50": 7120, "p95": 9600, "p99": 27200, "p999": 8024290, "publish_ns": 0, "rate_s": 1348799.9322362915, "records": 0, "rss_kib": 27284, "samples": 1563, "snapshots": 1563, "wait_ns": 258362, "writes": 1563}
+DATA {"at": 1798556950.7843719, "case": "P5-read", "n": 100000, "trial": 1, "elapsed_ns": 74598983, "items": 411986, "max": 8027810, "op": "read", "p50": 120, "p95": 160, "p99": 240, "p999": 480, "rate_s": 5522675.82521869, "rss_kib": 27284, "samples": 411986}
+DATA {"at": 1798556950.784392, "case": "P5-read", "n": 100000, "trial": 1, "peak_kib": 28808}
+memory static_routes=1000 direct=1
+Pss:                1005 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2464 kB Threads:	1
+build us=675 changes=1001 size=1001 rib_version=1001
+Pss:                1649 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3108 kB Threads:	1
+commit us=620 changes=1 size=1001 rib_version=1002
+Pss:                1753 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3212 kB Threads:	1
+pct1 us=575 changes=10 size=1001 rib_version=1012
+Pss:                1761 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3220 kB Threads:	1
+pct10 us=627 changes=100 size=1001 rib_version=1112
+Pss:                1769 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3228 kB Threads:	1
+full us=723 changes=1000 size=1001 rib_version=2112
+Pss:                1849 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3308 kB Threads:	1
+withdraw us=287 changes=1001 size=0 rib_version=3113
+Pss:                1849 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3308 kB Threads:	1
+restore us=388 changes=1001 size=1001 rib_version=4114
+Pss:                1849 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3308 kB Threads:	1
+Pss:                1849 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    3308 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556950.7927444, "case": "route", "n": 1000, "trial": 1, "build": 675, "commit": 620, "pct1": 575, "pct10": 627, "full": 723, "withdraw": 287, "restore": 388}
+memory static_routes=10000 direct=1
+Pss:                1289 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2748 kB Threads:	1
+build us=5676 changes=10001 size=10001 rib_version=10001
+Pss:                6717 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    8176 kB Threads:	1
+commit us=6543 changes=1 size=10001 rib_version=10002
+Pss:                8765 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   10224 kB Threads:	1
+pct1 us=6292 changes=100 size=10001 rib_version=10102
+Pss:                8765 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10224 kB Threads:	1
+pct10 us=6625 changes=1000 size=10001 rib_version=11102
+Pss:                8765 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10224 kB Threads:	1
+full us=8461 changes=10000 size=10001 rib_version=21102
+Pss:                8765 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10224 kB Threads:	1
+withdraw us=3208 changes=10001 size=0 rib_version=31103
+Pss:                8765 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10224 kB Threads:	1
+restore us=4270 changes=10001 size=10001 rib_version=41104
+Pss:                8765 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10224 kB Threads:	1
+Pss:                8765 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   10224 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556950.8527408, "case": "route", "n": 10000, "trial": 1, "build": 5676, "commit": 6543, "pct1": 6292, "pct10": 6625, "full": 8461, "withdraw": 3208, "restore": 4270}
+release /tmp/full/release
+DATA {"at": 1798556950.8614206, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 1508969, "entry_bytes": 8, "growth_ns": 403564, "growths": 13, "held_ns": 1438208, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6840, "op": "insert", "publish_ns": 774205, "rate_s": 6627041.377258247, "reads": 0, "records": 157, "registry_ns": 10760, "rss_kib": 3348, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1526960, "vector_growths": 783, "wait_ns": 10640, "writes": 157}
+DATA {"at": 1798556950.8614876, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 1400009, "entry_bytes": 8, "growth_ns": 320681, "growths": 13, "held_ns": 1315489, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7080, "op": "update", "publish_ns": 704205, "rate_s": 7142811.224784983, "reads": 0, "records": 157, "registry_ns": 10760, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1397640, "vector_growths": 783, "wait_ns": 10880, "writes": 157}
+DATA {"at": 1798556950.8615196, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 198242, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 50443397.46370597, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3364, "samples": 0, "snapshots": 0, "thread_cpu_ns": 201800, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.8615472, "case": "P1-batch", "n": 10000, "trial": 1, "elapsed_ns": 1259927, "entry_bytes": 8, "growth_ns": 330802, "growths": 13, "held_ns": 1183847, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6920, "op": "delete", "publish_ns": 703286, "rate_s": 7936967.776704524, "reads": 0, "records": 157, "registry_ns": 10880, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1264680, "vector_growths": 783, "wait_ns": 11120, "writes": 157}
+DATA {"at": 1798556950.8615673, "case": "P1-batch", "n": 10000, "trial": 1, "peak_kib": 3364}
+DATA {"at": 1798556950.8733633, "case": "P5-read", "n": 10000, "trial": 1, "elapsed_ns": 667364, "held_ns": 597964, "items": 10000, "max": 26840, "modified": 10000, "notify": 0, "op": "write", "p50": 4080, "p95": 4400, "p99": 8240, "p999": 26840, "publish_ns": 0, "rate_s": 14984326.394591257, "records": 0, "rss_kib": 18648, "samples": 157, "snapshots": 157, "wait_ns": 10601, "writes": 157}
+DATA {"at": 1798556950.8734243, "case": "P5-read", "n": 10000, "trial": 1, "elapsed_ns": 8024210, "items": 56798, "max": 6356280, "op": "read", "p50": 80, "p95": 120, "p99": 120, "p999": 240, "rate_s": 7078329.206239617, "rss_kib": 18648, "samples": 56798}
+DATA {"at": 1798556950.873444, "case": "P5-read", "n": 10000, "trial": 1, "peak_kib": 18612}
+DATA {"at": 1798556950.9635863, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 15789458, "entry_bytes": 8, "growth_ns": 3571823, "growths": 16, "held_ns": 15121094, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70481, "op": "insert", "publish_ns": 8056085, "rate_s": 6333339.624450694, "reads": 0, "records": 1563, "registry_ns": 108322, "rss_kib": 6268, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15742800, "vector_growths": 7814, "wait_ns": 125760, "writes": 1563}
+DATA {"at": 1798556950.9636636, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 17715710, "entry_bytes": 8, "growth_ns": 2562137, "growths": 16, "held_ns": 16812306, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 68720, "op": "update", "publish_ns": 6745159, "rate_s": 5644707.437635861, "reads": 0, "records": 1563, "registry_ns": 105801, "rss_kib": 7296, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17728040, "vector_growths": 7814, "wait_ns": 114601, "writes": 1563}
+DATA {"at": 1798556950.9636939, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 4545188, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 22001290.15565473, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 5248, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4556320, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556950.963722, "case": "P1-batch", "n": 100000, "trial": 1, "elapsed_ns": 15571977, "entry_bytes": 8, "growth_ns": 2558777, "growths": 16, "held_ns": 14805493, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69561, "op": "delete", "publish_ns": 6691079, "rate_s": 6421792.171925248, "reads": 0, "records": 1563, "registry_ns": 117600, "rss_kib": 7296, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15580160, "vector_growths": 7814, "wait_ns": 108640, "writes": 1563}
+DATA {"at": 1798556950.9637415, "case": "P1-batch", "n": 100000, "trial": 1, "peak_kib": 7232}
+DATA {"at": 1798556951.0614607, "case": "P5-read", "n": 100000, "trial": 1, "elapsed_ns": 83671319, "held_ns": 10997346, "items": 100000, "max": 16018900, "modified": 100000, "notify": 0, "op": "write", "p50": 7120, "p95": 8840, "p99": 24920, "p999": 14017847, "publish_ns": 0, "rate_s": 1195152.6663515368, "records": 0, "rss_kib": 27800, "samples": 1563, "snapshots": 1563, "wait_ns": 213680, "writes": 1563}
+DATA {"at": 1798556951.06153, "case": "P5-read", "n": 100000, "trial": 1, "elapsed_ns": 84485884, "items": 473915, "max": 7986809, "op": "read", "p50": 120, "p95": 160, "p99": 240, "p999": 480, "rate_s": 5609398.606754236, "rss_kib": 27800, "samples": 473915}
+DATA {"at": 1798556951.0615497, "case": "P5-read", "n": 100000, "trial": 1, "peak_kib": 27680}
+memory static_routes=1000 direct=1
+Pss:                1009 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2468 kB Threads:	1
+build us=674 changes=1001 size=1001 rib_version=1001
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4956 kB Threads:	1
+commit us=594 changes=1 size=1001 rib_version=1002
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4956 kB Threads:	1
+pct1 us=586 changes=10 size=1001 rib_version=1012
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4956 kB Threads:	1
+pct10 us=592 changes=100 size=1001 rib_version=1112
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4956 kB Threads:	1
+full us=687 changes=1000 size=1001 rib_version=2112
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4956 kB Threads:	1
+withdraw us=282 changes=1001 size=0 rib_version=3113
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4956 kB Threads:	1
+restore us=449 changes=1001 size=1001 rib_version=4114
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4956 kB Threads:	1
+Pss:                3497 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4956 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556951.0695977, "case": "route", "n": 1000, "trial": 1, "build": 674, "commit": 594, "pct1": 586, "pct10": 592, "full": 687, "withdraw": 282, "restore": 449}
+memory static_routes=10000 direct=1
+Pss:                1288 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2740 kB Threads:	1
+build us=6018 changes=10001 size=10001 rib_version=10001
+Pss:                7000 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    8452 kB Threads:	1
+commit us=6565 changes=1 size=10001 rib_version=10002
+Pss:                9048 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   10500 kB Threads:	1
+pct1 us=6508 changes=100 size=10001 rib_version=10102
+Pss:                9048 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10500 kB Threads:	1
+pct10 us=6605 changes=1000 size=10001 rib_version=11102
+Pss:                9048 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10500 kB Threads:	1
+full us=8564 changes=10000 size=10001 rib_version=21102
+Pss:                9048 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10500 kB Threads:	1
+withdraw us=3284 changes=10001 size=0 rib_version=31103
+Pss:                9048 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10500 kB Threads:	1
+restore us=4337 changes=10001 size=10001 rib_version=41104
+Pss:                9048 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10500 kB Threads:	1
+Pss:                9048 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   10500 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556951.130087, "case": "route", "n": 10000, "trial": 1, "build": 6018, "commit": 6565, "pct1": 6508, "pct10": 6605, "full": 8564, "withdraw": 3284, "restore": 4337}
+release /tmp/t16/target/release
+DATA {"at": 1798556951.1386387, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 1477689, "entry_bytes": 8, "growth_ns": 394242, "growths": 13, "held_ns": 1407409, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7200, "op": "insert", "publish_ns": 786845, "rate_s": 6767323.841484914, "reads": 0, "records": 157, "registry_ns": 11040, "rss_kib": 3348, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1493160, "vector_growths": 783, "wait_ns": 10960, "writes": 157}
+DATA {"at": 1798556951.1387107, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 1371488, "entry_bytes": 8, "growth_ns": 328963, "growths": 13, "held_ns": 1287167, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "update", "publish_ns": 708923, "rate_s": 7291350.708135981, "reads": 0, "records": 157, "registry_ns": 10960, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1370320, "vector_growths": 783, "wait_ns": 10960, "writes": 157}
+DATA {"at": 1798556951.1387415, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 199561, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 50109991.43119147, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3364, "samples": 0, "snapshots": 0, "thread_cpu_ns": 203000, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556951.1387691, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 1272488, "entry_bytes": 8, "growth_ns": 303682, "growths": 13, "held_ns": 1196727, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6800, "op": "delete", "publish_ns": 677526, "rate_s": 7858620.277755075, "reads": 0, "records": 157, "registry_ns": 10240, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1277560, "vector_growths": 783, "wait_ns": 11080, "writes": 157}
+DATA {"at": 1798556951.1387892, "case": "P1-batch", "n": 10000, "trial": 2, "peak_kib": 3364}
+DATA {"at": 1798556951.150728, "case": "P5-read", "n": 10000, "trial": 2, "elapsed_ns": 4659269, "held_ns": 578644, "items": 10000, "max": 4005104, "modified": 10000, "notify": 0, "op": "write", "p50": 4040, "p95": 4520, "p99": 20001, "p999": 4005104, "publish_ns": 0, "rate_s": 2146259.423956848, "records": 0, "rss_kib": 18496, "samples": 157, "snapshots": 157, "wait_ns": 36641, "writes": 157}
+DATA {"at": 1798556951.1508143, "case": "P5-read", "n": 10000, "trial": 2, "elapsed_ns": 8159051, "items": 51780, "max": 4027945, "op": "read", "p50": 80, "p95": 320, "p99": 400, "p999": 480, "rate_s": 6346326.306821712, "rss_kib": 18496, "samples": 51780}
+DATA {"at": 1798556951.1508353, "case": "P5-read", "n": 10000, "trial": 2, "peak_kib": 18496}
+DATA {"at": 1798556951.2432768, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 14892132, "entry_bytes": 8, "growth_ns": 3433782, "growths": 16, "held_ns": 14164565, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69160, "op": "insert", "publish_ns": 7839447, "rate_s": 6714955.252881186, "reads": 0, "records": 1563, "registry_ns": 105801, "rss_kib": 6700, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 14827760, "vector_growths": 7814, "wait_ns": 108800, "writes": 1563}
+DATA {"at": 1798556951.2433462, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 20352367, "entry_bytes": 8, "growth_ns": 2747258, "growths": 16, "held_ns": 19499723, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69760, "op": "update", "publish_ns": 7027801, "rate_s": 4913433.4104726, "reads": 0, "records": 1563, "registry_ns": 106001, "rss_kib": 8068, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17998840, "vector_growths": 7814, "wait_ns": 896165, "writes": 1563}
+DATA {"at": 1798556951.2433777, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 4237746, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 23597450.153926168, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 6020, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4249960, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556951.2434063, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 15446816, "entry_bytes": 8, "growth_ns": 2594576, "growths": 16, "held_ns": 14674851, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69960, "op": "delete", "publish_ns": 6820524, "rate_s": 6473826.062277171, "reads": 0, "records": 1563, "registry_ns": 104641, "rss_kib": 8068, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15369400, "vector_growths": 7814, "wait_ns": 108281, "writes": 1563}
+DATA {"at": 1798556951.2434266, "case": "P1-batch", "n": 100000, "trial": 2, "peak_kib": 8004}
+DATA {"at": 1798556951.3412611, "case": "P5-read", "n": 100000, "trial": 2, "elapsed_ns": 75336148, "held_ns": 12172833, "items": 100000, "max": 15024373, "modified": 100000, "notify": 0, "op": "write", "p50": 8360, "p95": 11320, "p99": 28560, "p999": 12027235, "publish_ns": 0, "rate_s": 1327384.033492129, "records": 0, "rss_kib": 27344, "samples": 1563, "snapshots": 1563, "wait_ns": 8239973, "writes": 1563}
+DATA {"at": 1798556951.3413665, "case": "P5-read", "n": 100000, "trial": 2, "elapsed_ns": 82235831, "items": 415250, "max": 10820707, "op": "read", "p50": 120, "p95": 240, "p99": 360, "p999": 520, "rate_s": 5049502.0838301005, "rss_kib": 27344, "samples": 415250}
+DATA {"at": 1798556951.3413873, "case": "P5-read", "n": 100000, "trial": 2, "peak_kib": 27296}
+memory static_routes=1000 direct=1
+Pss:                1004 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2456 kB Threads:	1
+build us=689 changes=1001 size=1001 rib_version=1001
+Pss:                3448 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4900 kB Threads:	1
+commit us=560 changes=1 size=1001 rib_version=1002
+Pss:                3447 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4900 kB Threads:	1
+pct1 us=629 changes=10 size=1001 rib_version=1012
+Pss:                3446 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4900 kB Threads:	1
+pct10 us=581 changes=100 size=1001 rib_version=1112
+Pss:                3448 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4900 kB Threads:	1
+full us=682 changes=1000 size=1001 rib_version=2112
+Pss:                3447 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4900 kB Threads:	1
+withdraw us=289 changes=1001 size=0 rib_version=3113
+Pss:                3448 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4900 kB Threads:	1
+restore us=398 changes=1001 size=1001 rib_version=4114
+Pss:                3448 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4900 kB Threads:	1
+Pss:                3448 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4900 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556951.349888, "case": "route", "n": 1000, "trial": 2, "build": 689, "commit": 560, "pct1": 629, "pct10": 581, "full": 682, "withdraw": 289, "restore": 398}
+memory static_routes=10000 direct=1
+Pss:                1217 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2676 kB Threads:	1
+build us=6044 changes=10001 size=10001 rib_version=10001
+Pss:                6233 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    7692 kB Threads:	1
+commit us=6666 changes=1 size=10001 rib_version=10002
+Pss:                8279 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	    9740 kB Threads:	1
+pct1 us=6443 changes=100 size=10001 rib_version=10102
+Pss:                8279 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	    9740 kB Threads:	1
+pct10 us=6393 changes=1000 size=10001 rib_version=11102
+Pss:                8279 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	    9740 kB Threads:	1
+full us=8375 changes=10000 size=10001 rib_version=21102
+Pss:                8279 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9740 kB Threads:	1
+withdraw us=3297 changes=10001 size=0 rib_version=31103
+Pss:                8281 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9740 kB Threads:	1
+restore us=6187 changes=10001 size=10001 rib_version=41104
+Pss:                8279 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	    9740 kB Threads:	1
+Pss:                8281 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	    9740 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556951.4145648, "case": "route", "n": 10000, "trial": 2, "build": 6044, "commit": 6666, "pct1": 6443, "pct10": 6393, "full": 8375, "withdraw": 3297, "restore": 6187}
+release /tmp/full/release
+DATA {"at": 1798556951.4279063, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 2214414, "entry_bytes": 8, "growth_ns": 417963, "growths": 13, "held_ns": 2142134, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7400, "op": "insert", "publish_ns": 791925, "rate_s": 4515867.403294957, "reads": 0, "records": 157, "registry_ns": 11160, "rss_kib": 5224, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1570040, "vector_growths": 783, "wait_ns": 11280, "writes": 157}
+DATA {"at": 1798556951.4279802, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 2359015, "entry_bytes": 8, "growth_ns": 332481, "growths": 13, "held_ns": 2272254, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7160, "op": "update", "publish_ns": 1539609, "rate_s": 4239057.403195825, "reads": 0, "records": 157, "registry_ns": 11480, "rss_kib": 5224, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1533520, "vector_growths": 783, "wait_ns": 11400, "writes": 157}
+DATA {"at": 1798556951.4280121, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 249402, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 40095909.41532145, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 5224, "samples": 0, "snapshots": 0, "thread_cpu_ns": 248400, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556951.428041, "case": "P1-batch", "n": 10000, "trial": 2, "elapsed_ns": 3173420, "entry_bytes": 8, "growth_ns": 308962, "growths": 13, "held_ns": 3095819, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7160, "op": "delete", "publish_ns": 703324, "rate_s": 3151174.4427147997, "reads": 0, "records": 157, "registry_ns": 10040, "rss_kib": 5224, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1367600, "vector_growths": 783, "wait_ns": 10720, "writes": 157}
+DATA {"at": 1798556951.4280727, "case": "P1-batch", "n": 10000, "trial": 2, "peak_kib": 5224}
+DATA {"at": 1798556951.4394765, "case": "P5-read", "n": 10000, "trial": 2, "elapsed_ns": 969446, "held_ns": 732163, "items": 10000, "max": 47680, "modified": 10000, "notify": 0, "op": "write", "p50": 5960, "p95": 7800, "p99": 11560, "p999": 47680, "publish_ns": 0, "rate_s": 10315169.69485665, "records": 0, "rss_kib": 18404, "samples": 157, "snapshots": 157, "wait_ns": 14160, "writes": 157}
+DATA {"at": 1798556951.439544, "case": "P5-read", "n": 10000, "trial": 2, "elapsed_ns": 7215765, "items": 40000, "max": 3027259, "op": "read", "p50": 120, "p95": 400, "p99": 480, "p999": 1320, "rate_s": 5543417.780373945, "rss_kib": 18404, "samples": 40000}
+DATA {"at": 1798556951.4395642, "case": "P5-read", "n": 10000, "trial": 2, "peak_kib": 18344}
+DATA {"at": 1798556951.531112, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 16279781, "entry_bytes": 8, "growth_ns": 3598463, "growths": 16, "held_ns": 15558099, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70160, "op": "insert", "publish_ns": 8166137, "rate_s": 6142588.773153644, "reads": 0, "records": 1563, "registry_ns": 106200, "rss_kib": 6404, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15959120, "vector_growths": 7814, "wait_ns": 109480, "writes": 1563}
+DATA {"at": 1798556951.531185, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 18227473, "entry_bytes": 8, "growth_ns": 2762696, "growths": 16, "held_ns": 17366149, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69401, "op": "update", "publish_ns": 7168679, "rate_s": 5486224.00921949, "reads": 0, "records": 1563, "registry_ns": 106880, "rss_kib": 7448, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17982280, "vector_growths": 7814, "wait_ns": 110082, "writes": 1563}
+DATA {"at": 1798556951.5312548, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 4726030, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 21159408.636847418, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 5400, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4737320, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556951.5312905, "case": "P1-batch", "n": 100000, "trial": 2, "elapsed_ns": 16301582, "entry_bytes": 8, "growth_ns": 2731818, "growths": 16, "held_ns": 15373658, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69560, "op": "delete", "publish_ns": 6958404, "rate_s": 6134373.95217225, "reads": 0, "records": 1563, "registry_ns": 132521, "rss_kib": 7448, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16080600, "vector_growths": 7814, "wait_ns": 109641, "writes": 1563}
+DATA {"at": 1798556951.531312, "case": "P1-batch", "n": 100000, "trial": 2, "peak_kib": 7384}
+DATA {"at": 1798556951.6400943, "case": "P5-read", "n": 100000, "trial": 2, "elapsed_ns": 33478568, "held_ns": 17744314, "items": 100000, "max": 6993363, "modified": 100000, "notify": 0, "op": "write", "p50": 8800, "p95": 14200, "p99": 27440, "p999": 5026591, "publish_ns": 0, "rate_s": 2986985.584329652, "records": 0, "rss_kib": 27232, "samples": 1563, "snapshots": 1563, "wait_ns": 1110848, "writes": 1563}
+DATA {"at": 1798556951.6401706, "case": "P5-read", "n": 100000, "trial": 2, "elapsed_ns": 95431873, "items": 400000, "max": 10017623, "op": "read", "p50": 160, "p95": 360, "p99": 480, "p999": 760, "rate_s": 4191471.7528388025, "rss_kib": 27232, "samples": 400000}
+DATA {"at": 1798556951.640191, "case": "P5-read", "n": 100000, "trial": 2, "peak_kib": 27176}
+memory static_routes=1000 direct=1
+Pss:                1005 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2464 kB Threads:	1
+build us=523 changes=1001 size=1001 rib_version=1001
+Pss:                3115 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4576 kB Threads:	1
+commit us=701 changes=1 size=1001 rib_version=1002
+Pss:                3117 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4576 kB Threads:	1
+pct1 us=622 changes=10 size=1001 rib_version=1012
+Pss:                3117 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4576 kB Threads:	1
+pct10 us=635 changes=100 size=1001 rib_version=1112
+Pss:                3117 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4576 kB Threads:	1
+full us=696 changes=1000 size=1001 rib_version=2112
+Pss:                3117 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4576 kB Threads:	1
+withdraw us=278 changes=1001 size=0 rib_version=3113
+Pss:                3117 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4576 kB Threads:	1
+restore us=403 changes=1001 size=1001 rib_version=4114
+Pss:                3115 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4576 kB Threads:	1
+Pss:                3117 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4576 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556951.6488104, "case": "route", "n": 1000, "trial": 2, "build": 523, "commit": 701, "pct1": 622, "pct10": 635, "full": 696, "withdraw": 278, "restore": 403}
+memory static_routes=10000 direct=1
+Pss:                1289 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2748 kB Threads:	1
+build us=6893 changes=10001 size=10001 rib_version=10001
+Pss:                6841 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    8300 kB Threads:	1
+commit us=7916 changes=1 size=10001 rib_version=10002
+Pss:                8889 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   10348 kB Threads:	1
+pct1 us=6686 changes=100 size=10001 rib_version=10102
+Pss:                8889 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10348 kB Threads:	1
+pct10 us=6909 changes=1000 size=10001 rib_version=11102
+Pss:                8889 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10348 kB Threads:	1
+full us=10273 changes=10000 size=10001 rib_version=21102
+Pss:                8888 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10348 kB Threads:	1
+withdraw us=3571 changes=10001 size=0 rib_version=31103
+Pss:                8889 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10348 kB Threads:	1
+restore us=4537 changes=10001 size=10001 rib_version=41104
+Pss:                8889 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10348 kB Threads:	1
+Pss:                8887 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   10348 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556951.7148037, "case": "route", "n": 10000, "trial": 2, "build": 6893, "commit": 7916, "pct1": 6686, "pct10": 6909, "full": 10273, "withdraw": 3571, "restore": 4537}
+release /tmp/t16/target/release
+DATA {"at": 1798556951.7239685, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 1633530, "entry_bytes": 8, "growth_ns": 489643, "growths": 13, "held_ns": 1542250, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7360, "op": "insert", "publish_ns": 858326, "rate_s": 6121711.875508867, "reads": 0, "records": 157, "registry_ns": 11480, "rss_kib": 3352, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1657680, "vector_growths": 783, "wait_ns": 11000, "writes": 157}
+DATA {"at": 1798556951.7240438, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 1475289, "entry_bytes": 8, "growth_ns": 404883, "growths": 13, "held_ns": 1390727, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7240, "op": "update", "publish_ns": 778604, "rate_s": 6778332.923244191, "reads": 0, "records": 157, "registry_ns": 11080, "rss_kib": 5372, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1480560, "vector_growths": 783, "wait_ns": 10320, "writes": 157}
+DATA {"at": 1798556951.724075, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 198721, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 50321807.961916454, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3324, "samples": 0, "snapshots": 0, "thread_cpu_ns": 203760, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556951.7241168, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 1452089, "entry_bytes": 8, "growth_ns": 376162, "growths": 13, "held_ns": 1373929, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "delete", "publish_ns": 847884, "rate_s": 6886630.227210592, "reads": 0, "records": 157, "registry_ns": 10481, "rss_kib": 5372, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1397400, "vector_growths": 783, "wait_ns": 11160, "writes": 157}
+DATA {"at": 1798556951.7241375, "case": "P1-batch", "n": 10000, "trial": 3, "peak_kib": 5308}
+DATA {"at": 1798556951.7362897, "case": "P5-read", "n": 10000, "trial": 3, "elapsed_ns": 724965, "held_ns": 658364, "items": 10000, "max": 7800, "modified": 10000, "notify": 0, "op": "write", "p50": 4520, "p95": 5200, "p99": 5560, "p999": 7800, "publish_ns": 0, "rate_s": 13793769.354382625, "records": 0, "rss_kib": 18564, "samples": 157, "snapshots": 157, "wait_ns": 10960, "writes": 157}
+DATA {"at": 1798556951.7363596, "case": "P5-read", "n": 10000, "trial": 3, "elapsed_ns": 7943809, "items": 40000, "max": 3039339, "op": "read", "p50": 120, "p95": 360, "p99": 440, "p999": 480, "rate_s": 5035367.793963828, "rss_kib": 18564, "samples": 40000}
+DATA {"at": 1798556951.7363799, "case": "P5-read", "n": 10000, "trial": 3, "peak_kib": 18472}
+DATA {"at": 1798556951.834279, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 16952065, "entry_bytes": 8, "growth_ns": 3550144, "growths": 16, "held_ns": 16241901, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 71400, "op": "insert", "publish_ns": 8321124, "rate_s": 5898986.347680946, "reads": 0, "records": 1563, "registry_ns": 107961, "rss_kib": 7268, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16153200, "vector_growths": 7814, "wait_ns": 108321, "writes": 1563}
+DATA {"at": 1798556951.8343577, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 18427115, "entry_bytes": 8, "growth_ns": 2848217, "growths": 16, "held_ns": 17417432, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70200, "op": "update", "publish_ns": 7346487, "rate_s": 5426785.473472109, "reads": 0, "records": 1563, "registry_ns": 106881, "rss_kib": 8224, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17663040, "vector_growths": 7814, "wait_ns": 108480, "writes": 1563}
+DATA {"at": 1798556951.8343892, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 6290319, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 15897444.946750714, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 6176, "samples": 0, "snapshots": 0, "thread_cpu_ns": 5035000, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556951.8344173, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 16589383, "entry_bytes": 8, "growth_ns": 2715697, "growths": 16, "held_ns": 15771099, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 96561, "op": "delete", "publish_ns": 7062205, "rate_s": 6027951.732743767, "reads": 0, "records": 1563, "registry_ns": 107560, "rss_kib": 8224, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16198920, "vector_growths": 7814, "wait_ns": 108760, "writes": 1563}
+DATA {"at": 1798556951.8344371, "case": "P1-batch", "n": 100000, "trial": 3, "peak_kib": 8160}
+DATA {"at": 1798556951.937334, "case": "P5-read", "n": 100000, "trial": 3, "elapsed_ns": 85107289, "held_ns": 12006519, "items": 100000, "max": 15019413, "modified": 100000, "notify": 0, "op": "write", "p50": 7080, "p95": 9200, "p99": 33240, "p999": 7032244, "publish_ns": 0, "rate_s": 1174987.4913769136, "records": 0, "rss_kib": 29580, "samples": 1563, "snapshots": 1563, "wait_ns": 1525449, "writes": 1563}
+DATA {"at": 1798556951.9389684, "case": "P5-read", "n": 100000, "trial": 3, "elapsed_ns": 87694385, "items": 440067, "max": 10142663, "op": "read", "p50": 120, "p95": 280, "p99": 360, "p999": 560, "rate_s": 5018189.0208820095, "rss_kib": 29580, "samples": 440067}
+DATA {"at": 1798556951.939098, "case": "P5-read", "n": 100000, "trial": 3, "peak_kib": 29496}
+memory static_routes=1000 direct=1
+Pss:                1009 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2468 kB Threads:	1
+build us=795 changes=1001 size=1001 rib_version=1001
+Pss:                1648 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3108 kB Threads:	1
+commit us=593 changes=1 size=1001 rib_version=1002
+Pss:                1753 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3212 kB Threads:	1
+pct1 us=530 changes=10 size=1001 rib_version=1012
+Pss:                1761 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3220 kB Threads:	1
+pct10 us=552 changes=100 size=1001 rib_version=1112
+Pss:                1763 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3224 kB Threads:	1
+full us=714 changes=1000 size=1001 rib_version=2112
+Pss:                1865 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3324 kB Threads:	1
+withdraw us=291 changes=1001 size=0 rib_version=3113
+Pss:                1865 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3324 kB Threads:	1
+restore us=409 changes=1001 size=1001 rib_version=4114
+Pss:                1864 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3324 kB Threads:	1
+Pss:                1863 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    3324 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556951.9473815, "case": "route", "n": 1000, "trial": 3, "build": 795, "commit": 593, "pct1": 530, "pct10": 552, "full": 714, "withdraw": 291, "restore": 409}
+memory static_routes=10000 direct=1
+Pss:                1291 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2744 kB Threads:	1
+build us=6401 changes=10001 size=10001 rib_version=10001
+Pss:                6406 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    7860 kB Threads:	1
+commit us=7142 changes=1 size=10001 rib_version=10002
+Pss:                8456 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	    9908 kB Threads:	1
+pct1 us=7702 changes=100 size=10001 rib_version=10102
+Pss:                8454 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	    9908 kB Threads:	1
+pct10 us=6900 changes=1000 size=10001 rib_version=11102
+Pss:                8454 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	    9908 kB Threads:	1
+full us=8719 changes=10000 size=10001 rib_version=21102
+Pss:                8454 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9908 kB Threads:	1
+withdraw us=3543 changes=10001 size=0 rib_version=31103
+Pss:                8454 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9908 kB Threads:	1
+restore us=5827 changes=10001 size=10001 rib_version=41104
+Pss:                8454 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	    9908 kB Threads:	1
+Pss:                8454 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	    9908 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556952.0141046, "case": "route", "n": 10000, "trial": 3, "build": 6401, "commit": 7142, "pct1": 7702, "pct10": 6900, "full": 8719, "withdraw": 3543, "restore": 5827}
+release /tmp/full/release
+DATA {"at": 1798556952.022902, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 1470889, "entry_bytes": 8, "growth_ns": 396042, "growths": 13, "held_ns": 1400569, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7040, "op": "insert", "publish_ns": 776762, "rate_s": 6798609.548375166, "reads": 0, "records": 157, "registry_ns": 11000, "rss_kib": 3348, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1487200, "vector_growths": 783, "wait_ns": 11000, "writes": 157}
+DATA {"at": 1798556952.022982, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 1424129, "entry_bytes": 8, "growth_ns": 378203, "growths": 13, "held_ns": 1341769, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7240, "op": "update", "publish_ns": 747966, "rate_s": 7021835.802795955, "reads": 0, "records": 157, "registry_ns": 10640, "rss_kib": 3496, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1423480, "vector_growths": 783, "wait_ns": 10960, "writes": 157}
+DATA {"at": 1798556952.0230267, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 201241, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 49691663.22965996, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3348, "samples": 0, "snapshots": 0, "thread_cpu_ns": 206240, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556952.0230556, "case": "P1-batch", "n": 10000, "trial": 3, "elapsed_ns": 1370209, "entry_bytes": 8, "growth_ns": 385041, "growths": 13, "held_ns": 1274369, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 25920, "op": "delete", "publish_ns": 775685, "rate_s": 7298156.704561129, "reads": 0, "records": 157, "registry_ns": 10760, "rss_kib": 5404, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1375120, "vector_growths": 783, "wait_ns": 11080, "writes": 157}
+DATA {"at": 1798556952.0230756, "case": "P1-batch", "n": 10000, "trial": 3, "peak_kib": 5332}
+DATA {"at": 1798556952.0348778, "case": "P5-read", "n": 10000, "trial": 3, "elapsed_ns": 804045, "held_ns": 718485, "items": 10000, "max": 34480, "modified": 10000, "notify": 0, "op": "write", "p50": 4560, "p95": 7240, "p99": 12640, "p999": 34480, "publish_ns": 0, "rate_s": 12437114.838099858, "records": 0, "rss_kib": 18408, "samples": 157, "snapshots": 157, "wait_ns": 10640, "writes": 157}
+DATA {"at": 1798556952.0349529, "case": "P5-read", "n": 10000, "trial": 3, "elapsed_ns": 6761722, "items": 40000, "max": 3899625, "op": "read", "p50": 120, "p95": 400, "p99": 480, "p999": 520, "rate_s": 5915652.847011456, "rss_kib": 18408, "samples": 40000}
+DATA {"at": 1798556952.0349724, "case": "P5-read", "n": 10000, "trial": 3, "peak_kib": 18408}
+DATA {"at": 1798556952.1370125, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 17538229, "entry_bytes": 8, "growth_ns": 4618866, "growths": 16, "held_ns": 16883547, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70160, "op": "insert", "publish_ns": 9233895, "rate_s": 5701829.985228269, "reads": 0, "records": 1563, "registry_ns": 105160, "rss_kib": 6688, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16102000, "vector_growths": 7814, "wait_ns": 108120, "writes": 1563}
+DATA {"at": 1798556952.1370935, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 20602488, "entry_bytes": 8, "growth_ns": 2831857, "growths": 16, "held_ns": 19674045, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 71000, "op": "update", "publish_ns": 7166086, "rate_s": 4853782.708185536, "reads": 0, "records": 1563, "registry_ns": 107401, "rss_kib": 7580, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 18789480, "vector_growths": 7814, "wait_ns": 109361, "writes": 1563}
+DATA {"at": 1798556952.137125, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 5748556, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 17395672.93073252, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 5532, "samples": 0, "snapshots": 0, "thread_cpu_ns": 5614880, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556952.137155, "case": "P1-batch", "n": 100000, "trial": 3, "elapsed_ns": 16587463, "entry_bytes": 8, "growth_ns": 2619535, "growths": 16, "held_ns": 15821860, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70600, "op": "delete", "publish_ns": 6863802, "rate_s": 6028649.468577564, "reads": 0, "records": 1563, "registry_ns": 119001, "rss_kib": 7580, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16484560, "vector_growths": 7814, "wait_ns": 109481, "writes": 1563}
+DATA {"at": 1798556952.137175, "case": "P1-batch", "n": 100000, "trial": 3, "peak_kib": 7516}
+DATA {"at": 1798556952.2431624, "case": "P5-read", "n": 100000, "trial": 3, "elapsed_ns": 87522783, "held_ns": 14520497, "items": 100000, "max": 16034980, "modified": 100000, "notify": 0, "op": "write", "p50": 7320, "p95": 10520, "p99": 31961, "p999": 11186430, "publish_ns": 0, "rate_s": 1142559.6464408587, "records": 0, "rss_kib": 27504, "samples": 1563, "snapshots": 1563, "wait_ns": 344080, "writes": 1563}
+DATA {"at": 1798556952.2432752, "case": "P5-read", "n": 100000, "trial": 3, "elapsed_ns": 91341087, "items": 436586, "max": 12027754, "op": "read", "p50": 120, "p95": 240, "p99": 360, "p999": 520, "rate_s": 4779732.914717777, "rss_kib": 27504, "samples": 436586}
+DATA {"at": 1798556952.243298, "case": "P5-read", "n": 100000, "trial": 3, "peak_kib": 27420}
+memory static_routes=1000 direct=1
+Pss:                1008 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2460 kB Threads:	1
+build us=618 changes=1001 size=1001 rib_version=1001
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4684 kB Threads:	1
+commit us=615 changes=1 size=1001 rib_version=1002
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4684 kB Threads:	1
+pct1 us=556 changes=10 size=1001 rib_version=1012
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4684 kB Threads:	1
+pct10 us=546 changes=100 size=1001 rib_version=1112
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4684 kB Threads:	1
+full us=1824 changes=1000 size=1001 rib_version=2112
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4684 kB Threads:	1
+withdraw us=290 changes=1001 size=0 rib_version=3113
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4684 kB Threads:	1
+restore us=428 changes=1001 size=1001 rib_version=4114
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4684 kB Threads:	1
+Pss:                3232 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4684 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556952.2527447, "case": "route", "n": 1000, "trial": 3, "build": 618, "commit": 615, "pct1": 556, "pct10": 546, "full": 1824, "withdraw": 290, "restore": 428}
+memory static_routes=10000 direct=1
+Pss:                1292 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2744 kB Threads:	1
+build us=5809 changes=10001 size=10001 rib_version=10001
+Pss:                6492 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    7944 kB Threads:	1
+commit us=6689 changes=1 size=10001 rib_version=10002
+Pss:                8540 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	    9992 kB Threads:	1
+pct1 us=6414 changes=100 size=10001 rib_version=10102
+Pss:                8540 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	    9992 kB Threads:	1
+pct10 us=7587 changes=1000 size=10001 rib_version=11102
+Pss:                8540 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	    9992 kB Threads:	1
+full us=8663 changes=10000 size=10001 rib_version=21102
+Pss:                8540 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9992 kB Threads:	1
+withdraw us=3507 changes=10001 size=0 rib_version=31103
+Pss:                8540 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9992 kB Threads:	1
+restore us=4348 changes=10001 size=10001 rib_version=41104
+Pss:                8540 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	    9992 kB Threads:	1
+Pss:                8540 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	    9992 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556952.3201365, "case": "route", "n": 10000, "trial": 3, "build": 5809, "commit": 6689, "pct1": 6414, "pct10": 7587, "full": 8663, "withdraw": 3507, "restore": 4348}
+release /tmp/t16/target/release
+DATA {"at": 1798556952.3290272, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 1793691, "entry_bytes": 8, "growth_ns": 396202, "growths": 13, "held_ns": 1721571, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7240, "op": "insert", "publish_ns": 802325, "rate_s": 5575096.267974807, "reads": 0, "records": 157, "registry_ns": 10520, "rss_kib": 3340, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1591400, "vector_growths": 783, "wait_ns": 10840, "writes": 157}
+DATA {"at": 1798556952.329092, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 1440489, "entry_bytes": 8, "growth_ns": 344043, "growths": 13, "held_ns": 1325769, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7160, "op": "update", "publish_ns": 717526, "rate_s": 6942087.027391393, "reads": 0, "records": 157, "registry_ns": 11281, "rss_kib": 3356, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1446320, "vector_growths": 783, "wait_ns": 11120, "writes": 157}
+DATA {"at": 1798556952.3291438, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 201961, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 49514510.227222085, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3356, "samples": 0, "snapshots": 0, "thread_cpu_ns": 205800, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556952.3291721, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 1251448, "entry_bytes": 8, "growth_ns": 303681, "growths": 13, "held_ns": 1175968, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6920, "op": "delete", "publish_ns": 677003, "rate_s": 7990743.5227033, "reads": 0, "records": 157, "registry_ns": 10760, "rss_kib": 3356, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1255600, "vector_growths": 783, "wait_ns": 11040, "writes": 157}
+DATA {"at": 1798556952.329193, "case": "P1-batch", "n": 10000, "trial": 4, "peak_kib": 3356}
+DATA {"at": 1798556952.3403995, "case": "P5-read", "n": 10000, "trial": 4, "elapsed_ns": 970966, "held_ns": 707443, "items": 10000, "max": 50521, "modified": 10000, "notify": 0, "op": "write", "p50": 4800, "p95": 9080, "p99": 29560, "p999": 50521, "publish_ns": 0, "rate_s": 10299021.79890954, "records": 0, "rss_kib": 18412, "samples": 157, "snapshots": 157, "wait_ns": 12880, "writes": 157}
+DATA {"at": 1798556952.3404558, "case": "P5-read", "n": 10000, "trial": 4, "elapsed_ns": 6755762, "items": 40000, "max": 3348861, "op": "read", "p50": 80, "p95": 320, "p99": 400, "p999": 480, "rate_s": 5920871.694414338, "rss_kib": 18412, "samples": 40000}
+DATA {"at": 1798556952.3404756, "case": "P5-read", "n": 10000, "trial": 4, "peak_kib": 18352}
+DATA {"at": 1798556952.4335868, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 17360308, "entry_bytes": 8, "growth_ns": 3492141, "growths": 16, "held_ns": 16692147, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 71200, "op": "insert", "publish_ns": 8466457, "rate_s": 5760266.465318472, "reads": 0, "records": 1563, "registry_ns": 105560, "rss_kib": 6692, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15933320, "vector_growths": 7814, "wait_ns": 109360, "writes": 1563}
+DATA {"at": 1798556952.433656, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 16735304, "entry_bytes": 8, "growth_ns": 2572136, "growths": 16, "held_ns": 15854297, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69360, "op": "update", "publish_ns": 6756129, "rate_s": 5975391.902053288, "reads": 0, "records": 1563, "registry_ns": 105120, "rss_kib": 7712, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16675040, "vector_growths": 7814, "wait_ns": 121841, "writes": 1563}
+DATA {"at": 1798556952.4336882, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 4533749, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 22056801.115368318, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 5664, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4534400, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556952.433717, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 17022466, "entry_bytes": 8, "growth_ns": 2564496, "growths": 16, "held_ns": 16214937, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70722, "op": "delete", "publish_ns": 7003365, "rate_s": 5874589.498372328, "reads": 0, "records": 1563, "registry_ns": 116401, "rss_kib": 7712, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15749120, "vector_growths": 7814, "wait_ns": 107720, "writes": 1563}
+DATA {"at": 1798556952.433745, "case": "P1-batch", "n": 100000, "trial": 4, "peak_kib": 7648}
+DATA {"at": 1798556952.5618467, "case": "P5-read", "n": 100000, "trial": 4, "elapsed_ns": 12320956, "held_ns": 9622702, "items": 100000, "max": 40080, "modified": 100000, "notify": 0, "op": "write", "p50": 6800, "p95": 11120, "p99": 18520, "p999": 37680, "publish_ns": 0, "rate_s": 8116253.316706918, "records": 0, "rss_kib": 27684, "samples": 1563, "snapshots": 1563, "wait_ns": 192762, "writes": 1563}
+DATA {"at": 1798556952.583173, "case": "P5-read", "n": 100000, "trial": 4, "elapsed_ns": 112674620, "items": 400000, "max": 11952354, "op": "read", "p50": 160, "p95": 320, "p99": 440, "p999": 29880, "rate_s": 3550045.254201878, "rss_kib": 27684, "samples": 400000}
+DATA {"at": 1798556952.5832422, "case": "P5-read", "n": 100000, "trial": 4, "peak_kib": 27628}
+memory static_routes=1000 direct=1
+Pss:                1004 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2456 kB Threads:	1
+build us=666 changes=1001 size=1001 rib_version=1001
+Pss:                1648 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3100 kB Threads:	1
+commit us=606 changes=1 size=1001 rib_version=1002
+Pss:                3696 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5148 kB Threads:	1
+pct1 us=562 changes=10 size=1001 rib_version=1012
+Pss:                3696 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5148 kB Threads:	1
+pct10 us=592 changes=100 size=1001 rib_version=1112
+Pss:                3696 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5148 kB Threads:	1
+full us=682 changes=1000 size=1001 rib_version=2112
+Pss:                3696 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5148 kB Threads:	1
+withdraw us=299 changes=1001 size=0 rib_version=3113
+Pss:                3696 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5148 kB Threads:	1
+restore us=380 changes=1001 size=1001 rib_version=4114
+Pss:                3696 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5148 kB Threads:	1
+Pss:                3696 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    5148 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556952.593274, "case": "route", "n": 1000, "trial": 4, "build": 666, "commit": 606, "pct1": 562, "pct10": 592, "full": 682, "withdraw": 299, "restore": 380}
+memory static_routes=10000 direct=1
+Pss:                1289 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2748 kB Threads:	1
+build us=8285 changes=10001 size=10001 rib_version=10001
+Pss:                6941 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    8400 kB Threads:	1
+commit us=7428 changes=1 size=10001 rib_version=10002
+Pss:                8989 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   10448 kB Threads:	1
+pct1 us=6690 changes=100 size=10001 rib_version=10102
+Pss:                8989 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10448 kB Threads:	1
+pct10 us=7046 changes=1000 size=10001 rib_version=11102
+Pss:                8989 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10448 kB Threads:	1
+full us=10348 changes=10000 size=10001 rib_version=21102
+Pss:                8989 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10448 kB Threads:	1
+withdraw us=3723 changes=10001 size=0 rib_version=31103
+Pss:                8989 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10448 kB Threads:	1
+restore us=5721 changes=10001 size=10001 rib_version=41104
+Pss:                8989 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10448 kB Threads:	1
+Pss:                8989 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   10448 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556952.6649785, "case": "route", "n": 10000, "trial": 4, "build": 8285, "commit": 7428, "pct1": 6690, "pct10": 7046, "full": 10348, "withdraw": 3723, "restore": 5721}
+release /tmp/full/release
+DATA {"at": 1798556952.6753805, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 1470529, "entry_bytes": 8, "growth_ns": 380642, "growths": 13, "held_ns": 1399689, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6960, "op": "insert", "publish_ns": 776602, "rate_s": 6800273.915033298, "reads": 0, "records": 157, "registry_ns": 11440, "rss_kib": 3340, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1493400, "vector_growths": 783, "wait_ns": 10960, "writes": 157}
+DATA {"at": 1798556952.6754684, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 1392809, "entry_bytes": 8, "growth_ns": 335962, "growths": 13, "held_ns": 1308009, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6920, "op": "update", "publish_ns": 724324, "rate_s": 7179735.340595875, "reads": 0, "records": 157, "registry_ns": 10400, "rss_kib": 3356, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1397040, "vector_growths": 783, "wait_ns": 10920, "writes": 157}
+DATA {"at": 1798556952.6754992, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 199161, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 50210633.6079855, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3356, "samples": 0, "snapshots": 0, "thread_cpu_ns": 202520, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556952.675528, "case": "P1-batch", "n": 10000, "trial": 4, "elapsed_ns": 2905098, "entry_bytes": 8, "growth_ns": 332002, "growths": 13, "held_ns": 2826978, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6960, "op": "delete", "publish_ns": 709883, "rate_s": 3442224.6684965533, "reads": 0, "records": 157, "registry_ns": 11280, "rss_kib": 3356, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1388080, "vector_growths": 783, "wait_ns": 10640, "writes": 157}
+DATA {"at": 1798556952.6755476, "case": "P1-batch", "n": 10000, "trial": 4, "peak_kib": 3356}
+DATA {"at": 1798556952.6881914, "case": "P5-read", "n": 10000, "trial": 4, "elapsed_ns": 776644, "held_ns": 708684, "items": 10000, "max": 35480, "modified": 10000, "notify": 0, "op": "write", "p50": 4520, "p95": 5560, "p99": 13480, "p999": 35480, "publish_ns": 0, "rate_s": 12875912.258383507, "records": 0, "rss_kib": 18408, "samples": 157, "snapshots": 157, "wait_ns": 10800, "writes": 157}
+DATA {"at": 1798556952.6882875, "case": "P5-read", "n": 10000, "trial": 4, "elapsed_ns": 7367446, "items": 40000, "max": 4271786, "op": "read", "p50": 80, "p95": 120, "p99": 160, "p999": 320, "rate_s": 5429289.878744954, "rss_kib": 18408, "samples": 40000}
+DATA {"at": 1798556952.6883092, "case": "P5-read", "n": 10000, "trial": 4, "peak_kib": 18408}
+DATA {"at": 1798556952.797667, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 23329545, "entry_bytes": 8, "growth_ns": 6723962, "growths": 16, "held_ns": 22491299, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70880, "op": "insert", "publish_ns": 14582889, "rate_s": 4286410.215029912, "reads": 0, "records": 1563, "registry_ns": 107720, "rss_kib": 6400, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17066760, "vector_growths": 7814, "wait_ns": 223242, "writes": 1563}
+DATA {"at": 1798556952.7977452, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 21324252, "entry_bytes": 8, "growth_ns": 2563335, "growths": 16, "held_ns": 20438727, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70880, "op": "update", "publish_ns": 7427127, "rate_s": 4689496.259939153, "reads": 0, "records": 1563, "registry_ns": 107200, "rss_kib": 7336, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 18581160, "vector_growths": 7814, "wait_ns": 108560, "writes": 1563}
+DATA {"at": 1798556952.7977772, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 4757190, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 21020812.706660867, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 5288, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4706560, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556952.7978177, "case": "P1-batch", "n": 100000, "trial": 4, "elapsed_ns": 19830443, "entry_bytes": 8, "growth_ns": 2661775, "growths": 16, "held_ns": 19040398, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70201, "op": "delete", "publish_ns": 7159080, "rate_s": 5042751.692435716, "reads": 0, "records": 1563, "registry_ns": 106561, "rss_kib": 7336, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16917640, "vector_growths": 7814, "wait_ns": 109721, "writes": 1563}
+DATA {"at": 1798556952.797838, "case": "P1-batch", "n": 100000, "trial": 4, "peak_kib": 7272}
+DATA {"at": 1798556952.9667969, "case": "P5-read", "n": 100000, "trial": 4, "elapsed_ns": 140811955, "held_ns": 16424987, "items": 100000, "max": 13386203, "modified": 100000, "notify": 0, "op": "write", "p50": 8080, "p95": 11440, "p99": 3027778, "p999": 10232183, "publish_ns": 0, "rate_s": 710166.9741038678, "records": 0, "rss_kib": 28388, "samples": 1563, "snapshots": 1563, "wait_ns": 10723027, "writes": 1563}
+DATA {"at": 1798556952.966874, "case": "P5-read", "n": 100000, "trial": 4, "elapsed_ns": 146263988, "items": 548929, "max": 16018900, "op": "read", "p50": 120, "p95": 280, "p99": 400, "p999": 600, "rate_s": 3753001.7299952195, "rss_kib": 28388, "samples": 548929}
+DATA {"at": 1798556952.9668937, "case": "P5-read", "n": 100000, "trial": 4, "peak_kib": 28320}
+memory static_routes=1000 direct=1
+Pss:                1004 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2456 kB Threads:	1
+build us=1077 changes=1001 size=1001 rib_version=1001
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5132 kB Threads:	1
+commit us=922 changes=1 size=1001 rib_version=1002
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5132 kB Threads:	1
+pct1 us=1021 changes=10 size=1001 rib_version=1012
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5132 kB Threads:	1
+pct10 us=748 changes=100 size=1001 rib_version=1112
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5132 kB Threads:	1
+full us=1233 changes=1000 size=1001 rib_version=2112
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5132 kB Threads:	1
+withdraw us=291 changes=1001 size=0 rib_version=3113
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5132 kB Threads:	1
+restore us=778 changes=1001 size=1001 rib_version=4114
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    5132 kB Threads:	1
+Pss:                3680 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    5132 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556952.9789588, "case": "route", "n": 1000, "trial": 4, "build": 1077, "commit": 922, "pct1": 1021, "pct10": 748, "full": 1233, "withdraw": 291, "restore": 778}
+memory static_routes=10000 direct=1
+Pss:                3009 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4468 kB Threads:	1
+build us=7005 changes=10001 size=10001 rib_version=10001
+Pss:                7109 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	    8568 kB Threads:	1
+commit us=13350 changes=1 size=10001 rib_version=10002
+Pss:                9157 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10616 kB Threads:	1
+pct1 us=6406 changes=100 size=10001 rib_version=10102
+Pss:                9157 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10616 kB Threads:	1
+pct10 us=6863 changes=1000 size=10001 rib_version=11102
+Pss:                9157 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10616 kB Threads:	1
+full us=9810 changes=10000 size=10001 rib_version=21102
+Pss:                9157 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10616 kB Threads:	1
+withdraw us=3231 changes=10001 size=0 rib_version=31103
+Pss:                9157 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10616 kB Threads:	1
+restore us=4258 changes=10001 size=10001 rib_version=41104
+Pss:                9157 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10616 kB Threads:	1
+Pss:                9157 kB
+user_ticks=6 system_ticks=0 tasks=0 VmRSS:	   10616 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556953.0525944, "case": "route", "n": 10000, "trial": 4, "build": 7005, "commit": 13350, "pct1": 6406, "pct10": 6863, "full": 9810, "withdraw": 3231, "restore": 4258}
+release /tmp/t16/target/release
+DATA {"at": 1798556953.0612786, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 1536410, "entry_bytes": 8, "growth_ns": 415082, "growths": 13, "held_ns": 1464330, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7080, "op": "insert", "publish_ns": 786763, "rate_s": 6508679.323878392, "reads": 0, "records": 157, "registry_ns": 10760, "rss_kib": 3344, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1561800, "vector_growths": 783, "wait_ns": 11080, "writes": 157}
+DATA {"at": 1798556953.0614157, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 1408889, "entry_bytes": 8, "growth_ns": 349882, "growths": 13, "held_ns": 1323567, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "update", "publish_ns": 719004, "rate_s": 7097791.23834454, "reads": 0, "records": 157, "registry_ns": 10720, "rss_kib": 3360, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1408720, "vector_growths": 783, "wait_ns": 11001, "writes": 157}
+DATA {"at": 1798556953.0614474, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 200161, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 49959782.37518797, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3360, "samples": 0, "snapshots": 0, "thread_cpu_ns": 203640, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556953.0614758, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 1264048, "entry_bytes": 8, "growth_ns": 302362, "growths": 13, "held_ns": 1188088, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6960, "op": "delete", "publish_ns": 689688, "rate_s": 7911091.983848714, "reads": 0, "records": 157, "registry_ns": 10880, "rss_kib": 3360, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1263040, "vector_growths": 783, "wait_ns": 11040, "writes": 157}
+DATA {"at": 1798556953.0614963, "case": "P1-batch", "n": 10000, "trial": 5, "peak_kib": 3360}
+DATA {"at": 1798556953.0735652, "case": "P5-read", "n": 10000, "trial": 5, "elapsed_ns": 683724, "held_ns": 597523, "items": 10000, "max": 24640, "modified": 10000, "notify": 0, "op": "write", "p50": 4160, "p95": 4680, "p99": 5080, "p999": 24640, "publish_ns": 0, "rate_s": 14625784.673347725, "records": 0, "rss_kib": 18656, "samples": 157, "snapshots": 157, "wait_ns": 24960, "writes": 157}
+DATA {"at": 1798556953.0736344, "case": "P5-read", "n": 10000, "trial": 5, "elapsed_ns": 7804769, "items": 40685, "max": 6271919, "op": "read", "p50": 80, "p95": 120, "p99": 160, "p999": 400, "rate_s": 5212838.458127332, "rss_kib": 18656, "samples": 40685}
+DATA {"at": 1798556953.0736542, "case": "P5-read", "n": 10000, "trial": 5, "peak_kib": 18600}
+DATA {"at": 1798556953.1701715, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 15812579, "entry_bytes": 8, "growth_ns": 3397099, "growths": 16, "held_ns": 15131417, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 93201, "op": "insert", "publish_ns": 8008088, "rate_s": 6324079.076537736, "reads": 0, "records": 1563, "registry_ns": 105882, "rss_kib": 7272, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15644600, "vector_growths": 7814, "wait_ns": 109760, "writes": 1563}
+DATA {"at": 1798556953.170295, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 18517155, "entry_bytes": 8, "growth_ns": 3415380, "growths": 16, "held_ns": 17671349, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70042, "op": "update", "publish_ns": 7674038, "rate_s": 5400397.631277591, "reads": 0, "records": 1563, "registry_ns": 104681, "rss_kib": 8284, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 18423800, "vector_growths": 7814, "wait_ns": 108561, "writes": 1563}
+DATA {"at": 1798556953.1703403, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 6103078, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 16385174.82489983, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 6236, "samples": 0, "snapshots": 0, "thread_cpu_ns": 4918960, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556953.17037, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 18115913, "entry_bytes": 8, "growth_ns": 2612015, "growths": 16, "held_ns": 16285943, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70040, "op": "delete", "publish_ns": 6954799, "rate_s": 5520008.845262174, "reads": 0, "records": 1563, "registry_ns": 106240, "rss_kib": 8284, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 16814680, "vector_growths": 7814, "wait_ns": 108920, "writes": 1563}
+DATA {"at": 1798556953.1703908, "case": "P1-batch", "n": 100000, "trial": 5, "peak_kib": 8220}
+DATA {"at": 1798556953.2689981, "case": "P5-read", "n": 100000, "trial": 5, "elapsed_ns": 66062411, "held_ns": 12505920, "items": 100000, "max": 17025586, "modified": 100000, "notify": 0, "op": "write", "p50": 8360, "p95": 9680, "p99": 24800, "p999": 13018641, "publish_ns": 0, "rate_s": 1513720.10930694, "records": 0, "rss_kib": 27092, "samples": 1563, "snapshots": 1563, "wait_ns": 212881, "writes": 1563}
+DATA {"at": 1798556953.2690618, "case": "P5-read", "n": 100000, "trial": 5, "elapsed_ns": 85652652, "items": 400000, "max": 12018594, "op": "read", "p50": 120, "p95": 320, "p99": 400, "p999": 560, "rate_s": 4670024.694623583, "rss_kib": 27092, "samples": 400000}
+DATA {"at": 1798556953.269081, "case": "P5-read", "n": 100000, "trial": 5, "peak_kib": 28196}
+memory static_routes=1000 direct=1
+Pss:                1004 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2456 kB Threads:	1
+build us=684 changes=1001 size=1001 rib_version=1001
+Pss:                1648 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3100 kB Threads:	1
+commit us=549 changes=1 size=1001 rib_version=1002
+Pss:                1752 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3204 kB Threads:	1
+pct1 us=599 changes=10 size=1001 rib_version=1012
+Pss:                1760 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3212 kB Threads:	1
+pct10 us=559 changes=100 size=1001 rib_version=1112
+Pss:                1772 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3224 kB Threads:	1
+full us=706 changes=1000 size=1001 rib_version=2112
+Pss:                1851 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3304 kB Threads:	1
+withdraw us=303 changes=1001 size=0 rib_version=3113
+Pss:                1851 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3304 kB Threads:	1
+restore us=389 changes=1001 size=1001 rib_version=4114
+Pss:                1850 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3304 kB Threads:	1
+Pss:                1845 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    3304 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556953.2791493, "case": "route", "n": 1000, "trial": 5, "build": 684, "commit": 549, "pct1": 599, "pct10": 559, "full": 706, "withdraw": 303, "restore": 389}
+memory static_routes=10000 direct=1
+Pss:                3173 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4640 kB Threads:	1
+build us=5114 changes=10001 size=10001 rib_version=10001
+Pss:                7273 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    8740 kB Threads:	1
+commit us=6569 changes=1 size=10001 rib_version=10002
+Pss:                9329 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   10788 kB Threads:	1
+pct1 us=6357 changes=100 size=10001 rib_version=10102
+Pss:                9329 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   10788 kB Threads:	1
+pct10 us=6580 changes=1000 size=10001 rib_version=11102
+Pss:                9321 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   10788 kB Threads:	1
+full us=9056 changes=10000 size=10001 rib_version=21102
+Pss:                9321 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10788 kB Threads:	1
+withdraw us=3185 changes=10001 size=0 rib_version=31103
+Pss:                9329 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   10788 kB Threads:	1
+restore us=4254 changes=10001 size=10001 rib_version=41104
+Pss:                9329 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   10788 kB Threads:	1
+Pss:                9329 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   10788 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556953.3392637, "case": "route", "n": 10000, "trial": 5, "build": 5114, "commit": 6569, "pct1": 6357, "pct10": 6580, "full": 9056, "withdraw": 3185, "restore": 4254}
+release /tmp/full/release
+DATA {"at": 1798556953.3480809, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 1526010, "entry_bytes": 8, "growth_ns": 411602, "growths": 13, "held_ns": 1432728, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6841, "op": "insert", "publish_ns": 776404, "rate_s": 6553037.004999967, "reads": 0, "records": 157, "registry_ns": 11160, "rss_kib": 3352, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1550680, "vector_growths": 783, "wait_ns": 11040, "writes": 157}
+DATA {"at": 1798556953.3481476, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 1508169, "entry_bytes": 8, "growth_ns": 379522, "growths": 13, "held_ns": 1423368, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6921, "op": "update", "publish_ns": 741163, "rate_s": 6630556.655122868, "reads": 0, "records": 157, "registry_ns": 10480, "rss_kib": 5252, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1512880, "vector_growths": 783, "wait_ns": 11120, "writes": 157}
+DATA {"at": 1798556953.3481786, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 253041, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 39519287.38820981, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3204, "samples": 0, "snapshots": 0, "thread_cpu_ns": 257720, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556953.3482425, "case": "P1-batch", "n": 10000, "trial": 5, "elapsed_ns": 1344969, "entry_bytes": 8, "growth_ns": 362443, "growths": 13, "held_ns": 1246528, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 6960, "op": "delete", "publish_ns": 726206, "rate_s": 7435115.604894983, "reads": 0, "records": 157, "registry_ns": 10680, "rss_kib": 5252, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1348360, "vector_growths": 783, "wait_ns": 10800, "writes": 157}
+DATA {"at": 1798556953.3482687, "case": "P1-batch", "n": 10000, "trial": 5, "peak_kib": 5188}
+DATA {"at": 1798556953.363379, "case": "P5-read", "n": 10000, "trial": 5, "elapsed_ns": 7261445, "held_ns": 743486, "items": 10000, "max": 6033517, "modified": 10000, "notify": 0, "op": "write", "p50": 7560, "p95": 11880, "p99": 44601, "p999": 6033517, "publish_ns": 0, "rate_s": 1377136.3688632222, "records": 0, "rss_kib": 18948, "samples": 157, "snapshots": 157, "wait_ns": 49561, "writes": 157}
+DATA {"at": 1798556953.3634503, "case": "P5-read", "n": 10000, "trial": 5, "elapsed_ns": 10234584, "items": 70074, "max": 5043111, "op": "read", "p50": 80, "p95": 240, "p99": 360, "p999": 21440, "rate_s": 6846785.370074641, "rss_kib": 18948, "samples": 70074}
+DATA {"at": 1798556953.36347, "case": "P5-read", "n": 10000, "trial": 5, "peak_kib": 18796}
+DATA {"at": 1798556953.4585106, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 16150940, "entry_bytes": 8, "growth_ns": 3508344, "growths": 16, "held_ns": 15433417, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69281, "op": "insert", "publish_ns": 8177609, "rate_s": 6191590.087016607, "reads": 0, "records": 1563, "registry_ns": 107202, "rss_kib": 6688, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15999880, "vector_growths": 7814, "wait_ns": 107721, "writes": 1563}
+DATA {"at": 1798556953.458595, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 20062725, "entry_bytes": 8, "growth_ns": 2763257, "growths": 16, "held_ns": 19175318, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70680, "op": "update", "publish_ns": 7152363, "rate_s": 4984367.776560761, "reads": 0, "records": 1563, "registry_ns": 108642, "rss_kib": 7944, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 19164000, "vector_growths": 7814, "wait_ns": 108920, "writes": 1563}
+DATA {"at": 1798556953.458626, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 5609235, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 17827742.998822477, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 5896, "samples": 0, "snapshots": 0, "thread_cpu_ns": 5621040, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556953.4586537, "case": "P1-batch", "n": 100000, "trial": 5, "elapsed_ns": 15727497, "entry_bytes": 8, "growth_ns": 2570535, "growths": 16, "held_ns": 14939613, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70200, "op": "delete", "publish_ns": 6735325, "rate_s": 6358290.832927833, "reads": 0, "records": 1563, "registry_ns": 106520, "rss_kib": 7944, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15711800, "vector_growths": 7814, "wait_ns": 109121, "writes": 1563}
+DATA {"at": 1798556953.4586742, "case": "P1-batch", "n": 100000, "trial": 5, "peak_kib": 7880}
+DATA {"at": 1798556953.5539858, "case": "P5-read", "n": 100000, "trial": 5, "elapsed_ns": 62555028, "held_ns": 12281197, "items": 100000, "max": 14018247, "modified": 100000, "notify": 0, "op": "write", "p50": 8320, "p95": 10880, "p99": 31280, "p999": 10025143, "publish_ns": 0, "rate_s": 1598592.5224108284, "records": 0, "rss_kib": 27232, "samples": 1563, "snapshots": 1563, "wait_ns": 4468508, "writes": 1563}
+DATA {"at": 1798556953.554049, "case": "P5-read", "n": 100000, "trial": 5, "elapsed_ns": 82001549, "items": 400000, "max": 14027807, "op": "read", "p50": 120, "p95": 320, "p99": 400, "p999": 520, "rate_s": 4877956.63469723, "rss_kib": 27232, "samples": 400000}
+DATA {"at": 1798556953.5540683, "case": "P5-read", "n": 100000, "trial": 5, "peak_kib": 27176}
+memory static_routes=1000 direct=1
+Pss:                1008 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2460 kB Threads:	1
+build us=588 changes=1001 size=1001 rib_version=1001
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4744 kB Threads:	1
+commit us=526 changes=1 size=1001 rib_version=1002
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4744 kB Threads:	1
+pct1 us=554 changes=10 size=1001 rib_version=1012
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4744 kB Threads:	1
+pct10 us=616 changes=100 size=1001 rib_version=1112
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4744 kB Threads:	1
+full us=688 changes=1000 size=1001 rib_version=2112
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4744 kB Threads:	1
+withdraw us=305 changes=1001 size=0 rib_version=3113
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4744 kB Threads:	1
+restore us=391 changes=1001 size=1001 rib_version=4114
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4744 kB Threads:	1
+Pss:                3292 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4744 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556953.5617256, "case": "route", "n": 1000, "trial": 5, "build": 588, "commit": 526, "pct1": 554, "pct10": 616, "full": 688, "withdraw": 305, "restore": 391}
+memory static_routes=10000 direct=1
+Pss:                1284 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2748 kB Threads:	1
+build us=5782 changes=10001 size=10001 rib_version=10001
+Pss:                6403 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    7868 kB Threads:	1
+commit us=6945 changes=1 size=10001 rib_version=10002
+Pss:                8457 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	    9916 kB Threads:	1
+pct1 us=6361 changes=100 size=10001 rib_version=10102
+Pss:                8456 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	    9916 kB Threads:	1
+pct10 us=6595 changes=1000 size=10001 rib_version=11102
+Pss:                8451 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	    9916 kB Threads:	1
+full us=9080 changes=10000 size=10001 rib_version=21102
+Pss:                8457 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9916 kB Threads:	1
+withdraw us=3179 changes=10001 size=0 rib_version=31103
+Pss:                8457 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9916 kB Threads:	1
+restore us=4377 changes=10001 size=10001 rib_version=41104
+Pss:                8455 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	    9916 kB Threads:	1
+Pss:                8451 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	    9916 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556953.622047, "case": "route", "n": 10000, "trial": 5, "build": 5782, "commit": 6945, "pct1": 6361, "pct10": 6595, "full": 9080, "withdraw": 3179, "restore": 4377}
+release /tmp/t16/target/release
+DATA {"at": 1798556953.6309788, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 1506209, "entry_bytes": 8, "growth_ns": 388203, "growths": 13, "held_ns": 1435689, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7400, "op": "insert", "publish_ns": 760406, "rate_s": 6639184.867438715, "reads": 0, "records": 157, "registry_ns": 11240, "rss_kib": 3348, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1531400, "vector_growths": 783, "wait_ns": 11040, "writes": 157}
+DATA {"at": 1798556953.6310475, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 1404089, "entry_bytes": 8, "growth_ns": 318721, "growths": 13, "held_ns": 1320049, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "update", "publish_ns": 696002, "rate_s": 7122055.653167285, "reads": 0, "records": 157, "registry_ns": 10800, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1409240, "vector_growths": 783, "wait_ns": 11080, "writes": 157}
+DATA {"at": 1798556953.6310775, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 199162, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 50210381.49847863, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3364, "samples": 0, "snapshots": 0, "thread_cpu_ns": 202720, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556953.6311054, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 1308608, "entry_bytes": 8, "growth_ns": 345762, "growths": 13, "held_ns": 1231848, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7080, "op": "delete", "publish_ns": 726645, "rate_s": 7641707.829999511, "reads": 0, "records": 157, "registry_ns": 18160, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1312040, "vector_growths": 783, "wait_ns": 10560, "writes": 157}
+DATA {"at": 1798556953.6311252, "case": "P1-batch", "n": 10000, "trial": 6, "peak_kib": 3364}
+DATA {"at": 1798556953.6405792, "case": "P5-read", "n": 10000, "trial": 6, "elapsed_ns": 786045, "held_ns": 719485, "items": 10000, "max": 49561, "modified": 10000, "notify": 0, "op": "write", "p50": 4560, "p95": 5520, "p99": 10800, "p999": 49561, "publish_ns": 0, "rate_s": 12721917.9563511, "records": 0, "rss_kib": 18400, "samples": 157, "snapshots": 157, "wait_ns": 11280, "writes": 157}
+DATA {"at": 1798556953.640644, "case": "P5-read", "n": 10000, "trial": 6, "elapsed_ns": 5204112, "items": 40000, "max": 3771503, "op": "read", "p50": 80, "p95": 120, "p99": 120, "p999": 320, "rate_s": 7686229.658393209, "rss_kib": 18400, "samples": 40000}
+DATA {"at": 1798556953.6406639, "case": "P5-read", "n": 10000, "trial": 6, "peak_kib": 18400}
+DATA {"at": 1798556953.7367256, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 15725218, "entry_bytes": 8, "growth_ns": 3354941, "growths": 16, "held_ns": 15066168, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70121, "op": "insert", "publish_ns": 7877964, "rate_s": 6359212.317438143, "reads": 0, "records": 1563, "registry_ns": 106442, "rss_kib": 7264, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15668240, "vector_growths": 7814, "wait_ns": 109441, "writes": 1563}
+DATA {"at": 1798556953.736812, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 17365588, "entry_bytes": 8, "growth_ns": 2597617, "growths": 16, "held_ns": 16521025, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69240, "op": "update", "publish_ns": 6915563, "rate_s": 5758515.058632049, "reads": 0, "records": 1563, "registry_ns": 105841, "rss_kib": 8268, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 17354280, "vector_growths": 7814, "wait_ns": 108921, "writes": 1563}
+DATA {"at": 1798556953.7368424, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 5122432, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 19521977.060896073, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 6220, "samples": 0, "snapshots": 0, "thread_cpu_ns": 5009400, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556953.7368698, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 18083712, "entry_bytes": 8, "growth_ns": 3176140, "growths": 16, "held_ns": 17321064, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 71202, "op": "delete", "publish_ns": 7471967, "rate_s": 5529838.12173076, "reads": 0, "records": 1563, "registry_ns": 114441, "rss_kib": 8268, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 18018640, "vector_growths": 7814, "wait_ns": 108120, "writes": 1563}
+DATA {"at": 1798556953.7368896, "case": "P1-batch", "n": 100000, "trial": 6, "peak_kib": 8204}
+DATA {"at": 1798556953.8320618, "case": "P5-read", "n": 100000, "trial": 6, "elapsed_ns": 73699978, "held_ns": 15826979, "items": 100000, "max": 14015407, "modified": 100000, "notify": 0, "op": "write", "p50": 7240, "p95": 10840, "p99": 25560, "p999": 10012223, "publish_ns": 0, "rate_s": 1356852.5081513594, "records": 0, "rss_kib": 26904, "samples": 1563, "snapshots": 1563, "wait_ns": 161400, "writes": 1563}
+DATA {"at": 1798556953.8321326, "case": "P5-read", "n": 100000, "trial": 6, "elapsed_ns": 82466032, "items": 404019, "max": 9146577, "op": "read", "p50": 120, "p95": 160, "p99": 280, "p999": 520, "rate_s": 4899217.171016547, "rss_kib": 26904, "samples": 404019}
+DATA {"at": 1798556953.8321517, "case": "P5-read", "n": 100000, "trial": 6, "peak_kib": 27288}
+memory static_routes=1000 direct=1
+Pss:                1003 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2464 kB Threads:	1
+build us=653 changes=1001 size=1001 rib_version=1001
+Pss:                1647 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3108 kB Threads:	1
+commit us=554 changes=1 size=1001 rib_version=1002
+Pss:                1750 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3212 kB Threads:	1
+pct1 us=533 changes=10 size=1001 rib_version=1012
+Pss:                1753 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3216 kB Threads:	1
+pct10 us=548 changes=100 size=1001 rib_version=1112
+Pss:                1761 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3224 kB Threads:	1
+full us=741 changes=1000 size=1001 rib_version=2112
+Pss:                1863 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3324 kB Threads:	1
+withdraw us=292 changes=1001 size=0 rib_version=3113
+Pss:                1865 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3324 kB Threads:	1
+restore us=388 changes=1001 size=1001 rib_version=4114
+Pss:                1865 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    3324 kB Threads:	1
+Pss:                1865 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    3324 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556953.841115, "case": "route", "n": 1000, "trial": 6, "build": 653, "commit": 554, "pct1": 533, "pct10": 548, "full": 741, "withdraw": 292, "restore": 388}
+memory static_routes=10000 direct=1
+Pss:                1288 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2740 kB Threads:	1
+build us=6173 changes=10001 size=10001 rib_version=10001
+Pss:                5927 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    7384 kB Threads:	1
+commit us=6454 changes=1 size=10001 rib_version=10002
+Pss:                7975 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	    9432 kB Threads:	1
+pct1 us=6923 changes=100 size=10001 rib_version=10102
+Pss:                7980 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	    9432 kB Threads:	1
+pct10 us=6468 changes=1000 size=10001 rib_version=11102
+Pss:                7979 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	    9432 kB Threads:	1
+full us=7961 changes=10000 size=10001 rib_version=21102
+Pss:               10023 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   11480 kB Threads:	1
+withdraw us=3461 changes=10001 size=0 rib_version=31103
+Pss:               10026 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   11480 kB Threads:	1
+restore us=5969 changes=10001 size=10001 rib_version=41104
+Pss:               10028 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   11480 kB Threads:	1
+Pss:               10028 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   11480 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556953.9036644, "case": "route", "n": 10000, "trial": 6, "build": 6173, "commit": 6454, "pct1": 6923, "pct10": 6468, "full": 7961, "withdraw": 3461, "restore": 5969}
+release /tmp/full/release
+DATA {"at": 1798556953.912349, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 1622851, "entry_bytes": 8, "growth_ns": 388123, "growths": 13, "held_ns": 1550849, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "insert", "publish_ns": 819003, "rate_s": 6161995.1554394085, "reads": 0, "records": 157, "registry_ns": 11440, "rss_kib": 3348, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1580160, "vector_growths": 783, "wait_ns": 11241, "writes": 157}
+DATA {"at": 1798556953.9124212, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 1377288, "entry_bytes": 8, "growth_ns": 322482, "growths": 13, "held_ns": 1291288, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7200, "op": "update", "publish_ns": 705165, "rate_s": 7260645.558517899, "reads": 0, "records": 157, "registry_ns": 10800, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1379440, "vector_growths": 783, "wait_ns": 11480, "writes": 157}
+DATA {"at": 1798556953.9124527, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 200481, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 10000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 49880038.507389724, "reads": 157, "records": 0, "registry_ns": 0, "rss_kib": 3364, "samples": 0, "snapshots": 0, "thread_cpu_ns": 204160, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556953.9124808, "case": "P1-batch", "n": 10000, "trial": 6, "elapsed_ns": 1305008, "entry_bytes": 8, "growth_ns": 366721, "growths": 13, "held_ns": 1229047, "inserts": 10000, "items": 10000, "key_bytes": 8, "notify": 157, "notify_ns": 7000, "op": "delete", "publish_ns": 737684, "rate_s": 7662788.274094871, "reads": 0, "records": 157, "registry_ns": 11240, "rss_kib": 3364, "samples": 0, "snapshots": 157, "thread_cpu_ns": 1295320, "vector_growths": 783, "wait_ns": 11120, "writes": 157}
+DATA {"at": 1798556953.912501, "case": "P1-batch", "n": 10000, "trial": 6, "peak_kib": 3364}
+DATA {"at": 1798556953.9247258, "case": "P5-read", "n": 10000, "trial": 6, "elapsed_ns": 794045, "held_ns": 706125, "items": 10000, "max": 60160, "modified": 10000, "notify": 0, "op": "write", "p50": 4400, "p95": 5000, "p99": 25720, "p999": 60160, "publish_ns": 0, "rate_s": 12593744.68701396, "records": 0, "rss_kib": 18548, "samples": 157, "snapshots": 157, "wait_ns": 25800, "writes": 157}
+DATA {"at": 1798556953.9247978, "case": "P5-read", "n": 10000, "trial": 6, "elapsed_ns": 8424372, "items": 58208, "max": 4163386, "op": "read", "p50": 80, "p95": 120, "p99": 160, "p999": 400, "rate_s": 6909476.457117516, "rss_kib": 18548, "samples": 58208}
+DATA {"at": 1798556953.9248176, "case": "P5-read", "n": 10000, "trial": 6, "peak_kib": 18548}
+DATA {"at": 1798556954.0356438, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 17583469, "entry_bytes": 8, "growth_ns": 3568541, "growths": 16, "held_ns": 16911865, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69880, "op": "insert", "publish_ns": 9239377, "rate_s": 5687159.911391773, "reads": 0, "records": 1563, "registry_ns": 107001, "rss_kib": 6692, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 15968680, "vector_growths": 7814, "wait_ns": 109320, "writes": 1563}
+DATA {"at": 1798556954.0357206, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 20049044, "entry_bytes": 8, "growth_ns": 3272900, "growths": 16, "held_ns": 19173636, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 69680, "op": "update", "publish_ns": 7635009, "rate_s": 4987768.99287567, "reads": 0, "records": 1563, "registry_ns": 105960, "rss_kib": 7732, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 18420600, "vector_growths": 7814, "wait_ns": 108241, "writes": 1563}
+DATA {"at": 1798556954.0357513, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 5262753, "entry_bytes": 8, "growth_ns": 0, "growths": 0, "held_ns": 0, "inserts": 0, "items": 100000, "key_bytes": 8, "notify": 0, "notify_ns": 0, "op": "query", "publish_ns": 0, "rate_s": 19001461.782454923, "reads": 1563, "records": 0, "registry_ns": 0, "rss_kib": 5684, "samples": 0, "snapshots": 0, "thread_cpu_ns": 5168280, "vector_growths": 0, "wait_ns": 0, "writes": 0}
+DATA {"at": 1798556954.03578, "case": "P1-batch", "n": 100000, "trial": 6, "elapsed_ns": 19139719, "entry_bytes": 8, "growth_ns": 2571336, "growths": 16, "held_ns": 18315434, "inserts": 100000, "items": 100000, "key_bytes": 8, "notify": 1563, "notify_ns": 70240, "op": "delete", "publish_ns": 6864448, "rate_s": 5224737.102984636, "reads": 0, "records": 1563, "registry_ns": 106241, "rss_kib": 7732, "samples": 0, "snapshots": 1563, "thread_cpu_ns": 18971120, "vector_growths": 7814, "wait_ns": 109640, "writes": 1563}
+DATA {"at": 1798556954.0358012, "case": "P1-batch", "n": 100000, "trial": 6, "peak_kib": 7668}
+DATA {"at": 1798556954.1364734, "case": "P5-read", "n": 100000, "trial": 6, "elapsed_ns": 83765400, "held_ns": 11663032, "items": 100000, "max": 16020019, "modified": 100000, "notify": 0, "op": "write", "p50": 7320, "p95": 9640, "p99": 27761, "p999": 16016299, "publish_ns": 0, "rate_s": 1193810.332189663, "records": 0, "rss_kib": 27360, "samples": 1563, "snapshots": 1563, "wait_ns": 248043, "writes": 1563}
+DATA {"at": 1798556954.1365395, "case": "P5-read", "n": 100000, "trial": 6, "elapsed_ns": 86800739, "items": 417494, "max": 13017441, "op": "read", "p50": 120, "p95": 200, "p99": 320, "p999": 520, "rate_s": 4809797.75990156, "rss_kib": 27360, "samples": 417494}
+DATA {"at": 1798556954.1365592, "case": "P5-read", "n": 100000, "trial": 6, "peak_kib": 27296}
+memory static_routes=1000 direct=1
+Pss:                 999 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2456 kB Threads:	1
+build us=612 changes=1001 size=1001 rib_version=1001
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4816 kB Threads:	1
+commit us=532 changes=1 size=1001 rib_version=1002
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4816 kB Threads:	1
+pct1 us=533 changes=10 size=1001 rib_version=1012
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4816 kB Threads:	1
+pct10 us=546 changes=100 size=1001 rib_version=1112
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4816 kB Threads:	1
+full us=665 changes=1000 size=1001 rib_version=2112
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4816 kB Threads:	1
+withdraw us=287 changes=1001 size=0 rib_version=3113
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4816 kB Threads:	1
+restore us=389 changes=1001 size=1001 rib_version=4114
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4816 kB Threads:	1
+Pss:                3359 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4816 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556954.146201, "case": "route", "n": 1000, "trial": 6, "build": 612, "commit": 532, "pct1": 533, "pct10": 546, "full": 665, "withdraw": 287, "restore": 389}
+memory static_routes=10000 direct=1
+Pss:                1283 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2748 kB Threads:	1
+build us=7303 changes=10001 size=10001 rib_version=10001
+Pss:                7565 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    9024 kB Threads:	1
+commit us=6667 changes=1 size=10001 rib_version=10002
+Pss:                9608 kB
+user_ticks=1 system_ticks=0 tasks=1 VmRSS:	   11072 kB Threads:	1
+pct1 us=8222 changes=100 size=10001 rib_version=10102
+Pss:                9607 kB
+user_ticks=2 system_ticks=0 tasks=1 VmRSS:	   11072 kB Threads:	1
+pct10 us=6698 changes=1000 size=10001 rib_version=11102
+Pss:                9613 kB
+user_ticks=3 system_ticks=0 tasks=1 VmRSS:	   11072 kB Threads:	1
+full us=8772 changes=10000 size=10001 rib_version=21102
+Pss:                9613 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   11072 kB Threads:	1
+withdraw us=3692 changes=10001 size=0 rib_version=31103
+Pss:                9613 kB
+user_ticks=4 system_ticks=0 tasks=1 VmRSS:	   11072 kB Threads:	1
+restore us=5793 changes=10001 size=10001 rib_version=41104
+Pss:                9613 kB
+user_ticks=5 system_ticks=0 tasks=1 VmRSS:	   11072 kB Threads:	1
+Pss:                9613 kB
+user_ticks=5 system_ticks=0 tasks=0 VmRSS:	   11072 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798556954.214308, "case": "route", "n": 10000, "trial": 6, "build": 7303, "commit": 6667, "pct1": 8222, "pct10": 6698, "full": 8772, "withdraw": 3692, "restore": 5793}

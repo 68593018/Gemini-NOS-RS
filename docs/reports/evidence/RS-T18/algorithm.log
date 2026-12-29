@@ -1,0 +1,27 @@
+PASS platform and contract unchanged
+PASS model route
+PASS crates/router/route/src/lib.rs
+PASS crates/router/route/src/select.rs
+PASS model interface
+PASS crates/network/interface/src/lib.rs
+PASS crates/network/interface/src/reconcile.rs
+PASS model forwarding
+PASS crates/router/forwarding/src/kernel.rs
+PASS crates/router/forwarding/src/lifecycle.rs
+PASS crates/router/forwarding/src/lib.rs
+PASS interface status
+PASS crates/syscomp/management/src/session.rs
+PASS crates/syscomp/management/src/server.rs
+PASS crates/syscomp/management/src/lib.rs
+PASS crates/syscomp/management/src/running.rs
+PASS crates/syscomp/management/src/transport.rs
+PASS crates/syscomp/management/src/bin/nos-cli.rs
+PASS crates/syscomp/management/src/cli/mod.rs
+PASS crates/syscomp/management/src/cli/forwarding.rs
+PASS crates/syscomp/management/src/cli/route.rs
+PASS crates/syscomp/management/src/cli/path.rs
+PASS crates/syscomp/management/src/cli/interface.rs
+PASS crates/syscomp/management/src/cli/config.rs
+PASS products/router/src/product.rs
+PASS products/router/src/main.rs
+PASS products/router/src/args.rs

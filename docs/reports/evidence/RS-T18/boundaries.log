@@ -1,0 +1,61 @@
+nos-contract lib
+nos-forwarding lib
+   normal nos-model-forwarding required
+   normal nos-model-route required
+   normal nos-platform required
+   normal nos-route required
+   normal tokio required
+   dev nos-interface required
+   dev nos-model-interface required
+   dev nos-route required
+   dev serde required
+nos-interface lib
+   normal nos-model-interface required
+   normal nos-platform required
+   normal tokio required
+nos-management lib
+   normal nos-contract optional
+   normal nos-forwarding optional
+   normal nos-interface optional
+   normal nos-model-interface optional
+   normal nos-model-route optional
+   normal nos-platform optional
+   normal nos-route optional
+   normal serde optional
+   normal serde_json optional
+   normal tokio optional
+   dev nos-model-forwarding required
+nos-model-forwarding lib
+   normal nos-contract required
+   normal nos-model-route required
+nos-model-interface lib
+   normal nos-contract required
+   normal serde required
+nos-model-route lib
+   normal nos-contract required
+   normal serde required
+nos-platform lib
+   normal nos-contract required
+   normal serde required
+   normal serde_json required
+   normal tokio required
+   dev serde required
+   dev tokio required
+   normal rtnetlink optional
+nos-route lib
+   normal nos-model-interface required
+   normal nos-model-route required
+   normal nos-platform required
+   normal tokio required
+nos-router bin
+   normal nos-forwarding required
+   normal nos-interface required
+   normal nos-management required
+   normal nos-model-forwarding required
+   normal nos-model-interface required
+   normal nos-model-route required
+   normal nos-platform required
+   normal nos-route required
+   normal tokio required
+   dev nos-contract required
+   dev serde required

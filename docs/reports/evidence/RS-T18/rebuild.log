@@ -1,0 +1,56 @@
++ for pair in 'before after' 'after before'
++ for side in $pair
+++ sed -n 's/^+ export CARGO_TARGET_DIR=//p' /tmp/e/before/controlled.log
++ export CARGO_TARGET_DIR=/tmp/tmp.POXHbUgbtg
++ CARGO_TARGET_DIR=/tmp/tmp.POXHbUgbtg
++ [[ before == before ]]
++ cd /tmp/t16
++ touch products/router/src/main.rs
++ taskset -c 1 cargo build --workspace --all-features --release --locked -j1
+   Compiling nos-router v0.1.0 (/tmp/t16/products/router)
+    Finished `release` profile [optimized] target(s) in 18.94s
+
+real	0m19.064s
+user	0m17.731s
+sys	0m0.297s
++ for side in $pair
+++ sed -n 's/^+ export CARGO_TARGET_DIR=//p' /tmp/e/after/controlled.log
++ export CARGO_TARGET_DIR=/tmp/tmp.E7i9yPObiV
++ CARGO_TARGET_DIR=/tmp/tmp.E7i9yPObiV
++ [[ after == before ]]
++ touch products/router/src/main.rs
++ taskset -c 1 cargo build --workspace --all-features --release --locked -j1
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `release` profile [optimized] target(s) in 20.30s
+
+real	0m20.363s
+user	0m18.203s
+sys	0m0.312s
++ for pair in 'before after' 'after before'
++ for side in $pair
+++ sed -n 's/^+ export CARGO_TARGET_DIR=//p' /tmp/e/after/controlled.log
++ export CARGO_TARGET_DIR=/tmp/tmp.E7i9yPObiV
++ CARGO_TARGET_DIR=/tmp/tmp.E7i9yPObiV
++ [[ after == before ]]
++ touch products/router/src/main.rs
++ taskset -c 1 cargo build --workspace --all-features --release --locked -j1
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `release` profile [optimized] target(s) in 18.57s
+
+real	0m18.629s
+user	0m17.751s
+sys	0m0.311s
++ for side in $pair
+++ sed -n 's/^+ export CARGO_TARGET_DIR=//p' /tmp/e/before/controlled.log
++ export CARGO_TARGET_DIR=/tmp/tmp.POXHbUgbtg
++ CARGO_TARGET_DIR=/tmp/tmp.POXHbUgbtg
++ [[ before == before ]]
++ cd /tmp/t16
++ touch products/router/src/main.rs
++ taskset -c 1 cargo build --workspace --all-features --release --locked -j1
+   Compiling nos-router v0.1.0 (/tmp/t16/products/router)
+    Finished `release` profile [optimized] target(s) in 22.79s
+
+real	0m22.843s
+user	0m21.203s
+sys	0m0.326s

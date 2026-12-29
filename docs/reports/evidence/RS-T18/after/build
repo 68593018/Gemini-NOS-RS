@@ -1,0 +1,68 @@
++ cargo metadata --format-version 1 --locked --all-features
++ cargo tree --locked --workspace --all-features
++ cargo build --workspace --release --all-features --locked
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.192
+   Compiling syn v3.0.12
+   Compiling serde_core v1.0.230
+   Compiling errno v0.3.15
+   Compiling serde v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling futures-core v0.3.34
+   Compiling signal-hook-registry v1.4.9
+   Compiling serde_derive v1.0.230
+   Compiling futures-macro v0.3.34
+   Compiling tokio-macros v2.7.2
+   Compiling socket2 v0.6.7
+   Compiling mio v1.2.6
+   Compiling syn v2.0.119
+   Compiling slab v0.4.12
+   Compiling bytes v1.12.2
+   Compiling cfg_aliases v0.2.2
+   Compiling zerocopy v0.8.66
+   Compiling futures-task v0.3.34
+   Compiling log v0.4.35
+   Compiling futures-sink v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling zerocopy-derive v0.8.66
+   Compiling nix v0.31.4
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+   Compiling bitflags v2.13.2
+   Compiling zmij v1.0.23
+   Compiling netlink-packet-core v0.9.0
+   Compiling netlink-sys v0.9.0
+   Compiling futures-channel v0.3.34
+   Compiling cfg-if v1.0.5
+   Compiling serde_json v1.0.157
+   Compiling netlink-proto v0.14.1
+   Compiling netlink-packet-route v0.34.0
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling nos-model-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/network/interface)
+   Compiling nos-model-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/route)
+   Compiling nos-model-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/forwarding)
+   Compiling rtnetlink v0.24.0
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+   Compiling nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `release` profile [optimized] target(s) in 3m 34s
+
+real	3m34.701s
+user	1m58.625s
+sys	0m8.504s
++ cargo build --workspace --release --all-features --locked
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 59.43s
+
+real	0m59.550s
+user	0m0.061s
+sys	0m0.029s
++ stat -c '%s %n' /tmp/full/release/nos-router /tmp/full/release/nos-cli
+3910008 /tmp/full/release/nos-router
+1182672 /tmp/full/release/nos-cli

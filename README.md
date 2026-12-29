@@ -2,6 +2,8 @@
 
 面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。M2 的 RS-T14 将 Interface、IPv4 Route、Forwarding 和本地 Management 集成到正式 nos-router。见 [Router 使用指南](docs/user-guide/router.md) 和 [验收报告](docs/reports/RS-T14-summary.md)。
 
+M3 Scalable NOS 的正式 Workspace 含 10 个成员。[目录和职责](docs/reports/RS-T18-crate-structure.md) · [依赖与裁剪](docs/reports/RS-T18-dependency-report.md) · [验证状态](docs/reports/RS-T18-verification.md)。独立原型保存在 `prototypes/rs-t17`，不参与正式构建。
+
 安装 Git、Bash、Python 3、rustup 和系统 C 链接器后，在仓库根目录执行
 
 ```bash
@@ -13,7 +15,7 @@ cargo run --release --locked -p nos-router -- --version
 
 - [RS-T8 验收](docs/reports/RS-T8-summary.md) · [设计](docs/reports/RS-T8-design.md) · [迁移与性能](docs/reports/RS-T8-migration-report.md) · [验证矩阵](docs/reports/RS-T8-verification.md)
 - 新模型按需使用 `nos_contract::{TableSpec, Validate}`。原 `nos_platform::data::TableSpec` 和 `nos_platform::config::Validate` 导入继续有效。
-- Model 提供接口、路由和转发模型，Network 负责协调与查询，Management 提供本地会话、配置和业务展示。Router 创建运行时，注入统一配置、公共表及业务查询对象。
+- 三个 Model 分别提供接口、路由和转发模型，对应业务 Crate 负责协调与查询，Management 提供本地会话、配置和业务展示。Router 创建运行时，注入统一配置、公共表及业务查询对象。
 - [第一阶段验收](docs/reports/RS-T7-summary.md) · [V1～V25 验证](docs/reports/RS-T7-verification.md) · [架构审核](docs/reports/RS-T7-architecture-review.md) · [代码与 API 清单](docs/reports/RS-T7-code-inventory.md)
 - [RS-T6 最终性能](docs/reports/RS-T6.3-performance.md) · [稳定性与已知限制](docs/reports/RS-T6.3-stability.md)。第一阶段以已知限制关闭。
 - [总体架构](docs/architecture/software-architecture.md) · [架构决策](docs/architecture/architecture-decisions.md)
@@ -36,7 +38,7 @@ cargo run --release --locked -p nos-router -- --version
 
 ## RS-T10 Interface
 
-Linux 上用 `cargo build -p nos-interface --locked` 选配 Interface。Network 库默认图不拉入 Netlink。集成程序组装一个 Tokio 业务 Task，从 Config Center 读取配置，通过 Platform 下发并回读内核，批量更新 InterfaceTable。Query 提供结构化只读查询。配置提交与应用结果独立，查询时检查版本和同步有效性。
+Linux 上用 `cargo build -p nos-interface --locked` 选配 Interface。Platform 默认图不拉入 Netlink。集成程序组装一个 Tokio 业务 Task，从 Config Center 读取配置，通过 Platform 下发并回读内核，批量更新 InterfaceTable。Query 提供结构化只读查询。配置提交与应用结果独立，查询时检查版本和同步有效性。
 
 `./scripts/interface-test.sh functional` 需要 sudo -n、iproute2、ping 和 timeout。测试在临时 Namespace 中执行，只有对端由脚本预配地址。无参数另运行 300 秒稳定性测试。
 

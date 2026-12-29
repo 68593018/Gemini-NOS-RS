@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 18157165610,
+      "node_id": "MDg6QXJ0aWZhY3QxODE1NzE2NTYxMA==",
+      "name": "verification-ubuntu-24.04-arm",
+      "size_in_bytes": 147026,
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18157165610",
+      "archive_download_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18157165610/zip",
+      "expired": false,
+      "digest": "sha256:59bc2acfd74dbfe0d9a4c355c780a493c8af104c7edc40698c33d723d36633da",
+      "created_at": "2026-12-29T15:12:05Z",
+      "updated_at": "2026-12-29T15:12:05Z",
+      "expires_at": "2027-03-29T15:08:12Z",
+      "workflow_run": {
+        "id": 52548759894,
+        "repository_id": 1515046383,
+        "head_repository_id": 1515046383,
+        "head_branch": "rs-t18",
+        "head_sha": "2fc5fc81aa2b6d1eefceec0128c4df118a9eb3e6"
+      }
+    },
+    {
+      "id": 18154819450,
+      "node_id": "MDg6QXJ0aWZhY3QxODE1NDgxOTQ1MA==",
+      "name": "verification-ubuntu-24.04",
+      "size_in_bytes": 154396,
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18154819450",
+      "archive_download_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18154819450/zip",
+      "expired": false,
+      "digest": "sha256:542e7f280f8fcbca110670e833cafde401e8b0904f85784d7e65438d06b08f1f",
+      "created_at": "2026-12-29T15:14:20Z",
+      "updated_at": "2026-12-29T15:14:20Z",
+      "expires_at": "2027-03-29T15:08:12Z",
+      "workflow_run": {
+        "id": 52548759894,
+        "repository_id": 1515046383,
+        "head_repository_id": 1515046383,
+        "head_branch": "rs-t18",
+        "head_sha": "2fc5fc81aa2b6d1eefceec0128c4df118a9eb3e6"
+      }
+    }
+  ]
+}

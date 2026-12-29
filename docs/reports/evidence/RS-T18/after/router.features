@@ -1,0 +1,374 @@
+nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+├── nos-forwarding feature "default"
+│   └── nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+│       ├── nos-model-forwarding feature "default"
+│       │   └── nos-model-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/forwarding)
+│       │       ├── nos-contract feature "default"
+│       │       │   └── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│       │       └── nos-model-route feature "default"
+│       │           └── nos-model-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/route)
+│       │               ├── nos-contract feature "default" (*)
+│       │               ├── serde feature "default"
+│       │               │   ├── serde v1.0.230
+│       │               │   │   ├── serde_core feature "result"
+│       │               │   │   │   └── serde_core v1.0.230
+│       │               │   │   └── serde_derive feature "default"
+│       │               │   │       └── serde_derive v1.0.230 (proc-macro)
+│       │               │   │           ├── proc-macro2 feature "proc-macro"
+│       │               │   │           │   └── proc-macro2 v1.0.113
+│       │               │   │           │       └── unicode-ident feature "default"
+│       │               │   │           │           └── unicode-ident v1.0.27
+│       │               │   │           ├── quote feature "proc-macro"
+│       │               │   │           │   ├── quote v1.0.47
+│       │               │   │           │   │   └── proc-macro2 v1.0.113 (*)
+│       │               │   │           │   └── proc-macro2 feature "proc-macro" (*)
+│       │               │   │           ├── syn feature "clone-impls"
+│       │               │   │           │   └── syn v3.0.12
+│       │               │   │           │       ├── proc-macro2 v1.0.113 (*)
+│       │               │   │           │       ├── quote v1.0.47 (*)
+│       │               │   │           │       └── unicode-ident feature "default" (*)
+│       │               │   │           ├── syn feature "derive"
+│       │               │   │           │   └── syn v3.0.12 (*)
+│       │               │   │           ├── syn feature "parsing"
+│       │               │   │           │   └── syn v3.0.12 (*)
+│       │               │   │           ├── syn feature "printing"
+│       │               │   │           │   └── syn v3.0.12 (*)
+│       │               │   │           └── syn feature "proc-macro"
+│       │               │   │               ├── syn v3.0.12 (*)
+│       │               │   │               ├── proc-macro2 feature "proc-macro" (*)
+│       │               │   │               └── quote feature "proc-macro" (*)
+│       │               │   └── serde feature "std"
+│       │               │       ├── serde v1.0.230 (*)
+│       │               │       └── serde_core feature "std"
+│       │               │           └── serde_core v1.0.230
+│       │               └── serde feature "derive"
+│       │                   ├── serde v1.0.230 (*)
+│       │                   └── serde feature "serde_derive"
+│       │                       └── serde v1.0.230 (*)
+│       ├── nos-model-route feature "default" (*)
+│       ├── nos-platform feature "default"
+│       │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│       │       ├── nos-contract feature "default" (*)
+│       │       ├── serde feature "default" (*)
+│       │       ├── rtnetlink feature "default"
+│       │       │   ├── rtnetlink v0.24.0
+│       │       │   │   ├── netlink-proto v0.14.1
+│       │       │   │   │   ├── netlink-sys v0.9.0
+│       │       │   │   │   │   ├── futures-util feature "default"
+│       │       │   │   │   │   │   ├── futures-util v0.3.34
+│       │       │   │   │   │   │   │   ├── futures-core v0.3.34
+│       │       │   │   │   │   │   │   ├── futures-macro v0.3.34 (proc-macro)
+│       │       │   │   │   │   │   │   │   ├── proc-macro2 feature "default"
+│       │       │   │   │   │   │   │   │   │   ├── proc-macro2 v1.0.113 (*)
+│       │       │   │   │   │   │   │   │   │   └── proc-macro2 feature "proc-macro" (*)
+│       │       │   │   │   │   │   │   │   ├── quote feature "default"
+│       │       │   │   │   │   │   │   │   │   ├── quote v1.0.47 (*)
+│       │       │   │   │   │   │   │   │   │   └── quote feature "proc-macro" (*)
+│       │       │   │   │   │   │   │   │   ├── syn feature "default"
+│       │       │   │   │   │   │   │   │   │   ├── syn v3.0.12 (*)
+│       │       │   │   │   │   │   │   │   │   ├── syn feature "clone-impls" (*)
+│       │       │   │   │   │   │   │   │   │   ├── syn feature "derive" (*)
+│       │       │   │   │   │   │   │   │   │   ├── syn feature "parsing" (*)
+│       │       │   │   │   │   │   │   │   │   ├── syn feature "printing" (*)
+│       │       │   │   │   │   │   │   │   │   └── syn feature "proc-macro" (*)
+│       │       │   │   │   │   │   │   │   └── syn feature "full"
+│       │       │   │   │   │   │   │   │       └── syn v3.0.12 (*)
+│       │       │   │   │   │   │   │   ├── futures-sink v0.3.34
+│       │       │   │   │   │   │   │   ├── futures-task v0.3.34
+│       │       │   │   │   │   │   │   ├── slab v0.4.12
+│       │       │   │   │   │   │   │   └── pin-project-lite feature "default"
+│       │       │   │   │   │   │   │       └── pin-project-lite v0.2.19
+│       │       │   │   │   │   │   ├── futures-util feature "async-await"
+│       │       │   │   │   │   │   │   └── futures-util v0.3.34 (*)
+│       │       │   │   │   │   │   ├── futures-util feature "async-await-macro"
+│       │       │   │   │   │   │   │   ├── futures-util v0.3.34 (*)
+│       │       │   │   │   │   │   │   ├── futures-util feature "async-await" (*)
+│       │       │   │   │   │   │   │   └── futures-util feature "futures-macro"
+│       │       │   │   │   │   │   │       └── futures-util v0.3.34 (*)
+│       │       │   │   │   │   │   └── futures-util feature "std"
+│       │       │   │   │   │   │       ├── futures-util v0.3.34 (*)
+│       │       │   │   │   │   │       ├── futures-core feature "std"
+│       │       │   │   │   │   │       │   ├── futures-core v0.3.34
+│       │       │   │   │   │   │       │   └── futures-core feature "alloc"
+│       │       │   │   │   │   │       │       └── futures-core v0.3.34
+│       │       │   │   │   │   │       ├── futures-util feature "alloc"
+│       │       │   │   │   │   │       │   ├── futures-util v0.3.34 (*)
+│       │       │   │   │   │   │       │   ├── futures-core feature "alloc" (*)
+│       │       │   │   │   │   │       │   ├── futures-util feature "slab"
+│       │       │   │   │   │   │       │   │   └── futures-util v0.3.34 (*)
+│       │       │   │   │   │   │       │   └── futures-task feature "alloc"
+│       │       │   │   │   │   │       │       └── futures-task v0.3.34
+│       │       │   │   │   │   │       ├── futures-util feature "slab" (*)
+│       │       │   │   │   │   │       ├── futures-task feature "std"
+│       │       │   │   │   │   │       │   ├── futures-task v0.3.34
+│       │       │   │   │   │   │       │   └── futures-task feature "alloc" (*)
+│       │       │   │   │   │   │       └── slab feature "std"
+│       │       │   │   │   │   │           └── slab v0.4.12
+│       │       │   │   │   │   ├── log feature "default"
+│       │       │   │   │   │   │   └── log v0.4.35
+│       │       │   │   │   │   ├── libc feature "default"
+│       │       │   │   │   │   │   ├── libc v0.2.192
+│       │       │   │   │   │   │   └── libc feature "std"
+│       │       │   │   │   │   │       └── libc v0.2.192
+│       │       │   │   │   │   ├── bytes feature "default"
+│       │       │   │   │   │   │   ├── bytes v1.12.2
+│       │       │   │   │   │   │   └── bytes feature "std"
+│       │       │   │   │   │   │       └── bytes v1.12.2
+│       │       │   │   │   │   └── tokio feature "net"
+│       │       │   │   │   │       ├── tokio v1.55.1
+│       │       │   │   │   │       │   ├── mio v1.2.6
+│       │       │   │   │   │       │   │   └── libc feature "default" (*)
+│       │       │   │   │   │       │   ├── pin-project-lite feature "default" (*)
+│       │       │   │   │   │       │   ├── libc feature "default" (*)
+│       │       │   │   │   │       │   ├── bytes feature "default" (*)
+│       │       │   │   │   │       │   ├── signal-hook-registry feature "default"
+│       │       │   │   │   │       │   │   └── signal-hook-registry v1.4.9
+│       │       │   │   │   │       │   │       ├── libc feature "default" (*)
+│       │       │   │   │   │       │   │       └── errno feature "default"
+│       │       │   │   │   │       │   │           ├── errno v0.3.15
+│       │       │   │   │   │       │   │           │   └── libc v0.2.192
+│       │       │   │   │   │       │   │           └── errno feature "std"
+│       │       │   │   │   │       │   │               ├── errno v0.3.15 (*)
+│       │       │   │   │   │       │   │               └── libc feature "std" (*)
+│       │       │   │   │   │       │   ├── socket2 feature "all"
+│       │       │   │   │   │       │   │   └── socket2 v0.6.7
+│       │       │   │   │   │       │   │       └── libc feature "default" (*)
+│       │       │   │   │   │       │   ├── socket2 feature "default"
+│       │       │   │   │   │       │   │   └── socket2 v0.6.7 (*)
+│       │       │   │   │   │       │   └── tokio-macros feature "default"
+│       │       │   │   │   │       │       └── tokio-macros v2.7.2 (proc-macro)
+│       │       │   │   │   │       │           ├── proc-macro2 feature "default" (*)
+│       │       │   │   │   │       │           ├── quote feature "default" (*)
+│       │       │   │   │   │       │           ├── syn feature "default" (*)
+│       │       │   │   │   │       │           └── syn feature "full" (*)
+│       │       │   │   │   │       ├── tokio feature "libc"
+│       │       │   │   │   │       │   └── tokio v1.55.1 (*)
+│       │       │   │   │   │       ├── tokio feature "mio"
+│       │       │   │   │   │       │   └── tokio v1.55.1 (*)
+│       │       │   │   │   │       ├── tokio feature "socket2"
+│       │       │   │   │   │       │   └── tokio v1.55.1 (*)
+│       │       │   │   │   │       ├── mio feature "net"
+│       │       │   │   │   │       │   └── mio v1.2.6 (*)
+│       │       │   │   │   │       ├── mio feature "os-ext"
+│       │       │   │   │   │       │   ├── mio v1.2.6 (*)
+│       │       │   │   │   │       │   └── mio feature "os-poll"
+│       │       │   │   │   │       │       └── mio v1.2.6 (*)
+│       │       │   │   │   │       └── mio feature "os-poll" (*)
+│       │       │   │   │   ├── futures-channel feature "default"
+│       │       │   │   │   │   ├── futures-channel v0.3.34
+│       │       │   │   │   │   │   └── futures-core v0.3.34
+│       │       │   │   │   │   └── futures-channel feature "std"
+│       │       │   │   │   │       ├── futures-channel v0.3.34 (*)
+│       │       │   │   │   │       ├── futures-channel feature "alloc"
+│       │       │   │   │   │       │   ├── futures-channel v0.3.34 (*)
+│       │       │   │   │   │       │   └── futures-core feature "alloc" (*)
+│       │       │   │   │   │       └── futures-core feature "std" (*)
+│       │       │   │   │   ├── futures-util feature "default" (*)
+│       │       │   │   │   ├── futures-util feature "sink"
+│       │       │   │   │   │   ├── futures-util v0.3.34 (*)
+│       │       │   │   │   │   └── futures-util feature "futures-sink"
+│       │       │   │   │   │       └── futures-util v0.3.34 (*)
+│       │       │   │   │   ├── log feature "default" (*)
+│       │       │   │   │   ├── netlink-packet-core feature "default"
+│       │       │   │   │   │   └── netlink-packet-core v0.9.0
+│       │       │   │   │   └── bytes feature "default" (*)
+│       │       │   │   ├── futures-channel feature "default" (*)
+│       │       │   │   ├── futures-util feature "default" (*)
+│       │       │   │   ├── log feature "default" (*)
+│       │       │   │   ├── netlink-packet-core feature "default" (*)
+│       │       │   │   ├── netlink-packet-route feature "default"
+│       │       │   │   │   └── netlink-packet-route v0.34.0
+│       │       │   │   │       ├── log feature "default" (*)
+│       │       │   │   │       ├── log feature "std"
+│       │       │   │   │       │   ├── log v0.4.35
+│       │       │   │   │       │   └── log feature "alloc"
+│       │       │   │   │       │       └── log v0.4.35
+│       │       │   │   │       ├── netlink-packet-core feature "default" (*)
+│       │       │   │   │       ├── bitflags feature "default"
+│       │       │   │   │       │   └── bitflags v2.13.2
+│       │       │   │   │       ├── libc feature "default" (*)
+│       │       │   │   │       ├── zerocopy feature "default"
+│       │       │   │   │       │   └── zerocopy v0.8.66
+│       │       │   │   │       │       └── zerocopy-derive feature "default"
+│       │       │   │   │       │           └── zerocopy-derive v0.8.66 (proc-macro)
+│       │       │   │   │       │               ├── proc-macro2 feature "default" (*)
+│       │       │   │   │       │               ├── quote feature "default" (*)
+│       │       │   │   │       │               ├── syn feature "default"
+│       │       │   │   │       │               │   ├── syn v2.0.119
+│       │       │   │   │       │               │   │   ├── proc-macro2 v1.0.113 (*)
+│       │       │   │   │       │               │   │   ├── quote v1.0.47 (*)
+│       │       │   │   │       │               │   │   └── unicode-ident feature "default" (*)
+│       │       │   │   │       │               │   ├── syn feature "clone-impls"
+│       │       │   │   │       │               │   │   └── syn v2.0.119 (*)
+│       │       │   │   │       │               │   ├── syn feature "derive"
+│       │       │   │   │       │               │   │   └── syn v2.0.119 (*)
+│       │       │   │   │       │               │   ├── syn feature "parsing"
+│       │       │   │   │       │               │   │   └── syn v2.0.119 (*)
+│       │       │   │   │       │               │   ├── syn feature "printing"
+│       │       │   │   │       │               │   │   └── syn v2.0.119 (*)
+│       │       │   │   │       │               │   └── syn feature "proc-macro"
+│       │       │   │   │       │               │       ├── syn v2.0.119 (*)
+│       │       │   │   │       │               │       ├── proc-macro2 feature "proc-macro" (*)
+│       │       │   │   │       │               │       └── quote feature "proc-macro" (*)
+│       │       │   │   │       │               └── syn feature "full"
+│       │       │   │   │       │                   └── syn v2.0.119 (*)
+│       │       │   │   │       └── zerocopy feature "derive"
+│       │       │   │   │           ├── zerocopy v0.8.66 (*)
+│       │       │   │   │           └── zerocopy feature "zerocopy-derive"
+│       │       │   │   │               └── zerocopy v0.8.66 (*)
+│       │       │   │   ├── netlink-sys feature "default"
+│       │       │   │   │   └── netlink-sys v0.9.0 (*)
+│       │       │   │   ├── tokio feature "default"
+│       │       │   │   │   └── tokio v1.55.1 (*)
+│       │       │   │   ├── tokio feature "rt"
+│       │       │   │   │   └── tokio v1.55.1 (*)
+│       │       │   │   ├── nix feature "fs"
+│       │       │   │   │   └── nix v0.31.4
+│       │       │   │   │       ├── bitflags feature "default" (*)
+│       │       │   │   │       ├── libc feature "default" (*)
+│       │       │   │   │       ├── libc feature "extra_traits"
+│       │       │   │   │       │   └── libc v0.2.192
+│       │       │   │   │       └── cfg-if feature "default"
+│       │       │   │   │           └── cfg-if v1.0.5
+│       │       │   │   │       [build-dependencies]
+│       │       │   │   │       └── cfg_aliases feature "default"
+│       │       │   │   │           └── cfg_aliases v0.2.2
+│       │       │   │   ├── nix feature "mount"
+│       │       │   │   │   ├── nix v0.31.4 (*)
+│       │       │   │   │   └── nix feature "uio"
+│       │       │   │   │       └── nix v0.31.4 (*)
+│       │       │   │   ├── nix feature "sched"
+│       │       │   │   │   ├── nix v0.31.4 (*)
+│       │       │   │   │   └── nix feature "process"
+│       │       │   │   │       └── nix v0.31.4 (*)
+│       │       │   │   └── nix feature "signal"
+│       │       │   │       ├── nix v0.31.4 (*)
+│       │       │   │       └── nix feature "process" (*)
+│       │       │   └── rtnetlink feature "tokio_socket"
+│       │       │       ├── rtnetlink v0.24.0 (*)
+│       │       │       ├── rtnetlink feature "tokio"
+│       │       │       │   └── rtnetlink v0.24.0 (*)
+│       │       │       └── netlink-proto feature "tokio_socket"
+│       │       │           ├── netlink-proto v0.14.1 (*)
+│       │       │           └── netlink-sys feature "tokio_socket"
+│       │       │               ├── netlink-sys v0.9.0 (*)
+│       │       │               ├── netlink-sys feature "futures-util"
+│       │       │               │   └── netlink-sys v0.9.0 (*)
+│       │       │               └── netlink-sys feature "tokio"
+│       │       │                   └── netlink-sys v0.9.0 (*)
+│       │       ├── tokio feature "sync"
+│       │       │   └── tokio v1.55.1 (*)
+│       │       ├── serde_json feature "default"
+│       │       │   ├── serde_json v1.0.157
+│       │       │   │   ├── memchr v2.8.4
+│       │       │   │   ├── serde_core v1.0.230
+│       │       │   │   ├── itoa feature "default"
+│       │       │   │   │   └── itoa v1.0.19
+│       │       │   │   └── zmij feature "default"
+│       │       │   │       └── zmij v1.0.23
+│       │       │   └── serde_json feature "std"
+│       │       │       ├── serde_json v1.0.157 (*)
+│       │       │       ├── serde_core feature "std" (*)
+│       │       │       └── memchr feature "std"
+│       │       │           ├── memchr v2.8.4
+│       │       │           └── memchr feature "alloc"
+│       │       │               └── memchr v2.8.4
+│       │       └── serde_json feature "float_roundtrip"
+│       │           └── serde_json v1.0.157 (*)
+│       ├── nos-platform feature "linux-access"
+│       │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform) (*)
+│       │   ├── tokio feature "net" (*)
+│       │   └── tokio feature "time"
+│       │       └── tokio v1.55.1 (*)
+│       ├── tokio feature "default" (*)
+│       ├── tokio feature "macros"
+│       │   ├── tokio v1.55.1 (*)
+│       │   └── tokio feature "tokio-macros"
+│       │       └── tokio v1.55.1 (*)
+│       ├── tokio feature "rt" (*)
+│       ├── tokio feature "sync" (*)
+│       ├── tokio feature "time" (*)
+│       └── nos-route feature "default"
+│           └── nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+│               ├── nos-model-route feature "default" (*)
+│               ├── nos-platform feature "default" (*)
+│               ├── tokio feature "default" (*)
+│               ├── tokio feature "macros" (*)
+│               ├── tokio feature "rt" (*)
+│               ├── tokio feature "sync" (*)
+│               ├── tokio feature "time" (*)
+│               └── nos-model-interface feature "default"
+│                   └── nos-model-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/network/interface)
+│                       ├── nos-contract feature "default" (*)
+│                       ├── serde feature "default" (*)
+│                       └── serde feature "derive" (*)
+├── nos-model-forwarding feature "default" (*)
+├── nos-model-route feature "default" (*)
+├── nos-platform feature "default" (*)
+├── nos-platform feature "linux-access" (*)
+├── tokio feature "default" (*)
+├── tokio feature "macros" (*)
+├── tokio feature "rt-multi-thread"
+│   ├── tokio v1.55.1 (*)
+│   └── tokio feature "rt" (*)
+├── tokio feature "signal"
+│   ├── tokio v1.55.1 (*)
+│   ├── tokio feature "libc" (*)
+│   ├── tokio feature "mio" (*)
+│   ├── tokio feature "signal-hook-registry"
+│   │   └── tokio v1.55.1 (*)
+│   ├── mio feature "net" (*)
+│   ├── mio feature "os-ext" (*)
+│   └── mio feature "os-poll" (*)
+├── tokio feature "sync" (*)
+├── tokio feature "time" (*)
+├── nos-route feature "default" (*)
+├── nos-model-interface feature "default" (*)
+├── nos-interface feature "default"
+│   └── nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+│       ├── nos-platform feature "default" (*)
+│       ├── nos-platform feature "linux-access" (*)
+│       ├── tokio feature "default" (*)
+│       ├── tokio feature "macros" (*)
+│       ├── tokio feature "rt" (*)
+│       ├── tokio feature "sync" (*)
+│       ├── tokio feature "time" (*)
+│       └── nos-model-interface feature "default" (*)
+├── nos-management feature "default"
+│   └── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+│       ├── nos-contract feature "default" (*)
+│       ├── nos-forwarding feature "default" (*)
+│       ├── nos-model-route feature "default" (*)
+│       ├── serde feature "default" (*)
+│       ├── serde feature "derive" (*)
+│       ├── nos-platform feature "default" (*)
+│       ├── tokio feature "default" (*)
+│       ├── tokio feature "io-util"
+│       │   ├── tokio v1.55.1 (*)
+│       │   └── tokio feature "bytes"
+│       │       └── tokio v1.55.1 (*)
+│       ├── tokio feature "net" (*)
+│       ├── tokio feature "rt" (*)
+│       ├── tokio feature "time" (*)
+│       ├── serde_json feature "default" (*)
+│       ├── nos-route feature "default" (*)
+│       ├── nos-model-interface feature "default" (*)
+│       └── nos-interface feature "default" (*)
+├── nos-management feature "forwarding"
+│   ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management) (*)
+│   └── nos-management feature "server"
+│       ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management) (*)
+│       ├── tokio feature "macros" (*)
+│       ├── tokio feature "sync" (*)
+│       └── nos-management feature "tokio"
+│           └── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management) (*)
+├── nos-management feature "interface"
+│   ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management) (*)
+│   └── nos-management feature "server" (*)
+└── nos-management feature "route"
+    ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management) (*)
+    └── nos-management feature "server" (*)
+[dev-dependencies]
+├── nos-contract feature "default" (*)
+├── serde feature "default" (*)
+└── serde feature "derive" (*)

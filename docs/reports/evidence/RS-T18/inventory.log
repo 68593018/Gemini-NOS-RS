@@ -1,0 +1,21 @@
+before 6 44
+nos-contract 18 18 2 {} crates/contract
+nos-management 1011 921 19 {'client': ['dep:serde', 'dep:serde_json', 'dep:tokio'], 'forwarding': ['server', 'dep:nos-network', 'nos-network/forwarding', 'nos-model/forwarding'], 'interface': ['server', 'nos-model/running-interface', 'dep:nos-network', 'nos-network/interface'], 'route': ['server', 'nos-model/running-route', 'dep:nos-network', 'nos-network/route'], 'server': ['dep:serde', 'dep:serde_json', 'dep:tokio', 'tokio/sync', 'tokio/macros', 'dep:nos-model', 'nos-model/running', 'dep:nos-platform']} crates/management
+nos-model 408 248 25 {'forwarding': ['route'], 'interface': ['dep:nos-contract', 'dep:serde'], 'route': ['interface'], 'running': ['dep:nos-contract', 'dep:serde'], 'running-interface': ['running', 'interface'], 'running-route': ['running', 'route'], 'test-model': ['dep:nos-contract']} crates/model
+nos-network 1906 1447 60 {'forwarding': ['route', 'nos-model/forwarding', 'nos-platform/linux-access'], 'interface': ['dep:nos-model', 'dep:nos-platform', 'dep:tokio', 'nos-platform/linux-access'], 'route': ['dep:nos-model', 'dep:nos-platform', 'dep:tokio', 'nos-model/route']} crates/network
+nos-platform 2607 2035 106 {'bench-metrics': [], 'bench-profile': ['bench-metrics'], 'linux-access': ['dep:rtnetlink', 'tokio/net', 'tokio/time']} crates/platform
+nos-router 518 425 4 {} products/router
+total 6468 5094 216
+after 10 44
+nos-contract 18 18 2 {} crates/contract
+nos-forwarding 866 546 22 {} crates/router/forwarding
+nos-interface 507 452 11 {} crates/network/interface
+nos-management 1035 945 21 {'client': ['dep:serde', 'dep:serde_json', 'dep:tokio'], 'forwarding': ['server', 'dep:nos-model-route', 'dep:nos-forwarding'], 'interface': ['server', 'dep:nos-model-interface', 'dep:nos-interface'], 'route': ['server', 'dep:nos-model-route', 'dep:nos-route'], 'server': ['dep:serde', 'dep:serde_json', 'dep:tokio', 'tokio/sync', 'tokio/macros', 'dep:nos-contract', 'dep:nos-platform']} crates/syscomp/management
+nos-model-forwarding 45 19 2 {} crates/model/router/forwarding
+nos-model-interface 180 122 11 {} crates/model/network/interface
+nos-model-route 154 102 12 {} crates/model/router/route
+nos-platform 2607 2035 106 {'bench-metrics': [], 'bench-profile': ['bench-metrics'], 'linux-access': ['dep:rtnetlink', 'tokio/net', 'tokio/time']} crates/platform
+nos-route 498 407 20 {'test-support': []} crates/router/route
+nos-router 523 430 4 {} products/router
+total 6433 5076 211
+PASS external lock entries identical, no unsafe tokens

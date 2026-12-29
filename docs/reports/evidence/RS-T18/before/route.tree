@@ -1,0 +1,29 @@
+nos-network v0.1.0 (/tmp/t16/crates/network)
+├── nos-model v0.1.0 (/tmp/t16/crates/model)
+│   ├── nos-contract v0.1.0 (/tmp/t16/crates/contract)
+│   └── serde v1.0.230
+│       ├── serde_core v1.0.230
+│       └── serde_derive v1.0.230 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113 (*)
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113 (*)
+│               ├── quote v1.0.47 (*)
+│               └── unicode-ident v1.0.27
+├── nos-platform v0.1.0 (/tmp/t16/crates/platform)
+│   ├── nos-contract v0.1.0 (/tmp/t16/crates/contract)
+│   ├── serde v1.0.230 (*)
+│   ├── serde_json v1.0.157
+│   │   ├── itoa v1.0.19
+│   │   ├── memchr v2.8.4
+│   │   ├── serde_core v1.0.230
+│   │   └── zmij v1.0.23
+│   └── tokio v1.55.1
+│       ├── pin-project-lite v0.2.19
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113 (*)
+│           ├── quote v1.0.47 (*)
+│           └── syn v3.0.12 (*)
+└── tokio v1.55.1 (*)

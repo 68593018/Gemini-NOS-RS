@@ -1,0 +1,87 @@
++ [[ before = before ]]
++ cd /tmp/t16
+++ mktemp -d
++ export CARGO_TARGET_DIR=/tmp/tmp.POXHbUgbtg
++ CARGO_TARGET_DIR=/tmp/tmp.POXHbUgbtg
++ [[ before = before ]]
++ cpu=0
++ taskset -pc 0 1030359
+pid 1030359's current affinity list: 0,1
+pid 1030359's new affinity list: 0
++ export CARGO_BUILD_JOBS=1
++ CARGO_BUILD_JOBS=1
++ date -u
+Tue Dec 29 15:18:25 UTC 2026
++ git rev-parse HEAD
+b1b9607533990d139d96be11f864a15f2836ad94
++ cargo build --workspace --all-features --release --locked
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.192
+   Compiling syn v3.0.12
+   Compiling errno v0.3.15
+   Compiling futures-core v0.3.34
+   Compiling serde_core v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling signal-hook-registry v1.4.9
+   Compiling futures-macro v0.3.34
+   Compiling tokio-macros v2.7.2
+   Compiling socket2 v0.6.7
+   Compiling mio v1.2.6
+   Compiling syn v2.0.119
+   Compiling slab v0.4.12
+   Compiling bytes v1.12.2
+   Compiling futures-task v0.3.34
+   Compiling log v0.4.35
+   Compiling futures-sink v0.3.34
+   Compiling cfg_aliases v0.2.2
+   Compiling zerocopy v0.8.66
+   Compiling nix v0.31.4
+   Compiling futures-util v0.3.34
+   Compiling tokio v1.55.1
+   Compiling zerocopy-derive v0.8.66
+   Compiling serde v1.0.230
+   Compiling bitflags v2.13.2
+   Compiling netlink-packet-core v0.9.0
+   Compiling zmij v1.0.23
+   Compiling netlink-sys v0.9.0
+   Compiling futures-channel v0.3.34
+   Compiling serde_derive v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling cfg-if v1.0.5
+   Compiling netlink-proto v0.14.1
+   Compiling netlink-packet-route v0.34.0
+   Compiling itoa v1.0.19
+   Compiling nos-contract v0.1.0 (/tmp/t16/crates/contract)
+   Compiling memchr v2.8.4
+   Compiling rtnetlink v0.24.0
+   Compiling nos-platform v0.1.0 (/tmp/t16/crates/platform)
+   Compiling nos-model v0.1.0 (/tmp/t16/crates/model)
+   Compiling nos-network v0.1.0 (/tmp/t16/crates/network)
+   Compiling nos-management v0.1.0 (/tmp/t16/crates/management)
+   Compiling nos-router v0.1.0 (/tmp/t16/products/router)
+    Finished `release` profile [optimized] target(s) in 2m 35s
+
+real	2m35.950s
+user	1m51.546s
+sys	0m8.021s
++ cargo build --workspace --all-features --release --locked
+    Finished `release` profile [optimized] target(s) in 0.92s
+
+real	0m0.986s
+user	0m0.048s
+sys	0m0.028s
++ touch products/router/src/main.rs
++ cargo build --workspace --all-features --release --locked
+   Compiling nos-router v0.1.0 (/tmp/t16/products/router)
+    Finished `release` profile [optimized] target(s) in 24.18s
+
+real	0m24.231s
+user	0m18.779s
+sys	0m0.382s
++ stat -c '%s %n' /tmp/tmp.POXHbUgbtg/release/nos-cli /tmp/tmp.POXHbUgbtg/release/nos-router
+1181992 /tmp/tmp.POXHbUgbtg/release/nos-cli
+3910096 /tmp/tmp.POXHbUgbtg/release/nos-router

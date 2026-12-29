@@ -1,0 +1,7 @@
+PASS prototype (ubuntu-24.04) https://github.com/68593018/Gemini-NOS-RS/actions/runs/52543138296/job/162565833624 e653d896997b6a36e86ce02c6fb2d4f67d3c6877
+PASS prototype (ubuntu-24.04-arm) https://github.com/68593018/Gemini-NOS-RS/actions/runs/52543138296/job/162565834130 e653d896997b6a36e86ce02c6fb2d4f67d3c6877
+PASS verify (ubuntu-24.04-arm) https://github.com/68593018/Gemini-NOS-RS/actions/runs/52548759894/job/162585245530 2fc5fc81aa2b6d1eefceec0128c4df118a9eb3e6
+PASS verify (ubuntu-24.04) https://github.com/68593018/Gemini-NOS-RS/actions/runs/52548759894/job/162585246062 2fc5fc81aa2b6d1eefceec0128c4df118a9eb3e6
+PASS regression and startup
+PASS perf samples and 200 clean shutdowns
+PASS report and evidence coverage V1..V40

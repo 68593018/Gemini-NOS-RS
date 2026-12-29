@@ -1,0 +1,49 @@
+target/release/build/nos-router/eca95bfa7aa7a2a9/out/runtime_data-eca95bfa7aa7a2a9 current
+
+running 1 test
+mode=current schedulers=1
+write count=100000 wall_s=0.189219175 rate_s=528487.6651639561 p50_ns=120 p95_ns=280 p99_ns=400
+read count=400000 wall_s=0.189219175 rate_s=2113950.6606558245 p50_ns=80 p95_ns=200 p99_ns=280
+test single_writer_four_readers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+target/release/build/nos-router/eca95bfa7aa7a2a9/out/runtime_data-eca95bfa7aa7a2a9 1
+
+running 1 test
+mode=1 schedulers=1
+write count=100000 wall_s=0.280190979 rate_s=356899.4275151164 p50_ns=200 p95_ns=280 p99_ns=480
+read count=400000 wall_s=0.280190979 rate_s=1427597.7100604656 p50_ns=80 p95_ns=200 p99_ns=280
+test single_writer_four_readers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+
+target/release/build/nos-router/eca95bfa7aa7a2a9/out/runtime_data-eca95bfa7aa7a2a9 2
+
+running 1 test
+mode=2 schedulers=2
+write count=100000 wall_s=0.175954213 rate_s=568329.671083238 p50_ns=120 p95_ns=200 p99_ns=280
+read count=400000 wall_s=0.175954213 rate_s=2273318.684332952 p50_ns=120 p95_ns=200 p99_ns=320
+test single_writer_four_readers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+target/release/build/nos-router/eca95bfa7aa7a2a9/out/runtime_data-eca95bfa7aa7a2a9 4
+
+running 1 test
+mode=4 schedulers=4
+write count=100000 wall_s=0.165450908 rate_s=604408.892092632 p50_ns=120 p95_ns=240 p99_ns=360
+read count=400000 wall_s=0.165450908 rate_s=2417635.568370528 p50_ns=80 p95_ns=200 p99_ns=360
+test single_writer_four_readers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+target/release/build/nos-router/eca95bfa7aa7a2a9/out/runtime_data-eca95bfa7aa7a2a9 auto
+
+running 1 test
+mode=auto schedulers=2
+write count=100000 wall_s=0.150271373 rate_s=665462.7425278133 p50_ns=120 p95_ns=200 p99_ns=280
+read count=400000 wall_s=0.150271373 rate_s=2661850.970111253 p50_ns=80 p95_ns=200 p99_ns=320
+test single_writer_four_readers ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s

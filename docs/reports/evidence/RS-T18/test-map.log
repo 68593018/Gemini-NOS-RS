@@ -1,0 +1,17 @@
+PASS cargo test --workspace --locked 102
+PASS cargo test --workspace --release --locked 102
+PASS cargo test --workspace --all-features --locked 102
+forwarding::kernel::tests::connected_needs_unique_matching_main_path -> nos-forwarding kernel::tests::connected_needs_unique_matching_main_path
+forwarding::kernel::tests::neither_protocol_nor_reused_ifindex_grants_ownership -> nos-forwarding kernel::tests::neither_protocol_nor_reused_ifindex_grants_ownership
+route::forwarding_tests::empty_rib_validity_reconnect_and_abort -> nos-forwarding lifecycle::empty_rib_validity_reconnect_and_abort
+interface::reconcile::tests::admin_is_independent_of_oper -> nos-interface reconcile::tests::admin_is_independent_of_oper
+interface::reconcile::tests::duplicate_events_do_not_republish_or_transfer_ownership -> nos-interface reconcile::tests::duplicate_events_do_not_republish_or_transfer_ownership
+forwarding::tests::confirmed_path_uses_rib_types -> nos-model-forwarding tests::confirmed_path_uses_rib_types
+interface::tests::unicast_unique_per_link -> nos-model-interface tests::unicast_unique_per_link
+interface::tests::names_and_mtu -> nos-model-interface tests::names_and_mtu
+route::tests::gateway_validation_and_normalized_duplicates -> nos-model-route tests::gateway_validation_and_normalized_duplicates
+route::tests::canonical_and_length -> nos-model-route tests::canonical_and_length
+route::select::tests::ambiguous_local_broadcast_and_network -> nos-route select::tests::ambiguous_local_broadcast_and_network
+route::select::tests::direct_longest_match_and_point_to_point -> nos-route select::tests::direct_longest_match_and_point_to_point
+route::select::tests::unusable_and_unknown_oper -> nos-route select::tests::unusable_and_unknown_oper
+PASS cargo test --workspace --all-features --release --locked 102

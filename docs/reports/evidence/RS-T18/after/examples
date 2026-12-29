@@ -1,0 +1,4 @@
+    Blocking waiting for file lock on build directory
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+    Finished `release` profile [optimized] target(s) in 2m 43s

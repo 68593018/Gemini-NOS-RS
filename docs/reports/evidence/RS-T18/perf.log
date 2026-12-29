@@ -1,0 +1,33 @@
++ source /home/ubuntu/.cargo/env
+++ case ":${PATH}:" in
+++ export PATH=/home/ubuntu/.cargo/bin:/home/ubuntu/.codex-b/packages/app-server-daemon/releases/0.180.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.codex-b/tmp/arg0-linux/codex-arg0MI4HOK:/home/ubuntu/.codex-b/packages/app-server-daemon/releases/0.180.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.codex-b/tmp/arg0-linux/codex-arg0KxAwZK:/home/ubuntu/.codex-b/packages/app-server-daemon/releases/0.179.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.codex-b/tmp/arg0-linux/codex-arg0J32Ehf:/home/ubuntu/.codex/packages/standalone/releases/0.179.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/ubuntu/.cargo/bin:/home/ubuntu/.codex-b/packages/app-server-daemon/releases/0.180.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.codex-b/tmp/arg0-linux/codex-arg0MI4HOK:/home/ubuntu/.codex-b/packages/app-server-daemon/releases/0.180.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.codex-b/tmp/arg0-linux/codex-arg0KxAwZK:/home/ubuntu/.codex-b/packages/app-server-daemon/releases/0.179.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.codex-b/tmp/arg0-linux/codex-arg0J32Ehf:/home/ubuntu/.codex/packages/standalone/releases/0.179.0-aarch64-unknown-linux-musl/codex-path:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/home/ubuntu/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ e=/tmp/e
++ a=/tmp/t16/target/release
++ b=/tmp/full/release
++ date -u
+Tue Dec 29 15:09:09 UTC 2026
++ uname -a
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
++ rustc -Vv
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
++ sha256sum /tmp/t16/target/release/nos-cli /tmp/t16/target/release/nos-router /tmp/t16/target/release/examples/core-bench /tmp/t16/target/release/examples/route-scale /tmp/full/release/nos-cli /tmp/full/release/nos-router /tmp/full/release/examples/core-bench /tmp/full/release/examples/route-scale
+86bf8a765796c65c490bcc9a5ddb545fb9f2c14348e77202eaa40c186ebbf177  /tmp/t16/target/release/nos-cli
+69e6affa2227798611309537b5e1859af524287e42c5c438fa22b396d3edd84d  /tmp/t16/target/release/nos-router
+dc7999ec2f5552767e4bdfd95c1b8279a684db782eea23451098516d619ebf7e  /tmp/t16/target/release/examples/core-bench
+c19eb6dc305af6e252c6237881e242842f72afee614fa9f1db7aca9f41db89e2  /tmp/t16/target/release/examples/route-scale
+d5ba0c815912223ffdfd05a1912cbf6e4fa9118c74b7ef2eea9ab693f3a8882a  /tmp/full/release/nos-cli
+f969074b4e1b952bc0ef7522a8350ccecb3c06b7be37bfda4555aa11b7413254  /tmp/full/release/nos-router
+dc7999ec2f5552767e4bdfd95c1b8279a684db782eea23451098516d619ebf7e  /tmp/full/release/examples/core-bench
+6b07437007409b0b7dc002bec607e0afc2c8e0de95b41ca841ac86f6527cbe9d  /tmp/full/release/examples/route-scale
++ python3 -Bu scripts/t18-compare.py /tmp/t16/target/release /tmp/full/release memory 7
++ sudo -n python3 -Bu scripts/t18-compare.py /tmp/t16/target/release /tmp/full/release product 5
++ sudo -n python3 -Bu scripts/t18-compare.py /tmp/t16/target/release /tmp/full/release cycles
++ date -u
+Tue Dec 29 15:09:52 UTC 2026
