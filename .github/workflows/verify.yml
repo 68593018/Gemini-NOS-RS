@@ -43,6 +43,10 @@ jobs:
           python3 scripts/check-management.py target/verification/management.log
       - name: Router product namespace integration
         run: ./scripts/verify-router.sh functional
+      - name: M2 forwarding path and external ownership
+        run: |
+          set -o pipefail
+          sudo -n python3 -Bu scripts/m2_accept.py 2>&1 | tee target/verification/m2-topology.log
       - name: Product runtime modes
         run: |
           set -o pipefail
@@ -51,6 +55,14 @@ jobs:
           done
       - name: RS-T15 Release smoke
         run: ./scripts/verify-perf.sh --profile quick --only core,route,interface,product,management,config
+      - name: Record verified revision
+        run: |
+          {
+            git rev-parse HEAD
+            uname -m
+            echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            sha256sum Cargo.lock target/release/nos-{router,cli}
+          } > target/verification/revision.log
       - uses: actions/upload-artifact@v6
         if: always()
         with:
