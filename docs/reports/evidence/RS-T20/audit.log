@@ -1,0 +1,15 @@
+PASS rs-t19 f49286d752faff85ad061a7ecd43b63389b1b2ec run 52629920602
+PASS main f49286d752faff85ad061a7ecd43b63389b1b2ec run 52634362784
+PASS rs-t20 870b66a784082e07386eea6a7dbeb733de241900 run 52635861034
+218	0	crates/platform/examples/t20-soak.rs
+10	1	crates/platform/src/data/shared.rs
+38	1	crates/platform/src/data/storage.rs
+383	0	crates/platform/tests/btree.rs
+
+PASS append 37 lines and change import, shared production code unchanged
+PASS no unsafe, no dependency changes, locked external packages 44
+PASS cargo test --workspace --locked all 114 preserved, added ['borrowed_storage_returns_old_values', 'coexistence_and_same_spec_cross_instance_isolation', 'data::shared::public_wrap::btree_single_and_mid_batch_wrap', 'differential_batches_versions_sets_and_snapshots', 'generic_and_public_readers_share_existing_contract', 'million_tail_uses_index', 'native_trait_and_public_ranges_match_predicate', 'pages_are_live_and_bounded', 'unsupported_capabilities_fail_before_start']
+PASS cargo test --workspace --all-features --locked all 114 preserved, added ['borrowed_storage_returns_old_values', 'coexistence_and_same_spec_cross_instance_isolation', 'data::shared::public_wrap::btree_single_and_mid_batch_wrap', 'differential_batches_versions_sets_and_snapshots', 'generic_and_public_readers_share_existing_contract', 'million_tail_uses_index', 'native_trait_and_public_ranges_match_predicate', 'pages_are_live_and_bounded', 'unsupported_capabilities_fail_before_start']
+PASS cargo test --workspace --release --locked all 114 preserved, added ['borrowed_storage_returns_old_values', 'coexistence_and_same_spec_cross_instance_isolation', 'data::shared::public_wrap::btree_single_and_mid_batch_wrap', 'differential_batches_versions_sets_and_snapshots', 'generic_and_public_readers_share_existing_contract', 'million_tail_uses_index', 'native_trait_and_public_ranges_match_predicate', 'pages_are_live_and_bounded', 'unsupported_capabilities_fail_before_start']
+PASS cargo test --workspace --all-features --release --locked all 114 preserved, added ['borrowed_storage_returns_old_values', 'coexistence_and_same_spec_cross_instance_isolation', 'data::shared::public_wrap::btree_single_and_mid_batch_wrap', 'differential_batches_versions_sets_and_snapshots', 'generic_and_public_readers_share_existing_contract', 'million_tail_uses_index', 'native_trait_and_public_ranges_match_predicate', 'pages_are_live_and_bounded', 'unsupported_capabilities_fail_before_start']
+PASS 16 build selections

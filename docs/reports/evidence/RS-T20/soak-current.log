@@ -1,0 +1,67 @@
+Tue Dec 29 23:19:50 UTC 2026
+ms=0 ticks=0 rss=2336 pss=512 threads=1 fd=4 tasks=0
+ms=10001 ticks=75 rss=2368 pss=548 threads=1 fd=4 tasks=6
+ms=20002 ticks=151 rss=2372 pss=552 threads=1 fd=4 tasks=6
+ms=30003 ticks=228 rss=2372 pss=551 threads=1 fd=4 tasks=6
+ms=40004 ticks=305 rss=2372 pss=549 threads=1 fd=4 tasks=6
+ms=50005 ticks=381 rss=2372 pss=544 threads=1 fd=4 tasks=6
+ms=60006 ticks=457 rss=2372 pss=552 threads=1 fd=4 tasks=6
+ms=70007 ticks=532 rss=2372 pss=545 threads=1 fd=4 tasks=6
+ms=80008 ticks=608 rss=2372 pss=552 threads=1 fd=4 tasks=6
+ms=90009 ticks=684 rss=2372 pss=544 threads=1 fd=4 tasks=6
+ms=100010 ticks=762 rss=2372 pss=544 threads=1 fd=4 tasks=6
+ms=110011 ticks=842 rss=2372 pss=542 threads=1 fd=4 tasks=6
+ms=120012 ticks=925 rss=2372 pss=542 threads=1 fd=4 tasks=6
+ms=130013 ticks=1006 rss=2372 pss=540 threads=1 fd=4 tasks=6
+ms=140014 ticks=1084 rss=2372 pss=556 threads=1 fd=4 tasks=6
+ms=150015 ticks=1164 rss=2372 pss=556 threads=1 fd=4 tasks=6
+ms=160016 ticks=1246 rss=2372 pss=540 threads=1 fd=4 tasks=6
+ms=170017 ticks=1327 rss=2372 pss=540 threads=1 fd=4 tasks=6
+ms=180018 ticks=1405 rss=2372 pss=543 threads=1 fd=4 tasks=6
+ms=190019 ticks=1481 rss=2372 pss=555 threads=1 fd=4 tasks=6
+ms=200020 ticks=1557 rss=2372 pss=558 threads=1 fd=4 tasks=6
+ms=210021 ticks=1634 rss=2372 pss=576 threads=1 fd=4 tasks=6
+ms=220022 ticks=1713 rss=2372 pss=567 threads=1 fd=4 tasks=6
+ms=230051 ticks=1791 rss=2372 pss=564 threads=1 fd=4 tasks=6
+ms=240052 ticks=1873 rss=2372 pss=560 threads=1 fd=4 tasks=6
+ms=250060 ticks=1947 rss=2372 pss=548 threads=1 fd=4 tasks=6
+ms=260061 ticks=2023 rss=2372 pss=539 threads=1 fd=4 tasks=6
+ms=270062 ticks=2101 rss=2372 pss=532 threads=1 fd=4 tasks=6
+ms=280063 ticks=2182 rss=2372 pss=533 threads=1 fd=4 tasks=6
+ms=290064 ticks=2252 rss=2372 pss=537 threads=1 fd=4 tasks=6
+ms=300066 ticks=2319 rss=2372 pss=542 threads=1 fd=4 tasks=6
+ms=310068 ticks=2389 rss=2372 pss=539 threads=1 fd=4 tasks=6
+ms=320069 ticks=2461 rss=2372 pss=540 threads=1 fd=4 tasks=6
+ms=330070 ticks=2530 rss=2372 pss=537 threads=1 fd=4 tasks=6
+ms=340071 ticks=2608 rss=2372 pss=568 threads=1 fd=4 tasks=6
+ms=350072 ticks=2688 rss=2372 pss=568 threads=1 fd=4 tasks=6
+ms=360075 ticks=2769 rss=2372 pss=567 threads=1 fd=4 tasks=6
+ms=370076 ticks=2850 rss=2372 pss=568 threads=1 fd=4 tasks=6
+ms=380077 ticks=2928 rss=2372 pss=556 threads=1 fd=4 tasks=6
+ms=390079 ticks=3002 rss=2372 pss=542 threads=1 fd=4 tasks=6
+ms=400080 ticks=3079 rss=2372 pss=538 threads=1 fd=4 tasks=6
+ms=410082 ticks=3154 rss=2372 pss=539 threads=1 fd=4 tasks=6
+ms=420083 ticks=3228 rss=2372 pss=538 threads=1 fd=4 tasks=6
+ms=430084 ticks=3301 rss=2372 pss=539 threads=1 fd=4 tasks=6
+ms=440085 ticks=3381 rss=2372 pss=540 threads=1 fd=4 tasks=6
+ms=450086 ticks=3463 rss=2372 pss=540 threads=1 fd=4 tasks=6
+ms=460087 ticks=3545 rss=2372 pss=539 threads=1 fd=4 tasks=6
+ms=470088 ticks=3627 rss=2372 pss=539 threads=1 fd=4 tasks=6
+ms=480089 ticks=3706 rss=2372 pss=541 threads=1 fd=4 tasks=6
+ms=490091 ticks=3788 rss=2372 pss=543 threads=1 fd=4 tasks=6
+ms=500092 ticks=3870 rss=2372 pss=544 threads=1 fd=4 tasks=6
+ms=510093 ticks=3951 rss=2372 pss=541 threads=1 fd=4 tasks=6
+ms=520094 ticks=4033 rss=2372 pss=541 threads=1 fd=4 tasks=6
+ms=530095 ticks=4114 rss=2372 pss=541 threads=1 fd=4 tasks=6
+ms=540096 ticks=4195 rss=2372 pss=539 threads=1 fd=4 tasks=6
+ms=550097 ticks=4276 rss=2372 pss=542 threads=1 fd=4 tasks=6
+ms=560098 ticks=4358 rss=2372 pss=542 threads=1 fd=4 tasks=6
+ms=570099 ticks=4440 rss=2372 pss=542 threads=1 fd=4 tasks=6
+ms=580100 ticks=4523 rss=2372 pss=540 threads=1 fd=4 tasks=6
+ms=590102 ticks=4605 rss=2372 pss=542 threads=1 fd=4 tasks=6
+PASS tree=false ms=600000 batches=2256603 mutations=148935798 rows=64 version=148935798 deliveries=2256603 resync=2256603 pages=0
+PASS tree=true ms=600000 batches=2256660 mutations=148939560 rows=64 version=148939560 deliveries=2256660 resync=2256660 pages=2256660
+ms=600001 ticks=4687 rss=2372 pss=542 threads=1 fd=4 tasks=0
+ms=600001 ticks=4687 rss=2372 pss=542 threads=1 fd=4 tasks=0
+runtime dropped threads=1 fd=4
+Tue Dec 29 23:29:50 UTC 2026

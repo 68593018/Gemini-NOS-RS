@@ -1,0 +1,82 @@
+Tue Dec 29 23:32:20 UTC 2026
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 3  0 289876 537576 234920 9878332    0    1   352   778 2084   26  8  4 87  0  0  0
+ 5  0 289876 520204 234920 9878532    0    0    26  2128 5578 9308 62  8 29  0  1  0
+ 1  0 289876 512868 234920 9878668    0    0    36     0 4612 8673 71  9 19  0  1  0
+ 2  0 289876 475876 234920 9878696    6    0     6   450 4779 8761 73  9 18  0  1  0
+ 1  0 289876 561192 234920 9878744    0    0     0     0 5435 9866 59  5 35  0  0  0
+ 1  0 289876 564160 234920 9878904    0    0     8    22 6208 14819 60  8 31  0  0  0
+ 1  0 289876 558812 234920 9879128    0    0     0     0 5751 9416 52  6 42  0  0  0
+ 1  0 289876 548400 234920 9879220    0    0     0     0 5331 8594 52  5 43  0  0  0
+ 2  0 289876 550948 234920 9879304    0    0     0  2586 5250 8578 52  5 42  0  1  0
+ 3  0 289876 548112 234920 9879368    0    0     0    24 4650 7795 53  3 44  0  0  0
+ 1  0 289876 494976 234920 9879420    0    0     0    10 4966 8529 66  5 28  0  0  0
+ 2  0 289876 541712 234920 9879424    0    0     0  1076 4552 7721 54  3 43  0  1  0
+ 1  0 289876 544296 234920 9879436    0    0     0     0 4448 7501 54  3 43  0  0  0
+ 1  0 289876 540708 234920 9879440    0    0     0   208 4617 7645 54  3 43  0  1  0
+ 1  0 289876 552900 234920 9879448    0    0     0   926 4522 7534 54  2 44  0  0  0
+ 1  0 289876 552320 234920 9879452    0    0     0     0 4769 7860 55  2 42  0  0  0
+ 3  0 289876 549548 234920 9879460    0    0     0    34 4594 7684 54  3 43  0  0  0
+ 1  0 289876 546488 234920 9879460    0    0     0     0 4389 7373 54  2 44  0  0  0
+ 6  0 289876 541704 234920 9879472    0    0     0   160 4485 7678 54  3 43  0  0  0
+ 5  0 289876 550964 234920 9879476    0    0     0     0 4386 7363 54  2 44  0  0  0
+ 1  0 289876 549420 234920 9879480    0    0     0     0 4584 7700 54  3 43  0  0  0
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 3  0 289876 529492 234920 9880140    0    0    46   610 4148 7299 54  5 40  0  1  0
+ 1  0 289876 548956 234920 9880152    0    0     0     0 4355 7333 55  2 43  0  0  0
+ 1  0 289876 543140 234920 9880264    0    0     0     2 4871 8284 53  5 42  0  1  0
+ 6  0 289876 559300 234924 9880324    0    0     0  1768 4793 8462 65  7 27  1  1  0
+ 3  0 289876 564052 234924 9880116    0    0     0    10 4577 7798 52  6 43  0  0  0
+ 2  0 289876 554624 234924 9880180    0    0     0   938 15221 40894 51  9 40  0  1  0
+ 4  0 289876 525672 234924 9881228    0    0   484     0 57748 171568 69 20 11  0  1  0
+ 0  0 289876 514296 234924 9881364    0    0     0     4 18899 44761 36  6 58  0  0  0
+ 0  0 289876 525176 234924 9881452    6    0    42   126 6426 9609  5  2 92  0  0  0
+ 0  0 289876 524464 234924 9881556    0    0     4  1056 6516 9438  6  2 91  1  1  0
+ 1  0 289876 529072 234924 9881664    6    0    38     4 6710 10344 10  4 86  0  1  0
+ 0  0 289876 529072 234924 9881664    0    0     0    16 6490 9485  5  1 93  0  0  0
+ 2  0 289876 815092 234924 9808936    0    0    34     0 6308 9559  7  4 89  0  0  0
+ 4  0 289876 1047260 234928 9778068    0    0    28   218 2035 2851 13  5 81  2  1  0
+ 0  0 289876 1091688 234928 9778132    6    0     6   146 1616 1940  8  2 91  0  0  0
+ 0  0 289876 1102588 234928 9778164    0    0     0   286 1807 2088 10  1 89  0  0  0
+ 0  0 289876 1102336 234928 9778164    0    0     0   196 1285 1531  2  1 96  0  0  0
+ 0  0 289876 1103128 234928 9778164    0    0     0     0 1612 1886  8  1 91  0  0  0
+ 1  0 289876 1106924 234928 9778196    0    0     0     2 1413 1632  6  1 94  0  0  0
+ 0  0 289876 1106924 234928 9778196    0    0     0     0 1319 1515  3  1 96  0  0  0
+ 0  0 289876 1106924 234936 9778188    0    0     0  4238 1460 1727  3  1 95  1  0  0

@@ -65,9 +65,10 @@ M2 暂时保留 nos-network 单 Crate，Interface、Route、Forwarding 按内部
 |---|---|---|
 |RS-T17|架构原型验证|已关闭，[独立原型](../../prototypes/rs-t17/README.md)|
 |RS-T18|Crate、Model 拆分及工程结构调整|已审核并快进合入 main，见[验收矩阵](../reports/RS-T18-verification.md)|
-|RS-T19|Data Core 多 Storage 接口及公共表访问机制|已实施，待架构审核，见[验收矩阵](../reports/RS-T19-verification.md)|
+|RS-T19|Data Core 多 Storage 接口及公共表访问机制|已通过有条件审核并快进合入 main，见[验收矩阵](../reports/RS-T19-verification.md)|
+|RS-T20|BTreeMap Storage 正式实现与验证|已实施，待架构审核，见[验收矩阵](../reports/RS-T20-verification.md)|
 
-本次仅执行 RS-T19，保留后续专项范围。
+本次仅执行 RS-T20，保留后续专项范围。
 
 ### RS-T16 时的历史里程碑建议
 

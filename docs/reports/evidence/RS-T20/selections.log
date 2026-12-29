@@ -1,0 +1,64 @@
+python3 scripts/t18-build.py /tmp/t20ev/trees
+cargo build --locked -p nos-contract
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+PASS ['contract']
+cargo build --locked -p nos-platform
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+PASS ['contract', 'platform']
+cargo build --locked -p nos-platform --features linux-access
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+PASS ['contract', 'platform']
+cargo build --locked -p nos-model-interface
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+PASS ['contract', 'model-interface']
+cargo build --locked -p nos-model-route
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+PASS ['contract', 'model-route']
+cargo build --locked -p nos-model-forwarding
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+PASS ['contract', 'model-forwarding', 'model-route']
+cargo build --locked -p nos-interface
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.98s
+PASS ['contract', 'interface', 'model-interface', 'platform']
+cargo build --locked -p nos-route
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s
+PASS ['contract', 'model-interface', 'model-route', 'platform', 'route']
+cargo build --locked -p nos-forwarding
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+PASS ['contract', 'forwarding', 'model-forwarding', 'model-interface', 'model-route', 'platform', 'route']
+cargo build --locked -p nos-management --features client --bin nos-cli
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+PASS ['management']
+cargo build --locked -p nos-management --features server
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.29s
+PASS ['contract', 'management', 'platform']
+cargo build --locked -p nos-management --features interface
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s
+PASS ['contract', 'interface', 'management', 'model-interface', 'platform']
+cargo build --locked -p nos-management --features route
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+PASS ['contract', 'management', 'model-interface', 'model-route', 'platform', 'route']
+cargo build --locked -p nos-management --features forwarding
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.33s
+PASS ['contract', 'forwarding', 'management', 'model-forwarding', 'model-interface', 'model-route', 'platform', 'route']
+cargo build --locked -p nos-management --features interface,route,forwarding
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+PASS ['contract', 'forwarding', 'interface', 'management', 'model-forwarding', 'model-interface', 'model-route', 'platform', 'route']
+cargo build --locked -p nos-router
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.04s
+PASS ['contract', 'forwarding', 'interface', 'management', 'model-forwarding', 'model-interface', 'model-route', 'platform', 'route', 'router']

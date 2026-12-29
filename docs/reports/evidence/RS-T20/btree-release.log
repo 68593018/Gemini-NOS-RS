@@ -1,0 +1,41 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `release` profile [optimized] target(s) in 4.08s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 13 tests
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+
+running 1 test
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+test data::shared::batch_tests::locks_registration_notifications_and_mid_batch_wrap ... ok
+test data::shared::public_wrap::btree_single_and_mid_batch_wrap ... ok
+test data::shared::public_wrap::erased_subscribers_recover_after_single_and_mid_batch_wrap ... ok
+test data::shared::tests::conditional_writes_exclude_readers_during_check_and_change ... ok
+test data::shared::version_tests::version_wrap_requires_full_sync ... ok
+test data::subscription::tests::dropped_subscribers_release_pending_keys_and_registry_entries ... ok
+test tests::version_includes_cargo_release_components ... ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+     Running tests/btree.rs (target/release/build/nos-platform/25a337b9f2c89b51/out/btree-25a337b9f2c89b51)
+
+running 8 tests
+test borrowed_storage_returns_old_values ... ok
+test coexistence_and_same_spec_cross_instance_isolation ... ok
+test generic_and_public_readers_share_existing_contract ... ok
+rounds=2000 version=6970 rows=35 overflows=200
+test differential_batches_versions_sets_and_snapshots ... ok
+test native_trait_and_public_ranges_match_predicate ... ok
+test pages_are_live_and_bounded ... ok
+test unsupported_capabilities_fail_before_start ... ok
+start=1 comparisons=6
+start=500000 comparisons=22
+start=999936 comparisons=22
+test million_tail_uses_index ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

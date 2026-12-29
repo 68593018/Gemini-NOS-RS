@@ -1,0 +1,12 @@
+width 1 read A/B median ns per key 92.31 93.47 delta % 1.27 pairs B>110%A 8 A/B min-max [(73.86, 121.34), (76.84, 115.33)]
+width 1 write A/B median ns per key 1184.77 1178.18 delta % -0.56 pairs B>110%A 7 A/B min-max [(881.69, 1502.71), (999.72, 1467.01)]
+width 32 read A/B median ns per key 78.17 76.46 delta % -2.2 pairs B>110%A 4 A/B min-max [(60.51, 86.19), (60.4, 84.14)]
+width 32 write A/B median ns per key 211.92 202.19 delta % -4.59 pairs B>110%A 9 A/B min-max [(59.29, 382.7), (31.14, 387.53)]
+page64 write-batch {'ns': 6686.7, 'p50': 2620.0, 'p99': 5420.0, 'p999': 1393669.0}
+page64 consumer {'ns': 1667.49, 'p50': 520.0, 'p99': 7480.0, 'p999': 25580.5}
+page64 wait {'ns': 360.54, 'p50': 80.0, 'p99': 560.0, 'p999': 6820.0}
+page64 held {'ns': 2470.37, 'p50': 2280.0, 'p99': 2440.5, 'p999': 17360.0}
+page1024 write-batch {'ns': 19566.31, 'p50': 2520.0, 'p99': 184441.0, 'p999': 3044718.0}
+page1024 consumer {'ns': 13460.26, 'p50': 5600.5, 'p99': 16120.5, 'p999': 2005332.5}
+page1024 wait {'ns': 9086.95, 'p50': 80.0, 'p99': 76960.0, 'p999': 1664650.5}
+page1024 held {'ns': 2370.07, 'p50': 2240.0, 'p99': 3100.0, 'p999': 19940.0}
