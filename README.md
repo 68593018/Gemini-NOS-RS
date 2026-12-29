@@ -1,6 +1,6 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T8 交付五个库与一个产品入口，尚无网络业务或长期运行的 NOS 服务。
+面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T9 在 Platform 提供可选 Linux Access，尚无网络业务或长期运行的 NOS 服务。
 
 安装 Git、Bash、Python 3、rustup 和系统 C 链接器后，在仓库根目录执行
 
@@ -13,7 +13,7 @@ Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml �
 
 - [RS-T8 验收](docs/reports/RS-T8-summary.md) · [设计](docs/reports/RS-T8-design.md) · [迁移与性能](docs/reports/RS-T8-migration-report.md) · [验证矩阵](docs/reports/RS-T8-verification.md)
 - 新模型按需使用 `nos_contract::{TableSpec, Validate}`。原 `nos_platform::data::TableSpec` 和 `nos_platform::config::Validate` 导入继续有效。
-- Model、Network 和 Management 当前只提供工程边界，Model 另有测试专用样例。运行时、Linux 接口和 CLI 尚未接入。
+- Model、Network 和 Management 当前只提供工程边界，Model 另有测试专用样例。Router 尚未组装运行时、Linux 接口或 CLI。
 - [第一阶段验收](docs/reports/RS-T7-summary.md) · [V1～V25 验证](docs/reports/RS-T7-verification.md) · [架构审核](docs/reports/RS-T7-architecture-review.md) · [代码与 API 清单](docs/reports/RS-T7-code-inventory.md)
 - [RS-T6 最终性能](docs/reports/RS-T6.3-performance.md) · [稳定性与已知限制](docs/reports/RS-T6.3-stability.md)。第一阶段以已知限制关闭。
 - [总体架构](docs/architecture/software-architecture.md) · [架构决策](docs/architecture/architecture-decisions.md)
@@ -25,3 +25,11 @@ Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml �
 - [RS-T4 单表批量访问](docs/architecture/data/RS-T4-design.md) · Linux 上独立运行 `./scripts/data-bench.sh`，结果见 `target/data-bench/`。
 - [RS-T5 强类型配置中心](docs/architecture/config/RS-T5-design.md)
 - RS-T6.1 性能工具只在 Linux Release 环境独立执行，不加入日常 CI。用 `./scripts/core-bench.sh --mode quick` 冒烟，`./scripts/core-bench.sh --mode standard --history` 执行 P1～P7 和 RS-T4 回放。可用 `--scenario P2-B --size 100000 --batch 64 --subscribers 4 --repeat 3` 选择负载。P8 单独运行 `./scripts/core-soak.sh 600 100000 256`。两者首行打印结果目录，使用 `python3 scripts/core-check.py <标准结果目录> --soak <P8目录>` 复核。
+
+## RS-T9 Linux Access
+
+在 Linux 运行 `cargo test -p nos-platform --features linux-access --locked`。默认 Data Core 不启用 Netlink。调用者进入目标网络命名空间并启用 Tokio I/O 和时间驱动，先调用 `Events::subscribe()`，再用 `Linux::connect()` 查询内核。初始化不修改转发开关。
+
+`./scripts/linux-test.sh functional` 使用 sudo、iproute2、setpriv 和 timeout 创建临时双 Namespace，修改其中的 Veth、IPv4 地址、路由及转发。省略参数加跑 300 秒负载。权限或内核能力不足会失败。
+
+[交付](docs/reports/RS-T9-summary.md) · [API 和边界](docs/reports/RS-T9-design.md) · [依赖](docs/reports/RS-T9-dependency-report.md) · [验证](docs/reports/RS-T9-verification.md) · [稳定性](docs/reports/RS-T9-stability-report.md)

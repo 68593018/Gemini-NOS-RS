@@ -1,0 +1,49 @@
+rtnetlink #netlink #ip #linux
+manipulate linux networking resources via netlink
+version: 0.24.0 (latest 1.0.0-rc2)
+license: MIT
+rust-version: 1.85
+documentation: https://docs.rs/rtnetlink/0.24.0
+repository: https://github.com/rust-netlink/rtnetlink
+crates.io: https://crates.io/crates/rtnetlink/0.24.0
+features:
+ +default               = [tokio_socket]
+  tokio                 = [dep:tokio]
+  tokio_socket          = [netlink-proto/tokio_socket, tokio]
+  async-global-executor = [dep:async-global-executor]
+  smol_socket           = [netlink-proto/smol_socket, async-global-executor]
+  test_as_root          = []
+netlink-packet-route #netlink #linux
+netlink packet types
+version: 0.34.0 (latest 1.0.0-rc3)
+license: MIT
+rust-version: 1.77
+documentation: https://docs.rs/netlink-packet-route/0.34.0
+homepage: https://github.com/rust-netlink/netlink-packet-route
+repository: https://github.com/rust-netlink/netlink-packet-route
+crates.io: https://crates.io/crates/netlink-packet-route/0.34.0
+netlink-proto #netlink #linux #async
+async netlink protocol
+version: 0.14.1 (latest 1.0.0-rc4)
+license: MIT
+rust-version: 1.85
+documentation: https://docs.rs/netlink-proto/0.14.1
+repository: https://github.com/rust-netlink/netlink-proto
+crates.io: https://crates.io/crates/netlink-proto/0.14.1
+features:
+ +default      = [tokio_socket]
+  tokio_socket = [netlink-sys/tokio_socket]
+  smol_socket  = [netlink-sys/smol_socket]
+netlink-sys #netlink #ip #linux
+netlink sockets, with optional integration with tokio
+version: 1.0.0-rc3
+license: MIT
+rust-version: 1.85
+documentation: https://docs.rs/netlink-sys/1.0.0-rc3
+repository: https://github.com/rust-netlink/netlink-sys
+crates.io: https://crates.io/crates/netlink-sys/1.0.0-rc3
+features:
+ +default         = []
+  async_io_socket = [dep:async-io, dep:log]
+  mio_socket      = [dep:mio]
+  tokio_socket    = [dep:tokio, dep:log]

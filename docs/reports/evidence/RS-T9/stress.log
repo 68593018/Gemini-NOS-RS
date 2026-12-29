@@ -1,0 +1,48 @@
+    Blocking waiting for file lock on build directory
+warning: unused import: `process::Command`
+ --> crates/platform/../../tools/linux-check.rs:2:39
+  |
+2 | use std::{time::{Duration,Instant},fs,process::Command};
+  |                                       ^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nos-platform` (example "linux-check") generated 1 warning (run `cargo fix --example "linux-check" -p nos-platform` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.41s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 00:05:51 UTC 2026
+t9a-ac4ae259-cd92-416a-a445-a19245460fba t9b-ac4ae259-cd92-416a-a445-a19245460fba
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026532646]
+fd=8 VmRSS:	    4380 kB Threads:	1
+fd=8 VmRSS:	    4380 kB Threads:	1
+100 request + subscription cycles passed
+elapsed=22.95009511s rounds=500 events=[1001, 1000, 4000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=45.950744732s rounds=1000 events=[2001, 2000, 8000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=69.002027027s rounds=1500 events=[3001, 3000, 12000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=92.323858075s rounds=2000 events=[4001, 4000, 16000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=115.419602045s rounds=2500 events=[5001, 5000, 20000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=138.480055116s rounds=3000 events=[6001, 6000, 24000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=161.730547483s rounds=3500 events=[7001, 7000, 28000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=185.182710337s rounds=4000 events=[8001, 8000, 32000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=208.476164369s rounds=4500 events=[9001, 9000, 36000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=231.89711991s rounds=5000 events=[10001, 10000, 40000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=255.168794848s rounds=5500 events=[11001, 11000, 44000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+elapsed=278.556225542s rounds=6000 events=[12001, 12000, 48000]
+fd=9 VmRSS:	    4460 kB Threads:	1
+fd=8 VmRSS:	    4396 kB Threads:	1
+PASS V28 elapsed=300.012591295s rounds=6457 operations=38742 failures=0 events=[12915, 12914, 51656] anomalies=0
+2: veth_a@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 56:a2:7d:b5:62:58 brd ff:ff:ff:ff:ff:ff link-netns t9b-ac4ae259-cd92-416a-a445-a19245460fba
+removed t9a-ac4ae259-cd92-416a-a445-a19245460fba t9b-ac4ae259-cd92-416a-a445-a19245460fba

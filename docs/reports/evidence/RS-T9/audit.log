@@ -1,0 +1,105 @@
+RustSec 488409539a41dad06af92ce9b896740d80d25e19
+external lock entries 13 -> 41 added 28
++ bitflags 2.13.2
++ bytes 1.12.2
+  RUSTSEC-2026-0007 ['>= 1.11.1']
++ cfg-if 1.0.5
++ cfg_aliases 0.2.2
++ futures-channel 0.3.34
++ futures-core 0.3.34
++ futures-macro 0.3.34
++ futures-sink 0.3.34
++ futures-task 0.3.34
+  RUSTSEC-2020-0060 ['>= 0.3.6']
+  RUSTSEC-2020-0061 ['>= 0.3.5']
++ futures-util 0.3.34
+  RUSTSEC-2020-0059 ['>= 0.3.7']
+  RUSTSEC-2020-0062 ['>= 0.3.2']
+= itoa 1.0.19
++ libc 0.2.192
++ log 0.4.35
+= memchr 2.8.4
++ mio 1.2.6
+  RUSTSEC-2020-0081 ['>= 0.7.6']
+  RUSTSEC-2024-0019 ['>= 0.8.11']
++ netlink-packet-core 0.9.0
++ netlink-packet-route 0.34.0
++ netlink-proto 0.14.1
++ netlink-sys 0.9.0
++ nix 0.31.4
+  RUSTSEC-2021-0119 ['^0.20.2', '^0.21.2', '^0.22.2', '>= 0.23.0']
+= pin-project-lite 0.2.19
+= proc-macro2 1.0.113
+= quote 1.0.47
++ rtnetlink 0.24.0
+= serde 1.0.230
+= serde_core 1.0.230
+= serde_derive 1.0.230
+= serde_json 1.0.157
+  RUSTSEC-2026-0649 ['>= 1.0.157']
+  RUSTSEC-2026-0650 ['>= 1.0.157']
+  RUSTSEC-2026-0659 ['>= 1.0.156']
++ slab 0.4.12
+  RUSTSEC-2025-0047 ['>= 0.4.11']
++ socket2 0.6.7
+  RUSTSEC-2020-0079 ['>= 0.3.16']
++ syn 2.0.119
+= syn 3.0.12
+= tokio 1.55.1
+  RUSTSEC-2021-0072 ['>= 1.5.1, < 1.6.0', '>= 1.6.3, < 1.7.0', '>= 1.7.2, < 1.8.0', '>= 1.8.1']
+  RUSTSEC-2021-0124 ['>= 1.8.4, < 1.9.0', '>= 1.13.1']
+  RUSTSEC-2023-0001 ['>= 1.18.4, < 1.19.0', '>= 1.20.3, < 1.21.0', '>= 1.23.1']
+  RUSTSEC-2023-0005 ['>= 1.18.5, < 1.19.0', '>= 1.20.4, < 1.21.0', '>= 1.24.2']
+  RUSTSEC-2025-0023 ['>= 1.38.2, < 1.39.0', '>= 1.42.1, < 1.43.0', '>= 1.43.1, < 1.44.0', '>= 1.44.2']
+  RUSTSEC-2026-0384 ['>= 1.54.1']
+  RUSTSEC-2026-0386 ['>= 1.51.6, < 1.52.0', '>= 1.53.3']
+= unicode-ident 1.0.27
++ wasi 0.11.1+wasi-snapshot-preview1
++ windows-link 0.101.0
++ windows-link 0.2.1
++ windows-sys 0.61.2
++ zerocopy 0.8.66
+  RUSTSEC-2023-0074 ['>= 0.2.9, < 0.3.0', '>= 0.3.2, < 0.4.0', '>= 0.4.1, < 0.5.0', '>= 0.5.2, < 0.6.0', '>= 0.6.6, < 0.7.0', '>= 0.7.31']
++ zerocopy-derive 0.8.66
+= zmij 1.0.23
+bitflags 2.13.2 MIT OR Apache-2.0 1.56.0
+bytes 1.12.2 MIT 1.57
+cfg-if 1.0.5 MIT OR Apache-2.0 1.32
+cfg_aliases 0.2.2 MIT None
+futures-channel 0.3.34 MIT OR Apache-2.0 1.71
+futures-core 0.3.34 MIT OR Apache-2.0 1.36
+futures-macro 0.3.34 MIT OR Apache-2.0 1.71
+futures-sink 0.3.34 MIT OR Apache-2.0 1.36
+futures-task 0.3.34 MIT OR Apache-2.0 1.71
+futures-util 0.3.34 MIT OR Apache-2.0 1.71
+itoa 1.0.19 MIT OR Apache-2.0 1.68
+libc 0.2.192 MIT OR Apache-2.0 1.65
+log 0.4.35 MIT OR Apache-2.0 1.71.0
+memchr 2.8.4 Unlicense OR MIT 1.61
+mio 1.2.6 MIT 1.71
+netlink-packet-core 0.9.0 MIT None
+netlink-packet-route 0.34.0 MIT 1.77
+netlink-proto 0.14.1 MIT 1.85
+netlink-sys 0.9.0 MIT None
+nix 0.31.4 MIT 1.69
+pin-project-lite 0.2.19 Apache-2.0 OR MIT 1.37
+proc-macro2 1.0.113 MIT OR Apache-2.0 1.71
+quote 1.0.47 MIT OR Apache-2.0 1.71
+rtnetlink 0.24.0 MIT 1.85
+serde 1.0.230 MIT OR Apache-2.0 1.71
+serde_core 1.0.230 MIT OR Apache-2.0 1.71
+serde_derive 1.0.230 MIT OR Apache-2.0 1.71
+serde_json 1.0.157 MIT OR Apache-2.0 1.71
+slab 0.4.12 MIT 1.51
+socket2 0.6.7 MIT OR Apache-2.0 1.70
+syn 2.0.119 MIT OR Apache-2.0 1.71
+syn 3.0.12 MIT OR Apache-2.0 1.71
+tokio 1.55.1 MIT 1.85
+unicode-ident 1.0.27 (MIT OR Apache-2.0) AND Unicode-3.0 1.71
+zerocopy 0.8.66 BSD-2-Clause OR Apache-2.0 OR MIT 1.56.0
+zerocopy-derive 0.8.66 BSD-2-Clause OR Apache-2.0 OR MIT None
+zmij 1.0.23 MIT 1.71
+rtnetlink direct 9 indirect only 20
+netlink-packet-route direct 5 indirect only 5
+netlink-proto direct 6 indirect only 14
+PASS V2

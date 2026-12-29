@@ -1,0 +1,19 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 00:12:03 UTC 2026
+t9a-8ead7a7d-354d-485f-97ba-9d32649c0055 t9b-8ead7a7d-354d-485f-97ba-9d32649c0055
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026532777]
+removed t9a-8ead7a7d-354d-485f-97ba-9d32649c0055 t9b-8ead7a7d-354d-485f-97ba-9d32649c0055
+exit=1
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 00:12:03 UTC 2026
+t9a-18776f1d-e967-4340-ba83-9e89ccfb45b9 t9b-18776f1d-e967-4340-ba83-9e89ccfb45b9
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026532777]
+removed t9a-18776f1d-e967-4340-ba83-9e89ccfb45b9 t9b-18776f1d-e967-4340-ba83-9e89ccfb45b9
+exit=124
+PASS V27 failure and timeout

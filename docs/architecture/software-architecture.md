@@ -1,6 +1,6 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · RS-T8
+## 当前实现 · RS-T9
 
 Cargo Workspace 使用 edition 2024 和 resolver 3，共六个成员。Contract 只定义 TableSpec 与 Validate，Platform 保留旧路径的同一 Trait 重导出。表、存储、访问权限、订阅和配置中心均由 Platform 提供。Model 仅有可选测试样例，Network 和 Management 仅说明职责。Router 是同步入口，打印产品与版本后退出。详见[契约和依赖设计](../reports/RS-T8-design.md)。
 
@@ -15,13 +15,17 @@ nos-router ──→ nos-platform
 
 ### M2 已确认的设计方向
 
-Product 负责创建和管理 Tokio Runtime、配置中心与公共表，组装业务对象，显式注入依赖并组织启动退出。业务使用普通 Rust 对象和 Tokio Task。Contract 定义最小契约，Model 定义公共业务类型、表规格及配置规则。私有运行状态留在业务内部。Platform 承担通用数据管理与后续 Linux 适配，保持对业务模型无感知。
+Product 负责创建和管理 Tokio Runtime、配置中心与公共表，组装业务对象，显式注入依赖并组织启动退出。业务使用普通 Rust 对象和 Tokio Task。Contract 定义最小契约，Model 定义公共业务类型、表规格及配置规则。私有运行状态留在业务内部。Platform 承担通用数据管理与可选 Linux 适配，保持对业务模型无感知。
 
 Network 拥有业务查询语义。Management 调用业务 Query API，避免绑定业务表的存储布局。查询可直接调用普通方法，无须统一 Query Trait、任务转发、Actor 或服务注册。允许的依赖方向与已用依赖分开管理，见[依赖检查](../../scripts/check-workspace.py)。
 
+### Linux Access
+
+Platform 内部的 linux-access 特性提供 Linux 接口、IPv4 地址与单路径路由读写、组播事件和 ip_forward。调用方控制命名空间、运行时及退出。请求和订阅各占用一个独立 socket，无后台 Task。事件可能重复或丢失，初始读与事件不构成原子快照。失同步后调用方重新订阅和查询。Linux ifindex、协议号与表号仅描述内核对象。业务状态、配置编排、下一跳解析和路由优选留给 Network。详见[连接与错误契约](../reports/RS-T9-design.md)。
+
 ### 规划与未实现范围
 
-[RS-T9～T16](../development/roadmap.md) 仅为任务规划。尚未建立 Linux Access、接口与路由业务、转发、CLI、业务 Task、运行时组装和设备接入。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
+[RS-T10～T16](../development/roadmap.md) 仅为任务规划。尚未建立接口与路由业务、转发、CLI、业务 Task、运行时组装和设备接入。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
 
 ### 延续的限制
 
