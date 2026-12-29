@@ -35,13 +35,21 @@ fn main() -> lab_platform::Result<()> {
         }
         let req = d.require::<State>();
         let r = d.prepare().unwrap().reader(&req).unwrap();
-        let gate = Arc::new(tokio::sync::Barrier::new(3));
+        // An async barrier can enqueue both CPU loops on the same worker.
+        // Rendezvous on the workers themselves, with a bounded wait.
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let gate = Arc::new(AtomicUsize::new(0));
+        let start = Instant::now();
         let mut tasks = vec![];
         for _ in 0..2 {
             let reader = r.clone();
             let g = gate.clone();
             tasks.push(tokio::spawn(async move {
-                g.wait().await;
+                g.fetch_add(1, Ordering::SeqCst);
+                while g.load(Ordering::SeqCst) < 2 {
+                    assert!(start.elapsed().as_secs() < 5, "second worker unavailable");
+                    std::thread::sleep(std::time::Duration::from_millis(1));
+                }
                 let tid = fs::read_link("/proc/thread-self").unwrap();
                 let start = cpu();
                 let t = Instant::now();
@@ -53,8 +61,7 @@ fn main() -> lab_platform::Result<()> {
                 (tid, cpu() - start, count)
             }));
         }
-        let start = Instant::now();
-        gate.wait().await;
+
         let mut total = 0;
         for task in tasks {
             let (tid, ns, count) = task.await.unwrap();
