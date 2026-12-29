@@ -34,6 +34,10 @@ run() {
     run cargo fmt --all -- --check
     run cargo check --workspace --all-targets --locked
     run cargo check -p nos-network --features forwarding --locked
+    run cargo build -p nos-management --features client --bin nos-cli --locked
+    for domain in server interface route forwarding; do
+        run cargo test --locked -p nos-management --features "$domain" --lib
+    done
     run cargo clippy --workspace --all-targets --locked -- -D warnings
     run cargo check --workspace --all-targets --all-features --locked
     run cargo clippy --workspace --all-targets --all-features --locked -- -D warnings

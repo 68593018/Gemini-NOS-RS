@@ -36,6 +36,11 @@ jobs:
           set -o pipefail
           ./scripts/forwarding-test.sh functional 2>&1 | tee target/verification/forwarding.log
           python3 scripts/check-forwarding.py target/verification/forwarding.log
+      - name: Management CLI namespace integration
+        run: |
+          set -o pipefail
+          ./scripts/management-test.sh functional 2>&1 | tee target/verification/management.log
+          python3 scripts/check-management.py target/verification/management.log
       - uses: actions/upload-artifact@v6
         if: always()
         with:

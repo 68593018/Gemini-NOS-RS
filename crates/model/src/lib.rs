@@ -34,3 +34,25 @@ pub mod route;
 
 #[cfg(feature = "forwarding")]
 pub mod forwarding;
+
+/// One transaction across the configured management domains.
+#[cfg(feature = "running")]
+#[derive(Clone, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Running {
+    #[cfg(feature = "running-interface")]
+    pub interfaces: interface::Interfaces,
+    #[cfg(feature = "running-route")]
+    pub routes: route::Routes,
+}
+#[cfg(feature = "running")]
+impl nos_contract::Validate for Running {
+    type Error = String;
+    fn validate(&self) -> Result<(), String> {
+        #[cfg(feature = "running-interface")]
+        self.interfaces.validate()?;
+        #[cfg(feature = "running-route")]
+        self.routes.validate()?;
+        Ok(())
+    }
+}

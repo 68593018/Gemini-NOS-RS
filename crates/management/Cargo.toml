@@ -6,3 +6,27 @@ publish.workspace = true
 
 [lints]
 workspace = true
+
+[features]
+client = ["dep:serde", "dep:serde_json", "dep:tokio"]
+server = ["dep:serde", "dep:serde_json", "dep:tokio", "tokio/sync", "tokio/macros", "dep:nos-model", "nos-model/running", "dep:nos-platform"]
+interface = ["server", "nos-model/running-interface", "dep:nos-network", "nos-network/interface"]
+route = ["server", "nos-model/running-route", "dep:nos-network", "nos-network/route"]
+forwarding = ["server", "dep:nos-network", "nos-network/forwarding", "nos-model/forwarding"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+tokio = { version = "1", features = ["net", "io-util", "time", "rt"], optional = true }
+nos-platform = { path = "../platform", optional = true }
+nos-model = { path = "../model", optional = true }
+nos-network = { path = "../network", optional = true }
+
+[[bin]]
+name = "nos-cli"
+required-features = ["client"]
+
+[[example]]
+name = "management-check"
+path = "../../tools/management-check.rs"
+required-features = ["interface", "route", "forwarding"]

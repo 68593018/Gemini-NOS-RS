@@ -8,6 +8,9 @@ publish.workspace = true
 workspace = true
 
 [features]
+running = ["dep:nos-contract", "dep:serde"]
+running-interface = ["running", "interface"]
+running-route = ["running", "route"]
 forwarding = ["route"]
 route = ["interface"]
 interface = ["dep:nos-contract", "dep:serde"]

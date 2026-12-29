@@ -1,4 +1,4 @@
-"""Check compiled dependency sets and compare test names against the RS-T11 log."""
+"""Check compiled dependency sets and compare test names against the RS-T12 log."""
 from collections import Counter
 from pathlib import Path
 import re
@@ -22,14 +22,14 @@ def cases(log, flags):
     return Counter(re.findall(r"^test (.+) \.\.\. ok$", block, re.M))
 
 
-base = Path("docs/reports/evidence/RS-T12/baseline.log").read_text()
+base = Path("docs/reports/evidence/RS-T13/baseline.log").read_text()
 now = Path(sys.argv[1]).read_text()
 for profile in ("", "--release "):
     original = cases(base, profile)
     assert original.total() == 79
     for features in ("", "--all-features "):
         original = cases(base, features + profile)
-        assert original.total() == (93 if features else 79)
+        assert original.total() == (97 if features else 79)
         current = cases(now, features + profile)
         assert not original - current, original - current
         print("V1 V42", features, profile, original.total(), "preserved,", current.total(), "passed")
@@ -50,3 +50,15 @@ for flags, linux in [((), False), (("route",), False), (("interface",), True),
     print("network", flags, len(libs), sorted(libs))
     assert any("netlink" in p for p in libs) == linux
 print("PASS V4")
+
+for flag in ("client", "server", "interface", "route", "forwarding"):
+    args = ["-p", "nos-management", "--features", flag]
+    graph = subprocess.check_output(["cargo","tree","--locked","-e","normal,build",*args],text=True)
+    network = "nos-network " in graph
+    netlink = "rtnetlink " in graph
+    assert network == (flag not in ("client", "server"))
+    assert netlink == (flag in ("interface","forwarding"))
+    if flag == "client":
+        assert "nos-model " not in graph and "nos-platform " not in graph
+    print("management", flag, "Network",network,"Netlink",netlink)
+print("PASS Management selection")
