@@ -1,0 +1,16 @@
+functional
+cycles 2 conflict checks 4
+link12 up probe ms median/max 26.715 26.715
+link32 up probe ms median/max 31.77 31.77
+PASS functional
+scale
+scale verified 100 1000 10000
+stress
+cycles 308 conflict checks 616
+link12 up probe ms median/max 27.037 77.916
+link32 up probe ms median/max 28.036 66.116
+elapsed 300.46885745506734
+r1 samples 4313 fd ['11'] RSS KiB first/last 20 median, min/max 3454.0 3532.0 3420 3532
+r2 samples 617 fd ['11'] RSS KiB first/last 20 median, min/max 3460.0 3484.0 3424 3484
+r3 samples 309 fd ['11'] RSS KiB first/last 20 median, min/max 3452.0 3476.0 3412 3476
+PASS stress

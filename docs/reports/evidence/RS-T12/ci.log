@@ -1,0 +1,42 @@
+52425682887 verify (ubuntu-24.04) 162172453742 success
+2026-12-29T01:30:56.9508855Z 20149ddfef135e8b76458c5153ecf8b26704d47e
+2026-12-29T01:30:57.0333401Z 20149ddfef135e8b76458c5153ecf8b26704d47e
+2026-12-29T01:31:08.5708466Z Linux ip-10-0-130-46 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:31:08.5727388Z 20149ddfef135e8b76458c5153ecf8b26704d47e
+2026-12-29T01:33:04.0822616Z V1 V42 --all-features   93 preserved, 97 passed
+2026-12-29T01:33:04.0823454Z V1 V42 --all-features  --release  93 preserved, 97 passed
+2026-12-29T01:33:04.5987432Z Linux ip-10-0-130-46 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:33:08.3965473Z Linux ip-10-0-130-46 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:33:14.7962732Z Linux ip-10-0-130-46 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:33:22.3340409Z Linux ip-10-0-130-46 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:33:23.4841143Z TCP verified 65536 bytes a b
+2026-12-29T01:33:23.5140686Z TCP verified 65536 bytes b a
+2026-12-29T01:33:23.5187865Z r1 route-restart 3 rib_us=262 total_us=4468 fib=3 linux_static=1 diff=0 Stats { writes: 3, dumps: 10, losses: 0, rejected: 0, overflows: 1, events: 15, passes: 6 } cpu_ticks=["0", "0"]
+2026-12-29T01:33:23.9432304Z cycle 0 PASS
+2026-12-29T01:33:24.6629389Z cycle 1 PASS
+2026-12-29T01:33:24.7183400Z removed t12-3171aad29d57469f8c1fc3c147f8ca62
+2026-12-29T01:33:24.7183851Z PASS functional
+2026-12-29T01:33:26.0730232Z test route::forwarding_tests::kernel_lifecycle ... ok
+2026-12-29T01:33:26.0967135Z PASS functional
+2026-12-29T01:33:27.4436464Z SHA256 digest of uploaded artifact zip is c3161216b78ebc803d9e3b0e4500683dc0a7ba73c98fe296f865287d819eba4d
+52425682887 verify (ubuntu-24.04-arm) 162172454232 success
+2026-12-29T01:30:55.5560298Z 20149ddfef135e8b76458c5153ecf8b26704d47e
+2026-12-29T01:30:55.6373670Z 20149ddfef135e8b76458c5153ecf8b26704d47e
+2026-12-29T01:31:01.6234573Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:31:01.6259587Z 20149ddfef135e8b76458c5153ecf8b26704d47e
+2026-12-29T01:33:19.0416742Z V1 V42 --all-features   93 preserved, 97 passed
+2026-12-29T01:33:19.0418003Z V1 V42 --all-features  --release  93 preserved, 97 passed
+2026-12-29T01:33:19.6819881Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:33:25.2270769Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:33:31.9844260Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:33:39.8452466Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:33:41.0007915Z TCP verified 65536 bytes a b
+2026-12-29T01:33:41.0403619Z TCP verified 65536 bytes b a
+2026-12-29T01:33:41.0461691Z r1 route-restart 3 rib_us=332 total_us=4588 fib=3 linux_static=1 diff=0 Stats { writes: 3, dumps: 10, losses: 0, rejected: 0, overflows: 1, events: 14, passes: 6 } cpu_ticks=["0", "0"]
+2026-12-29T01:33:41.4913446Z cycle 0 PASS
+2026-12-29T01:33:42.2267307Z cycle 1 PASS
+2026-12-29T01:33:42.2904493Z removed t12-6d29acd2ca6048f291f70c5840101fd6
+2026-12-29T01:33:42.2904794Z PASS functional
+2026-12-29T01:33:44.8115287Z test route::forwarding_tests::kernel_lifecycle ... ok
+2026-12-29T01:33:44.8411494Z PASS functional
+2026-12-29T01:33:45.4863249Z SHA256 digest of uploaded artifact zip is 026f0053508e09aa6b97f76ccb1518c25b29bda411f7fc7884e888693119e5bd

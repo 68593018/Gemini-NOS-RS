@@ -1,0 +1,109 @@
+    Finished `release` profile [optimized] target(s) in 0.03s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 01:28:56 UTC 2026
+100
+t12-2adb326738a04d76b4caddeb98b09f50
+fd=7 tasks=0 VmRSS:	    2680 kB Threads:	1
+fd=7 tasks=0 VmRSS:	    2684 kB Threads:	1
+r1 check 3 rib_us=1 total_us=5 fib=3 linux_static=1 diff=0 Stats { writes: 1, dumps: 4, losses: 0, rejected: 0, overflows: 0, events: 12, passes: 3 } cpu_ticks=["0", "0"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }, table: 254, protocol: 242, metric: 4242 }] diff {}
+fd=11 tasks=3 VmRSS:	    3416 kB Threads:	1
+fd=7 tasks=0 VmRSS:	    2676 kB Threads:	1
+r1 2: lan@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UNKNOWN group default qlen 1000 link-netns t12-2adb326738a04d76b4caddeb98b09f50a
+    inet 192.168.1.1/24 scope global lan
+       valid_lft forever preferred_lft forever
+3: link12@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t12-2adb326738a04d76b4caddeb98b09f50r2
+    inet 10.0.12.1/30 scope global link12
+       valid_lft forever preferred_lft forever 10.0.12.0/30 dev link12 proto kernel scope link src 10.0.12.1
+192.168.1.0/24 dev lan proto kernel scope link src 192.168.1.1
+192.168.3.0/24 via 10.0.12.2 dev link12 proto 242 metric 4242
+r2 check 4 rib_us=1 total_us=4 fib=4 linux_static=2 diff=0 Stats { writes: 2, dumps: 4, losses: 0, rejected: 0, overflows: 0, events: 15, passes: 3 } cpu_ticks=["0", "0"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link21", index: 2 } }, Entry { destination: Prefix { network: 10.0.23.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link23", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.1), interface: "link21", index: 2 } }, Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.23.2), interface: "link23", index: 3 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link21", index: 2 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 10.0.23.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link23", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.1), interface: "link21", index: 2 } }, table: 254, protocol: 242, metric: 4242 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.23.2), interface: "link23", index: 3 } }, table: 254, protocol: 242, metric: 4242 }] diff {}
+fd=11 tasks=3 VmRSS:	    3424 kB Threads:	1
+r2 2: link21@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t12-2adb326738a04d76b4caddeb98b09f50r1
+    inet 10.0.12.2/30 scope global link21
+       valid_lft forever preferred_lft forever
+3: link23@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t12-2adb326738a04d76b4caddeb98b09f50r3
+    inet 10.0.23.1/30 scope global link23
+       valid_lft forever preferred_lft forever 10.0.12.0/30 dev link21 proto kernel scope link src 10.0.12.2
+10.0.23.0/30 dev link23 proto kernel scope link src 10.0.23.1
+192.168.1.0/24 via 10.0.12.1 dev link21 proto 242 metric 4242
+192.168.3.0/24 via 10.0.23.2 dev link23 proto 242 metric 4242
+r3 check 3 rib_us=1 total_us=5 fib=3 linux_static=1 diff=0 Stats { writes: 1, dumps: 4, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 3 } cpu_ticks=["0", "0"]
+RIB [Entry { destination: Prefix { network: 10.0.23.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link32", index: 2 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.23.1), interface: "link32", index: 2 } }, Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 3 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.23.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link32", index: 2 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.23.1), interface: "link32", index: 2 } }, table: 254, protocol: 242, metric: 4242 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 3 } }, table: 254, protocol: 2, metric: 0 }] diff {}
+fd=11 tasks=3 VmRSS:	    3412 kB Threads:	1
+r3 2: link32@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t12-2adb326738a04d76b4caddeb98b09f50r2
+    inet 10.0.23.2/30 scope global link32
+       valid_lft forever preferred_lft forever
+3: lan@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t12-2adb326738a04d76b4caddeb98b09f50b
+    inet 192.168.3.1/24 scope global lan
+       valid_lft forever preferred_lft forever 10.0.23.0/30 dev link32 proto kernel scope link src 10.0.23.2
+192.168.1.0/24 via 10.0.23.1 dev link32 proto 242 metric 4242
+192.168.3.0/24 dev lan proto kernel scope link src 192.168.3.1
+ping a b reachable True
+ping b a reachable True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+r1 delete 2 rib_us=253 total_us=256 fib=2 linux_static=0 diff=0 Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 } cpu_ticks=["0", "0"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }] diff {}
+fd=11 tasks=3 VmRSS:	    3428 kB Threads:	1
+r1 scale 102 rib_us=889 total_us=1876 fib=102 linux_static=100 diff=0 Stats { writes: 102, dumps: 10, losses: 0, rejected: 0, overflows: 1, events: 14, passes: 7 } cpu_ticks=["0", "0"]
+fd=11 tasks=3 VmRSS:	    3564 kB Threads:	1
+r1 single 102 rib_us=679 total_us=709 fib=102 linux_static=100 diff=0 Stats { writes: 104, dumps: 13, losses: 0, rejected: 0, overflows: 1, events: 114, passes: 9 } cpu_ticks=["0", "0"]
+fd=11 tasks=3 VmRSS:	    3616 kB Threads:	1
+r1 delete 2 rib_us=1005 total_us=1631 fib=2 linux_static=0 diff=0 Stats { writes: 204, dumps: 16, losses: 0, rejected: 0, overflows: 2, events: 116, passes: 11 } cpu_ticks=["0", "0"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }] diff {}
+fd=11 tasks=3 VmRSS:	    3616 kB Threads:	1
+r1 rollback 3 rib_us=190 total_us=192 fib=3 linux_static=1 diff=0 Stats { writes: 205, dumps: 19, losses: 0, rejected: 0, overflows: 2, events: 216, passes: 13 } cpu_ticks=["0", "0"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }, table: 254, protocol: 242, metric: 4242 }] diff {}
+fd=11 tasks=3 VmRSS:	    3616 kB Threads:	1
+r1 delete 2 rib_us=244 total_us=246 fib=2 linux_static=0 diff=0 Stats { writes: 206, dumps: 22, losses: 0, rejected: 0, overflows: 2, events: 217, passes: 15 } cpu_ticks=["0", "0"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }] diff {}
+fd=11 tasks=3 VmRSS:	    3616 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 scale 1002 rib_us=1695 total_us=120273 fib=1002 linux_static=1000 diff=0 Stats { writes: 1206, dumps: 26, losses: 1, rejected: 0, overflows: 3, events: 218, passes: 18 } cpu_ticks=["1", "1"]
+fd=11 tasks=3 VmRSS:	    5060 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 single 1002 rib_us=5267 total_us=5701 fib=1002 linux_static=1000 diff=0 Stats { writes: 1208, dumps: 28, losses: 1, rejected: 0, overflows: 3, events: 218, passes: 19 } cpu_ticks=["2", "2"]
+fd=11 tasks=3 VmRSS:	    5216 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 delete 2 rib_us=2378 total_us=112140 fib=2 linux_static=0 diff=0 Stats { writes: 2208, dumps: 32, losses: 2, rejected: 0, overflows: 4, events: 220, passes: 22 } cpu_ticks=["2", "2"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }] diff {}
+fd=11 tasks=3 VmRSS:	    5216 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 rollback 3 rib_us=290 total_us=294 fib=3 linux_static=1 diff=0 Stats { writes: 2209, dumps: 34, losses: 2, rejected: 0, overflows: 4, events: 220, passes: 23 } cpu_ticks=["3", "2"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }, table: 254, protocol: 242, metric: 4242 }] diff {}
+fd=11 tasks=3 VmRSS:	    5216 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 delete 2 rib_us=282 total_us=285 fib=2 linux_static=0 diff=0 Stats { writes: 2210, dumps: 37, losses: 2, rejected: 0, overflows: 4, events: 221, passes: 25 } cpu_ticks=["3", "2"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }] diff {}
+fd=11 tasks=3 VmRSS:	    5216 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 scale 10002 rib_us=13348 total_us=262757 fib=10002 linux_static=10000 diff=0 Stats { writes: 12210, dumps: 41, losses: 3, rejected: 0, overflows: 5, events: 222, passes: 28 } cpu_ticks=["12", "10"]
+fd=11 tasks=3 VmRSS:	   21640 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 single 10002 rib_us=15571 total_us=59290 fib=10002 linux_static=10000 diff=0 Stats { writes: 12212, dumps: 44, losses: 3, rejected: 0, overflows: 5, events: 224, passes: 30 } cpu_ticks=["21", "11"]
+fd=11 tasks=3 VmRSS:	   23688 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 delete 2 rib_us=9185 total_us=217846 fib=2 linux_static=0 diff=0 Stats { writes: 22212, dumps: 47, losses: 4, rejected: 0, overflows: 6, events: 224, passes: 32 } cpu_ticks=["25", "19"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }] diff {}
+fd=11 tasks=3 VmRSS:	   19592 kB Threads:	1
+last_loss=Resync("ENOBUFS (105)")
+r1 rollback 3 rib_us=259 total_us=265 fib=3 linux_static=1 diff=0 Stats { writes: 22213, dumps: 49, losses: 4, rejected: 0, overflows: 6, events: 224, passes: 33 } cpu_ticks=["25", "19"]
+RIB [Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }] FIB [Confirmed { path: Entry { destination: Prefix { network: 10.0.12.0, length: 30 }, source: Connected, next_hop: NextHop { gateway: None, interface: "link12", index: 3 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.1.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "lan", index: 2 } }, table: 254, protocol: 2, metric: 0 }, Confirmed { path: Entry { destination: Prefix { network: 192.168.3.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 } }, table: 254, protocol: 242, metric: 4242 }] diff {}
+fd=11 tasks=3 VmRSS:	   19592 kB Threads:	1
+scale elapsed 0.9104412010638043
+stopped Stats { writes: 22214, dumps: 52, losses: 4, rejected: 0, overflows: 6, events: 225, passes: 34 }
+fd=7 tasks=0 VmRSS:	   18420 kB Threads:	1
+r1 after stop 10.0.12.0/30 dev link12 proto kernel scope link src 10.0.12.1
+192.168.1.0/24 dev lan proto kernel scope link src 192.168.1.1
+stopped Stats { writes: 4, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 15, passes: 3 }
+fd=7 tasks=0 VmRSS:	    3432 kB Threads:	1
+r2 after stop 10.0.12.0/30 dev link21 proto kernel scope link src 10.0.12.2
+10.0.23.0/30 dev link23 proto kernel scope link src 10.0.23.1
+stopped Stats { writes: 2, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 3 }
+fd=7 tasks=0 VmRSS:	    3420 kB Threads:	1
+r3 after stop 10.0.23.0/30 dev link32 proto kernel scope link src 10.0.23.2
+192.168.3.0/24 dev lan proto kernel scope link src 192.168.3.1
+removed t12-2adb326738a04d76b4caddeb98b09f50
+PASS scale

@@ -1,6 +1,6 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T11 提供可选 Interface 和 IPv4 Route 业务，正式 Router 组装留待 RS-T14。
+面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T12 提供可选 Interface、IPv4 Route 和 Forwarding 业务，正式 Router 组装留待 RS-T14。
 
 安装 Git、Bash、Python 3、rustup 和系统 C 链接器后，在仓库根目录执行
 
@@ -13,7 +13,7 @@ Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml �
 
 - [RS-T8 验收](docs/reports/RS-T8-summary.md) · [设计](docs/reports/RS-T8-design.md) · [迁移与性能](docs/reports/RS-T8-migration-report.md) · [验证矩阵](docs/reports/RS-T8-verification.md)
 - 新模型按需使用 `nos_contract::{TableSpec, Validate}`。原 `nos_platform::data::TableSpec` 和 `nos_platform::config::Validate` 导入继续有效。
-- Model 提供 Interface 和 Route 配置与状态模型，Network 负责协调与查询，Management 保留工程边界。Router 尚未组装运行时、Linux 接口或 CLI。
+- Model 提供接口、路由和转发模型，Network 负责协调与查询，Management 保留工程边界。Router 尚未组装运行时、Linux 接口或 CLI。
 - [第一阶段验收](docs/reports/RS-T7-summary.md) · [V1～V25 验证](docs/reports/RS-T7-verification.md) · [架构审核](docs/reports/RS-T7-architecture-review.md) · [代码与 API 清单](docs/reports/RS-T7-code-inventory.md)
 - [RS-T6 最终性能](docs/reports/RS-T6.3-performance.md) · [稳定性与已知限制](docs/reports/RS-T6.3-stability.md)。第一阶段以已知限制关闭。
 - [总体架构](docs/architecture/software-architecture.md) · [架构决策](docs/architecture/architecture-decisions.md)
@@ -44,8 +44,22 @@ Linux 上用 `cargo build -p nos-network --features interface --locked` 选配 I
 
 ## RS-T11 IPv4 Route
 
-Linux 上执行 `cargo build -p nos-network --features route --locked` 可独立构建 Route，未引入 Netlink。集成程序通过同一配置事务驱动 Interface 和 Route。Route 从有效接口状态生成直连路由，解析静态下一跳，按目的前缀发布唯一优选结果。Query 的 Ready 与 Selected 只说明 NOS RIB 状态。Linux 路由下发留待 RS-T12。
+Linux 上执行 `cargo build -p nos-network --features route --locked` 可独立构建 Route，未引入 Netlink。集成程序通过同一配置事务驱动 Interface 和 Route。Route 从有效接口状态生成直连路由，解析静态下一跳，按目的前缀发布唯一优选结果。Query 的 Ready 与 Selected 只说明 NOS RIB 状态。Linux 路由下发由 Forwarding 负责。
 
 - `./scripts/route-test.sh functional` 运行真实 Namespace 联动，需要 sudo -n、iproute2 和 ping。省略参数另跑 300 秒混合负载。
 - `cargo run -p nos-network --release --locked --features route --example route-scale` 用内存接口状态测量 100、1,000、10,000 条静态路由。
 - [交付](docs/reports/RS-T11-summary.md) · [设计](docs/reports/RS-T11-design.md) · [验收](docs/reports/RS-T11-verification.md) · [稳定性与延迟](docs/reports/RS-T11-stability-report.md)
+
+## RS-T12 IPv4 Forwarding
+
+Linux 上用 `cargo build --locked -p nos-network --features forwarding` 构建。Forwarding 从有效 RIB 协调 main 表，确认内核路径后发布 FibTable。查询时同时查看同步状态和每条应用结果。调用方管理命名空间、运行时、IP 转发开关和停止顺序。
+
+在具备免交互 sudo、iproute2、ping 和 Python 3 的 Linux 测试机执行以下命令。脚本创建并回收隔离的网络命名空间。
+
+```bash
+./scripts/forwarding-test.sh functional
+./scripts/forwarding-test.sh scale
+./scripts/forwarding-test.sh stress
+```
+
+[交付](docs/reports/RS-T12-summary.md) · [设计](docs/reports/RS-T12-design.md) · [验收矩阵](docs/reports/RS-T12-verification.md) · [规模与稳定性](docs/reports/RS-T12-stability-report.md)

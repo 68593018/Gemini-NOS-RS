@@ -1,8 +1,8 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · RS-T11
+## 当前实现 · RS-T12
 
-Cargo Workspace 使用 edition 2024 和 resolver 3，共六个成员。Contract 只定义 TableSpec 与 Validate，Platform 保留旧路径的同一 Trait 重导出。表、存储、访问权限、订阅和配置中心均由 Platform 提供。Model、Network 已提供可选 Interface、Route 模型与业务，Management 仅说明职责。Router 是同步入口，打印产品与版本后退出。详见[契约和依赖设计](../reports/RS-T8-design.md)。
+Cargo Workspace 使用 edition 2024 和 resolver 3，共六个成员。Contract 只定义 TableSpec 与 Validate，Platform 保留旧路径的同一 Trait 重导出。表、存储、访问权限、订阅和配置中心均由 Platform 提供。Model、Network 已提供可选 Interface、Route、Forwarding 模型与业务，Management 仅说明职责。Router 是同步入口，打印产品与版本后退出。详见[契约和依赖设计](../reports/RS-T8-design.md)。
 
 ```text
 默认生产编译图
@@ -33,11 +33,17 @@ Linux 上启用 nos-network/interface 引用 nos-model/interface 与 nos-platfor
 
 Linux 上 nos-network/route 可以脱离 Linux Access 构建。其依赖为 Model 的接口与路由契约、Platform 数据与配置能力、Tokio。集成测试在一个 Config 中聚合两个域，两个 Task 分别投影相同版本的配置快照。Interface 经 watch 发布状态有效性，Route 同时订阅 InterfaceTable 的变更集合。接口失效时撤回路由，恢复时按最新实际数据重新计算。
 
-Route 独占 RibTable 写句柄。一个目的前缀仅发布一个优选结果，直连优先于静态。Query 分别提供 RIB 和候选解析状态。只读使用方需检查有效性，表版本与配置版本独立。未创建 FIB 或下发内核路由。[RS-T11 设计](../reports/RS-T11-design.md)给出生命周期、优选规则和一致性边界。
+Route 独占 RibTable 写句柄。一个目的前缀仅发布一个优选结果，直连优先于静态。Query 分别提供 RIB 和候选解析状态。只读使用方需检查有效性，表版本与配置版本独立。Route 只输出 RIB 和选路状态。[RS-T11 设计](../reports/RS-T11-design.md)给出生命周期、优选规则和一致性边界。
+
+### Forwarding 业务
+
+Linux 上 nos-network/forwarding 引用 route、nos-model/forwarding 和 Platform linux-access。每个实例的一个 Task 同时订阅 RibTable 和 Route 状态。在 Ready 且版本相符时协调静态路由，观察内核直连并回读 main。仅 Forwarding 写 FibTable。Query 分别提供已确认路径、应用状态、差异、撤回错误和统计。Route 重启时调用方整体替换表和状态源。
+
+调用者显式控制 ip_forward。实际报文由 Linux 转发。协议号 242 加实例内写入记录及实际路径匹配界定静态路由所有权，未知行保持不变。跨对象读取最终一致，停止需等待清理结果。详见 [RS-T12 设计](../reports/RS-T12-design.md)。
 
 ### 规划与未实现范围
 
-[RS-T12～T16](../development/roadmap.md) 仅为任务规划。尚未建立转发业务、CLI、正式产品组装和设备接入。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
+[RS-T13～T16](../development/roadmap.md) 仅为任务规划。尚未建立 CLI、正式产品组装和设备接入。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
 
 ### 延续的限制
 

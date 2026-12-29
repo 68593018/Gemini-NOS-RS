@@ -1,0 +1,39 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model)
+   Compiling nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network)
+    Finished `release` profile [optimized] target(s) in 4.33s
+     Running `target/release/examples/route-scale`
+memory static_routes=100
+user_ticks=3 system_ticks=3 tasks=0 VmRSS:	    2144 kB Threads:	1
+build us=82 changes=101 size=101 rib_version=101
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    2216 kB Threads:	1
+commit us=52 changes=1 size=101 rib_version=102
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    2236 kB Threads:	1
+withdraw us=30 changes=101 size=0 rib_version=203
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    2240 kB Threads:	1
+restore us=37 changes=101 size=101 rib_version=304
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    2240 kB Threads:	1
+user_ticks=3 system_ticks=3 tasks=0 VmRSS:	    2240 kB Threads:	1
+memory static_routes=1000
+user_ticks=3 system_ticks=3 tasks=0 VmRSS:	    2240 kB Threads:	1
+build us=596 changes=1001 size=1001 rib_version=1001
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    4588 kB Threads:	1
+commit us=574 changes=1 size=1001 rib_version=1002
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    4588 kB Threads:	1
+withdraw us=263 changes=1001 size=0 rib_version=2003
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    4588 kB Threads:	1
+restore us=387 changes=1001 size=1001 rib_version=3004
+user_ticks=3 system_ticks=3 tasks=1 VmRSS:	    4588 kB Threads:	1
+user_ticks=3 system_ticks=3 tasks=0 VmRSS:	    4588 kB Threads:	1
+memory static_routes=10000
+user_ticks=3 system_ticks=3 tasks=0 VmRSS:	    4588 kB Threads:	1
+build us=5598 changes=10001 size=10001 rib_version=10001
+user_ticks=4 system_ticks=3 tasks=1 VmRSS:	    7552 kB Threads:	1
+commit us=6386 changes=1 size=10001 rib_version=10002
+user_ticks=5 system_ticks=3 tasks=1 VmRSS:	    9600 kB Threads:	1
+withdraw us=3284 changes=10001 size=0 rib_version=20003
+user_ticks=5 system_ticks=3 tasks=1 VmRSS:	    7552 kB Threads:	1
+restore us=4369 changes=10001 size=10001 rib_version=30004
+user_ticks=6 system_ticks=3 tasks=1 VmRSS:	    7552 kB Threads:	1
+user_ticks=6 system_ticks=3 tasks=0 VmRSS:	    7552 kB Threads:	1
+PASS V39

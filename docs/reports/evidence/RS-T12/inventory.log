@@ -1,0 +1,26 @@
+20149ddfef135e8b76458c5153ecf8b26704d47e
+5	0	.github/workflows/verify.yml
+1	0	crates/model/Cargo.toml
+45	0	crates/model/src/forwarding.rs
+3	0	crates/model/src/lib.rs
+6	0	crates/network/Cargo.toml
+162	0	crates/network/src/forwarding/kernel.rs
+265	0	crates/network/src/forwarding/lifecycle.rs
+447	0	crates/network/src/forwarding/mod.rs
+3	0	crates/network/src/lib.rs
+23	0	crates/network/src/route/mod.rs
+21	3	crates/platform/src/linux/route.rs
+1219	0	docs/reports/evidence/RS-T12/baseline.log
+46	0	scripts/check-forwarding.py
+4	4	scripts/check-linux.py
+4	0	scripts/forwarding-probe.sh
+170	0	scripts/forwarding-test.py
+13	0	scripts/forwarding-test.sh
+1	0	scripts/verify.sh
+421	0	tools/forwarding-check.rs
+nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network)
+├── nos-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model)
+├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+└── tokio v1.55.1
+[dev-dependencies]
+└── serde v1.0.230
