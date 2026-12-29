@@ -22,17 +22,17 @@ def cases(log, flags):
     return Counter(re.findall(r"^test (.+) \.\.\. ok$", block, re.M))
 
 
-base = Path("docs/reports/evidence/RS-T10/baseline.log").read_text()
+base = Path("docs/reports/evidence/RS-T11/baseline.log").read_text()
 now = Path(sys.argv[1]).read_text()
 for profile in ("", "--release "):
     original = cases(base, profile)
     assert original.total() == 79
     for features in ("", "--all-features "):
         original = cases(base, features + profile)
-        assert original.total() == (84 if features else 79)
+        assert original.total() == (88 if features else 79)
         current = cases(now, features + profile)
         assert not original - current, original - current
-        print("V1 V37", features, profile, original.total(), "preserved,", current.total(), "passed")
+        print("V1 V42", features, profile, original.total(), "preserved,", current.total(), "passed")
 
 default = packages("-p", "nos-platform")
 enabled = packages("-p", "nos-platform", "--features", "linux-access")
@@ -43,3 +43,10 @@ assert "rtnetlink v0.24.0" in enabled and default < enabled
 for label, libs in [("default", default), ("enabled", enabled), ("added", enabled-default)]:
     print(label, len(libs), sorted(libs))
 print("PASS V3 V32")
+for flags, linux in [((), False), (("route",), False), (("interface",), True),
+                     (("interface", "route"), True)]:
+    args = ["--features", ",".join(flags)] if flags else []
+    libs = packages("-p", "nos-network", *args)
+    print("network", flags, len(libs), sorted(libs))
+    assert any("netlink" in p for p in libs) == linux
+print("PASS V4")

@@ -1,0 +1,143 @@
+//! Pure memory scale observation, no Linux Access or interface creation.
+use nos_model::{interface::*, route::*};
+use nos_network::{
+    interface_status::{Report, SyncState},
+    route::{Input, Manager, Query, Sync},
+};
+use nos_platform::{
+    config::Config,
+    data::{Table, share_table},
+};
+use std::{
+    fs,
+    time::{Duration, Instant},
+};
+use tokio::sync::{oneshot, watch};
+
+fn sample() {
+    let stat = fs::read_to_string("/proc/self/stat").unwrap();
+    let fields: Vec<_> = stat.split_whitespace().collect();
+    println!(
+        "user_ticks={} system_ticks={} tasks={} {}",
+        fields[13],
+        fields[14],
+        tokio::runtime::Handle::current()
+            .metrics()
+            .num_alive_tasks(),
+        fs::read_to_string("/proc/self/status")
+            .unwrap()
+            .lines()
+            .filter(|s| s.starts_with("VmRSS") || s.starts_with("Threads"))
+            .collect::<Vec<_>>()
+            .join(" ")
+    );
+}
+async fn confirm(
+    q: &Query,
+    versions: (u64, u64),
+    start: Instant,
+    expected: usize,
+    previous: u64,
+    delta: usize,
+    label: &str,
+) {
+    let (v, iv) = versions;
+    tokio::time::timeout(Duration::from_secs(15), async {
+        loop {
+            let r = q.report();
+            if r.sync == Sync::Ready
+                && r.config_version == Some(v)
+                && r.interface_version == Some(iv)
+            {
+                break;
+            }
+            tokio::task::yield_now().await
+        }
+    })
+    .await
+    .unwrap();
+    let elapsed = start.elapsed().as_micros();
+    let r = q.report();
+    assert_eq!(r.changes - previous, delta as u64);
+    assert_eq!(q.all().unwrap().len(), expected);
+    println!(
+        "{label} us={elapsed} changes={delta} size={expected} rib_version={}",
+        r.rib_version
+    );
+    sample();
+}
+async fn scale(count: usize) {
+    println!("memory static_routes={count}");
+    let c = Config::new(Routes(
+        (0..count)
+            .map(|n| StaticRoute {
+                destination: Prefix::new((0x0a000000 + n as u32).into(), 32).unwrap(),
+                gateway: "192.0.2.2".parse().unwrap(),
+            })
+            .collect(),
+    ))
+    .unwrap();
+    let (mut writer, table) = share_table(Table::<InterfaceTable>::new());
+    let mut row = State {
+        name: "sim0".into(),
+        index: 3,
+        admin: Admin::Up,
+        oper: Oper::Up,
+        mtu: 1500,
+        mac: None,
+        addresses: [Address {
+            ip: "192.0.2.1".parse().unwrap(),
+            length: 24,
+        }]
+        .into(),
+    };
+    writer.upsert(row.name.clone(), row.clone()).unwrap();
+    let (_tx, status) = watch::channel(Report {
+        sync: SyncState::Ready,
+        ..Default::default()
+    });
+    let (_bind, inputs) = watch::channel(Input { table, status });
+    let (w, r) = share_table(Table::<RibTable>::new());
+    let (m, q) = Manager::new(c.subscribe(), |s| s, inputs, 4.try_into().unwrap(), w, r).unwrap();
+    let (stop, rx) = oneshot::channel();
+    sample();
+    let t = Instant::now();
+    let task = tokio::spawn(m.run(rx));
+    confirm(&q, (0, 1), t, count + 1, 0, count + 1, "build").await;
+    let mut tx = c.begin();
+    let key = tx.edit().0[0].destination;
+    tx.edit().0[0].gateway = "192.0.2.3".parse().unwrap();
+    let t = Instant::now();
+    c.commit(tx).unwrap();
+    confirm(&q, (1, 1), t, count + 1, count as u64 + 1, 1, "commit").await;
+    assert_eq!(
+        q.get(key).unwrap().unwrap().next_hop.gateway,
+        Some("192.0.2.3".parse().unwrap())
+    );
+    for (admin, iv, n, label) in [
+        (Admin::Down, 2, 0, "withdraw"),
+        (Admin::Up, 3, count + 1, "restore"),
+    ] {
+        let before = q.report().changes;
+        row.admin = admin;
+        let t = Instant::now();
+        writer.upsert(row.name.clone(), row.clone()).unwrap();
+        confirm(&q, (1, iv), t, n, before, count + 1, label).await;
+    }
+    stop.send(()).unwrap();
+    task.await.unwrap().unwrap();
+    assert!(q.all().unwrap().is_empty());
+    sample();
+}
+fn main() {
+    tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap()
+        .block_on(async {
+            for n in [100, 1000, 10000] {
+                scale(n).await;
+            }
+            println!("PASS V39");
+        });
+}

@@ -28,3 +28,6 @@ pub mod fixture {
 
 #[cfg(feature = "interface")]
 pub mod interface;
+
+#[cfg(feature = "route")]
+pub mod route;

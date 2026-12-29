@@ -16,30 +16,7 @@ type Rows = BTreeMap<String, State>;
 type Sockets = (Linux, Events);
 type Owned = (String, u32, Address);
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Application {
-    Pending,
-    Applied,
-    Failed(String),
-}
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub enum SyncState {
-    #[default]
-    Starting,
-    Ready,
-    Lost(String),
-    Stopped,
-}
-#[derive(Debug, Clone, Default)]
-pub struct Report {
-    pub sync: SyncState,
-    pub version: Option<u64>,
-    pub applications: BTreeMap<String, Application>,
-    /// Linux Access mutation calls, including rejected attempts.
-    pub writes: u64,
-    pub updates: u64,
-    pub recoveries: u64,
-}
+pub use crate::interface_status::{Application, Report, SyncState};
 
 #[derive(Clone)]
 pub struct Query {
@@ -47,6 +24,11 @@ pub struct Query {
     status: watch::Receiver<Report>,
 }
 impl Query {
+    /// Latest-state notifications. A closed sender means Stopped.
+    pub fn subscribe(&self) -> watch::Receiver<Report> {
+        self.status.clone()
+    }
+
     /// Check sync and version before using application results. Rows and report
     /// are separate observations. Use the table subscription for changes.
     pub fn report(&self) -> Report {
@@ -84,8 +66,10 @@ impl From<Poisoned> for Error {
     }
 }
 
-pub struct Manager {
-    config: Subscription<Interfaces>,
+pub struct Manager<C = Interfaces> {
+    config: Subscription<C>,
+    view: fn(&C) -> &Interfaces,
+    skip_unchanged: bool,
     writer: WriteHandle<InterfaceTable>,
     status: watch::Sender<Report>,
     open: fn() -> linux::Result<Sockets>,
@@ -104,6 +88,21 @@ impl Manager {
         reader: ReadHandle<InterfaceTable>,
         open: fn() -> linux::Result<Sockets>,
     ) -> Result<(Self, Query), Error> {
+        let (mut manager, query) = Self::projected(config, |c| c, writer, reader, open)?;
+        // Standalone Interface commits retain the RS-T10 explicit retry semantics.
+        manager.skip_unchanged = false;
+        Ok((manager, query))
+    }
+}
+impl<C> Manager<C> {
+    /// Project one domain from each shared config revision.
+    pub fn projected(
+        config: Subscription<C>,
+        view: fn(&C) -> &Interfaces,
+        writer: WriteHandle<InterfaceTable>,
+        reader: ReadHandle<InterfaceTable>,
+        open: fn() -> linux::Result<Sockets>,
+    ) -> Result<(Self, Query), Error> {
         let (status, rx) = watch::channel(Report::default());
         let mut published = Rows::new();
         reader.with_all(|name, s| {
@@ -112,6 +111,8 @@ impl Manager {
         Ok((
             Self {
                 config,
+                view,
+                skip_unchanged: true,
                 writer,
                 status,
                 open,
@@ -163,7 +164,14 @@ impl Manager {
             cycle = loop {
                 tokio::select! {
                     revision = self.config.next() => {
-                        running = revision.ok_or(Error::ConfigClosed)?;
+                        let next = revision.ok_or(Error::ConfigClosed)?;
+                        let unchanged = self.skip_unchanged &&
+                            (self.view)(next.value()) == (self.view)(running.value());
+                        running = next;
+                        if unchanged {
+                            self.status.send_modify(|s| s.version = Some(running.version()));
+                            continue;
+                        }
                         self.pending(&running);
                         break match self.discover(&mut sockets).await {
                             Ok(rows) => self.apply(&mut sockets, &running, rows).await,
@@ -186,12 +194,11 @@ impl Manager {
         Ok((fresh, rows))
     }
 
-    fn pending(&mut self, r: &Snapshot<Interfaces>) {
+    fn pending(&mut self, r: &Snapshot<C>) {
         self.failures.clear();
         self.status.send_modify(|s| {
             s.version = Some(r.version());
-            s.applications = r
-                .value()
+            s.applications = (self.view)(r.value())
                 .0
                 .keys()
                 .chain(self.owned.iter().map(|(n, _, _)| n))
@@ -229,7 +236,7 @@ impl Manager {
         Ok(())
     }
 }
-impl Drop for Manager {
+impl<C> Drop for Manager<C> {
     fn drop(&mut self) {
         self.status.send_modify(|s| s.sync = SyncState::Stopped);
         let _ = self.publish(Rows::new());

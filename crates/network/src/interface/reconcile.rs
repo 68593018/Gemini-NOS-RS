@@ -33,7 +33,7 @@ fn satisfies(row: &State, s: &Settings) -> bool {
         && s.mtu.is_none_or(|m| m == row.mtu)
         && s.addresses.iter().all(|a| row.addresses.contains(a))
 }
-impl Manager {
+impl<C> Manager<C> {
     // Events invalidate observations, they never overwrite a newer dump.
     pub(super) fn observe(&mut self, e: Event) -> bool {
         match e {
@@ -111,11 +111,11 @@ impl Manager {
     pub(super) async fn apply(
         &mut self,
         sockets: &mut Sockets,
-        r: &Snapshot<Interfaces>,
+        r: &Snapshot<C>,
         rows: Rows,
     ) -> linux::Result<Rows> {
         let linux = &mut sockets.0;
-        let desired = &r.value().0;
+        let desired = &(self.view)(r.value()).0;
         let mut obsolete: Vec<_> = self
             .owned
             .iter()
@@ -156,10 +156,10 @@ impl Manager {
         }
         self.discover(sockets).await
     }
-    pub(super) fn confirm(&mut self, r: &Snapshot<Interfaces>, rows: Rows) -> Result<(), Error> {
+    pub(super) fn confirm(&mut self, r: &Snapshot<C>, rows: Rows) -> Result<(), Error> {
         self.publish(rows)?;
         let mut applications = BTreeMap::new();
-        let desired = &r.value().0;
+        let desired = &(self.view)(r.value()).0;
         for (name, s) in desired {
             let result = match self.published.get(name) {
                 None => Application::Failed("interface absent".into()),

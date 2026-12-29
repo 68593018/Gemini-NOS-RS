@@ -1,0 +1,288 @@
+//! IPv4 selection from confirmed interface snapshots. No kernel route operations.
+mod select;
+use crate::interface_status::{Report as InterfaceReport, SyncState};
+use nos_model::{
+    interface::InterfaceTable,
+    route::{Entry, NextHop, Prefix, RibTable, Routes, StaticRoute},
+};
+use nos_platform::{
+    config::Subscription,
+    data::{Mutation, Poisoned, ReadHandle, SubscriptionUpdate, WriteHandle},
+};
+use std::{collections::BTreeMap, num::NonZeroUsize, sync::Arc};
+use tokio::sync::{oneshot, watch};
+
+type Rib = BTreeMap<Prefix, Entry>;
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Reason {
+    Unreachable,
+    Local,
+    Network,
+    Broadcast,
+    Ambiguous,
+}
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Decision {
+    Configured,
+    Unresolved(Reason),
+    NotSelected(NextHop),
+    Selected(NextHop),
+}
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub enum Sync {
+    #[default]
+    Starting,
+    Waiting(SyncState),
+    Computing,
+    Ready,
+    Stopped,
+}
+#[derive(Debug, Clone, Default)]
+pub struct Report {
+    pub sync: Sync,
+    pub config_version: Option<u64>,
+    pub interface_version: Option<u64>,
+    pub rib_version: u64,
+    pub calculations: u64,
+    pub changes: u64,
+    pub resyncs: u64,
+}
+#[derive(Clone, Default)]
+struct View {
+    report: Report,
+    decisions: Arc<BTreeMap<StaticRoute, Decision>>,
+}
+#[derive(Clone)]
+pub struct Query {
+    reader: ReadHandle<RibTable>,
+    view: watch::Receiver<View>,
+}
+impl Query {
+    pub fn report(&self) -> Report {
+        self.view.borrow().report.clone()
+    }
+    /// Check report().sync and the RIB version when combining separate reads.
+    pub fn all(&self) -> Result<Vec<Entry>, Poisoned> {
+        let mut rows = Vec::new();
+        self.reader.with_all(|_, e| rows.push(e.clone()))?;
+        rows.sort_by_key(|e| e.destination);
+        Ok(rows)
+    }
+    pub fn get(&self, key: Prefix) -> Result<Option<Entry>, Poisoned> {
+        self.reader.with_entry(&key, |e| e.cloned())
+    }
+    pub fn statics(&self) -> Arc<BTreeMap<StaticRoute, Decision>> {
+        self.view.borrow().decisions.clone()
+    }
+}
+
+/// The product replaces both handles together on an Interface restart.
+#[derive(Clone)]
+pub struct Input {
+    pub table: ReadHandle<InterfaceTable>,
+    pub status: watch::Receiver<InterfaceReport>,
+}
+#[derive(Debug)]
+pub enum Error {
+    Table,
+    ConfigClosed,
+}
+impl From<Poisoned> for Error {
+    fn from(_: Poisoned) -> Self {
+        Self::Table
+    }
+}
+
+pub struct Manager<C> {
+    config: Subscription<C>,
+    project: fn(&C) -> &Routes,
+    inputs: watch::Receiver<Input>,
+    capacity: NonZeroUsize,
+    writer: WriteHandle<RibTable>,
+    reader: ReadHandle<RibTable>,
+    view: watch::Sender<View>,
+    published: Rib,
+}
+
+impl<C> Manager<C> {
+    pub fn new(
+        config: Subscription<C>,
+        project: fn(&C) -> &Routes,
+        inputs: watch::Receiver<Input>,
+        capacity: NonZeroUsize,
+        writer: WriteHandle<RibTable>,
+        reader: ReadHandle<RibTable>,
+    ) -> Result<(Self, Query), Error> {
+        let mut published = Rib::new();
+        reader.with_all(|p, e| {
+            published.insert(*p, e.clone());
+        })?;
+        let (view, rx) = watch::channel(View::default());
+        let mut manager = Self {
+            config,
+            project,
+            inputs,
+            capacity,
+            writer,
+            reader: reader.clone(),
+            view,
+            published,
+        };
+        manager.publish(Rib::new())?;
+        Ok((manager, Query { reader, view: rx }))
+    }
+    pub async fn run(mut self, stop: oneshot::Receiver<()>) -> Result<(), Error> {
+        tokio::select! {
+            biased;
+            _ = stop => Ok(()),
+            result = self.drive() => result,
+        }
+    }
+    async fn drive(&mut self) -> Result<(), Error> {
+        let mut revision = self.config.next().await.ok_or(Error::ConfigClosed)?;
+        let mut can_replace = true;
+        loop {
+            let mut input = self.inputs.borrow_and_update().clone();
+            let mut changes = input.table.subscribe(self.capacity)?;
+            let mut closed = false;
+            let mut dirty = true;
+            let mut previous: Option<(SyncState, u64)> = None;
+            let mut overflow = false;
+            loop {
+                let (mut sync, epoch) = {
+                    let status = input.status.borrow_and_update();
+                    (status.sync.clone(), status.recoveries)
+                };
+                if closed || input.status.has_changed().is_err() {
+                    closed = true;
+                    sync = SyncState::Stopped;
+                }
+                let state = (sync.clone(), epoch);
+                let changed = previous.as_ref() != Some(&state);
+                if changed || dirty {
+                    let routes = (self.project)(revision.value());
+                    let version = revision.version();
+                    if sync == SyncState::Ready {
+                        // watch can coalesce Lost -> Ready. A new recovery epoch
+                        // invalidates the old answers even if the rows are identical.
+                        if previous
+                            .as_ref()
+                            .is_some_and(|(old, id)| *old == SyncState::Ready && *id != epoch)
+                        {
+                            self.withdraw(routes, version, SyncState::Starting)?;
+                        }
+                        self.view.send_modify(|v| v.report.sync = Sync::Computing);
+                        let mut rows = Vec::new();
+                        let table_version = changes.resync(|_, row| rows.push(row.clone()))?;
+                        let (rib, decisions) = select::calculate(rows, routes);
+                        // Never publish a result across a known loss of validity or input replacement.
+                        let valid = {
+                            let latest = input.status.borrow();
+                            latest.sync == SyncState::Ready && latest.recoveries == epoch
+                        };
+                        if !valid
+                            || input.status.has_changed().is_err()
+                            || matches!(self.inputs.has_changed(), Ok(true))
+                        {
+                            self.withdraw(routes, version, SyncState::Starting)?;
+                            if matches!(self.inputs.has_changed(), Ok(true)) {
+                                break;
+                            }
+                            previous = None;
+                            continue;
+                        }
+                        self.publish(rib)?;
+                        self.view.send_modify(|v| {
+                            v.report.sync = Sync::Ready;
+                            v.report.config_version = Some(version);
+                            v.report.interface_version = Some(table_version);
+                            v.report.calculations += 1;
+                            v.report.resyncs += u64::from(overflow);
+                            v.decisions = Arc::new(decisions);
+                        });
+                    } else {
+                        self.withdraw(routes, version, sync.clone())?;
+                    }
+                    dirty = false;
+                    overflow = false;
+                    previous = Some(state);
+                }
+                tokio::select! {
+                    replacement = self.inputs.changed(), if can_replace => {
+                        if replacement.is_ok() {
+                            self.withdraw((self.project)(revision.value()), revision.version(), SyncState::Starting)?;
+                            break;
+                        }
+                        can_replace = false;
+                    },
+                    next = self.config.next() => {
+                        let next = next.ok_or(Error::ConfigClosed)?;
+                        dirty = (self.project)(next.value()) != (self.project)(revision.value());
+                        revision = next;
+                        if !dirty {
+                            self.view.send_modify(|v| v.report.config_version = Some(revision.version()));
+                        }
+                    },
+                    event = input.status.changed(), if !closed => closed = event.is_err(),
+                    update = changes.next(), if sync == SyncState::Ready && !closed => {
+                        match update? {
+                            SubscriptionUpdate::Closed => closed = true,
+                            SubscriptionUpdate::ResyncRequired => {
+                                dirty = true;
+                                overflow = true;
+                            },
+                            SubscriptionUpdate::Changes { .. } => dirty = true,
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fn withdraw(&mut self, routes: &Routes, version: u64, sync: SyncState) -> Result<(), Error> {
+        self.view.send_modify(|v| {
+            v.report.sync = Sync::Waiting(sync);
+            v.report.config_version = Some(version);
+            v.report.interface_version = None;
+            v.decisions = Arc::new(
+                routes
+                    .0
+                    .iter()
+                    .map(|r| (*r, Decision::Configured))
+                    .collect(),
+            );
+        });
+        self.publish(Rib::new())
+    }
+    fn publish(&mut self, rib: Rib) -> Result<(), Error> {
+        let mut ops = Vec::new();
+        for p in self.published.keys().filter(|p| !rib.contains_key(*p)) {
+            ops.push(Mutation::Remove(*p));
+        }
+        for (p, e) in &rib {
+            if self.published.get(p) != Some(e) {
+                ops.push(Mutation::Upsert(*p, e.clone()));
+            }
+        }
+        let count = ops.len();
+        if count != 0 {
+            self.writer.apply_batch(ops)?;
+        }
+        self.published = rib;
+        let version = self.reader.version()?;
+        self.view.send_modify(|v| {
+            v.report.rib_version = version;
+            v.report.changes += count as u64;
+        });
+        Ok(())
+    }
+}
+impl<C> Drop for Manager<C> {
+    fn drop(&mut self) {
+        self.view.send_modify(|v| {
+            v.report.sync = Sync::Stopped;
+            v.decisions = Arc::default();
+        });
+        let _ = self.publish(Rib::new());
+    }
+}

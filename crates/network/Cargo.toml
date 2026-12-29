@@ -8,14 +8,28 @@ publish.workspace = true
 workspace = true
 
 [features]
-interface = ["dep:nos-model", "dep:nos-platform", "dep:tokio"]
+interface = ["dep:nos-model", "dep:nos-platform", "dep:tokio", "nos-platform/linux-access"]
+route = ["dep:nos-model", "dep:nos-platform", "dep:tokio", "nos-model/route"]
 
 [target.'cfg(target_os = "linux")'.dependencies]
 nos-model = { path = "../model", features = ["interface"], optional = true }
-nos-platform = { path = "../platform", features = ["linux-access"], optional = true }
+nos-platform = { path = "../platform", optional = true }
 tokio = { version = "1", features = ["sync", "macros", "time", "rt"], optional = true }
 
 [[example]]
 name = "interface-check"
 path = "../../tools/interface-check.rs"
 required-features = ["interface"]
+
+[[example]]
+name = "route-check"
+path = "../../tools/route-check.rs"
+required-features = ["interface", "route"]
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+
+[[example]]
+name = "route-scale"
+path = "../../tools/route-scale.rs"
+required-features = ["route"]

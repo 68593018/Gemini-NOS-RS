@@ -193,6 +193,7 @@ version = "0.1.0"
 dependencies = [
  "nos-model",
  "nos-platform",
+ "serde",
  "tokio",
 ]
 
