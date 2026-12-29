@@ -17,8 +17,8 @@ done
 cases=core,route,interface,product,management,config,failure,lifecycle
 case $profile in
     quick) ;;
-    standard) cases+=,trace,boundary,backlog,runtime,traffic ;;
-    extended) cases+=,trace,boundary,backlog,runtime,traffic,forwarding,instances,soak ;;
+    standard) cases+=,trace,boundary,backlog,runtime,namespace,traffic ;;
+    extended) cases+=,trace,boundary,backlog,runtime,namespace,traffic,forwarding,instances,soak ;;
     *) exit 2 ;;
 esac
 IFS=, read -ra names <<< "${only:-$cases}"
@@ -71,7 +71,7 @@ fi
 if [[ $flags == *,trace,* || ( $profile != quick && ( $flags == *,interface,* || $flags == *,route,* ) ) ]]; then
     python3 scripts/perf_build.py trace
 fi
-if [[ $flags == *,runtime,* || $flags == *,instances,* ]]; then python3 scripts/perf_build.py runtime; fi
+if [[ $flags == *,runtime,* || $flags == *,namespace,* || $flags == *,instances,* ]]; then python3 scripts/perf_build.py runtime; fi
 if [[ $flags == *,boundary,* ]]; then python3 scripts/perf_boundary.py; fi
 set +x
 sha256sum target/release/nos-{router,cli}
@@ -86,7 +86,7 @@ for name in "${names[@]}"; do
         management|boundary) id=05 ;;
         config) id=06 ;;
         product) id=07 ;;
-        runtime) id=08 ;;
+        namespace|runtime) id=08 ;;
         traffic) id=09 ;;
         instances) id=10 ;;
         soak|lifecycle) id=11 ;;

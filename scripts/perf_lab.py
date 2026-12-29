@@ -418,23 +418,42 @@ def interfaces(sizes,rounds,diagnostic):
                 assert cli("show interface").count("ifindex=")==n+3
                 emit(case="discover", **meta, **resources(lab), log=lab.log(R))
                 query(lab,meta,"show interface d0",1,20)
-                for label,lines,condition in [
-                    ("up",[f"link set d{i} up" for i in range(n)],lambda:cli("show interface").count("admin=Up")==n),
-                    ("addr",[f"addr add 172.{16+i//256}.{i%256}.1/24 dev d{i}" for i in range(n)],
-                     lambda:cli("show ip route").count(" Connected ")==n),
-                    ("down",[f"link set d{i} down" for i in range(n)],lambda:" Connected " not in cli("show ip route")),
-                    ("flush",[f"addr del 172.{16+i//256}.{i%256}.1/24 dev d{i}" for i in range(n)],
-                     lambda:"172." not in cli("show interface"))]:
+                def settled(label):
+                    # Lost invalidates the table. Empty output is never convergence.
+                    view=cli("show interface")
+                    rows=[line for line in view.splitlines() if re.match(r"d\d+ ifindex=",line)]
+                    if "sync=Ready" not in view or len(rows)!=n:
+                        return False
+                    up=label in ("up","addr")
+                    addressed=label in ("addr","down")
+                    admin="admin=Up" if up else "admin=Down"
+                    if not all(admin in row and ("ipv4=172." in row)==addressed for row in rows):
+                        return False
+                    rib=cli("show ip route")
+                    return ("sync=Ready" in rib and rib.count(" Connected ")==(n if label=="addr" else 0)
+                            and cli("show system status").count("sync=Ready")==3)
+
+                for label,lines in [
+                    ("up",[f"link set d{i} up" for i in range(n)]),
+                    ("addr",[f"addr add 172.{16+i//256}.{i%256}.1/24 dev d{i}" for i in range(n)]),
+                    ("down",[f"link set d{i} down" for i in range(n)]),
+                    ("flush",[f"addr del 172.{16+i//256}.{i%256}.1/24 dev d{i}" for i in range(n)])]:
                     t=clock()
                     batch(lines)
                     sent=clock()
-                    wait(condition,90)
+                    wait(lambda:settled(label),90)
                     emit(case=label, **meta, ms=(clock()-t)*1000, batch_ms=(sent-t)*1000,
                          status=cli("show system status"), **resources(lab))
                 for cmd,expect in [("no shutdown\nmtu 1480","admin=Up"),("shutdown\nmtu 1500","admin=Down")]:
                     t=clock()
                     cli(EDIT+"interface d0\n"+cmd+"\nexit\ncommit")
-                    wait(lambda:expect in cli("show interface d0") and "mtu="+cmd[-4:] in cli("show interface d0"))
+                    def applied():
+                        view=cli("show interface")
+                        return ("sync=Ready" in view and view.count("ifindex=")==n+3 and
+                                any(line.startswith("d0 ifindex=") and expect in line and
+                                    "mtu="+cmd[-4:] in line and "Applied" in line
+                                    for line in view.splitlines()))
+                    wait(applied)
                     emit(case=expect,**meta,ms=(clock()-t)*1000,**resources(lab))
                 if diagnostic:
                     trace(lab,meta,"interface")
@@ -671,6 +690,38 @@ def backlog():
             lab.stop(R)
 
 
+def verify_sockets(lab,variant,stage):
+    # Both managers own one request socket and one multicast socket.
+    usage=resources(lab)
+    proc=Path("/proc",str(lab.pid(R)))
+    fds={p.readlink().as_posix() for p in (proc/"fd").iterdir()}
+    rows=[line.split() for line in (proc/"net/netlink").read_text().splitlines()[1:]]
+    sockets=[row for row in rows if row[1]=="0" and f"socket:[{row[-1]}]" in fds]
+    assert len(sockets)==4 and sum(int(row[3],16)!=0 for row in sockets)==2,sockets
+    emit(case="namespace",variant=variant,stage=stage,ns=proc.joinpath("ns/net").readlink().as_posix(),
+         netlink=[(r[-1],r[3]) for r in sockets],**usage)
+
+
+def namespaces():
+    for variant in "ABC":
+        select_variant("A")
+        with sandbox() as lab:
+            seed(lab,100)
+            select_variant(variant)
+            lab.start(R)
+            ready(lab,100)
+            check_routes(lab,100)
+            verify_sockets(lab,variant,"startup")
+            lab.cli(R,EDIT+routes(100,1000)+"commit\nsave")
+            ready(lab,1000)
+            check_routes(lab,1000)
+            time.sleep(.25)
+            ready(lab,1000)
+            verify_sockets(lab,variant,"after burst")
+            stop_experiment(lab,R,variant,1)
+            assert "proto 242" not in lab.ip(R,"route")
+
+
 def main(case,quick):
     sizes=[100] if quick else [0,100,1000,10000]
     if case=="failure":
@@ -694,6 +745,8 @@ def main(case,quick):
         product(sizes,3,True)
     elif case=="management":
         management(sizes,3)
+    elif case=="namespace":
+        namespaces()
     elif case=="runtime":
         runtime(100 if quick else 10000,6)
     elif case=="instances":
