@@ -1,0 +1,32 @@
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `release` profile [optimized] target(s) in 35.59s
+     Running unittests src/main.rs (target/release/build/nos-router/5b25f3cc1a95af82/out/nos_router-5b25f3cc1a95af82)
+
+running 3 tests
+post_join_tasks=test args::tests::runtime_modes ... ok
+1 drain_ns=1000127 remaining_tasks=1
+scheduler_index=0 busy_ns=680566 parks=0
+post_join_tasks=0 drain_ns=160 remaining_tasks=0
+scheduler_index=0 busy_ns=682846 parks=0
+test tests::drain_rejects_live_task ... ok
+post_join_tasks=1 drain_ns=8914055 remaining_tasks=0
+scheduler_index=0 busy_ns=3524301 parks=1
+scheduler_index=1 busy_ns=200 parks=1
+test tests::join_precedes_scheduler_release ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/identity.rs (target/release/build/nos-router/bc1eab4ecf0b096a/out/identity-bc1eab4ecf0b096a)
+
+running 1 test
+test router_prints_identity_and_exits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/model.rs (target/release/build/nos-router/79b16288390ad073/out/model-79b16288390ad073)
+
+running 1 test
+test model_contracts_work_with_platform ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

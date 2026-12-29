@@ -1,0 +1,64 @@
+Tue Dec 29 07:43:30 UTC 2026
+91f5c2ae41ea39d61b53682c815157b14dba7653
+## main...origin/main [ahead 1]
+?? docs/reports/evidence/RS-T15.1/
+?? products/router/tests/runtime_data.rs
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cbea806ed611f2b655bec4b9a4229f8441e49a16218e5e51a7d70155e2b7c686  target/release/nos-router
+804833739f3f7755c2abe33a57e2fc72378faf95102375c93d7623f5d7e5b0be  target/release/nos-cli
+42a356ec41e33478aed34804865ea088404f21c513eeb0e42bd772037fa1f9c7  scripts/runtime_lab.py
+365a0d35d0c108d50cfc74946d77e29d4e5303fd7fcd520158b37b55095d5611  scripts/runtime_lifecycle.py
+ec63dc5ff582c3b106eadf059685ec74813637b1d71f0b36ba3de011082323f3  scripts/runtime_parallel.py
+c3dc91fa8137c0cca1f5a753ddc89f01cffca76d47b0266b596d253ac41bc577  scripts/runtime_repro.py
+8fea71344b9f0feee53a1155af2ffaa522a0a1f65413fbdbd020ab42f61e771c  scripts/runtime_stats.py
+9a71f9688699a88eda789332aca66424df82ff74731a4c9f0bd2a323bd2e1a91  Cargo.lock
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+pid 3923257's current affinity list: 0,1
+0::/user.slice/user-1001.slice/session-48.scope
+/sys/fs/cgroup/user.slice/user-1001.slice/session-48.scope
+max 100000
+/sys/fs/cgroup/user.slice/user-1001.slice
+max 100000
+/sys/fs/cgroup/user.slice
+max 100000

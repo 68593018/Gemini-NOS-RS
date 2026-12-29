@@ -1,0 +1,91 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 07:39:35 UTC 2026
+t9a-3b31116e-5e6c-4797-af69-8a151354a9b4 t9b-3b31116e-5e6c-4797-af69-8a151354a9b4
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026535096]
+fd=8 VmRSS:	    4496 kB Threads:	1
+ip link add temp0 type dummy
+
+ip link del temp0
+
+LinkUpsert(Link { index: 3, name: "temp0", admin_up: false, oper_state: Some(2), mtu: 1500, mac: Some([118, 221, 141, 158, 102, 198]) })
+LinkDeleted(Link { index: 3, name: "temp0", admin_up: false, oper_state: Some(2), mtu: 1500, mac: Some([118, 221, 141, 158, 102, 198]) })
+PASS V19 V22
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: true, oper_state: Some(2), mtu: 1500, mac: Some([250, 37, 7, 68, 202, 46]) })
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: true, oper_state: Some(2), mtu: 1420, mac: Some([250, 37, 7, 68, 202, 46]) })
+ip -o link show veth_a
+2: veth_a@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1420 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether fa:25:07:44:ca:2e brd ff:ff:ff:ff:ff:ff link-netns t9b-3b31116e-5e6c-4797-af69-8a151354a9b4
+
+PASS V5 V6 V7
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: true, oper_state: Some(6), mtu: 1420, mac: Some([250, 37, 7, 68, 202, 46]) })
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: true, oper_state: Some(6), mtu: 1500, mac: Some([250, 37, 7, 68, 202, 46]) })
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: false, oper_state: Some(2), mtu: 1500, mac: Some([250, 37, 7, 68, 202, 46]) })
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: true, oper_state: Some(6), mtu: 1500, mac: Some([250, 37, 7, 68, 202, 46]) })
+AddressAdded(Address { index: 2, prefix: Prefix { ip: 192.0.2.1, length: 24 }, secondary: false })
+ip -4 addr show dev veth_a
+2: veth_a@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t9b-3b31116e-5e6c-4797-af69-8a151354a9b4
+    inet 192.0.2.1/24 scope global veth_a
+       valid_lft forever preferred_lft forever
+
+PASS V8 V10
+[Route { destination: Prefix { ip: 192.0.2.0, length: 24 }, gateway: None, output: Some(2), table: 254, protocol: 2, scope: 253, kind: 1, metric: None, supported: true }, Route { destination: Prefix { ip: 192.0.2.1, length: 32 }, gateway: None, output: Some(2), table: 255, protocol: 2, scope: 254, kind: 2, metric: None, supported: false }, Route { destination: Prefix { ip: 192.0.2.255, length: 32 }, gateway: None, output: Some(2), table: 255, protocol: 2, scope: 253, kind: 3, metric: None, supported: false }]
+ip route add 198.51.100.0/24 dev veth_a proto 77 metric 18 table 1001
+
+ip route add blackhole 203.0.113.0/24 table 1001
+
+RouteUpsert(Route { destination: Prefix { ip: 192.0.2.1, length: 32 }, gateway: None, output: Some(2), table: 255, protocol: 2, scope: 254, kind: 2, metric: None, supported: false })
+RouteUpsert(Route { destination: Prefix { ip: 192.0.2.0, length: 24 }, gateway: None, output: Some(2), table: 254, protocol: 2, scope: 253, kind: 1, metric: None, supported: true })
+RouteUpsert(Route { destination: Prefix { ip: 192.0.2.255, length: 32 }, gateway: None, output: Some(2), table: 255, protocol: 2, scope: 253, kind: 3, metric: None, supported: false })
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: true, oper_state: Some(6), mtu: 1500, mac: Some([250, 37, 7, 68, 202, 46]) })
+AddressAdded(Address { index: 2, prefix: Prefix { ip: 192.0.2.5, length: 24 }, secondary: true })
+RouteUpsert(Route { destination: Prefix { ip: 192.0.2.5, length: 32 }, gateway: None, output: Some(2), table: 255, protocol: 2, scope: 254, kind: 2, metric: None, supported: false })
+AddressDeleted(Address { index: 2, prefix: Prefix { ip: 192.0.2.5, length: 24 }, secondary: true })
+RouteDeleted(Route { destination: Prefix { ip: 192.0.2.5, length: 32 }, gateway: None, output: Some(2), table: 255, protocol: 2, scope: 254, kind: 2, metric: None, supported: false })
+RouteUpsert(Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: None, output: Some(2), table: 1001, protocol: 77, scope: 253, kind: 1, metric: Some(18), supported: true })
+RouteUpsert(Route { destination: Prefix { ip: 203.0.113.0, length: 24 }, gateway: None, output: None, table: 1001, protocol: 3, scope: 0, kind: 6, metric: None, supported: false })
+RouteUpsert(Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: None, output: Some(2), table: 1001, protocol: 99, scope: 253, kind: 1, metric: Some(17), supported: true })
+ip route show table 1001
+198.51.100.0/24 dev veth_a proto openr scope link metric 17 
+198.51.100.0/24 dev veth_a proto 77 scope link metric 18 
+blackhole 203.0.113.0/24 
+
+RouteUpsert(Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 1001, protocol: 99, scope: 0, kind: 1, metric: Some(17), supported: true })
+ip route show table 1001
+198.51.100.0/24 via 192.0.2.2 dev veth_a proto openr metric 17 
+198.51.100.0/24 dev veth_a proto 77 scope link metric 18 
+blackhole 203.0.113.0/24 
+
+RouteDeleted(Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 1001, protocol: 99, scope: 0, kind: 1, metric: Some(17), supported: true })
+ip route show table 1001
+198.51.100.0/24 dev veth_a proto 77 scope link metric 18 
+blackhole 203.0.113.0/24 
+
+ip route del 198.51.100.0/24 dev veth_a proto 77 metric 18 table 1001
+
+ip route del blackhole 203.0.113.0/24 table 1001
+
+ip route show table 1001
+default via 192.0.2.2 dev veth_a proto openr 
+
+invalid gateway: Kernel(NetworkUnreachable, 101)
+PASS V11 V12 V13 V14 V15 V16 V17 V18 V21
+RouteDeleted(Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: None, output: Some(2), table: 1001, protocol: 77, scope: 253, kind: 1, metric: Some(18), supported: true })
+RouteDeleted(Route { destination: Prefix { ip: 203.0.113.0, length: 24 }, gateway: None, output: None, table: 1001, protocol: 3, scope: 0, kind: 6, metric: None, supported: false })
+RouteUpsert(Route { destination: Prefix { ip: 0.0.0.0, length: 0 }, gateway: Some(192.0.2.2), output: Some(2), table: 1001, protocol: 99, scope: 0, kind: 1, metric: None, supported: true })
+RouteDeleted(Route { destination: Prefix { ip: 0.0.0.0, length: 0 }, gateway: Some(192.0.2.2), output: Some(2), table: 1001, protocol: 99, scope: 0, kind: 1, metric: None, supported: true })
+AddressDeleted(Address { index: 2, prefix: Prefix { ip: 192.0.2.1, length: 24 }, secondary: false })
+ip -4 addr show dev veth_a
+
+PASS V9 V20
+PASS V25
+overflow Resync("ENOBUFS (105)")
+fd=8 VmRSS:	    4708 kB Threads:	1
+LinkUpsert(Link { index: 2, name: "veth_a", admin_up: true, oper_state: Some(6), mtu: 1500, mac: Some([250, 37, 7, 68, 202, 46]) })
+PASS V4 V23 V24
+PASS V26
+2: veth_a@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether fa:25:07:44:ca:2e brd ff:ff:ff:ff:ff:ff link-netns t9b-3b31116e-5e6c-4797-af69-8a151354a9b4
+final addresses= routes=
+PASS V27 aarch64
+removed t9a-3b31116e-5e6c-4797-af69-8a151354a9b4 t9b-3b31116e-5e6c-4797-af69-8a151354a9b4
