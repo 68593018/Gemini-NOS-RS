@@ -1,0 +1,43 @@
+name: RS-T17 prototype
+on:
+  push:
+    branches: [rs-t17]
+permissions:
+  contents: read
+jobs:
+  prototype:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        working-directory: prototypes/rs-t17
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - name: Identify revision and prepare locked cache
+        run: |
+          mkdir -p target/proof
+          { git rev-parse HEAD; uname -a; rustc -Vv; cargo -V; echo "$GITHUB_RUN_ID"; } | tee target/proof/environment.log
+          cargo fetch --locked
+      - name: Public data and lint
+        run: |
+          cargo fmt --all --check
+          cargo clippy --offline --locked --workspace --all-targets -- -D warnings
+          cargo test --locked --offline --workspace 2>&1 | tee target/proof/test.log
+      - name: Both runtime modes, failures and real CPU work
+        run: |
+          cargo build --offline --release --locked -p lab-full -p lab-edge -p lab-measure
+          python3 -Bu tests/process.py 100 | tee target/proof/process.jsonl
+          target/release/parallel multi-2 2>&1 | tee target/proof/parallel.log
+          target/release/lab-measure current 0 | tee target/proof/current.log
+          target/release/lab-measure multi-2 0 | tee target/proof/multi.log
+      - name: Offline Cargo selection and thin LTO
+        run: python3 -Bu tests/build.py 2>&1 | tee target/proof/build.log
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: evidence-${{ matrix.runner }}
+          path: prototypes/rs-t17/target/proof

@@ -1,0 +1,21 @@
+[package]
+name = "lab-edge"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lints]
+workspace = true
+
+[build-dependencies]
+nos-build.workspace = true
+
+[dependencies]
+lab-platform.workspace = true
+tokio.workspace = true
+lab-interface.workspace = true
+# A direct library without an entry, also a transitive dependency.
+lab-model.workspace = true
+
+[target.'cfg(target_os = "windows")'.dependencies]
+lab-view = { path = "../view" }

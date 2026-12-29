@@ -1,0 +1,25 @@
+[package]
+name = "lab-full"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lints]
+workspace = true
+
+[build-dependencies]
+nos-build.workspace = true
+
+[dependencies]
+lab-platform.workspace = true
+tokio.workspace = true
+lab-interface.workspace = true
+selection = { path = "../route", package = "lab-route" }
+lab-forwarding = { path = "../forwarding", optional = true }
+
+[features]
+default = ["dataplane"]
+dataplane = ["dep:lab-forwarding"]
+
+[target.'cfg(target_os = "linux")'.dependencies]
+lab-view = { path = "../view" }
