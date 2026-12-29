@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::hash::Hash;
 
 /// An exclusively owned collection of unique keys with exact lookups.
@@ -103,5 +103,42 @@ pub trait PrefixStorage: Storage<Key: nos_contract::PrefixKey> {
     ) -> impl Iterator<Item = (&'a Self::Key, &'a Self::Entry)>;
     fn parent<'a>(&'a self, key: &'a Self::Key) -> Option<(&'a Self::Key, &'a Self::Entry)> {
         self.ancestors(key).next()
+    }
+}
+
+impl<K: Ord, V> Storage for BTreeMap<K, V> {
+    type Key = K;
+    type Entry = V;
+
+    fn get(&self, key: &K) -> Option<&V> {
+        BTreeMap::get(self, key)
+    }
+
+    fn insert(&mut self, key: K, value: V) -> Option<V> {
+        BTreeMap::insert(self, key, value)
+    }
+
+    fn remove(&mut self, key: &K) -> Option<V> {
+        BTreeMap::remove(self, key)
+    }
+
+    fn len(&self) -> usize {
+        BTreeMap::len(self)
+    }
+
+    fn iter(&self) -> impl Iterator<Item = (&K, &V)> {
+        BTreeMap::iter(self)
+    }
+}
+
+impl<K: Ord, V> OrderedStorage for BTreeMap<K, V> {
+    fn range<'a>(&'a self, bounds: Bounds<'_, K>) -> impl Iterator<Item = (&'a K, &'a V)> + 'a {
+        use std::ops::Bound::*;
+        // Direct trait calls bypass OrderedReader's empty-interval check.
+        match bounds {
+            (Excluded(a), Excluded(b)) if a == b => Default::default(),
+            (Included(a) | Excluded(a), Included(b) | Excluded(b)) if a > b => Default::default(),
+            _ => self.range::<K, _>(bounds),
+        }
     }
 }

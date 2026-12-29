@@ -562,8 +562,17 @@ mod public_wrap {
 
     #[test]
     fn erased_subscribers_recover_after_single_and_mid_batch_wrap() {
+        check_wrap::<HashMap<u32, u32>>();
+    }
+
+    #[test]
+    fn btree_single_and_mid_batch_wrap() {
+        check_wrap::<std::collections::BTreeMap<u32, u32>>();
+    }
+
+    fn check_wrap<B: Storage<Key = u32, Entry = u32> + Default + Send + Sync + 'static>() {
         for n in [1, 3] {
-            let (mut w, r) = share_table(Table::<Rows>::new());
+            let (mut w, r) = share_table(Table::<Rows, B>::new());
             r.0.data.write().unwrap().version = u64::MAX - 1;
             let public = Reader::new(Arc::new(r));
             let mut subs =

@@ -44,6 +44,8 @@ cases = [
     ("await", "let _=r.with_entry(&0,|v|async move {std::future::ready(()).await;v.is_some()});",
      "lifetime may not live long enough"),
     ("hash-unordered", "Tables::new().create_ordered::<Rows,_>(std::collections::HashMap::new());", "E0277"),
+    ("tree-owner", "let w=Tables::new().create_ordered::<Rows,_>(std::collections::BTreeMap::new()).unwrap();", None),
+    ("tree-no-clone", "let w=Tables::new().create_ordered::<Rows,_>(std::collections::BTreeMap::new()).unwrap(); w.clone();", "E0599"),
 ]
 with tempfile.TemporaryDirectory() as tmp:
     for name, body, expected in cases:
