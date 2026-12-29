@@ -41,6 +41,8 @@ jobs:
           set -o pipefail
           ./scripts/management-test.sh functional 2>&1 | tee target/verification/management.log
           python3 scripts/check-management.py target/verification/management.log
+      - name: Router product namespace integration
+        run: ./scripts/verify-router.sh functional
       - uses: actions/upload-artifact@v6
         if: always()
         with:

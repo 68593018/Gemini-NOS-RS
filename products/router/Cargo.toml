@@ -7,6 +7,12 @@ publish.workspace = true
 [lints]
 workspace = true
 
+[dependencies]
+nos-model = { path = "../../crates/model", features = ["running-interface", "running-route", "forwarding"] }
+nos-platform = { path = "../../crates/platform", features = ["linux-access"] }
+nos-network = { path = "../../crates/network", features = ["interface", "route", "forwarding"] }
+nos-management = { path = "../../crates/management", features = ["interface", "route", "forwarding"] }
+tokio = { version = "1", features = ["rt", "macros", "signal", "sync", "time"] }
+
 [dev-dependencies]
 nos-model = { path = "../../crates/model", features = ["test-model"] }
-nos-platform = { path = "../../crates/platform" }

@@ -58,9 +58,12 @@ impl Session {
                 self.close = true;
                 Ok("bye".into())
             }
-            ["show", "version"] => Ok(format!("Gemini NOS {}", env!("CARGO_PKG_VERSION"))),
+            ["show", "version"] => Ok(m.identity.clone()),
             ["show", "system", "status"] => {
-                let mut lines = vec![format!("Running version={}", m.config.snapshot().version())];
+                let mut lines = vec![
+                    format!("Running version={}", m.config.snapshot().version()),
+                    m.identity.clone(),
+                ];
                 #[cfg(feature = "interface")]
                 lines.push(interface::show(&m.queries.interface, &["status"], ns)?);
                 #[cfg(feature = "route")]

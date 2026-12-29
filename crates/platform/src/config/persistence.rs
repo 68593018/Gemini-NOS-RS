@@ -3,6 +3,7 @@ use serde::{Serialize, de::DeserializeOwned};
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
 
 const FORMAT: u32 = 1;
 
@@ -37,16 +38,46 @@ fn checksum(bytes: &[u8]) -> u32 {
     !crc
 }
 
+/// Time spent inside each step of one Startup load.
+#[derive(Default, Debug)]
+pub struct LoadTimes {
+    pub read: Duration,
+    pub integrity: Duration,
+    pub decode: Duration,
+    pub validate: Duration,
+}
+
 impl<C: Validate + DeserializeOwned> Config<C> {
     /// Recover and validate Startup. Only an absent file permits the explicit default.
     pub fn load(path: &Path, default: Option<C>) -> Result<Self, StartupError<C::Error>> {
+        Self::load_timed(path, default).map(|(center, _)| center)
+    }
+
+    /// Same validation and file format as load, without a second read or decode.
+    pub fn load_timed(
+        path: &Path,
+        default: Option<C>,
+    ) -> Result<(Self, LoadTimes), StartupError<C::Error>> {
+        let start = Instant::now();
         let bytes = match fs::read(path) {
             Ok(bytes) => bytes,
             Err(e) if e.kind() == io::ErrorKind::NotFound && !path.is_symlink() => {
-                return Self::new(default.ok_or(e)?).map_err(StartupError::Invalid);
+                let read = start.elapsed();
+                let validation = Instant::now();
+                let center = Self::new(default.ok_or(e)?).map_err(StartupError::Invalid)?;
+                return Ok((
+                    center,
+                    LoadTimes {
+                        read,
+                        validate: validation.elapsed(),
+                        ..Default::default()
+                    },
+                ));
             }
             Err(e) => return Err(e.into()),
         };
+        let read = start.elapsed();
+        let check = Instant::now();
         if bytes.len() < 16 {
             return Err(StartupError::Corrupt);
         }
@@ -59,8 +90,21 @@ impl<C: Validate + DeserializeOwned> Config<C> {
             return Err(StartupError::UnsupportedFormat(format));
         }
         let version = u64::from_le_bytes(body[4..12].try_into().unwrap());
+        let integrity = check.elapsed();
+        let decoding = Instant::now();
         let value = serde_json::from_slice(&body[12..]).map_err(StartupError::Json)?;
-        Self::at_version(value, version).map_err(StartupError::Invalid)
+        let decode = decoding.elapsed();
+        let validation = Instant::now();
+        let center = Self::at_version(value, version).map_err(StartupError::Invalid)?;
+        Ok((
+            center,
+            LoadTimes {
+                read,
+                integrity,
+                decode,
+                validate: validation.elapsed(),
+            },
+        ))
     }
 }
 

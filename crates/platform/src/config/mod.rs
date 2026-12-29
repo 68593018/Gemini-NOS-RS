@@ -1,7 +1,7 @@
 //! Typed configuration. Commits publish desired state without waiting for business logic.
 mod persistence;
 
-pub use persistence::StartupError;
+pub use persistence::{LoadTimes, StartupError};
 use std::sync::{Arc, Mutex};
 use tokio::sync::watch;
 

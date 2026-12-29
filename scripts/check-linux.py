@@ -1,4 +1,4 @@
-"""Check compiled dependency sets and compare test names against the RS-T12 log."""
+"""Check compiled dependency sets and compare test names against the RS-T13 log."""
 from collections import Counter
 from pathlib import Path
 import re
@@ -22,23 +22,26 @@ def cases(log, flags):
     return Counter(re.findall(r"^test (.+) \.\.\. ok$", block, re.M))
 
 
-base = Path("docs/reports/evidence/RS-T13/baseline.log").read_text()
+base = Path("docs/reports/evidence/RS-T14/baseline.log").read_text()
 now = Path(sys.argv[1]).read_text()
 for profile in ("", "--release "):
     original = cases(base, profile)
     assert original.total() == 79
     for features in ("", "--all-features "):
         original = cases(base, features + profile)
-        assert original.total() == (97 if features else 79)
+        assert original.total() == (99 if features else 79)
         current = cases(now, features + profile)
         assert not original - current, original - current
         print("V1 V42", features, profile, original.total(), "preserved,", current.total(), "passed")
 
 default = packages("-p", "nos-platform")
+assert f"default {len(default)} {sorted(default)}" in base.splitlines()
 enabled = packages("-p", "nos-platform", "--features", "linux-access")
 for name in ("nos-contract", "nos-model"):
     assert not any("netlink" in p for p in packages("-p", name, "--all-features"))
-assert not any("netlink" in p for p in packages("--workspace"))
+assert not any("netlink" in p for p in packages("--workspace","--exclude","nos-router"))
+assert "rtnetlink v0.24.0" in packages("-p","nos-router")
+assert not packages("-p","nos-contract")
 assert "rtnetlink v0.24.0" in enabled and default < enabled
 for label, libs in [("default", default), ("enabled", enabled), ("added", enabled-default)]:
     print(label, len(libs), sorted(libs))

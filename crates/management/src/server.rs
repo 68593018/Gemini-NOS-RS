@@ -26,6 +26,7 @@ pub struct Queries {
 /// Share one instance among listeners. All management writers for a center
 /// must share its history lock, including while rolling back.
 pub struct Management {
+    pub(crate) identity: String,
     pub(crate) config: Arc<Config<Running>>,
     pub(crate) queries: Queries,
     pub(crate) startup: PathBuf,
@@ -35,12 +36,19 @@ pub struct Management {
 impl Management {
     pub fn new(config: Arc<Config<Running>>, queries: Queries, startup: PathBuf) -> Self {
         Self {
+            identity: format!("Gemini NOS {}", env!("CARGO_PKG_VERSION")),
             config,
             queries,
             startup,
             previous: Mutex::new(None),
             disk: Arc::new(Semaphore::new(1)),
         }
+    }
+
+    /// Product-owned identification, independent of the management crate version.
+    pub fn with_identity(mut self, identity: String) -> Self {
+        self.identity = identity;
+        self
     }
 }
 

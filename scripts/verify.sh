@@ -51,7 +51,7 @@ run() {
     run cargo build --workspace --all-features --release --locked
     run timeout 300s cargo test --workspace --all-features --release --locked
     run cargo doc --workspace --all-features --no-deps --locked
-    run cargo run --locked --release -p nos-router
+    run cargo run --locked --release -p nos-router -- --version
     run cargo doc --workspace --no-deps --locked
     run python3 scripts/check-linux.py "$log"
     echo "Verification complete"
