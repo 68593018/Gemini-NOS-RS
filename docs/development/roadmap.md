@@ -26,13 +26,13 @@
 
 ## M2 · Minimum NOS
 
-当前只执行 RS-T9。后续条目表示规划，启动需独立任务指令。M3～M5 里程碑沿用上表。
+当前只执行 RS-T10。后续条目表示规划，启动需独立任务指令。M3～M5 里程碑沿用上表。
 
 |任务|范围|状态|
 |---|---|---|
 |[RS-T8](../reports/RS-T8-summary.md)|工程重构及基础契约分离|提交架构审核|
-|[RS-T9](../reports/RS-T9-summary.md)|Linux 系统适配|提交架构审核|
-|RS-T10|Interface 业务|未启动|
+|[RS-T9](../reports/RS-T9-summary.md)|Linux 系统适配|READY|
+|[RS-T10](../reports/RS-T10-summary.md)|Interface 业务|提交架构审核|
 |RS-T11|Route 业务|未启动|
 |RS-T12|Forwarding 业务|未启动|
 |RS-T13|Management 与 CLI|未启动|
@@ -46,4 +46,4 @@ M2 暂时保留 nos-network 单 Crate，Interface、Route、Forwarding 按内部
 
 ### RS-T15 性能及稳定性跟踪
 
-复核 [RS-T8 配对测量](../reports/RS-T8-migration-report.md) 中尚未完全解释的差异。ARM64 四读者下，10 万项写吞吐下降 13.6%，百万项下降 1.9%，百万项写入 P99.9 从 38.98 μs 增至 72.40 μs。RS-T9 不调整 Data Core，不重跑 RS-T6 全量矩阵。
+复核 [RS-T8 配对测量](../reports/RS-T8-migration-report.md) 中尚未完全解释的差异。ARM64 四读者下，10 万项写吞吐下降 13.6%，百万项下降 1.9%，百万项写入 P99.9 从 38.98 μs 增至 72.40 μs。RS-T9、RS-T10 不调整 Data Core，不重跑 RS-T6 全量矩阵。

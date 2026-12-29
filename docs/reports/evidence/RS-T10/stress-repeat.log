@@ -1,0 +1,46 @@
+    Blocking waiting for file lock on build directory
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.71s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 00:30:34 UTC 2026
+t10a-7bdaf6f6-4c6c-4257-a291-f661dc1c75f6 t10b-7bdaf6f6-4c6c-4257-a291-f661dc1c75f6
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026532841]
+fd=7 tasks=0 VmRSS:	    3620 kB Threads:	1
+fd=7 tasks=0 VmRSS:	    5264 kB Threads:	1
+PASS V33 50 start/stop
+250 28.350678831s Report { sync: Ready, version: Some(500), applications: {"veth_nos": Applied}, writes: 1498, updates: 753, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5412 kB Threads:	1
+500 57.122086018s Report { sync: Ready, version: Some(1000), applications: {"veth_nos": Applied}, writes: 2998, updates: 1504, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5420 kB Threads:	1
+750 85.544551171s Report { sync: Ready, version: Some(1500), applications: {"veth_nos": Applied}, writes: 4498, updates: 2254, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5436 kB Threads:	1
+1000 112.939420784s Report { sync: Ready, version: Some(2000), applications: {"veth_nos": Applied}, writes: 5998, updates: 3004, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5436 kB Threads:	1
+1250 140.393450601s Report { sync: Ready, version: Some(2500), applications: {"veth_nos": Applied}, writes: 7498, updates: 3754, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5468 kB Threads:	1
+1500 167.82504428s Report { sync: Ready, version: Some(3000), applications: {"veth_nos": Applied}, writes: 8998, updates: 4504, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5468 kB Threads:	1
+1750 195.251264366s Report { sync: Ready, version: Some(3500), applications: {"veth_nos": Applied}, writes: 10498, updates: 5255, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5468 kB Threads:	1
+2000 222.71605893s Report { sync: Ready, version: Some(4000), applications: {"veth_nos": Applied}, writes: 11998, updates: 6005, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5472 kB Threads:	1
+2250 250.150437346s Report { sync: Ready, version: Some(4500), applications: {"veth_nos": Applied}, writes: 13498, updates: 6755, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5504 kB Threads:	1
+2500 277.565925566s Report { sync: Ready, version: Some(5000), applications: {"veth_nos": Applied}, writes: 14998, updates: 7505, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5504 kB Threads:	1
+elapsed=300.050290556s rounds=2704 commits=5408 applied=5408 failed=0 notifications=8112 subscriber_resync=1 Report { sync: Ready, version: Some(5408), applications: {"veth_nos": Applied}, writes: 16222, updates: 8117, recoveries: 0 }
+confirmation_us P50=2239 P95=4173 P99=5492 max=14226
+fd=7 tasks=0 VmRSS:	    5504 kB Threads:	1
+PASS V34
+2: veth_nos@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 9a:49:79:1d:ef:a0 brd ff:ff:ff:ff:ff:ff link-netns t10b-7bdaf6f6-4c6c-4257-a291-f661dc1c75f6
+2: veth_nos    inet 192.0.2.1/24 scope global veth_nos\       valid_lft forever preferred_lft forever
+PING 192.0.2.2 (192.0.2.2) from 192.0.2.1 veth_nos: 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.047 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.042 ms
+
+--- 192.0.2.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1046ms
+rtt min/avg/max/mdev = 0.042/0.044/0.047/0.002 ms
+PASS V32 aarch64
+removed t10a-7bdaf6f6-4c6c-4257-a291-f661dc1c75f6 t10b-7bdaf6f6-4c6c-4257-a291-f661dc1c75f6

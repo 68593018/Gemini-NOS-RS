@@ -1,6 +1,6 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T9 在 Platform 提供可选 Linux Access，尚无网络业务或长期运行的 NOS 服务。
+面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T10 提供可选 Interface 业务，正式 Router 组装留待 RS-T14。
 
 安装 Git、Bash、Python 3、rustup 和系统 C 链接器后，在仓库根目录执行
 
@@ -13,7 +13,7 @@ Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml �
 
 - [RS-T8 验收](docs/reports/RS-T8-summary.md) · [设计](docs/reports/RS-T8-design.md) · [迁移与性能](docs/reports/RS-T8-migration-report.md) · [验证矩阵](docs/reports/RS-T8-verification.md)
 - 新模型按需使用 `nos_contract::{TableSpec, Validate}`。原 `nos_platform::data::TableSpec` 和 `nos_platform::config::Validate` 导入继续有效。
-- Model、Network 和 Management 当前只提供工程边界，Model 另有测试专用样例。Router 尚未组装运行时、Linux 接口或 CLI。
+- Model 提供 Interface 配置与状态模型，Network 负责协调与查询，Management 保留工程边界。Router 尚未组装运行时、Linux 接口或 CLI。
 - [第一阶段验收](docs/reports/RS-T7-summary.md) · [V1～V25 验证](docs/reports/RS-T7-verification.md) · [架构审核](docs/reports/RS-T7-architecture-review.md) · [代码与 API 清单](docs/reports/RS-T7-code-inventory.md)
 - [RS-T6 最终性能](docs/reports/RS-T6.3-performance.md) · [稳定性与已知限制](docs/reports/RS-T6.3-stability.md)。第一阶段以已知限制关闭。
 - [总体架构](docs/architecture/software-architecture.md) · [架构决策](docs/architecture/architecture-decisions.md)
@@ -33,3 +33,11 @@ Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml �
 `./scripts/linux-test.sh functional` 使用 sudo、iproute2、setpriv 和 timeout 创建临时双 Namespace，修改其中的 Veth、IPv4 地址、路由及转发。省略参数加跑 300 秒负载。权限或内核能力不足会失败。
 
 [交付](docs/reports/RS-T9-summary.md) · [API 和边界](docs/reports/RS-T9-design.md) · [依赖](docs/reports/RS-T9-dependency-report.md) · [验证](docs/reports/RS-T9-verification.md) · [稳定性](docs/reports/RS-T9-stability-report.md)
+
+## RS-T10 Interface
+
+Linux 上用 `cargo build -p nos-network --features interface --locked` 选配 Interface。默认图不拉入 Netlink。集成程序组装一个 Tokio 业务 Task，从 Config Center 读取配置，通过 Platform 下发并回读内核，批量更新 InterfaceTable。Query 提供结构化只读查询。配置提交与应用结果独立，查询时检查版本和同步有效性。
+
+`./scripts/interface-test.sh functional` 需要 sudo -n、iproute2、ping 和 timeout。测试在临时 Namespace 中执行，只有对端由脚本预配地址。无参数另运行 300 秒稳定性测试。
+
+[交付](docs/reports/RS-T10-summary.md) · [设计](docs/reports/RS-T10-design.md) · [验收](docs/reports/RS-T10-verification.md) · [稳定性](docs/reports/RS-T10-stability-report.md)

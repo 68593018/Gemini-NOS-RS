@@ -1,0 +1,46 @@
+   Compiling nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.14s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 00:27:27 UTC 2026
+t10a-36883be6-9236-463b-af11-5bb0449956a7 t10b-36883be6-9236-463b-af11-5bb0449956a7
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026532646]
+fd=7 tasks=0 VmRSS:	    3204 kB Threads:	1
+fd=7 tasks=0 VmRSS:	    4784 kB Threads:	1
+PASS V33 50 start/stop
+250 27.285717659s Report { sync: Ready, version: Some(500), applications: {"veth_nos": Applied}, writes: 1498, updates: 753, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4940 kB Threads:	1
+500 54.663868888s Report { sync: Ready, version: Some(1000), applications: {"veth_nos": Applied}, writes: 2998, updates: 1503, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4948 kB Threads:	1
+750 82.186174367s Report { sync: Ready, version: Some(1500), applications: {"veth_nos": Applied}, writes: 4498, updates: 2253, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4964 kB Threads:	1
+1000 109.566041167s Report { sync: Ready, version: Some(2000), applications: {"veth_nos": Applied}, writes: 5998, updates: 3003, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4964 kB Threads:	1
+1250 136.934359816s Report { sync: Ready, version: Some(2500), applications: {"veth_nos": Applied}, writes: 7498, updates: 3753, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4996 kB Threads:	1
+1500 165.463468187s Report { sync: Ready, version: Some(3000), applications: {"veth_nos": Applied}, writes: 8998, updates: 4505, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4996 kB Threads:	1
+1750 194.040698656s Report { sync: Ready, version: Some(3500), applications: {"veth_nos": Applied}, writes: 10498, updates: 5256, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4996 kB Threads:	1
+2000 222.835365467s Report { sync: Ready, version: Some(4000), applications: {"veth_nos": Applied}, writes: 11998, updates: 6007, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    4996 kB Threads:	1
+2250 251.753179717s Report { sync: Ready, version: Some(4500), applications: {"veth_nos": Applied}, writes: 13498, updates: 6758, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5032 kB Threads:	1
+2500 279.838100668s Report { sync: Ready, version: Some(5000), applications: {"veth_nos": Applied}, writes: 14998, updates: 7508, recoveries: 0 }
+fd=9 tasks=1 VmRSS:	    5032 kB Threads:	1
+elapsed=300.10603458s rounds=2684 commits=5368 applied=5368 failed=0 notifications=8052 subscriber_resync=1 Report { sync: Ready, version: Some(5368), applications: {"veth_nos": Applied}, writes: 16102, updates: 8060, recoveries: 0 }
+confirmation_us P50=2218 P95=5099 P99=6161 max=44495
+fd=7 tasks=0 VmRSS:	    5032 kB Threads:	1
+PASS V34
+2: veth_nos@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 3a:fc:49:d4:c3:7c brd ff:ff:ff:ff:ff:ff link-netns t10b-36883be6-9236-463b-af11-5bb0449956a7
+2: veth_nos    inet 192.0.2.1/24 scope global veth_nos\       valid_lft forever preferred_lft forever
+PING 192.0.2.2 (192.0.2.2) from 192.0.2.1 veth_nos: 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.047 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.045 ms
+
+--- 192.0.2.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1056ms
+rtt min/avg/max/mdev = 0.045/0.046/0.047/0.001 ms
+PASS V32 aarch64
+removed t10a-36883be6-9236-463b-af11-5bb0449956a7 t10b-36883be6-9236-463b-af11-5bb0449956a7
