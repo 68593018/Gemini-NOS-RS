@@ -60,7 +60,7 @@ def proc_stats(proc, ns=None):
         stats.append(list(map(int, (task/"schedstat").read_text().split())))
     cpu = sum(map(int, (proc/"stat").read_text().split()[13:15]))/os.sysconf("SC_CLK_TCK")
     return dict(result, threads=len(tasks), switches=switches, fd=len(list((proc/"fd").iterdir())), cpu_s=cpu,
-                wait_ns=sum(s[1] for s in stats), slices=sum(s[2] for s in stats))
+                scheduled_ns=sum(s[0] for s in stats), wait_ns=sum(s[1] for s in stats), slices=sum(s[2] for s in stats))
 
 
 def routes(start, end, remove=False):
@@ -236,6 +236,10 @@ def trace_totals(log,meta,label):
             total["writing_passes"]+=1
             for key in ["query_ns","plan_ns","write_ack_ns","readback_ns","confirm_ns"]:
                 total["active_"+key]+=data[key]
+    if label=="startup":
+        # Initial empty versions can precede the final product confirmation.
+        total.pop("dispatch_ns",None)
+        total.pop("rib_fib_ns",None)
     if label.startswith("show ") and "execute_ns" in total:
         total["nonquery_ns"]=total["execute_ns"]-total["business_ns"]
     emit(case="phase "+label,**meta,**total)
@@ -754,6 +758,9 @@ def main(case,quick):
             for count in [1,3,6,12]:
                 for variant in ("ABC" if trial%2 else "CBA"):
                     instances(count,trial,variant)
+    elif case=="outage":
+        from perf_traffic import outage
+        outage()
     elif case=="traffic":
         from perf_traffic import run
         run(3,quick)

@@ -116,3 +116,37 @@ def run(rounds,smoke=False):
                     server.terminate()
             for node in routers:
                 lab.stop(node)
+
+
+def outage():
+    """Explicit business-path withdrawal, never part of an iperf interval."""
+    from verify_router import ROUTE, DEST
+    import tempfile
+    with sandbox() as lab:
+        initial(lab)
+        for trial in range(4):
+            args=lab.execute("a","ping","-D","-i","0.01","-c","100","-W","0.3","192.168.3.10")
+            with tempfile.TemporaryFile(mode="w+") as log, sp.Popen(args,stdout=log) as proc:
+                time.sleep(.35)
+                withdraw=time.time()
+                lab.cli(R,EDIT+"no "+ROUTE+"\ncommit")
+                wait(lambda:"not found" in lab.cli(R,"show ip fib "+DEST))
+                assert "proto 242" not in lab.ip(R,"route")
+                time.sleep(.20)
+                restore=time.time()
+                lab.cli(R,"rollback")
+                ready(lab,1)
+                assert proc.wait(timeout=4)==0
+                log.seek(0)
+                text=log.read()
+                print(text)
+            replies=[(float(t),int(i)) for t,i in re.findall(
+                r"\[([\d.]+)\] \d+ bytes from .*?icmp_seq=(\d+)",text)]
+            left=max(pair for pair in replies if pair[0]<restore)
+            right=min(pair for pair in replies if pair[0]>=restore)
+            assert right[1]>left[1]+1 and restore-left[0]>.1
+            emit(case="outage",trial=trial,withdraw=withdraw,restore=restore,replies=replies,
+                 gap_ms=1000*(right[0]-left[0]),missing=right[1]-left[1]-1,
+                 recovery_ms=1000*(right[0]-restore))
+        for node in NODES:
+            lab.stop(node)

@@ -17,8 +17,8 @@ done
 cases=core,route,interface,product,management,config,failure,lifecycle
 case $profile in
     quick) ;;
-    standard) cases+=,trace,boundary,backlog,runtime,namespace,traffic ;;
-    extended) cases+=,trace,boundary,backlog,runtime,namespace,traffic,forwarding,instances,soak ;;
+    standard) cases+=,trace,boundary,backlog,runtime,namespace,traffic,outage ;;
+    extended) cases+=,trace,boundary,backlog,runtime,namespace,traffic,outage,forwarding,instances,soak ;;
     *) exit 2 ;;
 esac
 IFS=, read -ra names <<< "${only:-$cases}"
@@ -87,7 +87,7 @@ for name in "${names[@]}"; do
         config) id=06 ;;
         product) id=07 ;;
         namespace|runtime) id=08 ;;
-        traffic) id=09 ;;
+        traffic|outage) id=09 ;;
         instances) id=10 ;;
         soak|lifecycle) id=11 ;;
         *) echo "unknown case $name"; exit 2 ;;
