@@ -1,0 +1,40 @@
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+CLK_TCK 100
+    Blocking waiting for file lock on build directory
+   Compiling nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network)
+    Finished `release` profile [optimized] target(s) in 25.37s
+     Running `target/release/examples/route-scale`
+memory static_routes=100
+user_ticks=4 system_ticks=2 tasks=0 VmRSS:	    2144 kB Threads:	1
+build us=82 changes=101 size=101 rib_version=101
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2212 kB Threads:	1
+commit us=53 changes=1 size=101 rib_version=102
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2232 kB Threads:	1
+withdraw us=30 changes=101 size=0 rib_version=203
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2236 kB Threads:	1
+restore us=37 changes=101 size=101 rib_version=304
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2236 kB Threads:	1
+user_ticks=4 system_ticks=2 tasks=0 VmRSS:	    2236 kB Threads:	1
+memory static_routes=1000
+user_ticks=4 system_ticks=2 tasks=0 VmRSS:	    2236 kB Threads:	1
+build us=627 changes=1001 size=1001 rib_version=1001
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2816 kB Threads:	1
+commit us=582 changes=1 size=1001 rib_version=1002
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2924 kB Threads:	1
+withdraw us=273 changes=1001 size=0 rib_version=2003
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2932 kB Threads:	1
+restore us=415 changes=1001 size=1001 rib_version=3004
+user_ticks=4 system_ticks=2 tasks=1 VmRSS:	    2932 kB Threads:	1
+user_ticks=4 system_ticks=2 tasks=0 VmRSS:	    2932 kB Threads:	1
+memory static_routes=10000
+user_ticks=4 system_ticks=2 tasks=0 VmRSS:	    2932 kB Threads:	1
+build us=6251 changes=10001 size=10001 rib_version=10001
+user_ticks=5 system_ticks=2 tasks=1 VmRSS:	    8688 kB Threads:	1
+commit us=6825 changes=1 size=10001 rib_version=10002
+user_ticks=5 system_ticks=2 tasks=1 VmRSS:	   10736 kB Threads:	1
+withdraw us=3531 changes=10001 size=0 rib_version=20003
+user_ticks=6 system_ticks=2 tasks=1 VmRSS:	    6640 kB Threads:	1
+restore us=4402 changes=10001 size=10001 rib_version=30004
+user_ticks=6 system_ticks=2 tasks=1 VmRSS:	    8688 kB Threads:	1
+user_ticks=6 system_ticks=2 tasks=0 VmRSS:	    8688 kB Threads:	1
+PASS V39

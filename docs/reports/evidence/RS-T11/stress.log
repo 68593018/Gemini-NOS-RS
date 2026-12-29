@@ -1,0 +1,63 @@
+   Compiling nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network)
+warning: field `binding` is never read
+   --> crates/network/../../tools/route-check.rs:146:5
+    |
+141 | struct Router {
+    |        ------ field in this struct
+...
+146 |     binding: watch::Sender<route::Input>,
+    |     ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `nos-network` (example "route-check") generated 1 warning
+    Finished `release` profile [optimized] target(s) in 6.80s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 00:58:58 UTC 2026
+t11a-fe08d6f0-ca7f-4c10-8c5a-c36aedf915b9 t11b-fe08d6f0-ca7f-4c10-8c5a-c36aedf915b9
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026532646]
+fd=7 tasks=0 VmRSS:	    2488 kB Threads:	1
+fd=7 tasks=0 VmRSS:	    3196 kB Threads:	1
+50 interface + route restarts OK
+250 25.291706743s Report { sync: Ready, config_version: Some(750), interface_version: Some(502), rib_version: 1002, calculations: 1001, changes: 1002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3208 kB Threads:	1
+500 50.74809862s Report { sync: Ready, config_version: Some(1500), interface_version: Some(1002), rib_version: 2002, calculations: 2001, changes: 2002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+750 76.147017423s Report { sync: Ready, config_version: Some(2250), interface_version: Some(1502), rib_version: 1002, calculations: 1001, changes: 1002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+1000 101.590115418s Report { sync: Ready, config_version: Some(3000), interface_version: Some(2002), rib_version: 2002, calculations: 2001, changes: 2002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+1250 126.997708475s Report { sync: Ready, config_version: Some(3750), interface_version: Some(2502), rib_version: 1002, calculations: 1001, changes: 1002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+1500 153.463184923s Report { sync: Ready, config_version: Some(4500), interface_version: Some(3003), rib_version: 2002, calculations: 2002, changes: 2002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+1750 178.947592732s Report { sync: Ready, config_version: Some(5250), interface_version: Some(3503), rib_version: 1002, calculations: 1001, changes: 1002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+2000 205.585661762s Report { sync: Ready, config_version: Some(6000), interface_version: Some(4004), rib_version: 2002, calculations: 2002, changes: 2002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+2250 231.218014641s Report { sync: Ready, config_version: Some(6750), interface_version: Some(4504), rib_version: 1002, calculations: 1001, changes: 1002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+2500 256.732215954s Report { sync: Ready, config_version: Some(7500), interface_version: Some(5004), rib_version: 2002, calculations: 2001, changes: 2002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+2750 282.153025572s Report { sync: Ready, config_version: Some(8250), interface_version: Some(5504), rib_version: 1002, calculations: 1001, changes: 1002, resyncs: 0 }
+fd=9 tasks=2 VmRSS:	    3272 kB Threads:	1
+elapsed=300.03984062s rounds=2925 commits=8775 notices=8775 slow_resync=2925 interface_losses=0 final=[Entry { destination: Prefix { network: 192.0.2.0, length: 24 }, source: Connected, next_hop: NextHop { gateway: None, interface: "veth_nos", index: 2 } }, Entry { destination: Prefix { network: 198.51.100.0, length: 24 }, source: Static, next_hop: NextHop { gateway: Some(192.0.2.2), interface: "veth_nos", index: 2 } }]
+fd=7 tasks=0 VmRSS:	    3276 kB Threads:	1
+PASS V38
+2: veth_nos@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether 3a:17:c8:6b:be:13 brd ff:ff:ff:ff:ff:ff link-netns t11b-fe08d6f0-ca7f-4c10-8c5a-c36aedf915b9
+2: veth_nos    inet 192.0.2.1/24 scope global veth_nos\       valid_lft forever preferred_lft forever
+192.0.2.0/24 dev veth_nos proto kernel scope link src 192.0.2.1 
+local 192.0.2.1 dev veth_nos table local proto kernel scope host src 192.0.2.1 
+broadcast 192.0.2.255 dev veth_nos table local proto kernel scope link src 192.0.2.1 
+PASS V37 only kernel generated routes
+PING 192.0.2.2 (192.0.2.2) from 192.0.2.1 veth_nos: 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.046 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.038 ms
+
+--- 192.0.2.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1012ms
+rtt min/avg/max/mdev = 0.038/0.042/0.046/0.004 ms
+PASS V36 aarch64
+removed t11a-fe08d6f0-ca7f-4c10-8c5a-c36aedf915b9 t11b-fe08d6f0-ca7f-4c10-8c5a-c36aedf915b9
