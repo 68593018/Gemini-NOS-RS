@@ -73,6 +73,7 @@ fn capabilities() {
     assert!(matches!(d.prepare(), Err(Error::Unordered("ports"))));
     let mut d = Tables::default();
     let mut w = d.create_ordered::<Ports>().unwrap();
+    let exact = d.require::<Ports>();
     let req = d.require_ordered::<Ports>();
     let prepared = d.prepare().unwrap();
     for k in [5, 2, 9, 1] {
@@ -86,7 +87,7 @@ fn capabilities() {
         .unwrap();
     assert_eq!(keys, [1, 2, 5, 9]);
     assert_eq!(version, 4);
-    assert_eq!(prepared.reader(&req).unwrap().get(&2), Ok(Some(2)));
+    assert_eq!(prepared.reader(&exact).unwrap().get(&2), Ok(Some(2)));
 }
 
 async fn exercise<B: Storage<Key = u32, Entry = u64>>(

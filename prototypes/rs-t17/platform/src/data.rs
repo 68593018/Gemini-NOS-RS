@@ -112,19 +112,29 @@ pub struct Tables {
     needs: Vec<(&'static str, TypeId, bool)>,
 }
 pub struct Request<S>(Weak<()>, std::marker::PhantomData<fn() -> S>);
+/// Only a request checked for ordered traversal can access that capability.
+///
+/// ```compile_fail,E0308
+/// use lab_platform::{core::TableSpec, data::{Prepared, Request}};
+/// fn escalate<S: TableSpec + 'static>(data: &Prepared, req: &Request<S>)
+/// where S::Key: Ord {
+///     let _ = data.ordered::<S>(req);
+/// }
+/// ```
+pub struct OrderedRequest<S>(Request<S>);
 pub struct Prepared(Tables);
 impl Tables {
     pub fn require<S: TableSpec + 'static>(&mut self) -> Request<S> {
         self.needs.push((S::NAME, TypeId::of::<S>(), false));
         Request(Arc::downgrade(&self.instance), std::marker::PhantomData)
     }
-    pub fn require_ordered<S: TableSpec + 'static>(&mut self) -> Request<S>
+    pub fn require_ordered<S: TableSpec + 'static>(&mut self) -> OrderedRequest<S>
     where
         S::Key: Ord,
     {
         let req = self.require::<S>();
         self.needs.last_mut().unwrap().2 = true;
-        req
+        OrderedRequest(req)
     }
     fn register<S, B>(
         &mut self,
@@ -205,12 +215,12 @@ impl Prepared {
     }
     pub fn ordered<S: TableSpec + 'static>(
         &self,
-        req: &Request<S>,
+        req: &OrderedRequest<S>,
     ) -> Result<Arc<Ordered<S>>, Error>
     where
         S::Key: Ord,
     {
-        self.slot(req)?
+        self.slot(&req.0)?
             .ordered
             .as_ref()
             .and_then(|v| v.downcast_ref::<Arc<Ordered<S>>>())
