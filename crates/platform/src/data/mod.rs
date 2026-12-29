@@ -210,3 +210,10 @@ pub mod metrics {
         PROFILE.take()
     }
 }
+
+mod directory;
+mod reader;
+pub use directory::{Capability, DirectoryError, Prepared, Request, Tables};
+pub use reader::{OrderedReader, Page, PrefixReader, Reader};
+pub use storage::{Bounds, OrderedStorage, PrefixStorage};
+pub use subscription::PublicSubscription;

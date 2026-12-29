@@ -368,6 +368,58 @@ impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> Drop for Subscrip
     }
 }
 
+// Erase the existing subscription once. The concrete object still owns its
+// original slot and reader and therefore uses exactly the M1 Drop path.
+trait Cursor<S: TableSpec>: Send + Sync {
+    fn take(&self) -> Result<Option<SubscriptionUpdate<S::Key>>, Poisoned>;
+    fn notify(&self) -> &Notify;
+    fn resync(&mut self, visit: &mut dyn FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned>;
+}
+
+impl<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>> Cursor<S> for Subscription<S, B>
+where
+    Self: Send + Sync,
+{
+    fn take(&self) -> Result<Option<SubscriptionUpdate<S::Key>>, Poisoned> {
+        Subscription::take(self)
+    }
+    fn notify(&self) -> &Notify {
+        &self.slot.notify
+    }
+    fn resync(&mut self, visit: &mut dyn FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
+        Subscription::resync(self, visit)
+    }
+}
+
+/// Backend-independent single-consumer subscription. The only box is created
+/// at registration. Dropping a pending next() leaves the pending set intact.
+pub struct PublicSubscription<S: TableSpec>(Box<dyn Cursor<S>>);
+
+impl<S: TableSpec> PublicSubscription<S> {
+    pub(super) fn new<B: Storage<Key = S::Key, Entry = S::Entry>>(sub: Subscription<S, B>) -> Self
+    where
+        Subscription<S, B>: Send + Sync + 'static,
+    {
+        Self(Box::new(sub))
+    }
+
+    /// Acknowledge a complete snapshot under the same lock as the scan.
+    pub fn resync(&mut self, mut visit: impl FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
+        self.0.resync(&mut visit)
+    }
+
+    /// Only take acknowledges an update. Single-waiter Notify stores a permit
+    /// for a concurrent publish between the check and the await.
+    pub async fn next(&mut self) -> Result<SubscriptionUpdate<S::Key>, Poisoned> {
+        loop {
+            if let Some(update) = self.0.take()? {
+                return Ok(update);
+            }
+            self.0.notify().notified().await;
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

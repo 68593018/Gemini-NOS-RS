@@ -61,3 +61,47 @@ impl<K: Eq + Hash, V> Storage for HashMap<K, V> {
         HashMap::iter(self)
     }
 }
+
+/// Borrowed lower and upper query endpoints.
+pub type Bounds<'a, K> = (std::ops::Bound<&'a K>, std::ops::Bound<&'a K>);
+
+/// Ascending unique keys. Locate the lower bound using an index, even if the
+/// boundary key has been removed. Never sort or scan the whole table to seek.
+/// Readers filter empty/reversed intervals before calling range.
+pub trait OrderedStorage: Storage<Key: Ord> {
+    fn range<'a>(
+        &'a self,
+        bounds: Bounds<'_, Self::Key>,
+    ) -> impl Iterator<Item = (&'a Self::Key, &'a Self::Entry)> + 'a;
+
+    fn seek(&self, key: &Self::Key) -> Option<(&Self::Key, &Self::Entry)> {
+        use std::ops::Bound::*;
+        self.range((Included(key), Unbounded)).next()
+    }
+
+    fn next(&self, key: &Self::Key) -> Option<(&Self::Key, &Self::Entry)> {
+        use std::ops::Bound::*;
+        self.range((Excluded(key), Unbounded)).next()
+    }
+}
+
+/// Independent prefix index. Exact match is Storage::get. Inputs must be
+/// canonical. An absent match returns None or an empty iterator.
+/// No ordering capability or fallback to Storage::iter is implied.
+pub trait PrefixStorage: Storage<Key: nos_contract::PrefixKey> {
+    /// Most specific covering prefix, including the query itself.
+    fn longest_match(&self, key: &Self::Key) -> Option<(&Self::Key, &Self::Entry)>;
+    /// Strict covering prefixes, nearest first.
+    fn ancestors<'a>(
+        &'a self,
+        key: &'a Self::Key,
+    ) -> impl Iterator<Item = (&'a Self::Key, &'a Self::Entry)>;
+    /// Strict subprefixes, in backend order.
+    fn descendants<'a>(
+        &'a self,
+        key: &'a Self::Key,
+    ) -> impl Iterator<Item = (&'a Self::Key, &'a Self::Entry)>;
+    fn parent<'a>(&'a self, key: &'a Self::Key) -> Option<(&'a Self::Key, &'a Self::Entry)> {
+        self.ancestors(key).next()
+    }
+}

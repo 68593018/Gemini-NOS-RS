@@ -543,3 +543,52 @@ mod batch_tests {
         assert_eq!(r.version(), Ok(2));
     }
 }
+
+#[cfg(test)]
+mod public_wrap {
+    use super::*;
+    use crate::data::{Reader, SubscriptionUpdate};
+    use std::{
+        num::NonZeroUsize,
+        task::{Context, Poll, Waker},
+    };
+
+    struct Rows;
+    impl TableSpec for Rows {
+        type Key = u32;
+        type Entry = u32;
+        const NAME: &'static str = "wrap";
+    }
+
+    #[test]
+    fn erased_subscribers_recover_after_single_and_mid_batch_wrap() {
+        for n in [1, 3] {
+            let (mut w, r) = share_table(Table::<Rows>::new());
+            r.0.data.write().unwrap().version = u64::MAX - 1;
+            let public = Reader::new(Arc::new(r));
+            let mut subs =
+                [(); 2].map(|_| public.subscribe(NonZeroUsize::new(8).unwrap()).unwrap());
+            for s in &mut subs {
+                s.resync(|_, _| {}).unwrap();
+            }
+            if n == 1 {
+                w.upsert(0, 0).unwrap();
+                w.upsert(1, 1).unwrap();
+            } else {
+                w.apply_batch((0..3).map(|k| Mutation::Upsert(k, k)).collect())
+                    .unwrap();
+            }
+            for s in &mut subs {
+                let mut cx = Context::from_waker(Waker::noop());
+                assert!(matches!(
+                    std::pin::pin!(s.next()).poll(&mut cx),
+                    Poll::Ready(Ok(SubscriptionUpdate::ResyncRequired))
+                ));
+                assert_eq!(
+                    s.resync(|k, v| assert_eq!(k, v)),
+                    Ok(if n == 1 { 0 } else { 1 })
+                );
+            }
+        }
+    }
+}

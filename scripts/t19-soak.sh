@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+out=${1:-target/verification/t19}
+mkdir -p "$out"
+cargo build --locked --release -p nos-platform --example t19-soak
+sha256sum target/release/examples/t19-soak crates/platform/examples/t19-soak.rs crates/platform/src/data/*.rs >"$out/soak.sha256"
+pids=()
+for mode in current multi; do
+    (date -u; timeout 660 target/release/examples/t19-soak "$mode" 600 && date -u) >"$out/soak-$mode.log" 2>&1 &
+    pids+=("$!")
+done
+status=0
+for pid in "${pids[@]}"; do wait "$pid" || status=1; done
+exit "$status"
