@@ -1,4 +1,5 @@
-use nos_model::fixture::{Number, Numbers};
+mod fixture;
+use fixture::{Number, Numbers};
 use nos_platform::config::{CommitError, Config};
 use nos_platform::data::Table;
 

@@ -8,11 +8,20 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-nos-model = { path = "../../crates/model", features = ["running-interface", "running-route", "forwarding"] }
+nos-interface = { path = "../../crates/network/interface" }
+nos-route = { path = "../../crates/router/route" }
+nos-forwarding = { path = "../../crates/router/forwarding" }
+nos-model-interface = { path = "../../crates/model/network/interface" }
+nos-model-route = { path = "../../crates/model/router/route" }
+nos-model-forwarding = { path = "../../crates/model/router/forwarding" }
 nos-platform = { path = "../../crates/platform", features = ["linux-access"] }
-nos-network = { path = "../../crates/network", features = ["interface", "route", "forwarding"] }
-nos-management = { path = "../../crates/management", features = ["interface", "route", "forwarding"] }
+nos-management = { path = "../../crates/syscomp/management", features = ["interface", "route", "forwarding"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync", "time"] }
 
 [dev-dependencies]
-nos-model = { path = "../../crates/model", features = ["test-model"] }
+nos-contract = { path = "../../crates/contract" }
+serde = { version = "1", features = ["derive"] }
+
+[[example]]
+name = "route-check"
+path = "../../tools/route-check.rs"

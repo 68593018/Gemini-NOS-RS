@@ -36,7 +36,7 @@ cargo run --release --locked -p nos-router -- --version
 
 ## RS-T10 Interface
 
-Linux 上用 `cargo build -p nos-network --features interface --locked` 选配 Interface。Network 库默认图不拉入 Netlink。集成程序组装一个 Tokio 业务 Task，从 Config Center 读取配置，通过 Platform 下发并回读内核，批量更新 InterfaceTable。Query 提供结构化只读查询。配置提交与应用结果独立，查询时检查版本和同步有效性。
+Linux 上用 `cargo build -p nos-interface --locked` 选配 Interface。Network 库默认图不拉入 Netlink。集成程序组装一个 Tokio 业务 Task，从 Config Center 读取配置，通过 Platform 下发并回读内核，批量更新 InterfaceTable。Query 提供结构化只读查询。配置提交与应用结果独立，查询时检查版本和同步有效性。
 
 `./scripts/interface-test.sh functional` 需要 sudo -n、iproute2、ping 和 timeout。测试在临时 Namespace 中执行，只有对端由脚本预配地址。无参数另运行 300 秒稳定性测试。
 
@@ -44,15 +44,15 @@ Linux 上用 `cargo build -p nos-network --features interface --locked` 选配 I
 
 ## RS-T11 IPv4 Route
 
-Linux 上执行 `cargo build -p nos-network --features route --locked` 可独立构建 Route，未引入 Netlink。集成程序通过同一配置事务驱动 Interface 和 Route。Route 从有效接口状态生成直连路由，解析静态下一跳，按目的前缀发布唯一优选结果。Query 的 Ready 与 Selected 只说明 NOS RIB 状态。Linux 路由下发由 Forwarding 负责。
+Linux 上执行 `cargo build -p nos-route --locked` 可独立构建 Route，未引入 Netlink。集成程序通过同一配置事务驱动 Interface 和 Route。Route 从有效接口状态生成直连路由，解析静态下一跳，按目的前缀发布唯一优选结果。Query 的 Ready 与 Selected 只说明 NOS RIB 状态。Linux 路由下发由 Forwarding 负责。
 
 - `./scripts/route-test.sh functional` 运行真实 Namespace 联动，需要 sudo -n、iproute2 和 ping。省略参数另跑 300 秒混合负载。
-- `cargo run -p nos-network --release --locked --features route --example route-scale` 用内存接口状态测量 100、1,000、10,000 条静态路由。
+- `cargo run -p nos-route --release --locked --example route-scale` 用内存接口状态测量 100、1,000、10,000 条静态路由。
 - [交付](docs/reports/RS-T11-summary.md) · [设计](docs/reports/RS-T11-design.md) · [验收](docs/reports/RS-T11-verification.md) · [稳定性与延迟](docs/reports/RS-T11-stability-report.md)
 
 ## RS-T12 IPv4 Forwarding
 
-Linux 上用 `cargo build --locked -p nos-network --features forwarding` 构建。Forwarding 从有效 RIB 协调 main 表，确认内核路径后发布 FibTable。查询时同时查看同步状态和每条应用结果。调用方管理命名空间、运行时、IP 转发开关和停止顺序。
+Linux 上用 `cargo build --locked -p nos-forwarding` 构建。Forwarding 从有效 RIB 协调 main 表，确认内核路径后发布 FibTable。查询时同时查看同步状态和每条应用结果。调用方管理命名空间、运行时、IP 转发开关和停止顺序。
 
 在具备免交互 sudo、iproute2、ping 和 Python 3 的 Linux 测试机执行以下命令。脚本创建并回收隔离的网络命名空间。
 

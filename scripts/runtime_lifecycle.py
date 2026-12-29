@@ -15,7 +15,7 @@ def at_entry(proc, case):
     binary = f"/proc/{proc.pid}/exe"
     names = sp.check_output(["nm", binary], text=True).splitlines()
     fragments = ("nos_platform6config", "E6commit") if case == "commit" else (
-        "nos_network9interface", "10invalidate")
+        "nos_interface", "10invalidate")
     symbol, = [line.split()[-1] for line in names if all(f in line for f in fragments)
                and "closure" not in line and "send_if_modified" not in line]
     target = ("kprobe:fib_table_insert" if case == "routes" else

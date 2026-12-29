@@ -1,14 +1,13 @@
 //! RS-T11 integration composition only.
-use nos_model::{interface::*, route::*};
-use nos_network::{
-    interface as iface,
-    route::{self, Decision, Reason, Sync},
-};
+use nos_interface as iface;
+use nos_model_interface::*;
+use nos_model_route::*;
 use nos_platform::{
     config::{Config, Validate},
     data::{self, SubscriptionUpdate as Update, Table, share_table},
     linux::{Events, Linux},
 };
+use nos_route::{self as route, Decision, Reason, Sync};
 use serde::{Deserialize, Serialize};
 use std::{
     fs,

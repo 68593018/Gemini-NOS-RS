@@ -1,5 +1,5 @@
-use nos_model::interface::*;
-use nos_network::interface::*;
+use nos_interface::*;
+use nos_model_interface::*;
 use nos_platform::{
     config::Config,
     data::{self, SubscriptionUpdate as Update},

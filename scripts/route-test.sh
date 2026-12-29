@@ -5,7 +5,7 @@ source "${HOME}/.cargo/env" 2>/dev/null || command -v cargo
 mode=${1:-all}
 if [[ $mode == all ]]; then "$0" functional; exec "$0" stress; fi
 [[ "$mode" == stress || "$mode" == functional ]]
-cargo build --locked -p nos-network --features interface,route --example route-check --release
+cargo build --locked -p nos-router --example route-check --release
 bin=$PWD/target/release/examples/route-check
 id=$(cat /proc/sys/kernel/random/uuid)
 a=t11a-$id

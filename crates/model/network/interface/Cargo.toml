@@ -1,0 +1,12 @@
+[package]
+name = "nos-model-interface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+nos-contract = { path = "../../../contract" }
+serde = { version = "1", features = ["derive"] }

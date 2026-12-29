@@ -186,19 +186,55 @@ name = "nos-contract"
 version = "0.1.0"
 
 [[package]]
+name = "nos-forwarding"
+version = "0.1.0"
+dependencies = [
+ "nos-interface",
+ "nos-model-forwarding",
+ "nos-model-interface",
+ "nos-model-route",
+ "nos-platform",
+ "nos-route",
+ "serde",
+ "tokio",
+]
+
+[[package]]
+name = "nos-interface"
+version = "0.1.0"
+dependencies = [
+ "nos-model-interface",
+ "nos-platform",
+ "tokio",
+]
+
+[[package]]
 name = "nos-management"
 version = "0.1.0"
 dependencies = [
- "nos-model",
- "nos-network",
+ "nos-contract",
+ "nos-forwarding",
+ "nos-interface",
+ "nos-model-forwarding",
+ "nos-model-interface",
+ "nos-model-route",
  "nos-platform",
+ "nos-route",
  "serde",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "nos-model"
+name = "nos-model-forwarding"
+version = "0.1.0"
+dependencies = [
+ "nos-contract",
+ "nos-model-route",
+]
+
+[[package]]
+name = "nos-model-interface"
 version = "0.1.0"
 dependencies = [
  "nos-contract",
@@ -206,13 +242,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "nos-network"
+name = "nos-model-route"
 version = "0.1.0"
 dependencies = [
- "nos-model",
- "nos-platform",
+ "nos-contract",
  "serde",
- "tokio",
 ]
 
 [[package]]
@@ -227,13 +261,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "nos-route"
+version = "0.1.0"
+dependencies = [
+ "nos-model-interface",
+ "nos-model-route",
+ "nos-platform",
+ "tokio",
+]
+
+[[package]]
 name = "nos-router"
 version = "0.1.0"
 dependencies = [
+ "nos-contract",
+ "nos-forwarding",
+ "nos-interface",
  "nos-management",
- "nos-model",
- "nos-network",
+ "nos-model-forwarding",
+ "nos-model-interface",
+ "nos-model-route",
  "nos-platform",
+ "nos-route",
+ "serde",
  "tokio",
 ]
 

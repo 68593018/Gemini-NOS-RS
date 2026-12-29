@@ -1,0 +1,25 @@
+[package]
+name = "nos-forwarding"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+nos-platform = { path = "../../platform", features = ["linux-access"] }
+nos-model-forwarding = { path = "../../model/router/forwarding" }
+nos-model-route = { path = "../../model/router/route" }
+nos-route = { path = "../../router/route" }
+tokio = { version = "1", features = ["sync", "macros", "time", "rt"] }
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+nos-interface = { path = "../../network/interface" }
+nos-model-interface = { path = "../../model/network/interface" }
+nos-route = { path = "../../router/route", features = ["test-support"] }
+
+[[example]]
+name = "forwarding-check"
+path = "../../../tools/forwarding-check.rs"

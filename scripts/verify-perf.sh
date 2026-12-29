@@ -66,7 +66,7 @@ if [[ $flags == *,core,* ]]; then
     fi
 fi
 if [[ $flags == *,route,* ]]; then
-    cargo build --release --locked -p nos-network --features route --example route-scale
+    cargo build --release --locked -p nos-route --example route-scale
 fi
 if [[ $flags == *,trace,* || ( $profile != quick && ( $flags == *,interface,* || $flags == *,route,* ) ) ]]; then
     python3 scripts/perf_build.py trace

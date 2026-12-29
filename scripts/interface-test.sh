@@ -5,7 +5,7 @@ source "${HOME}/.cargo/env" 2>/dev/null || command -v cargo
 mode=${1:-all}
 if [[ $mode == all ]]; then "$0" functional; exec "$0" stress; fi
 [[ "$mode" == stress || "$mode" == functional ]]
-cargo build --locked -p nos-network --features interface --example interface-check
+cargo build --locked -p nos-interface --example interface-check
 bin=$PWD/target/debug/examples/interface-check
 id=$(cat /proc/sys/kernel/random/uuid)
 a=t10a-$id

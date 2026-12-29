@@ -1,12 +1,17 @@
 use crate::args::{Args, VERSION};
+use nos_forwarding as forwarding;
+use nos_interface as interface;
+use nos_management::Running;
 use nos_management::server::{Management, Queries, Server};
-use nos_model::{Running, forwarding::FibTable, interface::InterfaceTable, route::RibTable};
-use nos_network::{forwarding, interface, route};
+use nos_model_forwarding::FibTable;
+use nos_model_interface::InterfaceTable;
+use nos_model_route::RibTable;
 use nos_platform::{
     config::Config,
     data::{Table, share_table},
     linux::{self, Events, Linux},
 };
+use nos_route as route;
 use std::{
     fs, io,
     os::unix::fs::MetadataExt,

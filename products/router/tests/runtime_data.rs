@@ -1,5 +1,6 @@
 //! Isolated Data Core comparison, no network access or custom scheduler.
-use nos_model::fixture::{Number, Numbers};
+mod fixture;
+use fixture::{Number, Numbers};
 use nos_platform::data::{Table, share_table};
 use std::{sync::Arc, time::Instant};
 use tokio::{runtime::Builder, sync::Barrier, task::yield_now};

@@ -1,11 +1,15 @@
 //! One test process per isolated router namespace.
-use nos_model::{forwarding::FibTable, interface::*, route::*};
-use nos_network::{forwarding as fw, interface as iface, route};
+use nos_forwarding as fw;
+use nos_interface as iface;
+use nos_model_forwarding::FibTable;
+use nos_model_interface::*;
+use nos_model_route::*;
 use nos_platform::{
     config::{Config, Validate},
     data::{SubscriptionUpdate, Table, share_table},
     linux::{self, Events, Linux},
 };
+use nos_route as route;
 use serde::{Deserialize, Serialize};
 use std::{
     fs,

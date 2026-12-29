@@ -1,0 +1,21 @@
+[package]
+name = "nos-route"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+test-support = []
+
+[dependencies]
+nos-platform = { path = "../../platform" }
+nos-model-route = { path = "../../model/router/route" }
+nos-model-interface = { path = "../../model/network/interface" }
+tokio = { version = "1", features = ["sync", "macros", "time", "rt"] }
+
+[[example]]
+name = "route-scale"
+path = "../../../tools/route-scale.rs"

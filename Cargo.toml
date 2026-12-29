@@ -2,9 +2,13 @@
 members = [
     "crates/contract",
     "crates/platform",
-    "crates/model",
-    "crates/network",
-    "crates/management",
+    "crates/syscomp/management",
+    "crates/network/interface",
+    "crates/model/network/interface",
+    "crates/router/route",
+    "crates/model/router/route",
+    "crates/router/forwarding",
+    "crates/model/router/forwarding",
     "products/router",
 ]
 resolver = "3"

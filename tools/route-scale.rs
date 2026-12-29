@@ -1,13 +1,12 @@
 //! Pure memory scale observation, no Linux Access or interface creation.
-use nos_model::{interface::*, route::*};
-use nos_network::{
-    interface_status::{Report, SyncState},
-    route::{Input, Manager, Query, Sync},
-};
+use nos_model_interface::status::{Report, SyncState};
+use nos_model_interface::*;
+use nos_model_route::*;
 use nos_platform::{
     config::Config,
     data::{Table, share_table},
 };
+use nos_route::{Input, Manager, Query, Sync};
 use std::{
     fs,
     time::{Duration, Instant},

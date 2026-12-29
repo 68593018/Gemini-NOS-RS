@@ -19,7 +19,18 @@ def cases(log, flags):
     command = f"cargo test --workspace {flags}--locked"
     block = next(part for part in log.split("\n$ ") if part.splitlines()[0].endswith(command))
     assert "PASS timeout" in block, command
-    return Counter(re.findall(r"^test (.+) \.\.\. ok$", block, re.M))
+    # Account for the crate root replacing the original domain module.
+    prefixes = {"interface": "interface", "route": "route", "forwarding": "forwarding"}
+    result = Counter()
+    prefix = ""
+    for line in block.splitlines():
+        if "Running " in line:
+            target = re.search(r"/deps/nos_(?:model_)?(\w+)-", line)
+            prefix = prefixes.get(target[1], "") if target else ""
+        if test := re.fullmatch(r"test (.+) \.\.\. ok", line):
+            name = prefix+"::"+test[1] if prefix else test[1]
+            result[name.replace("forwarding::lifecycle::", "route::forwarding_tests::")] += 1
+    return result
 
 
 base = Path("docs/reports/evidence/RS-T14/baseline.log").read_text()
@@ -37,31 +48,29 @@ for profile in ("", "--release "):
 default = packages("-p", "nos-platform")
 assert f"default {len(default)} {sorted(default)}" in base.splitlines()
 enabled = packages("-p", "nos-platform", "--features", "linux-access")
-for name in ("nos-contract", "nos-model"):
+for name in ("nos-contract", "nos-model-interface", "nos-model-route", "nos-model-forwarding"):
     assert not any("netlink" in p for p in packages("-p", name, "--all-features"))
-assert not any("netlink" in p for p in packages("--workspace","--exclude","nos-router"))
+assert not any("netlink" in p for p in packages("--workspace","--exclude","nos-router","--exclude","nos-interface","--exclude","nos-forwarding"))
 assert "rtnetlink v0.24.0" in packages("-p","nos-router")
 assert not packages("-p","nos-contract")
 assert "rtnetlink v0.24.0" in enabled and default < enabled
 for label, libs in [("default", default), ("enabled", enabled), ("added", enabled-default)]:
     print(label, len(libs), sorted(libs))
 print("PASS V3 V32")
-for flags, linux in [((), False), (("route",), False), (("interface",), True),
-                     (("interface", "route"), True), (("forwarding",), True)]:
-    args = ["--features", ",".join(flags)] if flags else []
-    libs = packages("-p", "nos-network", *args)
-    print("network", flags, len(libs), sorted(libs))
-    assert any("netlink" in p for p in libs) == linux
+for domain in ("interface", "route", "forwarding"):
+    libs = packages("-p", "nos-"+domain)
+    print(domain, len(libs), sorted(libs))
+    assert any("netlink" in p for p in libs) == (domain != "route")
 print("PASS V4")
 
 for flag in ("client", "server", "interface", "route", "forwarding"):
     args = ["-p", "nos-management", "--features", flag]
     graph = subprocess.check_output(["cargo","tree","--locked","-e","normal,build",*args],text=True)
-    network = "nos-network " in graph
+    network = any("nos-"+d+" " in graph for d in ("interface", "route", "forwarding"))
     netlink = "rtnetlink " in graph
     assert network == (flag not in ("client", "server"))
     assert netlink == (flag in ("interface","forwarding"))
     if flag == "client":
-        assert "nos-model " not in graph and "nos-platform " not in graph
+        assert "nos-model-" not in graph and "nos-platform " not in graph
     print("management", flag, "Network",network,"Netlink",netlink)
 print("PASS Management selection")
