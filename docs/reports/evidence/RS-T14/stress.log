@@ -1,0 +1,2670 @@
+Log: target/verification/router-stress-6v0oao.log
+Tue Dec 29 02:14:41 UTC 2026
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+0f22a074d354b7bd6563e91b199de376bc0da3d0
+    Finished `release` profile [optimized] target(s) in 0.03s
+    Finished `release` profile [optimized] target(s) in 0.02s
+target/release/nos-router size=3610600
+target/release/nos-cli size=888936
+namespaces {'a': 't14-70e4af672e8c4184a017f9af1cb8a202a', 'r1': 't14-70e4af672e8c4184a017f9af1cb8a202r1', 'r2': 't14-70e4af672e8c4184a017f9af1cb8a202r2', 'r3': 't14-70e4af672e8c4184a017f9af1cb8a202r3', 'b': 't14-70e4af672e8c4184a017f9af1cb8a202b'}
+r1 pid 3111698 nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0 cli_ms 9.344
+r2 pid 3111700 nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0 cli_ms 8.45
+r3 pid 3111702 nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0 cli_ms 8.046
+r1 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r2 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r3 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r1
+CLI
+configure terminal
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.1.1/24
+exit
+interface link12
+no shutdown
+mtu 1500
+ip address 10.0.12.1/30
+exit
+ip route 192.168.3.0/24 10.0.12.2
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.1.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link12
++ interface link12 ip address 10.0.12.1/30
++ interface link12 mtu 1500
++ interface link12 no shutdown
++ ip route 192.168.3.0/24 10.0.12.2
+candidate discarded
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r2
+CLI
+configure terminal
+interface link21
+no shutdown
+mtu 1500
+ip address 10.0.12.2/30
+exit
+interface link23
+no shutdown
+mtu 1500
+ip address 10.0.23.1/30
+exit
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Running=0 Candidate base=0
++ interface link21
++ interface link21 ip address 10.0.12.2/30
++ interface link21 mtu 1500
++ interface link21 no shutdown
++ interface link23
++ interface link23 ip address 10.0.23.1/30
++ interface link23 mtu 1500
++ interface link23 no shutdown
++ ip route 192.168.1.0/24 10.0.12.1
++ ip route 192.168.3.0/24 10.0.23.2
+candidate discarded
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Committed Running version=1 (application asynchronous)
+r3
+CLI
+configure terminal
+interface link32
+no shutdown
+mtu 1500
+ip address 10.0.23.2/30
+exit
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.3.1/24
+exit
+ip route 192.168.1.0/24 10.0.23.1
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.3.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link32
++ interface link32 ip address 10.0.23.2/30
++ interface link32 mtu 1500
++ interface link32 no shutdown
++ ip route 192.168.1.0/24 10.0.23.1
+candidate discarded
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r1
+Running version=1
+nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 12, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=86:f3:13:67:b1:8a ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=9e:7e:d1:2d:ba:7b ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link12 ifindex=3
+192.168.1.0/24 Connected via - dev lan ifindex=2
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.12.0/30 Connected via - dev link12 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Connected via - dev lan ifindex=2 table=254 protocol=2 metric=0
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link12', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.1', 'flags': []}, {'dst': '192.168.1.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.1.1', 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.12.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r1 3
+r1 Saved Running version=1
+r2
+Running version=1
+nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(4) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 14, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=96:2f:ba:c2:e0:fe ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=66:30:76:9c:2a:9c ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link21 ifindex=2
+10.0.23.0/30 Connected via - dev link23 ifindex=3
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(4)
+10.0.12.0/30 Connected via - dev link21 ifindex=2 table=254 protocol=2 metric=0
+10.0.23.0/30 Connected via - dev link23 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link21', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.2', 'flags': []}, {'dst': '10.0.23.0/30', 'dev': 'link23', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.1', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.12.1', 'dev': 'link21', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.23.2', 'dev': 'link23', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r2 4
+r2 Saved Running version=1
+r3
+Running version=1
+nos-router 0.1.0 started_unix=1798510481 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=ca:66:0a:96:47:ca ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=ba:c8:74:00:d8:53 ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+10.0.23.0/30 Connected via - dev link32 ifindex=2
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2
+192.168.3.0/24 Connected via - dev lan ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.23.0/30 Connected via - dev link32 ifindex=2 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Connected via - dev lan ifindex=3 table=254 protocol=2 metric=0
+[{'dst': '10.0.23.0/30', 'dev': 'link32', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.2', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.23.1', 'dev': 'link32', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.3.1', 'flags': []}]
+consistent r3 3
+r3 Saved Running version=1
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+r1 stopped SIGTERM
+r1 pid 3111759 nos-router 0.1.0 started_unix=1798510481 startup=file initial_version=1 cli_ms 8.268
+consistent r1 3
+ping both True
+restart 1 PASS
+r1 stopped SIGINT
+r1 pid 3111769 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.135
+consistent r1 3
+restart 2 PASS
+r1 stopped SIGTERM
+r1 pid 3111777 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.318
+consistent r1 3
+restart 3 PASS
+r1 stopped SIGINT
+r1 pid 3111785 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 9.056
+consistent r1 3
+restart 4 PASS
+r1 stopped SIGTERM
+r1 pid 3111793 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.093
+consistent r1 3
+restart 5 PASS
+r1 stopped SIGINT
+r1 pid 3111801 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.094
+consistent r1 3
+restart 6 PASS
+r1 stopped SIGTERM
+r1 pid 3111809 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.437
+consistent r1 3
+restart 7 PASS
+r1 stopped SIGINT
+r1 pid 3111817 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.001
+consistent r1 3
+restart 8 PASS
+r1 stopped SIGTERM
+r1 pid 3111825 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 7.929
+consistent r1 3
+restart 9 PASS
+r1 stopped SIGINT
+r1 pid 3111833 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 9.405
+consistent r1 3
+restart 10 PASS
+r1 stopped SIGTERM
+r1 pid 3111841 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.007
+consistent r1 3
+ping both True
+restart 11 PASS
+r1 stopped SIGINT
+r1 pid 3111851 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.166
+consistent r1 3
+restart 12 PASS
+r1 stopped SIGTERM
+r1 pid 3111859 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 9.252
+consistent r1 3
+restart 13 PASS
+r1 stopped SIGINT
+r1 pid 3111867 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 7.987
+consistent r1 3
+restart 14 PASS
+r1 stopped SIGTERM
+r1 pid 3111875 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 9.301
+consistent r1 3
+restart 15 PASS
+r1 stopped SIGINT
+r1 pid 3111883 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 10.711
+consistent r1 3
+restart 16 PASS
+r1 stopped SIGTERM
+r1 pid 3111891 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 9.159
+consistent r1 3
+restart 17 PASS
+r1 stopped SIGINT
+r1 pid 3111899 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.108
+consistent r1 3
+restart 18 PASS
+r1 stopped SIGTERM
+r1 pid 3111907 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 13.024
+consistent r1 3
+restart 19 PASS
+r1 stopped SIGINT
+r1 pid 3111915 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.771
+consistent r1 3
+restart 20 PASS
+r1 stopped SIGTERM
+r1 pid 3111923 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.112
+consistent r1 3
+ping both True
+restart 21 PASS
+r1 stopped SIGINT
+r1 pid 3111933 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.193
+consistent r1 3
+restart 22 PASS
+r1 stopped SIGTERM
+r1 pid 3111941 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 7.968
+consistent r1 3
+restart 23 PASS
+r1 stopped SIGINT
+r1 pid 3111949 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.516
+consistent r1 3
+restart 24 PASS
+r1 stopped SIGTERM
+r1 pid 3111957 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.498
+consistent r1 3
+restart 25 PASS
+r1 stopped SIGINT
+r1 pid 3111965 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 7.907
+consistent r1 3
+restart 26 PASS
+r1 stopped SIGTERM
+r1 pid 3111973 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 7.843
+consistent r1 3
+restart 27 PASS
+r1 stopped SIGINT
+r1 pid 3111981 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 10.789
+consistent r1 3
+restart 28 PASS
+r1 stopped SIGTERM
+r1 pid 3111989 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.157
+consistent r1 3
+restart 29 PASS
+r1 stopped SIGINT
+r1 pid 3111997 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.164
+consistent r1 3
+restart 30 PASS
+r1 stopped SIGTERM
+r1 pid 3112005 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.369
+consistent r1 3
+ping both True
+restart 31 PASS
+r1 stopped SIGINT
+r1 pid 3112015 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 9.423
+consistent r1 3
+restart 32 PASS
+r1 stopped SIGTERM
+r1 pid 3112023 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 7.893
+consistent r1 3
+restart 33 PASS
+r1 stopped SIGINT
+r1 pid 3112031 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 9.303
+consistent r1 3
+restart 34 PASS
+r1 stopped SIGTERM
+r1 pid 3112039 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.226
+consistent r1 3
+restart 35 PASS
+r1 stopped SIGINT
+r1 pid 3112047 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.271
+consistent r1 3
+restart 36 PASS
+r1 stopped SIGTERM
+r1 pid 3112055 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.493
+consistent r1 3
+restart 37 PASS
+r1 stopped SIGINT
+r1 pid 3112063 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.07
+consistent r1 3
+restart 38 PASS
+r1 stopped SIGTERM
+r1 pid 3112071 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.032
+consistent r1 3
+restart 39 PASS
+r1 stopped SIGINT
+r1 pid 3112079 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.246
+consistent r1 3
+restart 40 PASS
+r1 stopped SIGTERM
+r1 pid 3112087 nos-router 0.1.0 started_unix=1798510482 startup=file initial_version=1 cli_ms 8.016
+consistent r1 3
+ping both True
+restart 41 PASS
+r1 stopped SIGINT
+r1 pid 3112097 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 8.186
+consistent r1 3
+restart 42 PASS
+r1 stopped SIGTERM
+r1 pid 3112105 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 8.424
+consistent r1 3
+restart 43 PASS
+r1 stopped SIGINT
+r1 pid 3112113 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 7.999
+consistent r1 3
+restart 44 PASS
+r1 stopped SIGTERM
+r1 pid 3112121 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 8.039
+consistent r1 3
+restart 45 PASS
+r1 stopped SIGINT
+r1 pid 3112129 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 11.033
+consistent r1 3
+restart 46 PASS
+r1 stopped SIGTERM
+r1 pid 3112137 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 7.935
+consistent r1 3
+restart 47 PASS
+r1 stopped SIGINT
+r1 pid 3112145 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 9.207
+consistent r1 3
+restart 48 PASS
+r1 stopped SIGTERM
+r1 pid 3112153 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 10.052
+consistent r1 3
+restart 49 PASS
+r1 stopped SIGINT
+r1 pid 3112161 nos-router 0.1.0 started_unix=1798510483 startup=file initial_version=1 cli_ms 8.039
+consistent r1 3
+restart 50 PASS
+ping both True
+r1 rss_kib 5860 fd 14 threads 2 cpu_ticks 0
+r2 rss_kib 5844 fd 14 threads 2 cpu_ticks 0
+r3 rss_kib 5836 fd 14 threads 2 cpu_ticks 0
+cycle 1 PASS
+cycle 2 PASS
+cycle 3 PASS
+cycle 4 PASS
+cycle 5 PASS
+ping both True
+r1 rss_kib 5892 fd 14 threads 2 cpu_ticks 1
+r2 rss_kib 5860 fd 14 threads 2 cpu_ticks 0
+r3 rss_kib 5848 fd 14 threads 2 cpu_ticks 0
+cycle 6 PASS
+cycle 7 PASS
+cycle 8 PASS
+cycle 9 PASS
+cycle 10 PASS
+ping both True
+r1 rss_kib 5904 fd 14 threads 2 cpu_ticks 2
+r2 rss_kib 5868 fd 14 threads 2 cpu_ticks 0
+r3 rss_kib 5852 fd 14 threads 2 cpu_ticks 0
+cycle 11 PASS
+cycle 12 PASS
+cycle 13 PASS
+cycle 14 PASS
+cycle 15 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 3
+r2 rss_kib 5868 fd 14 threads 2 cpu_ticks 0
+r3 rss_kib 5852 fd 14 threads 2 cpu_ticks 0
+cycle 16 PASS
+cycle 17 PASS
+cycle 18 PASS
+cycle 19 PASS
+cycle 20 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 5
+r2 rss_kib 5872 fd 14 threads 2 cpu_ticks 0
+r3 rss_kib 5852 fd 14 threads 2 cpu_ticks 0
+cycle 21 PASS
+cycle 22 PASS
+cycle 23 PASS
+cycle 24 PASS
+cycle 25 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 6
+r2 rss_kib 5876 fd 14 threads 2 cpu_ticks 0
+r3 rss_kib 5856 fd 14 threads 2 cpu_ticks 0
+cycle 26 PASS
+cycle 27 PASS
+cycle 28 PASS
+cycle 29 PASS
+cycle 30 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 7
+r2 rss_kib 6004 fd 14 threads 1 cpu_ticks 0
+r3 rss_kib 5988 fd 14 threads 1 cpu_ticks 0
+cycle 31 PASS
+cycle 32 PASS
+cycle 33 PASS
+cycle 34 PASS
+cycle 35 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 8
+r2 rss_kib 6004 fd 14 threads 1 cpu_ticks 0
+r3 rss_kib 5988 fd 14 threads 1 cpu_ticks 0
+cycle 36 PASS
+cycle 37 PASS
+cycle 38 PASS
+cycle 39 PASS
+cycle 40 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 9
+r2 rss_kib 6008 fd 14 threads 1 cpu_ticks 0
+r3 rss_kib 5988 fd 14 threads 1 cpu_ticks 0
+cycle 41 PASS
+cycle 42 PASS
+cycle 43 PASS
+cycle 44 PASS
+cycle 45 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 11
+r2 rss_kib 6008 fd 14 threads 1 cpu_ticks 1
+r3 rss_kib 5988 fd 14 threads 1 cpu_ticks 1
+cycle 46 PASS
+cycle 47 PASS
+cycle 48 PASS
+cycle 49 PASS
+cycle 50 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 12
+r2 rss_kib 6008 fd 14 threads 1 cpu_ticks 1
+r3 rss_kib 5988 fd 14 threads 1 cpu_ticks 1
+cycle 51 PASS
+cycle 52 PASS
+cycle 53 PASS
+cycle 54 PASS
+cycle 55 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 12
+r2 rss_kib 6008 fd 14 threads 1 cpu_ticks 1
+r3 rss_kib 5992 fd 14 threads 1 cpu_ticks 1
+cycle 56 PASS
+cycle 57 PASS
+cycle 58 PASS
+cycle 59 PASS
+cycle 60 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 14
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 1
+r3 rss_kib 5992 fd 14 threads 1 cpu_ticks 1
+cycle 61 PASS
+cycle 62 PASS
+cycle 63 PASS
+cycle 64 PASS
+cycle 65 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 16
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 1
+cycle 66 PASS
+cycle 67 PASS
+cycle 68 PASS
+cycle 69 PASS
+cycle 70 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 16
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 2
+cycle 71 PASS
+cycle 72 PASS
+cycle 73 PASS
+cycle 74 PASS
+cycle 75 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 18
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 2
+cycle 76 PASS
+cycle 77 PASS
+cycle 78 PASS
+cycle 79 PASS
+cycle 80 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 20
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 81 PASS
+cycle 82 PASS
+cycle 83 PASS
+cycle 84 PASS
+cycle 85 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 20
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 86 PASS
+cycle 87 PASS
+cycle 88 PASS
+cycle 89 PASS
+cycle 90 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 22
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 91 PASS
+cycle 92 PASS
+cycle 93 PASS
+cycle 94 PASS
+cycle 95 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 23
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 96 PASS
+cycle 97 PASS
+cycle 98 PASS
+cycle 99 PASS
+cycle 100 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 24
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 101 PASS
+cycle 102 PASS
+cycle 103 PASS
+cycle 104 PASS
+cycle 105 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 26
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 106 PASS
+cycle 107 PASS
+cycle 108 PASS
+cycle 109 PASS
+cycle 110 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 27
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 111 PASS
+cycle 112 PASS
+cycle 113 PASS
+cycle 114 PASS
+cycle 115 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 28
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 116 PASS
+cycle 117 PASS
+cycle 118 PASS
+cycle 119 PASS
+cycle 120 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 29
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 121 PASS
+cycle 122 PASS
+cycle 123 PASS
+cycle 124 PASS
+cycle 125 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 31
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 126 PASS
+cycle 127 PASS
+cycle 128 PASS
+cycle 129 PASS
+cycle 130 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 32
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 131 PASS
+cycle 132 PASS
+cycle 133 PASS
+cycle 134 PASS
+cycle 135 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 33
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 2
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 136 PASS
+cycle 137 PASS
+cycle 138 PASS
+cycle 139 PASS
+cycle 140 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 35
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 2
+cycle 141 PASS
+cycle 142 PASS
+cycle 143 PASS
+cycle 144 PASS
+cycle 145 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 36
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 3
+cycle 146 PASS
+cycle 147 PASS
+cycle 148 PASS
+cycle 149 PASS
+cycle 150 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 37
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 3
+cycle 151 PASS
+cycle 152 PASS
+cycle 153 PASS
+cycle 154 PASS
+cycle 155 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 38
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 156 PASS
+cycle 157 PASS
+cycle 158 PASS
+cycle 159 PASS
+cycle 160 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 40
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 161 PASS
+cycle 162 PASS
+cycle 163 PASS
+cycle 164 PASS
+cycle 165 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 41
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 166 PASS
+cycle 167 PASS
+cycle 168 PASS
+cycle 169 PASS
+cycle 170 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 42
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 171 PASS
+cycle 172 PASS
+cycle 173 PASS
+cycle 174 PASS
+cycle 175 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 44
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 3
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 176 PASS
+cycle 177 PASS
+cycle 178 PASS
+cycle 179 PASS
+cycle 180 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 44
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 4
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 181 PASS
+cycle 182 PASS
+cycle 183 PASS
+cycle 184 PASS
+cycle 185 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 46
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 4
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 186 PASS
+cycle 187 PASS
+cycle 188 PASS
+cycle 189 PASS
+cycle 190 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 47
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 4
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 191 PASS
+cycle 192 PASS
+cycle 193 PASS
+cycle 194 PASS
+cycle 195 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 49
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 196 PASS
+cycle 197 PASS
+cycle 198 PASS
+cycle 199 PASS
+cycle 200 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 50
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 201 PASS
+cycle 202 PASS
+cycle 203 PASS
+cycle 204 PASS
+cycle 205 PASS
+ping both True
+r1 rss_kib 5920 fd 14 threads 2 cpu_ticks 51
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 206 PASS
+cycle 207 PASS
+cycle 208 PASS
+cycle 209 PASS
+cycle 210 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 52
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 211 PASS
+cycle 212 PASS
+cycle 213 PASS
+cycle 214 PASS
+cycle 215 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 54
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 216 PASS
+cycle 217 PASS
+cycle 218 PASS
+cycle 219 PASS
+cycle 220 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 55
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 221 PASS
+cycle 222 PASS
+cycle 223 PASS
+cycle 224 PASS
+cycle 225 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 56
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 226 PASS
+cycle 227 PASS
+cycle 228 PASS
+cycle 229 PASS
+cycle 230 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 58
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 231 PASS
+cycle 232 PASS
+cycle 233 PASS
+cycle 234 PASS
+cycle 235 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 59
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 4
+cycle 236 PASS
+cycle 237 PASS
+cycle 238 PASS
+cycle 239 PASS
+cycle 240 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 60
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 5
+cycle 241 PASS
+cycle 242 PASS
+cycle 243 PASS
+cycle 244 PASS
+cycle 245 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 61
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 5
+cycle 246 PASS
+cycle 247 PASS
+cycle 248 PASS
+cycle 249 PASS
+cycle 250 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 62
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 251 PASS
+cycle 252 PASS
+cycle 253 PASS
+cycle 254 PASS
+cycle 255 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 64
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 256 PASS
+cycle 257 PASS
+cycle 258 PASS
+cycle 259 PASS
+cycle 260 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 65
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 261 PASS
+cycle 262 PASS
+cycle 263 PASS
+cycle 264 PASS
+cycle 265 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 67
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 266 PASS
+cycle 267 PASS
+cycle 268 PASS
+cycle 269 PASS
+cycle 270 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 67
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 271 PASS
+cycle 272 PASS
+cycle 273 PASS
+cycle 274 PASS
+cycle 275 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 69
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 5
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 276 PASS
+cycle 277 PASS
+cycle 278 PASS
+cycle 279 PASS
+cycle 280 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 70
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 6
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 281 PASS
+cycle 282 PASS
+cycle 283 PASS
+cycle 284 PASS
+cycle 285 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 71
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 286 PASS
+cycle 287 PASS
+cycle 288 PASS
+cycle 289 PASS
+cycle 290 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 72
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 291 PASS
+cycle 292 PASS
+cycle 293 PASS
+cycle 294 PASS
+cycle 295 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 74
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 296 PASS
+cycle 297 PASS
+cycle 298 PASS
+cycle 299 PASS
+cycle 300 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 74
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 301 PASS
+cycle 302 PASS
+cycle 303 PASS
+cycle 304 PASS
+cycle 305 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 76
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 306 PASS
+cycle 307 PASS
+cycle 308 PASS
+cycle 309 PASS
+cycle 310 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 77
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 311 PASS
+cycle 312 PASS
+cycle 313 PASS
+cycle 314 PASS
+cycle 315 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 79
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 316 PASS
+cycle 317 PASS
+cycle 318 PASS
+cycle 319 PASS
+cycle 320 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 80
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 321 PASS
+cycle 322 PASS
+cycle 323 PASS
+cycle 324 PASS
+cycle 325 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 81
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 6
+cycle 326 PASS
+cycle 327 PASS
+cycle 328 PASS
+cycle 329 PASS
+cycle 330 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 82
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 7
+cycle 331 PASS
+cycle 332 PASS
+cycle 333 PASS
+cycle 334 PASS
+cycle 335 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 84
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 336 PASS
+cycle 337 PASS
+cycle 338 PASS
+cycle 339 PASS
+cycle 340 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 84
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 341 PASS
+cycle 342 PASS
+cycle 343 PASS
+cycle 344 PASS
+cycle 345 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 86
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 346 PASS
+cycle 347 PASS
+cycle 348 PASS
+cycle 349 PASS
+cycle 350 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 87
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 351 PASS
+cycle 352 PASS
+cycle 353 PASS
+cycle 354 PASS
+cycle 355 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 88
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 7
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 356 PASS
+cycle 357 PASS
+cycle 358 PASS
+cycle 359 PASS
+cycle 360 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 89
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 8
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 361 PASS
+cycle 362 PASS
+cycle 363 PASS
+cycle 364 PASS
+cycle 365 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 91
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 8
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 366 PASS
+cycle 367 PASS
+cycle 368 PASS
+cycle 369 PASS
+cycle 370 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 92
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 8
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 371 PASS
+cycle 372 PASS
+cycle 373 PASS
+cycle 374 PASS
+cycle 375 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 93
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 8
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 376 PASS
+cycle 377 PASS
+cycle 378 PASS
+cycle 379 PASS
+cycle 380 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 94
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 8
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 381 PASS
+cycle 382 PASS
+cycle 383 PASS
+cycle 384 PASS
+cycle 385 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 96
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 9
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 8
+cycle 386 PASS
+cycle 387 PASS
+cycle 388 PASS
+cycle 389 PASS
+cycle 390 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 97
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 9
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 9
+cycle 391 PASS
+cycle 392 PASS
+cycle 393 PASS
+cycle 394 PASS
+cycle 395 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 99
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 9
+cycle 396 PASS
+cycle 397 PASS
+cycle 398 PASS
+cycle 399 PASS
+cycle 400 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 100
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 9
+cycle 401 PASS
+cycle 402 PASS
+cycle 403 PASS
+cycle 404 PASS
+cycle 405 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 102
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 9
+cycle 406 PASS
+cycle 407 PASS
+cycle 408 PASS
+cycle 409 PASS
+cycle 410 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 103
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 9
+cycle 411 PASS
+cycle 412 PASS
+cycle 413 PASS
+cycle 414 PASS
+cycle 415 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 105
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 9
+cycle 416 PASS
+cycle 417 PASS
+cycle 418 PASS
+cycle 419 PASS
+cycle 420 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 105
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 10
+cycle 421 PASS
+cycle 422 PASS
+cycle 423 PASS
+cycle 424 PASS
+cycle 425 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 107
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 10
+cycle 426 PASS
+cycle 427 PASS
+cycle 428 PASS
+cycle 429 PASS
+cycle 430 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 109
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 10
+cycle 431 PASS
+cycle 432 PASS
+cycle 433 PASS
+cycle 434 PASS
+cycle 435 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 110
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 10
+cycle 436 PASS
+cycle 437 PASS
+cycle 438 PASS
+cycle 439 PASS
+cycle 440 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 111
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 10
+cycle 441 PASS
+cycle 442 PASS
+cycle 443 PASS
+cycle 444 PASS
+cycle 445 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 112
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 10
+cycle 446 PASS
+cycle 447 PASS
+cycle 448 PASS
+cycle 449 PASS
+cycle 450 PASS
+ping both True
+r1 rss_kib 5924 fd 14 threads 2 cpu_ticks 114
+r2 rss_kib 6016 fd 14 threads 1 cpu_ticks 10
+r3 rss_kib 6000 fd 14 threads 1 cpu_ticks 10
+cycle 451 PASS
+cycle 452 PASS
+cycle 453 PASS
+cycle 454 PASS
+cycle 455 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 115
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 11
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 10
+cycle 456 PASS
+cycle 457 PASS
+cycle 458 PASS
+cycle 459 PASS
+cycle 460 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 117
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 11
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 10
+cycle 461 PASS
+cycle 462 PASS
+cycle 463 PASS
+cycle 464 PASS
+cycle 465 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 119
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 11
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 10
+cycle 466 PASS
+cycle 467 PASS
+cycle 468 PASS
+cycle 469 PASS
+cycle 470 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 119
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 11
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 10
+cycle 471 PASS
+cycle 472 PASS
+cycle 473 PASS
+cycle 474 PASS
+cycle 475 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 121
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 11
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 11
+cycle 476 PASS
+cycle 477 PASS
+cycle 478 PASS
+cycle 479 PASS
+cycle 480 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 123
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 11
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 11
+cycle 481 PASS
+cycle 482 PASS
+cycle 483 PASS
+cycle 484 PASS
+cycle 485 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 123
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 12
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 11
+cycle 486 PASS
+cycle 487 PASS
+cycle 488 PASS
+cycle 489 PASS
+cycle 490 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 125
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 12
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 11
+cycle 491 PASS
+cycle 492 PASS
+cycle 493 PASS
+cycle 494 PASS
+cycle 495 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 127
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 12
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 11
+cycle 496 PASS
+cycle 497 PASS
+cycle 498 PASS
+cycle 499 PASS
+cycle 500 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 128
+r2 rss_kib 6000 fd 14 threads 1 cpu_ticks 12
+r3 rss_kib 5984 fd 14 threads 1 cpu_ticks 11
+cycle 501 PASS
+cycle 502 PASS
+cycle 503 PASS
+cycle 504 PASS
+cycle 505 PASS
+ping both True
+r1 rss_kib 5904 fd 14 threads 2 cpu_ticks 129
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 12
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 12
+cycle 506 PASS
+cycle 507 PASS
+cycle 508 PASS
+cycle 509 PASS
+cycle 510 PASS
+ping both True
+r1 rss_kib 5904 fd 14 threads 2 cpu_ticks 131
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 12
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 12
+cycle 511 PASS
+cycle 512 PASS
+cycle 513 PASS
+cycle 514 PASS
+cycle 515 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 132
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 12
+cycle 516 PASS
+cycle 517 PASS
+cycle 518 PASS
+cycle 519 PASS
+cycle 520 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 134
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 521 PASS
+cycle 522 PASS
+cycle 523 PASS
+cycle 524 PASS
+cycle 525 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 136
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 526 PASS
+cycle 527 PASS
+cycle 528 PASS
+cycle 529 PASS
+cycle 530 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 137
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 531 PASS
+cycle 532 PASS
+cycle 533 PASS
+cycle 534 PASS
+cycle 535 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 138
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 536 PASS
+cycle 537 PASS
+cycle 538 PASS
+cycle 539 PASS
+cycle 540 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 140
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 541 PASS
+cycle 542 PASS
+cycle 543 PASS
+cycle 544 PASS
+cycle 545 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 141
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 546 PASS
+cycle 547 PASS
+cycle 548 PASS
+cycle 549 PASS
+cycle 550 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 143
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 551 PASS
+cycle 552 PASS
+cycle 553 PASS
+cycle 554 PASS
+cycle 555 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 144
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 13
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 556 PASS
+cycle 557 PASS
+cycle 558 PASS
+cycle 559 PASS
+cycle 560 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 145
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 14
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 561 PASS
+cycle 562 PASS
+cycle 563 PASS
+cycle 564 PASS
+cycle 565 PASS
+ping both True
+r1 rss_kib 5908 fd 14 threads 2 cpu_ticks 147
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 14
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 566 PASS
+cycle 567 PASS
+cycle 568 PASS
+cycle 569 PASS
+cycle 570 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 148
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 14
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 571 PASS
+cycle 572 PASS
+cycle 573 PASS
+cycle 574 PASS
+cycle 575 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 150
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 14
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 576 PASS
+cycle 577 PASS
+cycle 578 PASS
+cycle 579 PASS
+cycle 580 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 152
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 14
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 13
+cycle 581 PASS
+cycle 582 PASS
+cycle 583 PASS
+cycle 584 PASS
+cycle 585 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 153
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 14
+cycle 586 PASS
+cycle 587 PASS
+cycle 588 PASS
+cycle 589 PASS
+cycle 590 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 154
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 14
+cycle 591 PASS
+cycle 592 PASS
+cycle 593 PASS
+cycle 594 PASS
+cycle 595 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 156
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 14
+cycle 596 PASS
+cycle 597 PASS
+cycle 598 PASS
+cycle 599 PASS
+cycle 600 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 157
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 14
+cycle 601 PASS
+cycle 602 PASS
+cycle 603 PASS
+cycle 604 PASS
+cycle 605 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 159
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 15
+cycle 606 PASS
+cycle 607 PASS
+cycle 608 PASS
+cycle 609 PASS
+cycle 610 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 160
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 15
+cycle 611 PASS
+cycle 612 PASS
+cycle 613 PASS
+cycle 614 PASS
+cycle 615 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 162
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 15
+cycle 616 PASS
+cycle 617 PASS
+cycle 618 PASS
+cycle 619 PASS
+cycle 620 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 163
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 15
+cycle 621 PASS
+cycle 622 PASS
+cycle 623 PASS
+cycle 624 PASS
+cycle 625 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 164
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 15
+cycle 626 PASS
+cycle 627 PASS
+cycle 628 PASS
+cycle 629 PASS
+cycle 630 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 166
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 15
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 15
+cycle 631 PASS
+cycle 632 PASS
+cycle 633 PASS
+cycle 634 PASS
+cycle 635 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 168
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 16
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 15
+cycle 636 PASS
+cycle 637 PASS
+cycle 638 PASS
+cycle 639 PASS
+cycle 640 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 169
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 16
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 641 PASS
+cycle 642 PASS
+cycle 643 PASS
+cycle 644 PASS
+cycle 645 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 171
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 16
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 646 PASS
+cycle 647 PASS
+cycle 648 PASS
+cycle 649 PASS
+cycle 650 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 172
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 16
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 651 PASS
+cycle 652 PASS
+cycle 653 PASS
+cycle 654 PASS
+cycle 655 PASS
+ping both True
+r1 rss_kib 5912 fd 14 threads 2 cpu_ticks 173
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 16
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 656 PASS
+cycle 657 PASS
+cycle 658 PASS
+cycle 659 PASS
+cycle 660 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 175
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 16
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 661 PASS
+cycle 662 PASS
+cycle 663 PASS
+cycle 664 PASS
+cycle 665 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 176
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 666 PASS
+cycle 667 PASS
+cycle 668 PASS
+cycle 669 PASS
+cycle 670 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 178
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 671 PASS
+cycle 672 PASS
+cycle 673 PASS
+cycle 674 PASS
+cycle 675 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 180
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 676 PASS
+cycle 677 PASS
+cycle 678 PASS
+cycle 679 PASS
+cycle 680 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 181
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 681 PASS
+cycle 682 PASS
+cycle 683 PASS
+cycle 684 PASS
+cycle 685 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 182
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 686 PASS
+cycle 687 PASS
+cycle 688 PASS
+cycle 689 PASS
+cycle 690 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 184
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 16
+cycle 691 PASS
+cycle 692 PASS
+cycle 693 PASS
+cycle 694 PASS
+cycle 695 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 185
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 17
+cycle 696 PASS
+cycle 697 PASS
+cycle 698 PASS
+cycle 699 PASS
+cycle 700 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 187
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 17
+cycle 701 PASS
+cycle 702 PASS
+cycle 703 PASS
+cycle 704 PASS
+cycle 705 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 188
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 18
+cycle 706 PASS
+cycle 707 PASS
+cycle 708 PASS
+cycle 709 PASS
+cycle 710 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 190
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 17
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 18
+cycle 711 PASS
+cycle 712 PASS
+cycle 713 PASS
+cycle 714 PASS
+cycle 715 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 191
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 18
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 18
+cycle 716 PASS
+cycle 717 PASS
+cycle 718 PASS
+cycle 719 PASS
+cycle 720 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 192
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 18
+cycle 721 PASS
+cycle 722 PASS
+cycle 723 PASS
+cycle 724 PASS
+cycle 725 PASS
+ping both True
+r1 rss_kib 5916 fd 14 threads 2 cpu_ticks 194
+r2 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5980 fd 14 threads 1 cpu_ticks 18
+cycle 726 PASS
+cycle 727 PASS
+cycle 728 PASS
+cycle 729 PASS
+cycle 730 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 196
+r2 rss_kib 5980 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5964 fd 14 threads 1 cpu_ticks 18
+cycle 731 PASS
+cycle 732 PASS
+cycle 733 PASS
+cycle 734 PASS
+cycle 735 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 197
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 18
+cycle 736 PASS
+cycle 737 PASS
+cycle 738 PASS
+cycle 739 PASS
+cycle 740 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 198
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 741 PASS
+cycle 742 PASS
+cycle 743 PASS
+cycle 744 PASS
+cycle 745 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 201
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 746 PASS
+cycle 747 PASS
+cycle 748 PASS
+cycle 749 PASS
+cycle 750 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 202
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 751 PASS
+cycle 752 PASS
+cycle 753 PASS
+cycle 754 PASS
+cycle 755 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 203
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 756 PASS
+cycle 757 PASS
+cycle 758 PASS
+cycle 759 PASS
+cycle 760 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 204
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 761 PASS
+cycle 762 PASS
+cycle 763 PASS
+cycle 764 PASS
+cycle 765 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 206
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 766 PASS
+cycle 767 PASS
+cycle 768 PASS
+cycle 769 PASS
+cycle 770 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 207
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 771 PASS
+cycle 772 PASS
+cycle 773 PASS
+cycle 774 PASS
+cycle 775 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 209
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 776 PASS
+cycle 777 PASS
+cycle 778 PASS
+cycle 779 PASS
+cycle 780 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 211
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 19
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 781 PASS
+cycle 782 PASS
+cycle 783 PASS
+cycle 784 PASS
+cycle 785 PASS
+ping both True
+r1 rss_kib 5932 fd 14 threads 2 cpu_ticks 213
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 20
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 786 PASS
+cycle 787 PASS
+cycle 788 PASS
+cycle 789 PASS
+cycle 790 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 213
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 19
+cycle 791 PASS
+cycle 792 PASS
+cycle 793 PASS
+cycle 794 PASS
+cycle 795 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 215
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 20
+cycle 796 PASS
+cycle 797 PASS
+cycle 798 PASS
+cycle 799 PASS
+cycle 800 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 217
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 20
+cycle 801 PASS
+cycle 802 PASS
+cycle 803 PASS
+cycle 804 PASS
+cycle 805 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 218
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 20
+cycle 806 PASS
+cycle 807 PASS
+cycle 808 PASS
+cycle 809 PASS
+cycle 810 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 220
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 811 PASS
+cycle 812 PASS
+cycle 813 PASS
+cycle 814 PASS
+cycle 815 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 221
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 816 PASS
+cycle 817 PASS
+cycle 818 PASS
+cycle 819 PASS
+cycle 820 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 223
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 821 PASS
+cycle 822 PASS
+cycle 823 PASS
+cycle 824 PASS
+cycle 825 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 223
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 826 PASS
+cycle 827 PASS
+cycle 828 PASS
+cycle 829 PASS
+cycle 830 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 225
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 21
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 831 PASS
+cycle 832 PASS
+cycle 833 PASS
+cycle 834 PASS
+cycle 835 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 227
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 22
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 836 PASS
+cycle 837 PASS
+cycle 838 PASS
+cycle 839 PASS
+cycle 840 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 228
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 22
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 841 PASS
+cycle 842 PASS
+cycle 843 PASS
+cycle 844 PASS
+cycle 845 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 230
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 22
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 846 PASS
+cycle 847 PASS
+cycle 848 PASS
+cycle 849 PASS
+cycle 850 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 231
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 22
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 851 PASS
+cycle 852 PASS
+cycle 853 PASS
+cycle 854 PASS
+cycle 855 PASS
+ping both True
+r1 rss_kib 5936 fd 14 threads 2 cpu_ticks 232
+r2 rss_kib 6012 fd 14 threads 1 cpu_ticks 22
+r3 rss_kib 5996 fd 14 threads 1 cpu_ticks 21
+cycle 856 PASS
+cycle 857 PASS
+cycle 858 PASS
+cycle 859 PASS
+elapsed 300.1488271189155 cycles 859
+consistent r1 3
+consistent r2 4
+consistent r3 3
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+r1 stopped SIGTERM
+r2 stopped SIGTERM
+r3 stopped SIGTERM
+r1
+product log
+process=nos-router 0.1.0 pid=3111698
+running_us=175 source=empty version=0 read_us=3 integrity_us=0 decode_us=0 validate_us=9
+listening_us=448 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=822 version=0
+rib_us=828 version=0 rows=Some(0)
+fib_us=835 confirmed_rows=0 rib_version=0
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111759
+running_us=191 source=file version=1 read_us=15 integrity_us=2 decode_us=15 validate_us=8
+listening_us=337 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=958 version=1
+rib_us=967 version=3 rows=Some(3)
+fib_us=975 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111769
+running_us=205 source=file version=1 read_us=10 integrity_us=2 decode_us=14 validate_us=8
+listening_us=356 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=844 version=1
+rib_us=851 version=3 rows=Some(3)
+fib_us=858 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111777
+running_us=166 source=file version=1 read_us=9 integrity_us=1 decode_us=14 validate_us=6
+listening_us=330 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=788 version=1
+rib_us=796 version=3 rows=Some(3)
+fib_us=803 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111785
+running_us=174 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=8
+listening_us=308 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=835 version=1
+rib_us=843 version=3 rows=Some(3)
+fib_us=850 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111793
+running_us=180 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=314 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=833 version=1
+rib_us=841 version=3 rows=Some(3)
+fib_us=848 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111801
+running_us=181 source=file version=1 read_us=8 integrity_us=2 decode_us=14 validate_us=8
+listening_us=320 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=822 version=1
+rib_us=829 version=3 rows=Some(3)
+fib_us=836 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111809
+running_us=167 source=file version=1 read_us=9 integrity_us=2 decode_us=13 validate_us=7
+listening_us=305 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=931 version=1
+rib_us=941 version=3 rows=Some(3)
+fib_us=974 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111817
+running_us=162 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=6
+listening_us=300 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=733 version=1
+rib_us=740 version=3 rows=Some(3)
+fib_us=748 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111825
+running_us=162 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=320 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=768 version=1
+rib_us=776 version=3 rows=Some(3)
+fib_us=782 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111833
+running_us=164 source=file version=1 read_us=8 integrity_us=2 decode_us=12 validate_us=6
+listening_us=306 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=802 version=1
+rib_us=809 version=3 rows=Some(3)
+fib_us=817 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111841
+running_us=223 source=file version=1 read_us=10 integrity_us=2 decode_us=13 validate_us=7
+listening_us=360 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=821 version=1
+rib_us=828 version=3 rows=Some(3)
+fib_us=835 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111851
+running_us=187 source=file version=1 read_us=9 integrity_us=2 decode_us=15 validate_us=8
+listening_us=340 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=839 version=1
+rib_us=846 version=3 rows=Some(3)
+fib_us=853 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111859
+running_us=215 source=file version=1 read_us=7 integrity_us=2 decode_us=49 validate_us=8
+listening_us=366 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=844 version=1
+rib_us=851 version=3 rows=Some(3)
+fib_us=859 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111867
+running_us=205 source=file version=1 read_us=8 integrity_us=2 decode_us=15 validate_us=8
+listening_us=408 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=930 version=1
+rib_us=938 version=3 rows=Some(3)
+fib_us=945 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111875
+running_us=158 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=296 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=796 version=1
+rib_us=804 version=3 rows=Some(3)
+fib_us=811 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111883
+running_us=178 source=file version=1 read_us=8 integrity_us=2 decode_us=14 validate_us=7
+listening_us=316 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=847 version=1
+rib_us=854 version=3 rows=Some(3)
+fib_us=862 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111891
+running_us=160 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=6
+listening_us=292 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=779 version=1
+rib_us=786 version=3 rows=Some(3)
+fib_us=793 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111899
+running_us=179 source=file version=1 read_us=9 integrity_us=2 decode_us=14 validate_us=7
+listening_us=315 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=791 version=1
+rib_us=798 version=3 rows=Some(3)
+fib_us=805 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111907
+running_us=288 source=file version=1 read_us=10 integrity_us=2 decode_us=13 validate_us=7
+listening_us=427 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=894 version=1
+rib_us=902 version=3 rows=Some(3)
+fib_us=910 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111915
+running_us=232 source=file version=1 read_us=8 integrity_us=2 decode_us=12 validate_us=8
+listening_us=379 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=919 version=1
+rib_us=926 version=3 rows=Some(3)
+fib_us=934 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111923
+running_us=162 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=6
+listening_us=303 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=784 version=1
+rib_us=791 version=3 rows=Some(3)
+fib_us=799 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111933
+running_us=174 source=file version=1 read_us=8 integrity_us=2 decode_us=15 validate_us=8
+listening_us=340 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=822 version=1
+rib_us=829 version=3 rows=Some(3)
+fib_us=837 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111941
+running_us=163 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=294 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=802 version=1
+rib_us=810 version=3 rows=Some(3)
+fib_us=817 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111949
+running_us=199 source=file version=1 read_us=9 integrity_us=2 decode_us=13 validate_us=7
+listening_us=346 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=870 version=1
+rib_us=877 version=3 rows=Some(3)
+fib_us=885 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111957
+running_us=405 source=file version=1 read_us=11 integrity_us=2 decode_us=12 validate_us=8
+listening_us=550 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=1010 version=1
+rib_us=1054 version=3 rows=Some(3)
+fib_us=1061 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111965
+running_us=163 source=file version=1 read_us=9 integrity_us=2 decode_us=12 validate_us=6
+listening_us=292 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=765 version=1
+rib_us=772 version=3 rows=Some(3)
+fib_us=780 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111973
+running_us=165 source=file version=1 read_us=8 integrity_us=1 decode_us=13 validate_us=7
+listening_us=313 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=762 version=1
+rib_us=769 version=3 rows=Some(3)
+fib_us=776 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111981
+running_us=225 source=file version=1 read_us=10 integrity_us=2 decode_us=14 validate_us=6
+listening_us=369 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=815 version=1
+rib_us=821 version=3 rows=Some(3)
+fib_us=829 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111989
+running_us=171 source=file version=1 read_us=9 integrity_us=2 decode_us=13 validate_us=6
+listening_us=303 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=756 version=1
+rib_us=763 version=3 rows=Some(3)
+fib_us=770 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3111997
+running_us=208 source=file version=1 read_us=9 integrity_us=2 decode_us=14 validate_us=7
+listening_us=351 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=831 version=1
+rib_us=838 version=3 rows=Some(3)
+fib_us=845 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112005
+running_us=191 source=file version=1 read_us=9 integrity_us=2 decode_us=14 validate_us=7
+listening_us=326 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=818 version=1
+rib_us=825 version=3 rows=Some(3)
+fib_us=833 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112015
+running_us=193 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=326 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=783 version=1
+rib_us=790 version=3 rows=Some(3)
+fib_us=798 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112023
+running_us=163 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=321 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=780 version=1
+rib_us=786 version=3 rows=Some(3)
+fib_us=793 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112031
+running_us=181 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=386 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=865 version=1
+rib_us=872 version=3 rows=Some(3)
+fib_us=880 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112039
+running_us=187 source=file version=1 read_us=8 integrity_us=2 decode_us=15 validate_us=8
+listening_us=334 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=850 version=1
+rib_us=857 version=3 rows=Some(3)
+fib_us=864 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112047
+running_us=227 source=file version=1 read_us=32 integrity_us=2 decode_us=15 validate_us=8
+listening_us=380 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=851 version=1
+rib_us=858 version=3 rows=Some(3)
+fib_us=865 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112055
+running_us=186 source=file version=1 read_us=8 integrity_us=2 decode_us=14 validate_us=8
+listening_us=332 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=1035 version=1
+rib_us=1043 version=3 rows=Some(3)
+fib_us=1050 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112063
+running_us=169 source=file version=1 read_us=8 integrity_us=2 decode_us=13 validate_us=7
+listening_us=303 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=883 version=1
+rib_us=892 version=3 rows=Some(3)
+fib_us=899 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112071
+running_us=179 source=file version=1 read_us=8 integrity_us=2 decode_us=14 validate_us=7
+listening_us=319 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=910 version=1
+rib_us=918 version=3 rows=Some(3)
+fib_us=925 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112079
+running_us=175 source=file version=1 read_us=8 integrity_us=2 decode_us=14 validate_us=8
+listening_us=334 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=825 version=1
+rib_us=835 version=3 rows=Some(3)
+fib_us=851 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112087
+running_us=170 source=file version=1 read_us=9 integrity_us=2 decode_us=13 validate_us=7
+listening_us=304 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=789 version=1
+rib_us=797 version=3 rows=Some(3)
+fib_us=804 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112097
+running_us=183 source=file version=1 read_us=9 integrity_us=2 decode_us=14 validate_us=8
+listening_us=337 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=816 version=1
+rib_us=823 version=3 rows=Some(3)
+fib_us=830 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112105
+running_us=169 source=file version=1 read_us=9 integrity_us=2 decode_us=14 validate_us=7
+listening_us=300 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=760 version=1
+rib_us=768 version=3 rows=Some(3)
+fib_us=775 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112113
+running_us=178 source=file version=1 read_us=9 integrity_us=2 decode_us=14 validate_us=7
+listening_us=316 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=833 version=1
+rib_us=841 version=3 rows=Some(3)
+fib_us=848 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112121
+running_us=168 source=file version=1 read_us=7 integrity_us=2 decode_us=13 validate_us=6
+listening_us=306 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=835 version=1
+rib_us=842 version=3 rows=Some(3)
+fib_us=849 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112129
+running_us=176 source=file version=1 read_us=8 integrity_us=2 decode_us=15 validate_us=8
+listening_us=313 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=899 version=1
+rib_us=907 version=3 rows=Some(3)
+fib_us=914 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112137
+running_us=158 source=file version=1 read_us=8 integrity_us=2 decode_us=12 validate_us=6
+listening_us=290 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=847 version=1
+rib_us=855 version=3 rows=Some(3)
+fib_us=863 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112145
+running_us=176 source=file version=1 read_us=9 integrity_us=2 decode_us=15 validate_us=7
+listening_us=318 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=853 version=1
+rib_us=863 version=3 rows=Some(3)
+fib_us=870 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112153
+running_us=212 source=file version=1 read_us=11 integrity_us=2 decode_us=13 validate_us=8
+listening_us=351 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=818 version=1
+rib_us=826 version=3 rows=Some(3)
+fib_us=832 confirmed_rows=3 rib_version=3
+shutdown reason=SIGINT
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+process=nos-router 0.1.0 pid=3112161
+running_us=171 source=file version=1 read_us=8 integrity_us=2 decode_us=12 validate_us=7
+listening_us=353 socket="/tmp/tmpxxdidmtj/lab/r1.sock" tasks=4
+interface_us=817 version=1
+rib_us=824 version=3 rows=Some(3)
+fib_us=831 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+
+r2
+product log
+process=nos-router 0.1.0 pid=3111700
+running_us=156 source=empty version=0 read_us=3 integrity_us=0 decode_us=0 validate_us=7
+listening_us=348 socket="/tmp/tmpxxdidmtj/lab/r2.sock" tasks=4
+interface_us=685 version=0
+rib_us=691 version=0 rows=Some(0)
+fib_us=697 confirmed_rows=0 rib_version=0
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+
+r3
+product log
+process=nos-router 0.1.0 pid=3111702
+running_us=149 source=empty version=0 read_us=3 integrity_us=0 decode_us=0 validate_us=6
+listening_us=357 socket="/tmp/tmpxxdidmtj/lab/r3.sock" tasks=4
+interface_us=690 version=0
+rib_us=698 version=0 rows=Some(0)
+fib_us=705 confirmed_rows=0 rib_version=0
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+remaining_tasks=0
+
+removed namespaces t14-70e4af672e8c4184a017f9af1cb8a202
+PASS Router stress

@@ -1,19 +1,19 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T13 提供可选 Interface、IPv4 Route、Forwarding 和本地 Management CLI，正式 Router 组装留待 RS-T14。
+面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。M2 的 RS-T14 将 Interface、IPv4 Route、Forwarding 和本地 Management 集成到正式 nos-router。见 [Router 使用指南](docs/user-guide/router.md) 和 [验收报告](docs/reports/RS-T14-summary.md)。
 
 安装 Git、Bash、Python 3、rustup 和系统 C 链接器后，在仓库根目录执行
 
 ```bash
 ./scripts/verify.sh
-cargo run --release --locked -p nos-router
+cargo run --release --locked -p nos-router -- --version
 ```
 
-Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml 选择 stable。验证脚本核查依赖方向、格式、普通与全特性目标、Clippy、Debug 与 Release 测试、文档测试、构建及产品运行。日志见 target/verification/，API 文档见 target/doc/nos_platform/index.html 和 target/doc/nos_contract/index.html。
+使用 `--version` 查看版本。正常运行前需准备私有目录和独立网络环境。工具链由 rust-toolchain.toml 选择 stable。验证脚本核查依赖方向、格式、普通与全特性目标、Clippy、Debug 与 Release 测试、文档测试、构建及产品运行。日志见 target/verification/，API 文档见 target/doc/nos_platform/index.html 和 target/doc/nos_contract/index.html。
 
 - [RS-T8 验收](docs/reports/RS-T8-summary.md) · [设计](docs/reports/RS-T8-design.md) · [迁移与性能](docs/reports/RS-T8-migration-report.md) · [验证矩阵](docs/reports/RS-T8-verification.md)
 - 新模型按需使用 `nos_contract::{TableSpec, Validate}`。原 `nos_platform::data::TableSpec` 和 `nos_platform::config::Validate` 导入继续有效。
-- Model 提供接口、路由和转发模型，Network 负责协调与查询，Management 提供本地会话、配置和业务展示。Router 尚未组装运行时、Linux 接口或 CLI。
+- Model 提供接口、路由和转发模型，Network 负责协调与查询，Management 提供本地会话、配置和业务展示。Router 创建运行时，注入统一配置、公共表及业务查询对象。
 - [第一阶段验收](docs/reports/RS-T7-summary.md) · [V1～V25 验证](docs/reports/RS-T7-verification.md) · [架构审核](docs/reports/RS-T7-architecture-review.md) · [代码与 API 清单](docs/reports/RS-T7-code-inventory.md)
 - [RS-T6 最终性能](docs/reports/RS-T6.3-performance.md) · [稳定性与已知限制](docs/reports/RS-T6.3-stability.md)。第一阶段以已知限制关闭。
 - [总体架构](docs/architecture/software-architecture.md) · [架构决策](docs/architecture/architecture-decisions.md)
@@ -36,7 +36,7 @@ Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml �
 
 ## RS-T10 Interface
 
-Linux 上用 `cargo build -p nos-network --features interface --locked` 选配 Interface。默认图不拉入 Netlink。集成程序组装一个 Tokio 业务 Task，从 Config Center 读取配置，通过 Platform 下发并回读内核，批量更新 InterfaceTable。Query 提供结构化只读查询。配置提交与应用结果独立，查询时检查版本和同步有效性。
+Linux 上用 `cargo build -p nos-network --features interface --locked` 选配 Interface。Network 库默认图不拉入 Netlink。集成程序组装一个 Tokio 业务 Task，从 Config Center 读取配置，通过 Platform 下发并回读内核，批量更新 InterfaceTable。Query 提供结构化只读查询。配置提交与应用结果独立，查询时检查版本和同步有效性。
 
 `./scripts/interface-test.sh functional` 需要 sudo -n、iproute2、ping 和 timeout。测试在临时 Namespace 中执行，只有对端由脚本预配地址。无参数另运行 300 秒稳定性测试。
 
@@ -76,3 +76,9 @@ cargo build --locked --release -p nos-management --features client --bin nos-cli
 ```
 
 [CLI 命令参考](docs/user-guide/cli-reference.md) · [交付](docs/reports/RS-T13-summary.md) · [设计](docs/reports/RS-T13-design.md) · [验收](docs/reports/RS-T13-verification.md) · [稳定性及性能](docs/reports/RS-T13-stability-report.md)
+
+## RS-T14 正式产品
+
+`./scripts/verify-router.sh functional` 构建两个 Release 程序，在临时五个 Namespace 内用独立 CLI 配置三个正式 Router，并验证 Save、无回放重启、双向 Ping、TCP 内容及异常退出。需要 Linux、iproute2、iputils、util-linux、Python 3 和免交互 sudo。可另选 `scale` 或 `stress`，日志写入 target/verification。
+
+[产品组装](docs/reports/RS-T14-design.md) · [V1～V50](docs/reports/RS-T14-verification.md) · [资源与恢复](docs/reports/RS-T14-stability-report.md)

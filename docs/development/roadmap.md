@@ -26,7 +26,7 @@
 
 ## M2 · Minimum NOS
 
-当前只执行 RS-T13。后续条目表示规划，启动需独立任务指令。M3～M5 里程碑沿用上表。
+当前只执行 RS-T14。后续条目表示规划，启动需独立任务指令。M3～M5 里程碑沿用上表。
 
 |任务|范围|状态|
 |---|---|---|
@@ -35,8 +35,8 @@
 |[RS-T10](../reports/RS-T10-summary.md)|Interface 业务|CONDITIONAL READY|
 |[RS-T11](../reports/RS-T11-summary.md)|Route 业务|READY|
 |[RS-T12](../reports/RS-T12-summary.md)|Forwarding 业务|CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS|
-|[RS-T13](../reports/RS-T13-summary.md)|Management 与 CLI|提交架构审核|
-|RS-T14|Router 产品集成|未启动|
+|[RS-T13](../reports/RS-T13-summary.md)|Management 与 CLI|CONDITIONAL READY|
+|[RS-T14](../reports/RS-T14-summary.md)|Router 产品集成|提交架构审核|
 |RS-T15|性能及稳定性验证|未启动|
 |RS-T16|M2 阶段验收|未启动|
 
@@ -57,3 +57,9 @@ RS-T13 的大表格式化、连接并发、Startup I/O 和 RSS 长时变化也�
 ### 产品形态
 
 优先完成盒式设备 NOS，暂缓分布式 NOS。保留多板卡框式设备扩展能力，当前不建设跨节点通信和分布式数据复制。M3 及以后里程碑编号保持不变，M2 验收时统一刷新。
+
+### RS-ADJ-10 CLI 声明式命令定义
+
+后续以 Rust 统一声明命令语法、强类型参数和校验、帮助、补全、冲突检测、Handler 绑定及产品编译选配。RS-T14 沿用原命令实现。暂不引入跨板通信、分布式数据同步或主备框架。
+
+RS-T14 保留 CLI 同步格式化与输出容量限制、真实内核失败至 CLI 全链路覆盖缺口和长期稳定性问题。异常退出遗留的 UDS、历史地址和路由仍需人工核实，M3 再设计接管。

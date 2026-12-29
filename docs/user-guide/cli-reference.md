@@ -1,6 +1,6 @@
-# nos-cli 命令参考 · RS-T13
+# nos-cli 命令参考 · RS-T14
 
-客户端运行在本机，通过 Unix Domain Socket 访问已启动的管理服务。测试程序提供服务端实例，正式 Router 尚未组装。请用启动服务的本地用户访问其私有目录。示例路径为调用方约定。
+客户端运行在本机，通过 Unix Domain Socket 访问已启动的管理服务。服务端由 [nos-router](router.md) 组装。请用启动服务的本地用户访问其私有目录。示例路径为调用方约定。
 
 ```bash
 cargo build --release --locked -p nos-management --features client --bin nos-cli
@@ -92,3 +92,5 @@ PREFIX 必须含前缀长度，主机位会被规范化。支持 `0.0.0.0/0` 和
 |`show ip forwarding differences`|Pending、Failed、Conflict 和撤回失败|
 
 Forwarding 的 Ready 表示完成观察。只有 Installed 表示该项已确认。Lost 时先检查同步原因。各表和报告分别读取，发生并发变更时应复查关联版本。
+
+正式产品的 `show version` 返回产品版本、组装时 Unix 秒、Startup 来源和初始版本。`show system status` 另列当前 Running 版本及 Interface、RIB、Forwarding 状态。检查应用结果还应查询 `show interface status`、`show ip route candidates`、`show ip forwarding failures` 和 `show ip fib`。仅 Save 成功的版本用于冷启动恢复。

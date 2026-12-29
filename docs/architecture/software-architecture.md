@@ -1,16 +1,16 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · RS-T13
+## 当前实现 · RS-T14
 
-Cargo Workspace 使用 edition 2024 和 resolver 3，共六个成员。Contract 只定义 TableSpec 与 Validate，Platform 保留旧路径的同一 Trait 重导出。表、存储、访问权限、订阅和配置中心均由 Platform 提供。Model、Network 已提供可选 Interface、Route、Forwarding 模型与业务，Management 提供可选 UDS 服务及独立 nos-cli。Router 是同步入口，打印产品与版本后退出。详见[契约和依赖设计](../reports/RS-T8-design.md)。
+Cargo Workspace 使用 edition 2024 和 resolver 3，共六个成员。Contract 只定义 TableSpec 与 Validate，Platform 保留旧路径的同一 Trait 重导出。表、存储、访问权限、订阅和配置中心均由 Platform 提供。Model、Network 已提供可选 Interface、Route、Forwarding 模型与业务，Management 提供可选 UDS 服务及独立 nos-cli。Router 在一个 Tokio current_thread Runtime 中运行四个主任务，持久化 I/O 沿用阻塞线程池。详见[契约和依赖设计](../reports/RS-T8-design.md)。
 
 ```text
-默认生产编译图
-nos-platform ──→ nos-contract
-nos-model        nos-network        nos-management        nos-router
-测试附加关系
-nos-router ──→ nos-platform
-           └─→ nos-model (test-model) ──→ nos-contract
+Router 产品依赖
+nos-router → nos-management → nos-network
+nos-router → nos-network, nos-model, nos-platform, tokio
+nos-management, nos-network → nos-model, nos-platform
+nos-model, nos-platform → nos-contract
+独立 nos-cli → nos-management (client)
 ```
 
 ### M2 已确认的设计方向
@@ -27,7 +27,7 @@ Platform 内部的 linux-access 特性提供 Linux 接口、IPv4 地址与单路
 
 Linux 上启用 nos-network/interface 引用 nos-model/interface 与 nos-platform/linux-access。Model 通过 Contract 定义 Interfaces 校验与 InterfaceTable。Network 的单个 Manager Task 消费最新 Running Config，串行修改、回读内核，按差异发布状态。接口名关联配置，ifindex 仅为运行属性。外部漂移可见于应用结果，独立模式下可重复提交恢复，统一事务下需接口域变化或重启。删除只针对本次运行中有新增成功依据的 IPv4 地址。
 
-订阅者从 ReadHandle 消费变化集合，使用 Query::report 检查同步有效性。失同步时撤回公共表行并重建两个 socket。Management 依赖 Query 的业务查询语义。测试组装见 [interface-check](../../tools/interface-check.rs)，Router 仍为版本入口。[详细设计](../reports/RS-T10-design.md)。
+订阅者从 ReadHandle 消费变化集合，使用 Query::report 检查同步有效性。失同步时撤回公共表行并重建两个 socket。Management 依赖 Query 的业务查询语义。测试组装见 [interface-check](../../tools/interface-check.rs)，正式入口见 [产品组装](../../products/router/src/product.rs)。[详细设计](../reports/RS-T10-design.md)。
 
 ### Route 业务
 
@@ -49,7 +49,7 @@ UDS 仅服务外部本地管理。优先面向盒式设备，保留未来框式�
 
 ### 规划与未实现范围
 
-[RS-T14～T16](../development/roadmap.md) 仅为任务规划。尚未建立正式产品组装和设备接入。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
+[RS-T14](../reports/RS-T14-design.md) 从 Startup 恢复统一 Running，并将三个公共表的唯一写者分别交给 Interface、Route、Forwarding。正常退出顺序为 Management、Forwarding、Route、Interface。RS-T15 和 RS-T16 尚未启动。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
 
 ### 延续的限制
 
