@@ -7,4 +7,4 @@ cargo build --release --locked -p nos-management --features interface,route,forw
 uname -a
 date -u
 getconf CLK_TCK
-sudo -n python3 -u scripts/management-test.py "${1:-functional}" "$PWD/target/release/examples/management-check" "$PWD/target/release/nos-cli"
+sudo -n python3 -Bu scripts/management-test.py "${1:-functional}" "$PWD/target/release/examples/management-check" "$PWD/target/release/nos-cli"

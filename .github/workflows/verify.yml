@@ -43,8 +43,12 @@ jobs:
           python3 scripts/check-management.py target/verification/management.log
       - name: Router product namespace integration
         run: ./scripts/verify-router.sh functional
+      - name: RS-T15 Release smoke
+        run: ./scripts/verify-perf.sh --profile quick --only core,route,interface,product,management,config
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: verification-${{ matrix.runner }}
-          path: target/verification/*.log
+          path: |
+            target/verification/*.log
+            target/verification/perf-*/**

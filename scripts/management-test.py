@@ -9,6 +9,7 @@ import sys
 import tempfile
 import time
 import uuid
+from perf_uds import call, connect, frame, receive
 from concurrent.futures import ThreadPoolExecutor
 
 mode, binary, client = sys.argv[1:]
@@ -123,38 +124,6 @@ def configuration(node):
         lines.extend([f"interface {name}","no shutdown","mtu 1500","ip address "+addr,"exit"])
     lines.extend(f"ip route 192.168.{n}.0/24 {g}" for n,g in routes)
     return "\n".join(lines)
-
-
-def connect():
-    s=socket.socket(socket.AF_UNIX)
-    s.settimeout(12)
-    s.connect("r1.sock")
-    return s
-
-
-def frame(line,i=1):
-    data=json.dumps(dict(id=i,command=line)).encode()
-    return struct.pack("!I",len(data))+data
-
-
-def receive(s):
-    def read(n):
-        data=bytearray()
-        while len(data)<n:
-            b=s.recv(n-len(data))
-            assert b,"unexpected EOF"
-            data.extend(b)
-        return data
-    size,=struct.unpack("!I",read(4))
-    return json.loads(read(size))
-
-
-def call(s,line,i=1):
-    start=time.perf_counter_ns()
-    s.sendall(frame(line,i))
-    r=receive(s)
-    assert r["id"]==i and r["ok"],r
-    return r,time.perf_counter_ns()-start
 
 
 dest="192.168.3.0/24"

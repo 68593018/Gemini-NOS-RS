@@ -15,6 +15,14 @@ use std::{
 use tokio::sync::{oneshot, watch};
 
 fn sample() {
+    println!(
+        "{}",
+        fs::read_to_string("/proc/self/smaps_rollup")
+            .unwrap()
+            .lines()
+            .find(|l| l.starts_with("Pss:"))
+            .unwrap()
+    );
     let stat = fs::read_to_string("/proc/self/stat").unwrap();
     let fields: Vec<_> = stat.split_whitespace().collect();
     println!(
@@ -66,8 +74,8 @@ async fn confirm(
     );
     sample();
 }
-async fn scale(count: usize) {
-    println!("memory static_routes={count}");
+async fn scale(count: usize, direct: usize, extended: bool) {
+    println!("memory static_routes={count} direct={direct}");
     let c = Config::new(Routes(
         (0..count)
             .map(|n| StaticRoute {
@@ -91,6 +99,12 @@ async fn scale(count: usize) {
         }]
         .into(),
     };
+    for i in 1..direct {
+        row.addresses.insert(Address {
+            ip: (0xac100001 + (i as u32) * 256).into(),
+            length: 24,
+        });
+    }
     writer.upsert(row.name.clone(), row.clone()).unwrap();
     let (_tx, status) = watch::channel(Report {
         sync: SyncState::Ready,
@@ -103,26 +117,53 @@ async fn scale(count: usize) {
     sample();
     let t = Instant::now();
     let task = tokio::spawn(m.run(rx));
-    confirm(&q, (0, 1), t, count + 1, 0, count + 1, "build").await;
+    confirm(&q, (0, 1), t, count + direct, 0, count + direct, "build").await;
     let mut tx = c.begin();
     let key = tx.edit().0[0].destination;
     tx.edit().0[0].gateway = "192.0.2.3".parse().unwrap();
     let t = Instant::now();
     c.commit(tx).unwrap();
-    confirm(&q, (1, 1), t, count + 1, count as u64 + 1, 1, "commit").await;
+    confirm(
+        &q,
+        (1, 1),
+        t,
+        count + direct,
+        (count + direct) as u64,
+        1,
+        "commit",
+    )
+    .await;
     assert_eq!(
         q.get(key).unwrap().unwrap().next_hop.gateway,
         Some("192.0.2.3".parse().unwrap())
     );
+    let mut version = 1;
+    if extended {
+        for (delta, label, last) in [
+            (count / 100, "pct1", 4),
+            (count / 10, "pct10", 5),
+            (count, "full", 6),
+        ] {
+            let mut tx = c.begin();
+            for (i, route) in tx.edit().0.iter_mut().take(delta).enumerate() {
+                route.gateway = std::net::Ipv4Addr::new(192, 0, 2, last + (i % 2) as u8 * 10);
+            }
+            let before = q.report().changes;
+            let t = Instant::now();
+            c.commit(tx).unwrap();
+            version += 1;
+            confirm(&q, (version, 1), t, count + direct, before, delta, label).await;
+        }
+    }
     for (admin, iv, n, label) in [
         (Admin::Down, 2, 0, "withdraw"),
-        (Admin::Up, 3, count + 1, "restore"),
+        (Admin::Up, 3, count + direct, "restore"),
     ] {
         let before = q.report().changes;
         row.admin = admin;
         let t = Instant::now();
         writer.upsert(row.name.clone(), row.clone()).unwrap();
-        confirm(&q, (1, iv), t, n, before, count + 1, label).await;
+        confirm(&q, (version, iv), t, n, before, count + direct, label).await;
     }
     stop.send(()).unwrap();
     task.await.unwrap().unwrap();
@@ -135,8 +176,13 @@ fn main() {
         .build()
         .unwrap()
         .block_on(async {
-            for n in [100, 1000, 10000] {
-                scale(n).await;
+            if let Ok(n) = std::env::var("T15_STATIC") {
+                let d = std::env::var("T15_DIRECT").unwrap();
+                scale(n.parse().unwrap(), d.parse().unwrap(), true).await;
+            } else {
+                for n in [100, 1000, 10000] {
+                    scale(n, 1, false).await;
+                }
             }
             println!("PASS V39");
         });

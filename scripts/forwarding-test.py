@@ -1,4 +1,5 @@
 """Disposable five-namespace RS-T12 fixture. All router configuration is in Rust."""
+import json
 import os
 from pathlib import Path
 import subprocess as sp
@@ -8,7 +9,7 @@ import time
 import uuid
 
 mode, binary = sys.argv[1:]
-assert mode in ("functional", "stress", "scale")
+assert mode in ("functional", "stress", "scale", "extended")
 tag = "t12-" + uuid.uuid4().hex
 ns = {n: tag+n for n in ("a", "r1", "r2", "r3", "b")}
 procs = {}
@@ -132,7 +133,16 @@ def main():
         cmd(action="route-restart")
         ping()
     start = clock()
-    if mode == "scale":
+    if mode == "extended":
+        for n in (50000,100000):
+            for trial in range(4):
+                cmd(action="delete",count=2)
+                for action,count in [("scale",n+2),("single",n+2),("delete",2)]:
+                    t=clock()
+                    cmd(action=action,count=count)
+                    print("DATA",json.dumps(dict(case=action,n=n,trial=trial,ms=(clock()-t)*1000)))
+                cmd(action="rollback")
+    elif mode == "scale":
         for n in [100, 1000, 10000]:
             cmd(action="delete", count=2)
             cmd(action="scale", count=n+2)
