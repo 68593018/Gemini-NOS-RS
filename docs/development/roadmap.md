@@ -26,7 +26,7 @@
 
 ## M2 · Minimum NOS
 
-当前只执行 RS-T14。后续条目表示规划，启动需独立任务指令。M3～M5 里程碑沿用上表。
+RS-T16 进行阶段验收，是否关闭由架构审核决定。M3～M5 沿用既有编号，规划顺序与启动授权分开管理。
 
 |任务|范围|状态|
 |---|---|---|
@@ -37,47 +37,38 @@
 |[RS-T12](../reports/RS-T12-summary.md)|Forwarding 业务|CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS|
 |[RS-T13](../reports/RS-T13-summary.md)|Management 与 CLI|CONDITIONAL READY|
 |[RS-T14](../reports/RS-T14-summary.md)|Router 产品集成|提交架构审核|
-|[RS-T15](../reports/RS-T15-summary.md)|性能及稳定性验证|已评估，V35 转入 RS-T15.1|
-|[RS-T15.1](../reports/RS-T15.1-summary.md)|单线程、多线程及多核 Runtime|等待架构审核|
-|RS-T16|M2 阶段验收|未启动|
+|[RS-T15](../reports/RS-T15-summary.md)|性能及稳定性验证|V35 经 RS-T15.1 处理，V44 保留|
+|[RS-T15.1](../reports/RS-T15.1-summary.md)|单线程、多线程及多核 Runtime|CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS|
+|[RS-T16](../reports/RS-T16-summary.md)|M2 阶段验收|CONDITIONAL READY，待最终架构审核|
 
 ### Network 业务选配
 
 M2 暂时保留 nos-network 单 Crate，Interface、Route、Forwarding 按内部 Module 组织。后续必须按业务域拆分独立 Crate，建议 M5 启动前完成基础业务域拆分，具体时机由架构评审决定。BGP、OSPF、ISIS 等新增协议原则上各自独立。产品选择业务时同步裁剪 Management 的 CLI 命令和 Query API 依赖，未选配业务不参与产品编译，不占用运行资源。
 
-### RS-T15 性能及稳定性跟踪
+### M2 结转与正式裁决
 
-复核 [RS-T8 配对测量](../reports/RS-T8-migration-report.md) 中尚未完全解释的差异。ARM64 四读者下，10 万项写吞吐下降 13.6%，百万项下降 1.9%，百万项写入 P99.9 从 38.98 μs 增至 72.40 μs。RS-T9、RS-T10 不调整 Data Core，不重跑 RS-T6 全量矩阵。
+详见 [RS-T16 架构裁决](../reports/RS-T16-architecture-decisions.md)、[性能基线](../reports/RS-T16-performance-baseline.md)与[限制清单](../reports/RS-T16-known-limitations.md)。本次确认下列方向，实施细节按专项评审。
 
-RS-T15 同时复核 [RS-T10](../reports/RS-T10-stability-report.md) 的全量扫描成本、配置确认尾延迟和内存增长。两轮 ARM64 预热后 RSS 增加 248 / 240 KiB，P99 6.161 / 5.492 ms，最大 44.495 / 14.226 ms。RS-T11 的全量选路及跨表收敛开销也需扩大规模观察。上述采样不构成产品性能门槛。
+|编号|方向|衔接点|
+|---|---|---|
+|RS-ADJ-21|正式支持多线程、多核，默认 CurrentThread|已交付，持续按设备验证线程与资源预算|
+|RS-ADJ-22|下一跳解析复用通用 Patricia Trie 的最长前缀查询|与 ADJ-24 联合评审，避免重复建设 LPM 索引|
+|RS-ADJ-23|增量下发，RIB/FIB 均管理本地、直连路由。Interface 配地址，Linux 优先自动生成|正常流程避免全量 Dump，不建全量 Kernel Route Cache，保留异常恢复。确认与安全 Replace 待审|
+|RS-ADJ-24|Platform 通用多 Storage，分离基础存储与扩展查询|HashMap、BTreeMap、Patricia Trie、HashMap＋有序索引。接口和优先级待审|
+|RS-ADJ-25|Interface 增量状态同步|保留初始化和异常时的全量恢复|
+|RS-ADJ-26|保留 Data Core 并发控制|针对读写争用及尾延迟按实测决定是否优化|
+|RS-ADJ-27|区分下发成功、失败、结果未知|真实内核删除失败仍待验证，保留所有权前提|
 
-RS-T12 的批量路由全表回读、组播溢出和控制面收敛时间留至 RS-T15 复测。跨进程持久化所有权与崩溃后接管留至 M3。
+### 后续里程碑与任务建议
 
-RS-T13 的大表格式化、连接并发、Startup I/O 和 RSS 长时变化也留至 RS-T15。RS-T8 至 RS-T12 的性能遗留继续保留。
+优先完成盒式设备 NOS。暂缓分布式 NOS，保留多板卡框式设备的扩展能力。下列任务包均为建议，未分配正式任务编号，也未启动新阶段。
 
-### 产品形态
+|沿用里程碑|建议拆分与先后关系|建议出口|
+|---|---|---|
+|M3 Reliable NOS|先定义单节点资源身份与接管边界，再验证异常退出、任务故障、配置损坏与恢复，最后演练故障恢复及升级|进程重启后能解释存量 UDS、地址和路由归属，恢复 Running 与实际转发状态，记录中断和回退|
+|M4 Distributed NOS|保留编号，暂缓实施。先记录多板卡产品的资源作用域、权威写者和故障域要求|开展跨板通信、复制、HA 前另行审核需求及启动条件|
+|M5 Network Expansion|建议在扩展前完成基础业务域拆分。评估完整接口类型、IPv6、动态路由，按协议分项审核|独立选配业务和命令，可验证各产品的依赖、资源及互通性|
 
-优先完成盒式设备 NOS，暂缓分布式 NOS。保留多板卡框式设备扩展能力，当前不建设跨节点通信和分布式数据复制。M3 及以后里程碑编号保持不变，M2 验收时统一刷新。
+跨阶段建议先评审通用 Storage 与查询能力，再按规模组织 Route 增量计算、Forwarding 增量确认及 Interface 增量同步。每项都应对照 M2 的正确性和资源基线，保留异常重建测试。优先次序由架构确认。
 
-### RS-ADJ-10 CLI 声明式命令定义
-
-后续以 Rust 统一声明命令语法、强类型参数和校验、帮助、补全、冲突检测、Handler 绑定及产品编译选配。RS-T14 沿用原命令实现。暂不引入跨板通信、分布式数据同步或主备框架。
-
-RS-T14 保留 CLI 同步格式化与输出容量限制、真实内核失败至 CLI 全链路覆盖缺口和长期稳定性问题。异常退出遗留的 UDS、历史地址和路由仍需人工核实，M3 再设计接管。
-
-### M2 验收前的 RS-ADJ-21～27 跟踪
-
-RS-ADJ-21 要求单进程内支持多线程、多核运行。RS-T15.1 在 Product 提供单 Runtime 的部署选择，保留 CurrentThread 默认值。验收依据见[验证矩阵](../reports/RS-T15.1-verification.md)。RS-T16 须等待架构审核和显式启动。
-
-RS-ADJ-22～27 的逐号裁决原文未随任务提供。下列方向按任务边界及 [T15 问题清单](../reports/RS-T15-bottleneck-analysis.md) 汇总，编号对应关系待架构核对。此次不实施。
-
-|后续方向|计划与前置条件|
-|---|---|
-|多 Storage 扩展|保留同一表契约下选择多种存储的能力。后续规模专项比较前缀索引、有序表和现有实现的内存及更新成本。|
-|Data Core 并发|保留单写多读和业务写权限。先复测争用及尾延迟，锁改动单独审核。|
-|Interface|后续评估增量同步，保留真实事件丢失后的全量恢复与校验。|
-|Route|规模扩展前验证下一跳查找、依赖更新及版本一致性。|
-|Forwarding|评估增量下发与定点回读，保留所有权、确认、失败可见性和周期核对。|
-|Management|后续评估大表分页与同步工作预算，保留 RS-ADJ-10 声明式 CLI 和按产品编译裁剪。|
-
-仍以盒式设备优先，保留多板卡框式设备扩展要求。Network 按业务域拆分独立 Crate 的计划继续有效，建议在 M5 前完成基础拆分。M3 另行处理异常接管，跨板通信、分布式复制和 HA 不在本阶段实施。
+RS-ADJ-10 声明式 CLI 继续纳入计划，统一命令语法、强类型参数、帮助、补全、冲突检查和 Handler 绑定。与 Network 分域及产品编译选配共同验证 Management 命令和 Query API 裁剪。分页、容量与同步格式化成本另行评审。
