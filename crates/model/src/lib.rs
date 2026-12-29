@@ -31,3 +31,6 @@ pub mod interface;
 
 #[cfg(feature = "route")]
 pub mod route;
+
+#[cfg(feature = "forwarding")]
+pub mod forwarding;

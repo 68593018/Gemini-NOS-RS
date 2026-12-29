@@ -1,4 +1,4 @@
-"""Check compiled dependency sets and compare test names against the RS-T8 log."""
+"""Check compiled dependency sets and compare test names against the RS-T11 log."""
 from collections import Counter
 from pathlib import Path
 import re
@@ -22,14 +22,14 @@ def cases(log, flags):
     return Counter(re.findall(r"^test (.+) \.\.\. ok$", block, re.M))
 
 
-base = Path("docs/reports/evidence/RS-T11/baseline.log").read_text()
+base = Path("docs/reports/evidence/RS-T12/baseline.log").read_text()
 now = Path(sys.argv[1]).read_text()
 for profile in ("", "--release "):
     original = cases(base, profile)
     assert original.total() == 79
     for features in ("", "--all-features "):
         original = cases(base, features + profile)
-        assert original.total() == (88 if features else 79)
+        assert original.total() == (93 if features else 79)
         current = cases(now, features + profile)
         assert not original - current, original - current
         print("V1 V42", features, profile, original.total(), "preserved,", current.total(), "passed")
@@ -44,7 +44,7 @@ for label, libs in [("default", default), ("enabled", enabled), ("added", enable
     print(label, len(libs), sorted(libs))
 print("PASS V3 V32")
 for flags, linux in [((), False), (("route",), False), (("interface",), True),
-                     (("interface", "route"), True)]:
+                     (("interface", "route"), True), (("forwarding",), True)]:
     args = ["--features", ",".join(flags)] if flags else []
     libs = packages("-p", "nos-network", *args)
     print("network", flags, len(libs), sorted(libs))

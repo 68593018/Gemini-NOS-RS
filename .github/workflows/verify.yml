@@ -31,6 +31,11 @@ jobs:
         run: |
           set -o pipefail
           ./scripts/route-test.sh functional 2>&1 | tee target/verification/route.log
+      - name: Forwarding namespace integration
+        run: |
+          set -o pipefail
+          ./scripts/forwarding-test.sh functional 2>&1 | tee target/verification/forwarding.log
+          python3 scripts/check-forwarding.py target/verification/forwarding.log
       - uses: actions/upload-artifact@v6
         if: always()
         with:

@@ -4,7 +4,7 @@ use rtnetlink::{
     packet_core::{NLM_F_CREATE, NLM_F_EXCL, NLM_F_REPLACE},
     packet_route::{
         AddressFamily, RouteNetlinkMessage as Msg,
-        route::{RouteAddress, RouteAttribute as Attr, RouteMessage, RouteType},
+        route::{RouteAddress, RouteAttribute as Attr, RouteFlags, RouteMessage, RouteType},
     },
 };
 use std::net::Ipv4Addr;
@@ -37,8 +37,9 @@ impl Route {
             supported: h.kind == RouteType::Unicast
                 && h.tos == 0
                 && h.source_prefix_length == 0
-                && h.flags.is_empty(),
+                && (h.flags - RouteFlags::Linkdown).is_empty(),
         };
+        let mut preferred_source = false;
         for a in m.attributes {
             match a {
                 Attr::Destination(RouteAddress::Inet(v)) => r.destination.ip = v,
@@ -46,9 +47,13 @@ impl Route {
                 Attr::Oif(i) => r.output = Some(i),
                 Attr::Table(t) => r.table = t,
                 Attr::Priority(p) => r.metric = Some(p),
-                Attr::PrefSource(_) | Attr::CacheInfo(_) => {}
+                Attr::PrefSource(_) => preferred_source = true,
+                Attr::CacheInfo(_) => {}
                 _ => r.supported = false,
             }
+        }
+        if preferred_source && r.gateway.is_some() {
+            r.supported = false;
         }
         Ok(r)
     }
@@ -139,5 +144,18 @@ impl Linux {
             return Err(Error::NotFound(None));
         }
         self.change(Msg::DelRoute(x.message()?), 0).await
+    }
+}
+
+impl Linux {
+    /// Submit a fully specified delete after a caller's dump. Avoid a second
+    /// full dump per row. Linux matches protocol, priority, gateway and OIF.
+    pub async fn delete_gateway_path(&mut self, r: &Route) -> Result<()> {
+        if r.gateway.is_none() || r.output.is_none() || r.metric.unwrap_or_default() == 0 {
+            return Err(Error::Invalid(
+                "require gateway, interface and nonzero metric",
+            ));
+        }
+        self.change(Msg::DelRoute(r.message()?), 0).await
     }
 }

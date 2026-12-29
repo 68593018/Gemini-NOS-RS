@@ -8,6 +8,7 @@ publish.workspace = true
 workspace = true
 
 [features]
+forwarding = ["route", "nos-model/forwarding", "nos-platform/linux-access"]
 interface = ["dep:nos-model", "dep:nos-platform", "dep:tokio", "nos-platform/linux-access"]
 route = ["dep:nos-model", "dep:nos-platform", "dep:tokio", "nos-model/route"]
 
@@ -33,3 +34,8 @@ serde = { version = "1", features = ["derive"] }
 name = "route-scale"
 path = "../../tools/route-scale.rs"
 required-features = ["route"]
+
+[[example]]
+name = "forwarding-check"
+path = "../../tools/forwarding-check.rs"
+required-features = ["interface", "forwarding"]

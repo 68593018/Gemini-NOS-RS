@@ -8,3 +8,6 @@ pub mod interface_status;
 
 #[cfg(all(target_os = "linux", feature = "route"))]
 pub mod route;
+
+#[cfg(all(target_os = "linux", feature = "forwarding"))]
+pub mod forwarding;

@@ -57,7 +57,26 @@ pub struct Query {
     reader: ReadHandle<RibTable>,
     view: watch::Receiver<View>,
 }
+#[derive(Clone)]
+pub struct Status(watch::Receiver<View>);
+impl Status {
+    pub fn current(&self) -> Report {
+        self.0.borrow().report.clone()
+    }
+    pub fn snapshot(&mut self) -> Report {
+        self.0.borrow_and_update().report.clone()
+    }
+    pub fn closed(&self) -> bool {
+        self.0.has_changed().is_err()
+    }
+    pub async fn changed(&mut self) -> bool {
+        self.0.changed().await.is_ok()
+    }
+}
 impl Query {
+    pub fn subscribe(&self) -> Status {
+        Status(self.view.clone())
+    }
     pub fn report(&self) -> Report {
         self.view.borrow().report.clone()
     }
@@ -286,3 +305,7 @@ impl<C> Drop for Manager<C> {
         let _ = self.publish(Rib::new());
     }
 }
+
+#[cfg(all(test, feature = "forwarding"))]
+#[path = "../forwarding/lifecycle.rs"]
+mod forwarding_tests;
