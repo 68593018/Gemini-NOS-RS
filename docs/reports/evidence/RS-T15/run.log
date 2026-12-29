@@ -1,0 +1,281 @@
+extended core route interface backlog product trace management config boundary failure runtime traffic forwarding instances lifecycle
+Tue Dec 29 06:34:24 UTC 2026
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  1476485120  1705689088     5734400  9558056960 11027197952
+Swap:     4294963200   322396160  3972567040
+pid 3671686's current affinity list: 0,1
+0::/user.slice/user-1001.slice/session-69.scope
+3.36 3.86 4.04 2/366 3671696
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/memory.max
+max
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/cpu.stat
+usage_usec 25301072347
+user_usec 15209465522
+system_usec 10091606825
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+/sys/fs/cgroup/user.slice/user-1001.slice/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/user-1001.slice/memory.max
+max
+/sys/fs/cgroup/user.slice/user-1001.slice/cpu.stat
+usage_usec 155184949907
+user_usec 99652472292
+system_usec 55532477615
+nice_usec 76460915
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+/sys/fs/cgroup/user.slice/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/memory.max
+max
+/sys/fs/cgroup/user.slice/cpu.stat
+usage_usec 155184973873
+user_usec 99652480076
+system_usec 55532493796
+nice_usec 76460915
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+COMMAND         %CPU
+cc1              100
+bash            12.5
+agy              7.8
+codex            0.8
+python3          0.3
+kworker/1:0-eve  0.1
+sshd-session     0.1
+codex            0.1
+kworker/0:1-eve  0.1
+kworker/0:2-mm_  0.1
+codex            0.1
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+bc9a0c4f37c8e8e044e1f2f910c8e1f23cecdd2e
+## main...origin/main
+?? docs/reports/evidence/RS-T15/
+6bb9c4ed12e768d7b1a31159a6ab15d26dd289909d2bfb2833a55ccb5ccf87c4  scripts/perf_boundary.py
+3970b0f850d1528b4a7574215239861009aedd18d7d0fe56ccb975d54e3fa854  scripts/perf_build.py
+4c8683129992bb562ff1c5e4c796c77202bea02ed1784ff7c498c1438d3ef8bb  scripts/perf_counts.py
+ac928f644732d75087cb6a7c068f06743ec9837e736f2afd0797f524468bf159  scripts/perf_lab.py
+8b3539e961bcb014a812e80a4392906b6948fdffc07d0b3a7d4af5c2b3940d90  scripts/perf_memory.py
+4203fb84c4642a2b3d48ab41d4af1c0b6da046afb65ccb640f0db16c43af07a5  scripts/perf_summary.py
+54d07acfcbe35764da2545d63912dee129585403b8b07957e55210af16339448  scripts/perf_trace.py
+5f8f1a7a88d2d8209c1ed37d661114a31597a3e26731c024d0f981b67c56be5f  scripts/perf_traffic.py
+32d6487b4467096d9e0258d3e2595724be6d38adb41685a053a831d19fed4a18  scripts/perf_uds.py
+706a3ba46ef2990ab924f97adde2a550b83feeedc685d0ab90f6a50e5ddcf36d  scripts/verify-perf.sh
+270ce7f8fd03465739c81d765d81a000fb603a55060b0be02101a3e83d4edb67  tools/route-scale.rs
+9a71f9688699a88eda789332aca66424df82ff74731a4c9f0bd2a323bd2e1a91  Cargo.lock
+tokio v1.55.1
+├── netlink-sys v0.9.0
+│   ├── netlink-proto v0.14.1
+│   │   └── rtnetlink v0.24.0
+│   │       └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │           ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/management)
+│   │           │   └── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+│   │           ├── nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network)
+│   │           │   ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/management) (*)
+│   │           │   └── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+│   │           └── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+│   └── rtnetlink v0.24.0 (*)
+├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/management) (*)
+├── nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network) (*)
+├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform) (*)
+├── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+└── rtnetlink v0.24.0 (*)
+RUSTFLAGS= CARGO_PROFILE_RELEASE_OPT_LEVEL=3
++ cargo build --release --locked -p nos-router
+    Finished `release` profile [optimized] target(s) in 0.03s
++ cargo build --release --locked -p nos-management --features client --bin nos-cli
+    Finished `release` profile [optimized] target(s) in 0.02s
++ flags=,core,route,interface,backlog,product,trace,management,config,boundary,failure,runtime,traffic,forwarding,instances,lifecycle,
++ [[ ,core,route,interface,backlog,product,trace,management,config,boundary,failure,runtime,traffic,forwarding,instances,lifecycle, == *,core,* ]]
++ [[ extended == quick ]]
++ python3 scripts/perf_build.py core
+    Finished `release` profile [optimized] target(s) in 0.01s
+    Finished `release` profile [optimized] target(s) in 0.01s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpc9sbb8b8/T8/crates/platform)
+    Finished `release` profile [optimized] target(s) in 12.40s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpc9sbb8b8/T8/crates/platform)
+    Finished `release` profile [optimized] target(s) in 12.64s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpc9sbb8b8/T15/crates/platform)
+    Finished `release` profile [optimized] target(s) in 12.48s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpc9sbb8b8/T15/crates/platform)
+    Finished `release` profile [optimized] target(s) in 8.87s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpc9sbb8b8/T15/crates/platform)
+    Finished `release` profile [optimized] target(s) in 2.35s
++ [[ ,core,route,interface,backlog,product,trace,management,config,boundary,failure,runtime,traffic,forwarding,instances,lifecycle, == *,route,* ]]
++ cargo build --release --locked -p nos-network --features route --example route-scale
+    Finished `release` profile [optimized] target(s) in 0.02s
++ [[ ,core,route,interface,backlog,product,trace,management,config,boundary,failure,runtime,traffic,forwarding,instances,lifecycle, == *,trace,* ]]
++ python3 scripts/perf_build.py trace
+   Compiling nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmp_wt5qy7j/exp/crates/network)
+    Finished `release` profile [optimized] target(s) in 5.59s
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmp_wt5qy7j/exp/crates/platform)
+   Compiling nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmp_wt5qy7j/exp/crates/network)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmp_wt5qy7j/exp/crates/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmp_wt5qy7j/exp/products/router)
+    Finished `release` profile [optimized] target(s) in 26.07s
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmp_wt5qy7j/exp/crates/management)
+    Finished `release` profile [optimized] target(s) in 1.89s
++ [[ ,core,route,interface,backlog,product,trace,management,config,boundary,failure,runtime,traffic,forwarding,instances,lifecycle, == *,runtime,* ]]
++ python3 scripts/perf_build.py runtime
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpwdayj0ac/exp/products/router)
+    Finished `release` profile [optimized] target(s) in 18.62s
++ [[ ,core,route,interface,backlog,product,trace,management,config,boundary,failure,runtime,traffic,forwarding,instances,lifecycle, == *,boundary,* ]]
++ python3 scripts/perf_boundary.py
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpn0iwyuvq/boundary/crates/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/tmpn0iwyuvq/boundary/products/router)
+    Finished `release` profile [optimized] target(s) in 13.30s
++ set +x
+71ae4c2ee030f2b0f0d1f161f75e1b09d410ef8a4530e36a9cf777033e5528cd  target/release/nos-router
+804833739f3f7755c2abe33a57e2fc72378faf95102375c93d7623f5d7e5b0be  target/release/nos-cli
+a234bcee2d2413a290c063e08b9a0153f6e0a2ef8f7b3e3af04d130b48f0a65b  target/perf-bin/T15/data-bench
+db3e7e931141fe9aa3972d581a9f42ef921f44078319a62e0e7e8eee5be2a39d  target/perf-bin/T15/bench-metrics/core-bench
+ade7c35d5cb38def2d0d93a8aa57dcc18e84dcd925cf983a7dd4d9a26bf2cfb4  target/perf-bin/T15/bench-profile/core-bench
+c0bb43b9486fd033d181295946c013d93d456f378fcb32ad8acf68a74979b4e6  target/perf-bin/trace/nos-router
+1bbc53f47224321dc08bc004ddd57db1c51294cf78167462522a8996926cc03e  target/perf-bin/trace/nos-cli
+c3c2e399375a44ec1e1a38820226d64d2b524845ea5a3b96d0ba144a7e6f8fd7  target/perf-bin/trace/route-scale
+76d7af0ac7e5f60f96dc85dba6a9f2eacee930cbedd73c993b77072fddafb197  target/perf-bin/multi/nos-router
+166d4c1ed7ffd1423ad1127dc8f7acb57fea7c0d8fcdd0ad44b7f113b3af9785  target/perf-bin/T7/bench-metrics/core-bench
+bf9f3580e9ac62740be58b59731ef3ecaf1beb3bc3ce5aee63c458eea4d4f582  target/perf-bin/T7/bench-profile/core-bench
+be741815da5c23187911a228c5733f0aa7f4381f508cae1ce650f0fd71c37051  target/perf-bin/boundary/nos-router
+b651ce6a42346272be4d3522f422a66a32d5ffcc6494322f023cb8f9e3e17bc2  target/perf-bin/T8/bench-metrics/core-bench
+55ddf3c2eb89e24a3fa389cf69808dd86fb3357625e4bd0ff5bc87a8ce020840  target/perf-bin/T8/bench-profile/core-bench
+Tue Dec 29 06:36:19 UTC 2026
+2.96 3.60 3.92 2/363 3672829
+Running core in target/verification/perf-IfR56cRj/PERF-01/core.log
+completed core
+Tue Dec 29 06:38:46 UTC 2026
+5.24 4.31 4.14 2/370 3676423
+Running route in target/verification/perf-IfR56cRj/PERF-03/route.log
+completed route
+Tue Dec 29 06:40:08 UTC 2026
+3.18 3.87 3.99 2/363 3676937
+Running interface in target/verification/perf-IfR56cRj/PERF-02/interface.log
+FAIL interface
+    main(sys.argv[1],sys.argv[2]=="quick")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/perf_lab.py", line 685, in main
+    interfaces([10] if quick else [10,100,1000],3,diagnostic)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/perf_lab.py", line 437, in interfaces
+    wait(lambda:expect in cli("show interface d0") and "mtu="+cmd[-4:] in cli("show interface d0"))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/nos_lab.py", line 17, in wait
+    while not condition():
+              ~~~~~~~~~^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/perf_lab.py", line 437, in <lambda>
+    wait(lambda:expect in cli("show interface d0") and "mtu="+cmd[-4:] in cli("show interface d0"))
+                          ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/perf_lab.py", line 413, in <lambda>
+    cli=lambda q: lab.cli(R,q)
+                  ~~~~~~~^^^^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/nos_lab.py", line 48, in cli
+    raise RuntimeError((node,lines[:100],result.returncode,result.stderr))
+RuntimeError: ('r1', 'show interface d0', 1, 'error: interface not found\n')
+Tue Dec 29 06:40:12 UTC 2026
+3.16 3.85 3.99 1/361 3677257
+Running backlog in target/verification/perf-IfR56cRj/PERF-02/backlog.log
+completed backlog
+Tue Dec 29 06:40:14 UTC 2026
+3.16 3.85 3.99 1/362 3677506
+Running product in target/verification/perf-IfR56cRj/PERF-07/product.log
+completed product
+Tue Dec 29 06:41:50 UTC 2026
+2.24 3.23 3.74 2/372 3678530
+Running trace in target/verification/perf-IfR56cRj/PERF-04/trace.log
+completed trace
+Tue Dec 29 06:42:26 UTC 2026
+2.39 3.16 3.70 1/365 3679499
+Running management in target/verification/perf-IfR56cRj/PERF-05/management.log
+completed management
+Tue Dec 29 06:42:49 UTC 2026
+2.52 3.13 3.67 3/368 3681253
+Running config in target/verification/perf-IfR56cRj/PERF-06/config.log
+completed config
+Tue Dec 29 06:42:55 UTC 2026
+2.56 3.12 3.67 1/368 3681633
+Running boundary in target/verification/perf-IfR56cRj/PERF-05/boundary.log
+completed boundary
+Tue Dec 29 06:42:56 UTC 2026
+2.56 3.12 3.67 1/368 3681695
+Running failure in target/verification/perf-IfR56cRj/PERF-04/failure.log
+completed failure
+Tue Dec 29 06:42:57 UTC 2026
+2.56 3.12 3.67 1/367 3681747
+Running runtime in target/verification/perf-IfR56cRj/PERF-08/runtime.log
+completed runtime
+Tue Dec 29 06:44:58 UTC 2026
+1.97 2.71 3.45 2/371 3685081
+Running traffic in target/verification/perf-IfR56cRj/PERF-09/traffic.log
+completed traffic
+Tue Dec 29 06:48:16 UTC 2026
+4.83 3.75 3.70 2/369 3697618
+Running forwarding in target/verification/perf-IfR56cRj/PERF-04/forwarding.log
+completed forwarding
+Tue Dec 29 06:48:48 UTC 2026
+4.30 3.70 3.69 6/388 3698846
+Running instances in target/verification/perf-IfR56cRj/PERF-10/instances.log
+completed instances
+Tue Dec 29 06:49:22 UTC 2026
+4.87 3.92 3.76 4/378 3706716
+Running lifecycle in target/verification/perf-IfR56cRj/PERF-11/lifecycle.log
+completed lifecycle
+./scripts/verify-perf.sh: line 115: syntax error near unexpected token `)'

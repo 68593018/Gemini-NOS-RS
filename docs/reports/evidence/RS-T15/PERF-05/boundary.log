@@ -1,0 +1,13 @@
+namespaces {'a': 't14-f68a647539ae4d14b0d52dd627c2908ca', 'r1': 't14-f68a647539ae4d14b0d52dd627c2908cr1', 'r2': 't14-f68a647539ae4d14b0d52dd627c2908cr2', 'r3': 't14-f68a647539ae4d14b0d52dd627c2908cr3', 'b': 't14-f68a647539ae4d14b0d52dd627c2908cb'}
+r1 pid 3681652 nos-router 0.1.0 started_unix=1798526575 startup=empty initial_version=0 cli_ms 8.247
+DATA {"at": 1798526576.659647, "case": "limit", "response": {"id": 1, "ok": false, "output": "", "error": "route limit", "close": false, "query_ns": 0, "execute_ns": 2840}, "version": {"id": 1, "ok": true, "output": "nos-router 0.1.0 started_unix=1798526575 startup=empty initial_version=0", "error": null, "close": false, "query_ns": 0, "execute_ns": 560}}
+r1 stopped SIGTERM
+removed namespaces t14-f68a647539ae4d14b0d52dd627c2908c
+namespaces {'a': 't14-aacba7031c3b46c38d1761cb32dda2e9a', 'r1': 't14-aacba7031c3b46c38d1761cb32dda2e9r1', 'r2': 't14-aacba7031c3b46c38d1761cb32dda2e9r2', 'r3': 't14-aacba7031c3b46c38d1761cb32dda2e9r3', 'b': 't14-aacba7031c3b46c38d1761cb32dda2e9b'}
+r1 pid 3681679 nos-router 0.1.0 started_unix=1798526576 startup=empty initial_version=0 cli_ms 13.208
+DATA {"at": 1798526576.7610757, "case": "body-limit", "bytes": 4194394, "body": 4194304, "error": null, "reusable": true}
+DATA {"at": 1798526576.7619252, "case": "body-over", "bytes": 123, "body": 0, "error": "output too large, narrow the query", "reusable": true}
+DATA {"at": 1798526576.815783, "case": "frame-near", "bytes": 8388442, "body": 4194176, "error": null, "reusable": true}
+DATA {"at": 1798526576.8275464, "case": "frame-over", "eof": true}
+r1 stopped SIGTERM
+removed namespaces t14-aacba7031c3b46c38d1761cb32dda2e9

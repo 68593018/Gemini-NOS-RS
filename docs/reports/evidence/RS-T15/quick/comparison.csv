@@ -1,0 +1,548 @@
+series,old_p50,new_p50,ratio
+config/abort//100/////////execute_ns,1280.0,1080.0,0.84375
+config/abort//100/////////ms,0.05216,0.055401,1.062135736196319
+config/add//100/////////Private_Dirty,2592.0,2580.0,0.9953703703703703
+config/add//100/////////Pss,4630.0,4617.0,0.9971922246220303
+config/add//100/////////Rss,6056.0,6052.0,0.9993394980184941
+config/add//100/////////commit_ms,0.06876,0.06996,1.0174520069808026
+config/add//100/////////cpu_s,0.03,0.03,1.0
+config/add//100/////////fd,15.0,15.0,1.0
+config/add//100/////////fib_ms,0.8665249915793538,0.9460460860282183,1.091770110754598
+config/add//100/////////interface_ms,0.8665249915793538,0.9460460860282183,1.091770110754598
+config/add//100/////////rib_ms,0.8665249915793538,0.9460460860282183,1.091770110754598
+config/add//100/////////running_ms,0.8665249915793538,0.9460460860282183,1.091770110754598
+config/add//100/////////slices,983.0,954.0,0.970498474059003
+config/add//100/////////switches,983.0,954.0,0.970498474059003
+config/add//100/////////threads,2.0,2.0,1.0
+config/add//100/////////wait_ns,18506480.0,56081720.0,3.0303828712969727
+config/batch100//100/////////ms,6.269439007155597,8.981254999525845,1.4325452387805557
+config/begin//100/////////execute_ns,2880.0,2841.0,0.9864583333333333
+config/begin//100/////////ms,0.094441,0.098721,1.0453192998803487
+config/begin_edit//100/////////execute_ns,1160.0,1240.0,1.0689655172413792
+config/begin_edit//100/////////ms,0.06936,0.08088,1.1660899653979238
+config/commit//100/////////execute_ns,18240.0,17281.0,0.9474232456140351
+config/commit//100/////////ms,0.778925,0.834085,1.0708155470680745
+config/edit//100/////////execute_ns,2880.0,2400.0,0.8333333333333334
+config/edit//100/////////ms,0.074841,0.05308,0.7092369155943934
+config/remove//100/////////Private_Dirty,2592.0,2580.0,0.9953703703703703
+config/remove//100/////////Pss,4630.0,4617.0,0.9971922246220303
+config/remove//100/////////Rss,6056.0,6052.0,0.9993394980184941
+config/remove//100/////////commit_ms,0.615164,0.070041,0.11385744289327725
+config/remove//100/////////cpu_s,0.03,0.03,1.0
+config/remove//100/////////fd,15.0,15.0,1.0
+config/remove//100/////////fib_ms,0.9817259851843119,0.9369259933009744,0.95436609343194
+config/remove//100/////////interface_ms,0.9817259851843119,0.9369259933009744,0.95436609343194
+config/remove//100/////////rib_ms,0.9817259851843119,0.9369259933009744,0.95436609343194
+config/remove//100/////////running_ms,0.9817259851843119,0.9369259933009744,0.95436609343194
+config/remove//100/////////slices,963.0,929.0,0.9646936656282451
+config/remove//100/////////switches,963.0,929.0,0.9646936656282451
+config/remove//100/////////threads,2.0,2.0,1.0
+config/remove//100/////////wait_ns,17319280.0,54752520.0,3.161362366102979
+config/rollback//100/////////execute_ns,11920.0,10000.0,0.8389261744966443
+config/rollback//100/////////ms,0.097921,0.085881,0.8770437393408973
+config/save//100/////////execute_ns,4689029.0,6849323.0,1.4607124417443356
+config/save//100/////////ms,4.87575,7.018123,1.439393529200636
+core/P5-read/T15/10000///0/read/////cpu_s,0.00983099999999304,0.010756999999999996,1.0941918421328056
+core/P5-read/T15/10000///0/read/////elapsed_ns,5965836.0,9632219.0,1.6145631559432743
+core/P5-read/T15/10000///0/read/////involuntary,12.0,15.0,1.25
+core/P5-read/T15/10000///0/read/////items,40000.0,40000.0,1.0
+core/P5-read/T15/10000///0/read/////max,696764.0,6192998.0,8.888229012980005
+core/P5-read/T15/10000///0/read/////p50,80.0,80.0,1.0
+core/P5-read/T15/10000///0/read/////p95,120.0,160.0,1.3333333333333333
+core/P5-read/T15/10000///0/read/////p99,120.0,280.0,2.3333333333333335
+core/P5-read/T15/10000///0/read/////p999,400.0,520.0,1.3
+core/P5-read/T15/10000///0/read/////peak,18352.0,19356.0,1.054707933740192
+core/P5-read/T15/10000///0/read/////rate_s,6704844.04867985,4152729.5008554105,0.6193625788616309
+core/P5-read/T15/10000///0/read/////rss_kib,18504.0,19356.0,1.0460440985732815
+core/P5-read/T15/10000///0/read/////samples,40000.0,40000.0,1.0
+core/P5-read/T15/10000///0/read/////voluntary,13.0,22.0,1.6923076923076923
+core/P5-read/T15/10000///0/write/////cpu_s,0.00983099999999304,0.010756999999999996,1.0941918421328056
+core/P5-read/T15/10000///0/write/////elapsed_ns,684804.0,1789451.0,2.613084911887197
+core/P5-read/T15/10000///0/write/////involuntary,12.0,15.0,1.25
+core/P5-read/T15/10000///0/write/////items,10000.0,10000.0,1.0
+core/P5-read/T15/10000///0/write/////max,36241.0,811165.0,22.382522557324577
+core/P5-read/T15/10000///0/write/////modified,10000.0,10000.0,1.0
+core/P5-read/T15/10000///0/write/////notify,0.0,0.0,
+core/P5-read/T15/10000///0/write/////p50,4120.0,4480.0,1.087378640776699
+core/P5-read/T15/10000///0/write/////p95,5440.0,7320.0,1.3455882352941178
+core/P5-read/T15/10000///0/write/////p99,23400.0,12761.0,0.5453418803418804
+core/P5-read/T15/10000///0/write/////p999,36241.0,811165.0,22.382522557324577
+core/P5-read/T15/10000///0/write/////peak,18352.0,19356.0,1.054707933740192
+core/P5-read/T15/10000///0/write/////rate_s,14602718.442065176,5588306.134115994,0.3826894393867169
+core/P5-read/T15/10000///0/write/////records,0.0,0.0,
+core/P5-read/T15/10000///0/write/////rss_kib,18504.0,19356.0,1.0460440985732815
+core/P5-read/T15/10000///0/write/////samples,157.0,157.0,1.0
+core/P5-read/T15/10000///0/write/////snapshots,157.0,157.0,1.0
+core/P5-read/T15/10000///0/write/////voluntary,13.0,22.0,1.6923076923076923
+core/P5-read/T15/10000///0/write/////writes,157.0,157.0,1.0
+interface/addr/A/10/////////Private_Dirty,524.0,516.0,0.9847328244274809
+interface/addr/A/10/////////Pss,2570.0,2554.0,0.9937743190661479
+interface/addr/A/10/////////Rss,3988.0,3980.0,0.9979939819458375
+interface/addr/A/10/////////batch_ms,3.9748639101162553,6.750441971234977,1.6982825384423144
+interface/addr/A/10/////////cpu_s,0.0,0.0,
+interface/addr/A/10/////////fd,14.0,14.0,1.0
+interface/addr/A/10/////////ms,17.60942896362394,22.2523370757699,1.263660344792377
+interface/addr/A/10/////////slices,122.0,98.0,0.8032786885245902
+interface/addr/A/10/////////switches,122.0,98.0,0.8032786885245902
+interface/addr/A/10/////////threads,1.0,1.0,1.0
+interface/addr/A/10/////////wait_ns,4970080.0,13560680.0,2.7284631233300067
+interface/admin=Down/A/10/////////Private_Dirty,556.0,548.0,0.9856115107913669
+interface/admin=Down/A/10/////////Pss,2604.0,2586.0,0.9930875576036866
+interface/admin=Down/A/10/////////Rss,4028.0,4012.0,0.9960278053624627
+interface/admin=Down/A/10/////////cpu_s,0.0,0.01,
+interface/admin=Down/A/10/////////fd,14.0,14.0,1.0
+interface/admin=Down/A/10/////////ms,8.397651021368802,16.99926401488483,2.024287979058456
+interface/admin=Down/A/10/////////slices,242.0,210.0,0.8677685950413223
+interface/admin=Down/A/10/////////switches,242.0,210.0,0.8677685950413223
+interface/admin=Down/A/10/////////threads,1.0,1.0,1.0
+interface/admin=Down/A/10/////////wait_ns,9831320.0,27035120.0,2.7498972671014674
+interface/admin=Up/A/10/////////Private_Dirty,552.0,548.0,0.9927536231884058
+interface/admin=Up/A/10/////////Pss,2600.0,2586.0,0.9946153846153846
+interface/admin=Up/A/10/////////Rss,4024.0,4012.0,0.9970178926441352
+interface/admin=Up/A/10/////////cpu_s,0.0,0.0,
+interface/admin=Up/A/10/////////fd,14.0,14.0,1.0
+interface/admin=Up/A/10/////////ms,7.531766081228852,12.643876951187849,1.6787399946872654
+interface/admin=Up/A/10/////////slices,210.0,182.0,0.8666666666666667
+interface/admin=Up/A/10/////////switches,210.0,182.0,0.8666666666666667
+interface/admin=Up/A/10/////////threads,1.0,1.0,1.0
+interface/admin=Up/A/10/////////wait_ns,8825240.0,23978920.0,2.7170841812800557
+interface/discover/A/10/////////Private_Dirty,464.0,460.0,0.9913793103448276
+interface/discover/A/10/////////Pss,2510.0,2498.0,0.9952191235059761
+interface/discover/A/10/////////Rss,3936.0,3924.0,0.9969512195121951
+interface/discover/A/10/////////cpu_s,0.0,0.0,
+interface/discover/A/10/////////fd,14.0,14.0,1.0
+interface/discover/A/10/////////slices,20.0,17.0,0.85
+interface/discover/A/10/////////switches,20.0,17.0,0.85
+interface/discover/A/10/////////threads,1.0,1.0,1.0
+interface/discover/A/10/////////wait_ns,729480.0,2847920.0,3.9040412348522233
+interface/down/A/10/////////Private_Dirty,544.0,536.0,0.9852941176470589
+interface/down/A/10/////////Pss,2589.0,2573.0,0.9938200077249904
+interface/down/A/10/////////Rss,4016.0,4000.0,0.9960159362549801
+interface/down/A/10/////////batch_ms,4.618748906068504,7.668807054869831,1.6603645729244778
+interface/down/A/10/////////cpu_s,0.0,0.0,
+interface/down/A/10/////////fd,14.0,14.0,1.0
+interface/down/A/10/////////ms,16.13097998779267,24.685631971806288,1.5303243814379202
+interface/down/A/10/////////slices,153.0,127.0,0.8300653594771242
+interface/down/A/10/////////switches,153.0,127.0,0.8300653594771242
+interface/down/A/10/////////threads,1.0,1.0,1.0
+interface/down/A/10/////////wait_ns,6904040.0,17127200.0,2.4807504012143613
+interface/flush/A/10/////////Private_Dirty,548.0,544.0,0.9927007299270073
+interface/flush/A/10/////////Pss,2596.0,2582.0,0.9946070878274268
+interface/flush/A/10/////////Rss,4020.0,4008.0,0.9970149253731343
+interface/flush/A/10/////////batch_ms,3.195898956619203,6.36243901681155,1.9908135717601303
+interface/flush/A/10/////////cpu_s,0.0,0.0,
+interface/flush/A/10/////////fd,14.0,14.0,1.0
+interface/flush/A/10/////////ms,13.86212499346584,22.116295993328094,1.5954477400653222
+interface/flush/A/10/////////slices,179.0,151.0,0.8435754189944135
+interface/flush/A/10/////////switches,179.0,151.0,0.8435754189944135
+interface/flush/A/10/////////threads,1.0,1.0,1.0
+interface/flush/A/10/////////wait_ns,8300440.0,19869880.0,2.393834543710936
+interface/show interface d0/A/10/////1////Private_Dirty,464.0,460.0,0.9913793103448276
+interface/show interface d0/A/10/////1////Pss,2510.0,2497.0,0.9948207171314741
+interface/show interface d0/A/10/////1////Rss,3936.0,3924.0,0.9969512195121951
+interface/show interface d0/A/10/////1////business_ns,440.0,480.0,1.0909090909090908
+interface/show interface d0/A/10/////1////bytes,138.0,138.0,1.0
+interface/show interface d0/A/10/////1////cpu_s,0.0,0.0,
+interface/show interface d0/A/10/////1////e2e_ns,64561.0,67280.0,1.0421152088722294
+interface/show interface d0/A/10/////1////fd,14.0,14.0,1.0
+interface/show interface d0/A/10/////1////nonquery_ns,2880.0,3040.0,1.0555555555555556
+interface/show interface d0/A/10/////1////rate_s,11123.650144165029,4148.284575647781,0.37292476137644315
+interface/show interface d0/A/10/////1////residual_ns,61361.0,64000.0,1.0430077736673131
+interface/show interface d0/A/10/////1////slices,68.0,58.0,0.8529411764705882
+interface/show interface d0/A/10/////1////switches,68.0,58.0,0.8529411764705882
+interface/show interface d0/A/10/////1////threads,1.0,1.0,1.0
+interface/show interface d0/A/10/////1////wait_ns,1072920.0,4561360.0,4.251351452111994
+interface/up/A/10/////////Private_Dirty,492.0,488.0,0.991869918699187
+interface/up/A/10/////////Pss,2537.0,2526.0,0.9956641702798581
+interface/up/A/10/////////Rss,3956.0,3952.0,0.9989888776541962
+interface/up/A/10/////////batch_ms,4.801230039447546,9.75349999498576,2.0314585876639324
+interface/up/A/10/////////cpu_s,0.0,0.0,
+interface/up/A/10/////////fd,14.0,14.0,1.0
+interface/up/A/10/////////ms,15.565256006084383,20.836008014157414,1.3386228922937549
+interface/up/A/10/////////slices,94.0,77.0,0.8191489361702128
+interface/up/A/10/////////switches,94.0,77.0,0.8191489361702128
+interface/up/A/10/////////threads,1.0,1.0,1.0
+interface/up/A/10/////////wait_ns,2635240.0,10054760.0,3.8155006754603
+management/show ip fib//100/////1////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib//100/////1////Pss,4714.0,6774.0,1.436996181586763
+management/show ip fib//100/////1////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib//100/////1////business_ns,9801.0,11840.0,1.2080399959187837
+management/show ip fib//100/////1////bytes,9434.0,9434.0,1.0
+management/show ip fib//100/////1////cpu_s,0.13,0.14,1.076923076923077
+management/show ip fib//100/////1////e2e_ns,178881.0,226122.0,1.2640917705066497
+management/show ip fib//100/////1////fd,14.0,14.0,1.0
+management/show ip fib//100/////1////nonquery_ns,87720.0,89800.0,1.0237118103055176
+management/show ip fib//100/////1////rate_s,3531.425804291948,2142.6443518161514,0.6067363355651053
+management/show ip fib//100/////1////residual_ns,80601.0,114202.0,1.416880683862483
+management/show ip fib//100/////1////slices,2951.0,2917.0,0.9884784818705523
+management/show ip fib//100/////1////switches,2951.0,2917.0,0.9884784818705523
+management/show ip fib//100/////1////threads,2.0,3.0,1.5
+management/show ip fib//100/////1////wait_ns,94914760.0,401029040.0,4.225149386670735
+management/show ip fib//100/////16////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib//100/////16////Pss,4714.0,6774.0,1.436996181586763
+management/show ip fib//100/////16////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib//100/////16////business_ns,8000.0,8400.0,1.05
+management/show ip fib//100/////16////bytes,9434.0,9434.0,1.0
+management/show ip fib//100/////16////cpu_s,0.15,0.17,1.1333333333333335
+management/show ip fib//100/////16////e2e_ns,1851011.0,5068031.0,2.7379799471748143
+management/show ip fib//100/////16////fd,14.0,14.0,1.0
+management/show ip fib//100/////16////nonquery_ns,88521.0,88321.0,0.9977406491115103
+management/show ip fib//100/////16////rate_s,4559.117015046005,1523.0183522781792,0.3340599390741479
+management/show ip fib//100/////16////residual_ns,1751130.0,4917031.0,2.8079188866617555
+management/show ip fib//100/////16////slices,3538.0,3158.0,0.8925946862634256
+management/show ip fib//100/////16////switches,3538.0,3158.0,0.8925946862634256
+management/show ip fib//100/////16////threads,2.0,3.0,1.5
+management/show ip fib//100/////16////wait_ns,110135120.0,509882160.0,4.629605524559286
+management/show ip fib//100/////4////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib//100/////4////Pss,4714.0,6773.0,1.4367840475180313
+management/show ip fib//100/////4////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib//100/////4////business_ns,8761.0,9160.0,1.0455427462618423
+management/show ip fib//100/////4////bytes,9434.0,9434.0,1.0
+management/show ip fib//100/////4////cpu_s,0.13,0.15,1.1538461538461537
+management/show ip fib//100/////4////e2e_ns,441802.0,561123.0,1.2700779987415176
+management/show ip fib//100/////4////fd,14.0,14.0,1.0
+management/show ip fib//100/////4////nonquery_ns,87880.0,87881.0,1.000011379153391
+management/show ip fib//100/////4////rate_s,4684.74447810172,1811.6651809510604,0.3867159008179578
+management/show ip fib//100/////4////residual_ns,346201.0,462562.0,1.336108214592101
+management/show ip fib//100/////4////slices,3045.0,2965.0,0.9737274220032841
+management/show ip fib//100/////4////switches,3045.0,2965.0,0.9737274220032841
+management/show ip fib//100/////4////threads,2.0,3.0,1.5
+management/show ip fib//100/////4////wait_ns,97112360.0,411477200.0,4.237124913862663
+management/show ip fib//100/////8////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib//100/////8////Pss,4714.0,6774.0,1.436996181586763
+management/show ip fib//100/////8////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib//100/////8////business_ns,8320.0,9360.0,1.125
+management/show ip fib//100/////8////bytes,9434.0,9434.0,1.0
+management/show ip fib//100/////8////cpu_s,0.14,0.15,1.0714285714285714
+management/show ip fib//100/////8////e2e_ns,915925.0,1677410.0,1.8313835739825859
+management/show ip fib//100/////8////fd,14.0,14.0,1.0
+management/show ip fib//100/////8////nonquery_ns,87921.0,88241.0,1.003639631032404
+management/show ip fib//100/////8////rate_s,4198.413366207714,1958.731846178893,0.46654097044001885
+management/show ip fib//100/////8////residual_ns,821964.0,1365168.0,1.66086105960845
+management/show ip fib//100/////8////slices,3262.0,3072.0,0.9417535254445125
+management/show ip fib//100/////8////switches,3262.0,3072.0,0.9417535254445125
+management/show ip fib//100/////8////threads,2.0,3.0,1.5
+management/show ip fib//100/////8////wait_ns,98831720.0,445221080.0,4.504839944098919
+management/show ip fib 198.18.0.0/32//100/////1////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib 198.18.0.0/32//100/////1////Pss,4714.0,6774.0,1.436996181586763
+management/show ip fib 198.18.0.0/32//100/////1////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib 198.18.0.0/32//100/////1////business_ns,280.0,440.0,1.5714285714285714
+management/show ip fib 198.18.0.0/32//100/////1////bytes,176.0,176.0,1.0
+management/show ip fib 198.18.0.0/32//100/////1////cpu_s,0.13,0.14,1.076923076923077
+management/show ip fib 198.18.0.0/32//100/////1////e2e_ns,41240.0,73281.0,1.7769398642095053
+management/show ip fib 198.18.0.0/32//100/////1////fd,14.0,14.0,1.0
+management/show ip fib 198.18.0.0/32//100/////1////nonquery_ns,2481.0,3800.0,1.5316404675534059
+management/show ip fib 198.18.0.0/32//100/////1////rate_s,9283.439554594686,4102.438718758038,0.441909347783452
+management/show ip fib 198.18.0.0/32//100/////1////residual_ns,39001.0,68241.0,1.7497243660418964
+management/show ip fib 198.18.0.0/32//100/////1////slices,2942.0,2909.0,0.9887831407205983
+management/show ip fib 198.18.0.0/32//100/////1////switches,2942.0,2909.0,0.9887831407205983
+management/show ip fib 198.18.0.0/32//100/////1////threads,2.0,3.0,1.5
+management/show ip fib 198.18.0.0/32//100/////1////wait_ns,94914760.0,399287320.0,4.206799026832075
+management/show ip fib 198.18.0.0/32//100/////16////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib 198.18.0.0/32//100/////16////Pss,4714.0,6773.0,1.4367840475180313
+management/show ip fib 198.18.0.0/32//100/////16////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib 198.18.0.0/32//100/////16////business_ns,240.0,240.0,1.0
+management/show ip fib 198.18.0.0/32//100/////16////bytes,176.0,176.0,1.0
+management/show ip fib 198.18.0.0/32//100/////16////cpu_s,0.14,0.16,1.1428571428571428
+management/show ip fib 198.18.0.0/32//100/////16////e2e_ns,587683.0,1674330.0,2.8490359598627153
+management/show ip fib 198.18.0.0/32//100/////16////fd,14.0,14.0,1.0
+management/show ip fib 198.18.0.0/32//100/////16////nonquery_ns,2000.0,1880.0,0.94
+management/show ip fib 198.18.0.0/32//100/////16////rate_s,16281.407781032163,6210.15831770139,0.3814263730275353
+management/show ip fib 198.18.0.0/32//100/////16////residual_ns,585763.0,1670530.0,2.851887196699006
+management/show ip fib 198.18.0.0/32//100/////16////slices,3477.0,3109.0,0.8941616335921772
+management/show ip fib 198.18.0.0/32//100/////16////switches,3477.0,3109.0,0.8941616335921772
+management/show ip fib 198.18.0.0/32//100/////16////threads,2.0,3.0,1.5
+management/show ip fib 198.18.0.0/32//100/////16////wait_ns,108004160.0,486993360.0,4.509024096849603
+management/show ip fib 198.18.0.0/32//100/////4////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib 198.18.0.0/32//100/////4////Pss,4714.0,6774.0,1.436996181586763
+management/show ip fib 198.18.0.0/32//100/////4////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib 198.18.0.0/32//100/////4////business_ns,320.0,280.0,0.875
+management/show ip fib 198.18.0.0/32//100/////4////bytes,176.0,176.0,1.0
+management/show ip fib 198.18.0.0/32//100/////4////cpu_s,0.13,0.14,1.076923076923077
+management/show ip fib 198.18.0.0/32//100/////4////e2e_ns,126441.0,149321.0,1.1809539627177894
+management/show ip fib 198.18.0.0/32//100/////4////fd,14.0,14.0,1.0
+management/show ip fib 198.18.0.0/32//100/////4////nonquery_ns,2680.0,2720.0,1.0149253731343284
+management/show ip fib 198.18.0.0/32//100/////4////rate_s,19272.719850766538,7170.908215276018,0.3720755695512696
+management/show ip fib 198.18.0.0/32//100/////4////residual_ns,123200.0,147161.0,1.1944886363636364
+management/show ip fib 198.18.0.0/32//100/////4////slices,3020.0,2958.0,0.9794701986754967
+management/show ip fib 198.18.0.0/32//100/////4////switches,3020.0,2958.0,0.9794701986754967
+management/show ip fib 198.18.0.0/32//100/////4////threads,2.0,3.0,1.5
+management/show ip fib 198.18.0.0/32//100/////4////wait_ns,96407280.0,404830040.0,4.199164627401582
+management/show ip fib 198.18.0.0/32//100/////8////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip fib 198.18.0.0/32//100/////8////Pss,4714.0,6774.0,1.436996181586763
+management/show ip fib 198.18.0.0/32//100/////8////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip fib 198.18.0.0/32//100/////8////business_ns,240.0,240.0,1.0
+management/show ip fib 198.18.0.0/32//100/////8////bytes,176.0,176.0,1.0
+management/show ip fib 198.18.0.0/32//100/////8////cpu_s,0.13,0.15,1.1538461538461537
+management/show ip fib 198.18.0.0/32//100/////8////e2e_ns,237362.0,391802.0,1.650651747120432
+management/show ip fib 198.18.0.0/32//100/////8////fd,14.0,14.0,1.0
+management/show ip fib 198.18.0.0/32//100/////8////nonquery_ns,1920.0,2080.0,1.0833333333333333
+management/show ip fib 198.18.0.0/32//100/////8////rate_s,18219.304413634916,6937.139371472014,0.38075764112489474
+management/show ip fib 198.18.0.0/32//100/////8////residual_ns,233201.0,389842.0,1.6716995210140608
+management/show ip fib 198.18.0.0/32//100/////8////slices,3225.0,3050.0,0.9457364341085271
+management/show ip fib 198.18.0.0/32//100/////8////switches,3225.0,3050.0,0.9457364341085271
+management/show ip fib 198.18.0.0/32//100/////8////threads,2.0,3.0,1.5
+management/show ip fib 198.18.0.0/32//100/////8////wait_ns,97219920.0,431976400.0,4.443291045703391
+management/show ip route//100/////1////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route//100/////1////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route//100/////1////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route//100/////1////business_ns,8920.0,12240.0,1.3721973094170403
+management/show ip route//100/////1////bytes,5848.0,5848.0,1.0
+management/show ip route//100/////1////cpu_s,0.1,0.11,1.0999999999999999
+management/show ip route//100/////1////e2e_ns,157721.0,229441.0,1.4547270179620977
+management/show ip route//100/////1////fd,14.0,14.0,1.0
+management/show ip route//100/////1////nonquery_ns,64321.0,65520.0,1.0186408793395625
+management/show ip route//100/////1////rate_s,3914.177514997816,1186.330767971339,0.30308558143459696
+management/show ip route//100/////1////residual_ns,80280.0,137120.0,1.70802192326856
+management/show ip route//100/////1////slices,2355.0,2424.0,1.0292993630573248
+management/show ip route//100/////1////switches,2355.0,2424.0,1.0292993630573248
+management/show ip route//100/////1////threads,2.0,3.0,1.5
+management/show ip route//100/////1////wait_ns,75928440.0,318769840.0,4.198293024326589
+management/show ip route//100/////16////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route//100/////16////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route//100/////16////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route//100/////16////business_ns,7240.0,8720.0,1.2044198895027625
+management/show ip route//100/////16////bytes,5848.0,5848.0,1.0
+management/show ip route//100/////16////cpu_s,0.13,0.14,1.076923076923077
+management/show ip route//100/////16////e2e_ns,1266608.0,2845697.0,2.2467069527430743
+management/show ip route//100/////16////fd,14.0,14.0,1.0
+management/show ip route//100/////16////nonquery_ns,63440.0,64241.0,1.0126261034047919
+management/show ip route//100/////16////rate_s,6000.675996841456,2450.6838202050967,0.4084012903704599
+management/show ip route//100/////16////residual_ns,1196087.0,2766656.0,2.3130892652457558
+management/show ip route//100/////16////slices,2895.0,2877.0,0.9937823834196892
+management/show ip route//100/////16////switches,2895.0,2877.0,0.9937823834196892
+management/show ip route//100/////16////threads,2.0,3.0,1.5
+management/show ip route//100/////16////wait_ns,94873680.0,396893800.0,4.18339206405823
+management/show ip route//100/////4////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route//100/////4////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route//100/////4////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route//100/////4////business_ns,7840.0,9480.0,1.2091836734693877
+management/show ip route//100/////4////bytes,5848.0,5848.0,1.0
+management/show ip route//100/////4////cpu_s,0.11,0.12,1.0909090909090908
+management/show ip route//100/////4////e2e_ns,231121.0,403563.0,1.7461113442742113
+management/show ip route//100/////4////fd,14.0,14.0,1.0
+management/show ip route//100/////4////nonquery_ns,63361.0,64201.0,1.0132573665188365
+management/show ip route//100/////4////rate_s,5744.202715059212,2004.086090151373,0.3488884688726927
+management/show ip route//100/////4////residual_ns,141361.0,301602.0,2.1335587609029365
+management/show ip route//100/////4////slices,2459.0,2520.0,1.024806832045547
+management/show ip route//100/////4////switches,2459.0,2520.0,1.024806832045547
+management/show ip route//100/////4////threads,2.0,3.0,1.5
+management/show ip route//100/////4////wait_ns,79805160.0,325141280.0,4.074188686546083
+management/show ip route//100/////8////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route//100/////8////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route//100/////8////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route//100/////8////business_ns,7320.0,9400.0,1.284153005464481
+management/show ip route//100/////8////bytes,5848.0,5848.0,1.0
+management/show ip route//100/////8////cpu_s,0.11,0.12,1.0909090909090908
+management/show ip route//100/////8////e2e_ns,713604.0,1750690.0,2.4533074366175076
+management/show ip route//100/////8////fd,14.0,14.0,1.0
+management/show ip route//100/////8////nonquery_ns,63001.0,64320.0,1.02093617561626
+management/show ip route//100/////8////rate_s,6052.452424351751,2649.8939315578705,0.43782152188361695
+management/show ip route//100/////8////residual_ns,644764.0,1655451.0,2.567530135057168
+management/show ip route//100/////8////slices,2587.0,2670.0,1.032083494395052
+management/show ip route//100/////8////switches,2587.0,2670.0,1.032083494395052
+management/show ip route//100/////8////threads,2.0,3.0,1.5
+management/show ip route//100/////8////wait_ns,84233040.0,343816880.0,4.081734198362068
+management/show ip route 198.18.0.0/32//100/////1////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route 198.18.0.0/32//100/////1////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route 198.18.0.0/32//100/////1////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route 198.18.0.0/32//100/////1////business_ns,200.0,400.0,2.0
+management/show ip route 198.18.0.0/32//100/////1////bytes,115.0,115.0,1.0
+management/show ip route 198.18.0.0/32//100/////1////cpu_s,0.1,0.11,1.0999999999999999
+management/show ip route 198.18.0.0/32//100/////1////e2e_ns,35280.0,73800.0,2.0918367346938775
+management/show ip route 198.18.0.0/32//100/////1////fd,14.0,14.0,1.0
+management/show ip route 198.18.0.0/32//100/////1////nonquery_ns,1920.0,3160.0,1.6458333333333333
+management/show ip route 198.18.0.0/32//100/////1////rate_s,16558.922825193506,5948.804566500593,0.35925069699882944
+management/show ip route 198.18.0.0/32//100/////1////residual_ns,33160.0,68881.0,2.0772316043425816
+management/show ip route 198.18.0.0/32//100/////1////slices,2343.0,2416.0,1.0311566367904397
+management/show ip route 198.18.0.0/32//100/////1////switches,2343.0,2416.0,1.0311566367904397
+management/show ip route 198.18.0.0/32//100/////1////threads,2.0,3.0,1.5
+management/show ip route 198.18.0.0/32//100/////1////wait_ns,75926480.0,317348120.0,4.179676444897749
+management/show ip route 198.18.0.0/32//100/////16////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route 198.18.0.0/32//100/////16////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route 198.18.0.0/32//100/////16////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route 198.18.0.0/32//100/////16////business_ns,240.0,200.0,0.8333333333333334
+management/show ip route 198.18.0.0/32//100/////16////bytes,115.0,115.0,1.0
+management/show ip route 198.18.0.0/32//100/////16////cpu_s,0.11,0.14,1.272727272727273
+management/show ip route 198.18.0.0/32//100/////16////e2e_ns,695644.0,872205.0,1.2538094197606822
+management/show ip route 198.18.0.0/32//100/////16////fd,14.0,14.0,1.0
+management/show ip route 198.18.0.0/32//100/////16////nonquery_ns,1960.0,1760.0,0.8979591836734694
+management/show ip route 198.18.0.0/32//100/////16////rate_s,15417.846736821095,7504.355693399515,0.486731761023251
+management/show ip route 198.18.0.0/32//100/////16////residual_ns,693124.0,868325.0,1.252770067116418
+management/show ip route 198.18.0.0/32//100/////16////slices,2865.0,2828.0,0.9870855148342059
+management/show ip route 198.18.0.0/32//100/////16////switches,2865.0,2828.0,0.9870855148342059
+management/show ip route 198.18.0.0/32//100/////16////threads,2.0,3.0,1.5
+management/show ip route 198.18.0.0/32//100/////16////wait_ns,93890400.0,374260560.0,3.9861429922547993
+management/show ip route 198.18.0.0/32//100/////4////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route 198.18.0.0/32//100/////4////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route 198.18.0.0/32//100/////4////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route 198.18.0.0/32//100/////4////business_ns,240.0,280.0,1.1666666666666667
+management/show ip route 198.18.0.0/32//100/////4////bytes,115.0,115.0,1.0
+management/show ip route 198.18.0.0/32//100/////4////cpu_s,0.1,0.12,1.2
+management/show ip route 198.18.0.0/32//100/////4////e2e_ns,125321.0,186521.0,1.4883459276577748
+management/show ip route 198.18.0.0/32//100/////4////fd,14.0,14.0,1.0
+management/show ip route 198.18.0.0/32//100/////4////nonquery_ns,1800.0,2680.0,1.488888888888889
+management/show ip route 198.18.0.0/32//100/////4////rate_s,20798.971307491647,6781.963965331229,0.3260720862136298
+management/show ip route 198.18.0.0/32//100/////4////residual_ns,121681.0,182641.0,1.5009820760841874
+management/show ip route 198.18.0.0/32//100/////4////slices,2438.0,2501.0,1.0258408531583265
+management/show ip route 198.18.0.0/32//100/////4////switches,2438.0,2501.0,1.0258408531583265
+management/show ip route 198.18.0.0/32//100/////4////threads,2.0,3.0,1.5
+management/show ip route 198.18.0.0/32//100/////4////wait_ns,79416760.0,323524240.0,4.073752694015722
+management/show ip route 198.18.0.0/32//100/////8////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show ip route 198.18.0.0/32//100/////8////Pss,4714.0,6774.0,1.436996181586763
+management/show ip route 198.18.0.0/32//100/////8////Rss,6144.0,8200.0,1.3346354166666667
+management/show ip route 198.18.0.0/32//100/////8////business_ns,240.0,240.0,1.0
+management/show ip route 198.18.0.0/32//100/////8////bytes,115.0,115.0,1.0
+management/show ip route 198.18.0.0/32//100/////8////cpu_s,0.11,0.12,1.0909090909090908
+management/show ip route 198.18.0.0/32//100/////8////e2e_ns,250161.0,308881.0,1.2347288346304979
+management/show ip route 198.18.0.0/32//100/////8////fd,14.0,14.0,1.0
+management/show ip route 198.18.0.0/32//100/////8////nonquery_ns,2000.0,2080.0,1.04
+management/show ip route 198.18.0.0/32//100/////8////rate_s,18937.39639185288,9125.42654154636,0.48187334482116245
+management/show ip route 198.18.0.0/32//100/////8////residual_ns,248281.0,306642.0,1.2350602744470982
+management/show ip route 198.18.0.0/32//100/////8////slices,2567.0,2624.0,1.0222049084534477
+management/show ip route 198.18.0.0/32//100/////8////switches,2567.0,2624.0,1.0222049084534477
+management/show ip route 198.18.0.0/32//100/////8////threads,2.0,3.0,1.5
+management/show ip route 198.18.0.0/32//100/////8////wait_ns,83576200.0,335934200.0,4.019495980913226
+management/show running-config//100/////1////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show running-config//100/////1////Pss,4714.0,6774.0,1.436996181586763
+management/show running-config//100/////1////Rss,6144.0,8200.0,1.3346354166666667
+management/show running-config//100/////1////business_ns,0.0,0.0,
+management/show running-config//100/////1////bytes,3623.0,3623.0,1.0
+management/show running-config//100/////1////cpu_s,0.1,0.11,1.0999999999999999
+management/show running-config//100/////1////e2e_ns,110561.0,192562.0,1.741681062942629
+management/show running-config//100/////1////fd,14.0,14.0,1.0
+management/show running-config//100/////1////nonquery_ns,43000.0,47280.0,1.0995348837209302
+management/show running-config//100/////1////rate_s,5057.4222516969285,1701.71167982568,0.3364780702767503
+management/show running-config//100/////1////residual_ns,67561.0,139161.0,2.05978301090866
+management/show running-config//100/////1////slices,2277.0,2368.0,1.0399648660518226
+management/show running-config//100/////1////switches,2277.0,2368.0,1.0399648660518226
+management/show running-config//100/////1////threads,2.0,3.0,1.5
+management/show running-config//100/////1////wait_ns,75926480.0,303165600.0,3.9928836421759577
+management/show startup-config//100/////1////Private_Dirty,2672.0,4736.0,1.7724550898203593
+management/show startup-config//100/////1////Pss,4714.0,6774.0,1.436996181586763
+management/show startup-config//100/////1////Rss,6144.0,8200.0,1.3346354166666667
+management/show startup-config//100/////1////business_ns,0.0,0.0,
+management/show startup-config//100/////1////bytes,3623.0,3623.0,1.0
+management/show startup-config//100/////1////cpu_s,0.1,0.11,1.0999999999999999
+management/show startup-config//100/////1////e2e_ns,221401.0,365962.0,1.652937430273576
+management/show startup-config//100/////1////fd,14.0,14.0,1.0
+management/show startup-config//100/////1////nonquery_ns,132601.0,167721.0,1.2648547145194984
+management/show startup-config//100/////1////rate_s,2481.7196674343204,1212.7603624314645,0.48867741926921754
+management/show startup-config//100/////1////residual_ns,74041.0,112440.0,1.5186180629651138
+management/show startup-config//100/////1////slices,2301.0,2384.0,1.0360712733594089
+management/show startup-config//100/////1////switches,2301.0,2384.0,1.0360712733594089
+management/show startup-config//100/////1////threads,2.0,3.0,1.5
+management/show startup-config//100/////1////wait_ns,75926480.0,305969280.0,4.029809889777585
+product/install/A/100//////1///checked_ms,13.28072207979858,19.085436942987144,1.4370782573650995
+product/install/A/100//////1///commit_ms,0.847486,0.528563,0.6236834590777901
+product/install/A/100//////1///confirmed_ms,0.9459260618314147,1.0002459166571498,1.0574250536247685
+product/install/A/100//////1///cpu_s,0.0,0.0,
+product/install/A/100//////1///edit_ms,0.8718461031094193,0.9556449949741364,1.0961166099909723
+product/install/A/100//////1///rate_s,1057.1650791224552,999.7541438029843,0.9456935000471949
+product/install/A/100//////1///rib_ms,0.9459260618314147,1.0002459166571498,1.0574250536247685
+product/install/A/100//////10///checked_ms,14.231606968678534,19.2902380367741,1.3554504476710743
+product/install/A/100//////10///commit_ms,0.899846,0.877525,0.9751946444169335
+product/install/A/100//////10///confirmed_ms,1.0520070791244507,1.139087020419538,1.0827750525857307
+product/install/A/100//////10///cpu_s,0.0,0.0,
+product/install/A/100//////10///edit_ms,1.4700089814141393,1.5175299486145377,1.0323269910600708
+product/install/A/100//////10///rate_s,9505.639456649527,8778.9605365856,0.9235528631842238
+product/install/A/100//////10///rib_ms,1.0520070791244507,1.139087020419538,1.0827750525857307
+product/install/A/100//////100///checked_ms,14.817451010458171,22.5223780144006,1.5199900440706222
+product/install/A/100//////100///commit_ms,1.73825,1.777611,1.0226440385445132
+product/install/A/100//////100///confirmed_ms,1.8420909764245152,1.8808509921655059,1.0210413145914343
+product/install/A/100//////100///cpu_s,0.0,0.01,
+product/install/A/100//////100///edit_ms,7.1042029885575175,10.832027066498995,1.5247350172772018
+product/install/A/100//////100///rate_s,54286.13531026532,53167.42284026744,0.9793922985380332
+product/install/A/100//////100///rib_ms,1.8420909764245152,1.8808509921655059,1.0210413145914343
+product/startup/A/100/////////Private_Dirty,468.0,468.0,1.0
+product/startup/A/100/////////Pss,2512.0,2507.0,0.9980095541401274
+product/startup/A/100/////////Rss,3932.0,3940.0,1.002034587995931
+product/startup/A/100/////////confirmed_rows,102.0,102.0,1.0
+product/startup/A/100/////////cpu_s,0.0,0.0,
+product/startup/A/100/////////decode_us,43.0,41.0,0.9534883720930233
+product/startup/A/100/////////fd,14.0,14.0,1.0
+product/startup/A/100/////////fib_us,4498.0,4592.0,1.0208981769675411
+product/startup/A/100/////////idle_cpu_s,0.0,0.0,
+product/startup/A/100/////////idle_s,4.4008643589913845,4.40077355899848,0.999979367691095
+product/startup/A/100/////////integrity_us,20.0,19.0,0.95
+product/startup/A/100/////////interface_us,1471.0,1473.0,1.0013596193065941
+product/startup/A/100/////////listening_us,426.0,392.0,0.92018779342723
+product/startup/A/100/////////read_us,15.0,12.0,0.8
+product/startup/A/100/////////rib_us,1484.0,1481.0,0.9979784366576819
+product/startup/A/100/////////running_us,278.0,247.0,0.8884892086330936
+product/startup/A/100/////////slices,76.0,81.0,1.0657894736842106
+product/startup/A/100/////////switches,76.0,81.0,1.0657894736842106
+product/startup/A/100/////////tasks,4.0,4.0,1.0
+product/startup/A/100/////////threads,1.0,1.0,1.0
+product/startup/A/100/////////validate_us,14.0,15.0,1.0714285714285714
+product/startup/A/100/////////wait_ns,2269360.0,7621440.0,3.3584094193957768
+product/withdraw/A/100//////1///checked_ms,16.883984091691673,16.311980900354683,0.9661215511557807
+product/withdraw/A/100//////1///commit_ms,0.646884,0.861286,1.3314380940013975
+product/withdraw/A/100//////1///confirmed_ms,1.0475669987499714,0.9693660540506244,0.925349934856041
+product/withdraw/A/100//////1///cpu_s,0.0,0.0,
+product/withdraw/A/100//////1///edit_ms,0.9122049668803811,0.9288450237363577,1.0182415766852084
+product/withdraw/A/100//////1///rate_s,954.5928815944645,1031.6020411704822,1.0806722541733065
+product/withdraw/A/100//////1///rib_ms,1.0475669987499714,0.9693660540506244,0.925349934856041
+product/withdraw/A/100//////10///checked_ms,15.553456032648683,19.20823799446225,1.2349819843346532
+product/withdraw/A/100//////10///commit_ms,0.924966,0.913765,0.9878903656999285
+product/withdraw/A/100//////10///confirmed_ms,1.0253270156681538,1.07708596624434,1.0504804318868526
+product/withdraw/A/100//////10///cpu_s,0.0,0.0,
+product/withdraw/A/100//////10///edit_ms,1.4126889873296022,1.561130047775805,1.105076957332838
+product/withdraw/A/100//////10///rate_s,9752.985971488819,9284.309993257746,0.9519453857924981
+product/withdraw/A/100//////10///rib_ms,1.0253270156681538,1.07708596624434,1.0504804318868526
+product/withdraw/A/100//////100///checked_ms,13.536163023672998,21.904215100221336,1.618199711536696
+product/withdraw/A/100//////100///commit_ms,0.693044,0.967486,1.3959950594767432
+product/withdraw/A/100//////100///confirmed_ms,1.7459309892728925,3.686063108034432,2.11123070194746
+product/withdraw/A/100//////100///cpu_s,0.0,0.0,
+product/withdraw/A/100//////100///edit_ms,7.043562945909798,10.358702973462641,1.4706623697425671
+product/withdraw/A/100//////100///rate_s,57276.0324516869,27129.21539027158,0.47365737864534235
+product/withdraw/A/100//////100///rib_ms,1.7459309892728925,3.686063108034432,2.11123070194746
+route/build/A/100/1////////changes,101.0,101.0,1.0
+route/build/A/100/1////////cpu_s,0.0024740000000000005,0.002463999999999999,0.9959579628132573
+route/build/A/100/1////////involuntary,30.0,29.0,0.9666666666666667
+route/build/A/100/1////////rib_version,101.0,101.0,1.0
+route/build/A/100/1////////size,101.0,101.0,1.0
+route/build/A/100/1////////us,84.0,112.0,1.3333333333333333
+route/build/A/100/1////////voluntary,1.0,1.0,1.0
+route/commit/A/100/1////////changes,1.0,1.0,1.0
+route/commit/A/100/1////////cpu_s,0.0024740000000000005,0.002463999999999999,0.9959579628132573
+route/commit/A/100/1////////involuntary,30.0,29.0,0.9666666666666667
+route/commit/A/100/1////////rib_version,102.0,102.0,1.0
+route/commit/A/100/1////////size,101.0,101.0,1.0
+route/commit/A/100/1////////us,258.0,53.0,0.2054263565891473
+route/commit/A/100/1////////voluntary,1.0,1.0,1.0
+route/full/A/100/1////////changes,100.0,100.0,1.0
+route/full/A/100/1////////cpu_s,0.0024740000000000005,0.002463999999999999,0.9959579628132573
+route/full/A/100/1////////involuntary,30.0,29.0,0.9666666666666667
+route/full/A/100/1////////rib_version,213.0,213.0,1.0
+route/full/A/100/1////////size,101.0,101.0,1.0
+route/full/A/100/1////////us,71.0,61.0,0.8591549295774648
+route/full/A/100/1////////voluntary,1.0,1.0,1.0
+route/pct1/A/100/1////////changes,1.0,1.0,1.0
+route/pct1/A/100/1////////cpu_s,0.0024740000000000005,0.002463999999999999,0.9959579628132573
+route/pct1/A/100/1////////involuntary,30.0,29.0,0.9666666666666667
+route/pct1/A/100/1////////rib_version,103.0,103.0,1.0
+route/pct1/A/100/1////////size,101.0,101.0,1.0
+route/pct1/A/100/1////////us,55.0,50.0,0.9090909090909091
+route/pct1/A/100/1////////voluntary,1.0,1.0,1.0
+route/pct10/A/100/1////////changes,10.0,10.0,1.0
+route/pct10/A/100/1////////cpu_s,0.0024740000000000005,0.002463999999999999,0.9959579628132573
+route/pct10/A/100/1////////involuntary,30.0,29.0,0.9666666666666667
+route/pct10/A/100/1////////rib_version,113.0,113.0,1.0
+route/pct10/A/100/1////////size,101.0,101.0,1.0
+route/pct10/A/100/1////////us,53.0,51.0,0.9622641509433962
+route/pct10/A/100/1////////voluntary,1.0,1.0,1.0
+route/restore/A/100/1////////changes,101.0,101.0,1.0
+route/restore/A/100/1////////cpu_s,0.0024740000000000005,0.002463999999999999,0.9959579628132573
+route/restore/A/100/1////////involuntary,30.0,29.0,0.9666666666666667
+route/restore/A/100/1////////rib_version,415.0,415.0,1.0
+route/restore/A/100/1////////size,101.0,101.0,1.0
+route/restore/A/100/1////////us,42.0,42.0,1.0
+route/restore/A/100/1////////voluntary,1.0,1.0,1.0
+route/withdraw/A/100/1////////changes,101.0,101.0,1.0
+route/withdraw/A/100/1////////cpu_s,0.0024740000000000005,0.002463999999999999,0.9959579628132573
+route/withdraw/A/100/1////////involuntary,30.0,29.0,0.9666666666666667
+route/withdraw/A/100/1////////rib_version,314.0,314.0,1.0
+route/withdraw/A/100/1////////size,0.0,0.0,
+route/withdraw/A/100/1////////us,35.0,35.0,1.0
+route/withdraw/A/100/1////////voluntary,1.0,1.0,1.0

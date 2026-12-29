@@ -1,0 +1,21 @@
+source,command,unit,integration,doc,passed,ignored
+baseline.log,cargo test --locked -p nos-management --features server --lib,2,0,0,2,0
+baseline.log,cargo test --locked -p nos-management --features interface --lib,1,0,0,1,0
+baseline.log,cargo test --locked -p nos-management --features route --lib,1,0,0,1,0
+baseline.log,cargo test --locked -p nos-management --features forwarding --lib,2,0,0,2,0
+baseline.log,timeout 180s cargo test --workspace --locked,11,50,18,79,0
+baseline.log,cargo test --workspace --doc --locked,0,0,18,18,0
+baseline.log,cargo test --locked -p nos-platform --features linux-access,16,48,18,82,0
+baseline.log,timeout 300s cargo test --workspace --all-features --locked,31,50,18,99,1
+baseline.log,timeout 180s cargo test --workspace --release --locked,11,50,18,79,0
+baseline.log,timeout 300s cargo test --workspace --all-features --release --locked,31,50,18,99,1
+t15-regress.log,cargo test --locked -p nos-management --features server --lib,2,0,0,2,0
+t15-regress.log,cargo test --locked -p nos-management --features interface --lib,1,0,0,1,0
+t15-regress.log,cargo test --locked -p nos-management --features route --lib,1,0,0,1,0
+t15-regress.log,cargo test --locked -p nos-management --features forwarding --lib,2,0,0,2,0
+t15-regress.log,timeout 180s cargo test --workspace --locked,31,50,18,99,1
+t15-regress.log,cargo test --workspace --doc --locked,0,0,18,18,0
+t15-regress.log,cargo test --locked -p nos-platform --features linux-access,16,48,18,82,0
+t15-regress.log,timeout 300s cargo test --workspace --all-features --locked,31,50,18,99,1
+t15-regress.log,timeout 180s cargo test --workspace --release --locked,31,50,18,99,1
+t15-regress.log,timeout 300s cargo test --workspace --all-features --release --locked,31,50,18,99,1

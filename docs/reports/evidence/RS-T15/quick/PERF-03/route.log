@@ -1,0 +1,140 @@
+memory static_routes=100 direct=1
+Pss:                 779 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2148 kB Threads:	1
+build us=98 changes=101 size=101 rib_version=101
+Pss:                 851 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2216 kB Threads:	1
+commit us=64 changes=1 size=101 rib_version=102
+Pss:                 875 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2240 kB Threads:	1
+pct1 us=53 changes=1 size=101 rib_version=103
+Pss:                 875 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2240 kB Threads:	1
+pct10 us=78 changes=10 size=101 rib_version=113
+Pss:                 879 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2244 kB Threads:	1
+full us=70 changes=100 size=101 rib_version=213
+Pss:                 891 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2256 kB Threads:	1
+withdraw us=30 changes=101 size=0 rib_version=314
+Pss:                 891 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2256 kB Threads:	1
+restore us=41 changes=101 size=101 rib_version=415
+Pss:                 891 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2256 kB Threads:	1
+Pss:                 891 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2256 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798527125.8604927, "case": "build", "variant": "A", "n": 100, "d": 1, "trial": 0, "cpu_s": 0.002479, "voluntary": 1, "involuntary": 17, "us": 98, "changes": 101, "size": 101, "rib_version": 101}
+DATA {"at": 1798527125.8605509, "case": "commit", "variant": "A", "n": 100, "d": 1, "trial": 0, "cpu_s": 0.002479, "voluntary": 1, "involuntary": 17, "us": 64, "changes": 1, "size": 101, "rib_version": 102}
+DATA {"at": 1798527125.8605757, "case": "pct1", "variant": "A", "n": 100, "d": 1, "trial": 0, "cpu_s": 0.002479, "voluntary": 1, "involuntary": 17, "us": 53, "changes": 1, "size": 101, "rib_version": 103}
+DATA {"at": 1798527125.8605947, "case": "pct10", "variant": "A", "n": 100, "d": 1, "trial": 0, "cpu_s": 0.002479, "voluntary": 1, "involuntary": 17, "us": 78, "changes": 10, "size": 101, "rib_version": 113}
+DATA {"at": 1798527125.8606117, "case": "full", "variant": "A", "n": 100, "d": 1, "trial": 0, "cpu_s": 0.002479, "voluntary": 1, "involuntary": 17, "us": 70, "changes": 100, "size": 101, "rib_version": 213}
+DATA {"at": 1798527125.8606284, "case": "withdraw", "variant": "A", "n": 100, "d": 1, "trial": 0, "cpu_s": 0.002479, "voluntary": 1, "involuntary": 17, "us": 30, "changes": 101, "size": 0, "rib_version": 314}
+DATA {"at": 1798527125.8606455, "case": "restore", "variant": "A", "n": 100, "d": 1, "trial": 0, "cpu_s": 0.002479, "voluntary": 1, "involuntary": 17, "us": 41, "changes": 101, "size": 101, "rib_version": 415}
+memory static_routes=100 direct=1
+Pss:                 778 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2140 kB Threads:	1
+build us=112 changes=101 size=101 rib_version=101
+Pss:                 850 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2208 kB Threads:	1
+commit us=58 changes=1 size=101 rib_version=102
+Pss:                 874 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2232 kB Threads:	1
+pct1 us=50 changes=1 size=101 rib_version=103
+Pss:                 874 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2232 kB Threads:	1
+pct10 us=52 changes=10 size=101 rib_version=113
+Pss:                 878 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2236 kB Threads:	1
+full us=68 changes=100 size=101 rib_version=213
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2248 kB Threads:	1
+withdraw us=36 changes=101 size=0 rib_version=314
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2248 kB Threads:	1
+restore us=45 changes=101 size=101 rib_version=415
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2248 kB Threads:	1
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2248 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798527125.8655005, "case": "build", "variant": "A", "n": 100, "d": 1, "trial": 1, "cpu_s": 0.00247, "voluntary": 1, "involuntary": 31, "us": 112, "changes": 101, "size": 101, "rib_version": 101}
+DATA {"at": 1798527125.8655546, "case": "commit", "variant": "A", "n": 100, "d": 1, "trial": 1, "cpu_s": 0.00247, "voluntary": 1, "involuntary": 31, "us": 58, "changes": 1, "size": 101, "rib_version": 102}
+DATA {"at": 1798527125.8655741, "case": "pct1", "variant": "A", "n": 100, "d": 1, "trial": 1, "cpu_s": 0.00247, "voluntary": 1, "involuntary": 31, "us": 50, "changes": 1, "size": 101, "rib_version": 103}
+DATA {"at": 1798527125.8655915, "case": "pct10", "variant": "A", "n": 100, "d": 1, "trial": 1, "cpu_s": 0.00247, "voluntary": 1, "involuntary": 31, "us": 52, "changes": 10, "size": 101, "rib_version": 113}
+DATA {"at": 1798527125.865608, "case": "full", "variant": "A", "n": 100, "d": 1, "trial": 1, "cpu_s": 0.00247, "voluntary": 1, "involuntary": 31, "us": 68, "changes": 100, "size": 101, "rib_version": 213}
+DATA {"at": 1798527125.865625, "case": "withdraw", "variant": "A", "n": 100, "d": 1, "trial": 1, "cpu_s": 0.00247, "voluntary": 1, "involuntary": 31, "us": 36, "changes": 101, "size": 0, "rib_version": 314}
+DATA {"at": 1798527125.8656418, "case": "restore", "variant": "A", "n": 100, "d": 1, "trial": 1, "cpu_s": 0.00247, "voluntary": 1, "involuntary": 31, "us": 45, "changes": 101, "size": 101, "rib_version": 415}
+memory static_routes=100 direct=1
+Pss:                 778 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2140 kB Threads:	1
+build us=178 changes=101 size=101 rib_version=101
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4212 kB Threads:	1
+commit us=51 changes=1 size=101 rib_version=102
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4212 kB Threads:	1
+pct1 us=50 changes=1 size=101 rib_version=103
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4212 kB Threads:	1
+pct10 us=51 changes=10 size=101 rib_version=113
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4212 kB Threads:	1
+full us=61 changes=100 size=101 rib_version=213
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4212 kB Threads:	1
+withdraw us=35 changes=101 size=0 rib_version=314
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4212 kB Threads:	1
+restore us=42 changes=101 size=101 rib_version=415
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    4212 kB Threads:	1
+Pss:                2854 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    4212 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798527125.8718548, "case": "build", "variant": "A", "n": 100, "d": 1, "trial": 2, "cpu_s": 0.002463999999999999, "voluntary": 1, "involuntary": 29, "us": 178, "changes": 101, "size": 101, "rib_version": 101}
+DATA {"at": 1798527125.8718963, "case": "commit", "variant": "A", "n": 100, "d": 1, "trial": 2, "cpu_s": 0.002463999999999999, "voluntary": 1, "involuntary": 29, "us": 51, "changes": 1, "size": 101, "rib_version": 102}
+DATA {"at": 1798527125.8719149, "case": "pct1", "variant": "A", "n": 100, "d": 1, "trial": 2, "cpu_s": 0.002463999999999999, "voluntary": 1, "involuntary": 29, "us": 50, "changes": 1, "size": 101, "rib_version": 103}
+DATA {"at": 1798527125.8719323, "case": "pct10", "variant": "A", "n": 100, "d": 1, "trial": 2, "cpu_s": 0.002463999999999999, "voluntary": 1, "involuntary": 29, "us": 51, "changes": 10, "size": 101, "rib_version": 113}
+DATA {"at": 1798527125.871948, "case": "full", "variant": "A", "n": 100, "d": 1, "trial": 2, "cpu_s": 0.002463999999999999, "voluntary": 1, "involuntary": 29, "us": 61, "changes": 100, "size": 101, "rib_version": 213}
+DATA {"at": 1798527125.8719645, "case": "withdraw", "variant": "A", "n": 100, "d": 1, "trial": 2, "cpu_s": 0.002463999999999999, "voluntary": 1, "involuntary": 29, "us": 35, "changes": 101, "size": 0, "rib_version": 314}
+DATA {"at": 1798527125.8719811, "case": "restore", "variant": "A", "n": 100, "d": 1, "trial": 2, "cpu_s": 0.002463999999999999, "voluntary": 1, "involuntary": 29, "us": 42, "changes": 101, "size": 101, "rib_version": 415}
+memory static_routes=100 direct=1
+Pss:                 778 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2140 kB Threads:	1
+build us=86 changes=101 size=101 rib_version=101
+Pss:                 850 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2208 kB Threads:	1
+commit us=53 changes=1 size=101 rib_version=102
+Pss:                 874 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2232 kB Threads:	1
+pct1 us=43 changes=1 size=101 rib_version=103
+Pss:                 874 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2232 kB Threads:	1
+pct10 us=44 changes=10 size=101 rib_version=113
+Pss:                 878 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2236 kB Threads:	1
+full us=60 changes=100 size=101 rib_version=213
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2248 kB Threads:	1
+withdraw us=28 changes=101 size=0 rib_version=314
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2248 kB Threads:	1
+restore us=36 changes=101 size=101 rib_version=415
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=1 VmRSS:	    2248 kB Threads:	1
+Pss:                 890 kB
+user_ticks=0 system_ticks=0 tasks=0 VmRSS:	    2248 kB Threads:	1
+PASS V39
+
+DATA {"at": 1798527125.8778, "case": "build", "variant": "A", "n": 100, "d": 1, "trial": 3, "cpu_s": 0.0021610000000000006, "voluntary": 1, "involuntary": 8, "us": 86, "changes": 101, "size": 101, "rib_version": 101}
+DATA {"at": 1798527125.8778427, "case": "commit", "variant": "A", "n": 100, "d": 1, "trial": 3, "cpu_s": 0.0021610000000000006, "voluntary": 1, "involuntary": 8, "us": 53, "changes": 1, "size": 101, "rib_version": 102}
+DATA {"at": 1798527125.8778617, "case": "pct1", "variant": "A", "n": 100, "d": 1, "trial": 3, "cpu_s": 0.0021610000000000006, "voluntary": 1, "involuntary": 8, "us": 43, "changes": 1, "size": 101, "rib_version": 103}
+DATA {"at": 1798527125.87788, "case": "pct10", "variant": "A", "n": 100, "d": 1, "trial": 3, "cpu_s": 0.0021610000000000006, "voluntary": 1, "involuntary": 8, "us": 44, "changes": 10, "size": 101, "rib_version": 113}
+DATA {"at": 1798527125.8778965, "case": "full", "variant": "A", "n": 100, "d": 1, "trial": 3, "cpu_s": 0.0021610000000000006, "voluntary": 1, "involuntary": 8, "us": 60, "changes": 100, "size": 101, "rib_version": 213}
+DATA {"at": 1798527125.8779132, "case": "withdraw", "variant": "A", "n": 100, "d": 1, "trial": 3, "cpu_s": 0.0021610000000000006, "voluntary": 1, "involuntary": 8, "us": 28, "changes": 101, "size": 0, "rib_version": 314}
+DATA {"at": 1798527125.87793, "case": "restore", "variant": "A", "n": 100, "d": 1, "trial": 3, "cpu_s": 0.0021610000000000006, "voluntary": 1, "involuntary": 8, "us": 36, "changes": 101, "size": 101, "rib_version": 415}

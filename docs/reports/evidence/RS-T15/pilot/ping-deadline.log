@@ -1,0 +1,302 @@
+namespaces {'a': 't14-7f472fcdc1f0496c92f297701967a044a', 'r1': 't14-7f472fcdc1f0496c92f297701967a044r1', 'r2': 't14-7f472fcdc1f0496c92f297701967a044r2', 'r3': 't14-7f472fcdc1f0496c92f297701967a044r3', 'b': 't14-7f472fcdc1f0496c92f297701967a044b'}
+r1 pid 3709123 nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0 cli_ms 28.777
+r2 pid 3709129 nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0 cli_ms 38.855
+r3 pid 3709135 nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0 cli_ms 20.956
+r1 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r2 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r3 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r1
+CLI
+configure terminal
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.1.1/24
+exit
+interface link12
+no shutdown
+mtu 1500
+ip address 10.0.12.1/30
+exit
+ip route 192.168.3.0/24 10.0.12.2
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.1.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link12
++ interface link12 ip address 10.0.12.1/30
++ interface link12 mtu 1500
++ interface link12 no shutdown
++ ip route 192.168.3.0/24 10.0.12.2
+candidate discarded
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r2
+CLI
+configure terminal
+interface link21
+no shutdown
+mtu 1500
+ip address 10.0.12.2/30
+exit
+interface link23
+no shutdown
+mtu 1500
+ip address 10.0.23.1/30
+exit
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Running=0 Candidate base=0
++ interface link21
++ interface link21 ip address 10.0.12.2/30
++ interface link21 mtu 1500
++ interface link21 no shutdown
++ interface link23
++ interface link23 ip address 10.0.23.1/30
++ interface link23 mtu 1500
++ interface link23 no shutdown
++ ip route 192.168.1.0/24 10.0.12.1
++ ip route 192.168.3.0/24 10.0.23.2
+candidate discarded
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Committed Running version=1 (application asynchronous)
+r3
+CLI
+configure terminal
+interface link32
+no shutdown
+mtu 1500
+ip address 10.0.23.2/30
+exit
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.3.1/24
+exit
+ip route 192.168.1.0/24 10.0.23.1
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.3.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link32
++ interface link32 ip address 10.0.23.2/30
++ interface link32 mtu 1500
++ interface link32 no shutdown
++ ip route 192.168.1.0/24 10.0.23.1
+candidate discarded
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r1
+Running version=1
+nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 8, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 7 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=06:01:e6:10:a1:2b ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=96:90:c1:58:8b:9e ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+10.0.12.0/30 Connected via - dev link12 ifindex=3
+192.168.1.0/24 Connected via - dev lan ifindex=2
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.12.0/30 Connected via - dev link12 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Connected via - dev lan ifindex=2 table=254 protocol=2 metric=0
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link12', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.1', 'flags': []}, {'dst': '192.168.1.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.1.1', 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.12.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r1 3
+r1 Saved Running version=1
+r2
+Running version=1
+nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(4) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 14, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=86:9c:86:d1:5b:2c ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=d2:48:a1:e3:13:63 ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link21 ifindex=2
+10.0.23.0/30 Connected via - dev link23 ifindex=3
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(4)
+10.0.12.0/30 Connected via - dev link21 ifindex=2 table=254 protocol=2 metric=0
+10.0.23.0/30 Connected via - dev link23 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link21', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.2', 'flags': []}, {'dst': '10.0.23.0/30', 'dev': 'link23', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.1', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.12.1', 'dev': 'link21', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.23.2', 'dev': 'link23', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r2 4
+r2 Saved Running version=1
+r3
+Running version=1
+nos-router 0.1.0 started_unix=1798527000 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=02:d9:3a:0a:fc:87 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=02:a0:14:32:85:91 ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+10.0.23.0/30 Connected via - dev link32 ifindex=2
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2
+192.168.3.0/24 Connected via - dev lan ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.23.0/30 Connected via - dev link32 ifindex=2 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Connected via - dev lan ifindex=3 table=254 protocol=2 metric=0
+[{'dst': '10.0.23.0/30', 'dev': 'link32', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.2', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.23.1', 'dev': 'link32', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.3.1', 'flags': []}]
+consistent r3 3
+r3 Saved Running version=1
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+PING 192.168.3.10 (192.168.3.10) 56(84) bytes of data.
+[1798527001.834849] 64 bytes from 192.168.3.10: icmp_seq=1 ttl=61 time=0.061 ms
+[1798527001.847338] 64 bytes from 192.168.3.10: icmp_seq=2 ttl=61 time=0.070 ms
+[1798527001.860460] 64 bytes from 192.168.3.10: icmp_seq=3 ttl=61 time=0.071 ms
+[1798527001.872335] 64 bytes from 192.168.3.10: icmp_seq=4 ttl=61 time=0.069 ms
+[1798527001.883778] 64 bytes from 192.168.3.10: icmp_seq=5 ttl=61 time=0.071 ms
+[1798527001.894328] 64 bytes from 192.168.3.10: icmp_seq=6 ttl=61 time=0.070 ms
+[1798527001.905460] 64 bytes from 192.168.3.10: icmp_seq=7 ttl=61 time=0.069 ms
+[1798527001.917336] 64 bytes from 192.168.3.10: icmp_seq=8 ttl=61 time=0.070 ms
+[1798527001.929323] 64 bytes from 192.168.3.10: icmp_seq=9 ttl=61 time=0.070 ms
+[1798527001.942335] 64 bytes from 192.168.3.10: icmp_seq=10 ttl=61 time=0.069 ms
+[1798527001.957346] 64 bytes from 192.168.3.10: icmp_seq=11 ttl=61 time=0.069 ms
+[1798527001.969328] 64 bytes from 192.168.3.10: icmp_seq=12 ttl=61 time=0.071 ms
+[1798527001.981336] 64 bytes from 192.168.3.10: icmp_seq=13 ttl=61 time=0.069 ms
+[1798527001.992326] 64 bytes from 192.168.3.10: icmp_seq=14 ttl=61 time=0.068 ms
+[1798527002.003581] 64 bytes from 192.168.3.10: icmp_seq=15 ttl=61 time=0.070 ms
+[1798527002.015348] 64 bytes from 192.168.3.10: icmp_seq=16 ttl=61 time=0.071 ms
+[1798527002.026338] 64 bytes from 192.168.3.10: icmp_seq=17 ttl=61 time=0.067 ms
+[1798527002.037326] 64 bytes from 192.168.3.10: icmp_seq=18 ttl=61 time=0.069 ms
+[1798527002.048331] 64 bytes from 192.168.3.10: icmp_seq=19 ttl=61 time=0.073 ms
+[1798527002.060326] 64 bytes from 192.168.3.10: icmp_seq=20 ttl=61 time=0.070 ms
+[1798527002.071745] 64 bytes from 192.168.3.10: icmp_seq=21 ttl=61 time=0.076 ms
+[1798527002.083319] 64 bytes from 192.168.3.10: icmp_seq=22 ttl=61 time=0.071 ms
+[1798527002.094334] 64 bytes from 192.168.3.10: icmp_seq=23 ttl=61 time=0.067 ms
+[1798527002.105328] 64 bytes from 192.168.3.10: icmp_seq=24 ttl=61 time=0.071 ms
+[1798527002.116339] 64 bytes from 192.168.3.10: icmp_seq=25 ttl=61 time=0.070 ms
+[1798527002.127318] 64 bytes from 192.168.3.10: icmp_seq=26 ttl=61 time=0.063 ms
+[1798527002.138330] 64 bytes from 192.168.3.10: icmp_seq=27 ttl=61 time=0.067 ms
+[1798527002.149324] 64 bytes from 192.168.3.10: icmp_seq=28 ttl=61 time=0.068 ms
+[1798527002.160330] 64 bytes from 192.168.3.10: icmp_seq=29 ttl=61 time=0.071 ms
+[1798527002.172336] 64 bytes from 192.168.3.10: icmp_seq=30 ttl=61 time=0.069 ms
+[1798527002.184410] 64 bytes from 192.168.3.10: icmp_seq=31 ttl=61 time=0.073 ms
+[1798527002.195968] From 192.168.1.1 icmp_seq=32 Destination Net Unreachable
+
+--- 192.168.3.10 ping statistics ---
+32 packets transmitted, 31 received, +1 errors, 3.125% packet loss, time 361ms
+rtt min/avg/max/mdev = 0.061/0.069/0.076/0.002 ms
+
+removed namespaces t14-7f472fcdc1f0496c92f297701967a044
+Traceback (most recent call last):
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/perf_lab.py", line 771, in <module>
+    main(sys.argv[1],sys.argv[2]=="quick")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/perf_lab.py", line 759, in main
+    outage()
+    ~~~~~~^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/scripts/perf_traffic.py", line 146, in outage
+    right=min(pair for pair in replies if pair[0]>=restore)
+ValueError: min() iterable argument is empty

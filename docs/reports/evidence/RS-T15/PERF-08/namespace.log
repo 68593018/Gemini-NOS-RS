@@ -1,0 +1,24 @@
+namespaces {'a': 't14-1b45205df03a4698b7891cf9dd8b831fa', 'r1': 't14-1b45205df03a4698b7891cf9dd8b831fr1', 'r2': 't14-1b45205df03a4698b7891cf9dd8b831fr2', 'r3': 't14-1b45205df03a4698b7891cf9dd8b831fr3', 'b': 't14-1b45205df03a4698b7891cf9dd8b831fb'}
+r1 pid 3707470 nos-router 0.1.0 started_unix=1798526981 startup=empty initial_version=0 cli_ms 10.67
+r1 stopped SIGTERM
+r1 pid 3707478 nos-router 0.1.0 started_unix=1798526981 startup=file initial_version=1 cli_ms 9.112
+DATA {"at": 1798526981.3411858, "case": "namespace", "variant": "A", "stage": "startup", "ns": "net:[4026532711]", "netlink": [["41491459", "00000051"], ["41491460", "00000000"], ["41491461", "00000051"], ["41491458", "00000000"]], "Rss": 3904, "Pss": 2477, "Private_Dirty": 436, "threads": 1, "switches": 27, "fd": 15, "cpu_s": 0.0, "wait_ns": 1310800, "slices": 27}
+DATA {"at": 1798526981.8201852, "case": "namespace", "variant": "A", "stage": "after burst", "ns": "net:[4026532711]", "netlink": [["41491459", "00000051"], ["41490422", "00000051"], ["41490421", "00000000"], ["41491458", "00000000"]], "Rss": 8740, "Pss": 7313, "Private_Dirty": 5272, "threads": 2, "switches": 2480, "fd": 14, "cpu_s": 0.04, "wait_ns": 35460800, "slices": 2480}
+r1 stopped SIGTERM
+removed namespaces t14-1b45205df03a4698b7891cf9dd8b831f
+namespaces {'a': 't14-12d204cf3d3e4b7fbdb6bc583a94b834a', 'r1': 't14-12d204cf3d3e4b7fbdb6bc583a94b834r1', 'r2': 't14-12d204cf3d3e4b7fbdb6bc583a94b834r2', 'r3': 't14-12d204cf3d3e4b7fbdb6bc583a94b834r3', 'b': 't14-12d204cf3d3e4b7fbdb6bc583a94b834b'}
+r1 pid 3707533 nos-router 0.1.0 started_unix=1798526981 startup=empty initial_version=0 cli_ms 10.611
+r1 stopped SIGTERM
+r1 pid 3707541 nos-router 0.1.0 started_unix=1798526981 startup=file initial_version=1 cli_ms 9.995
+DATA {"at": 1798526982.0044355, "case": "namespace", "variant": "B", "stage": "startup", "ns": "net:[4026532711]", "netlink": [["41491728", "00000000"], ["41491729", "00000051"], ["41491731", "00000051"], ["41491730", "00000000"]], "Rss": 6160, "Pss": 4535, "Private_Dirty": 2316, "threads": 2, "switches": 52, "fd": 14, "cpu_s": 0.0, "wait_ns": 2198760, "slices": 52}
+DATA {"at": 1798526982.4661906, "case": "namespace", "variant": "B", "stage": "after burst", "ns": "net:[4026532711]", "netlink": [["41491924", "00000051"], ["41491923", "00000000"], ["41491728", "00000000"], ["41491729", "00000051"]], "Rss": 8220, "Pss": 6595, "Private_Dirty": 4376, "threads": 3, "switches": 2337, "fd": 14, "cpu_s": 0.04, "wait_ns": 34505200, "slices": 2337}
+DATA {"at": 1798526982.484305, "case": "failure", "variant": "B", "trial": 1, "node": "r1", "log": "process=nos-router 0.1.0 pid=3707541\nrunning_us=275 source=file version=1 read_us=17 integrity_us=19 decode_us=43 validate_us=9\nlistening_us=854 socket=\"/tmp/tmpf5je_a59/lab/r1.sock\" tasks=4\ninterface_us=869 version=1\nrib_us=955 version=102 rows=Some(102)\nfib_us=4219 confirmed_rows=102 rib_version=102\nshutdown reason=SIGTERM\nstopped Management\nstopped Forwarding\nstopped Route\nstopped Interface\nremaining_tasks=1\n"}
+removed namespaces t14-12d204cf3d3e4b7fbdb6bc583a94b834
+namespaces {'a': 't14-169caf986a0b4688acf4f91ca166419da', 'r1': 't14-169caf986a0b4688acf4f91ca166419dr1', 'r2': 't14-169caf986a0b4688acf4f91ca166419dr2', 'r3': 't14-169caf986a0b4688acf4f91ca166419dr3', 'b': 't14-169caf986a0b4688acf4f91ca166419db'}
+r1 pid 3707597 nos-router 0.1.0 started_unix=1798526982 startup=empty initial_version=0 cli_ms 9.768
+r1 stopped SIGTERM
+r1 pid 3707605 nos-router 0.1.0 started_unix=1798526982 startup=file initial_version=1 cli_ms 12.516
+DATA {"at": 1798526982.6477854, "case": "namespace", "variant": "C", "stage": "startup", "ns": "net:[4026532711]", "netlink": [["41492816", "00000000"], ["41492814", "00000000"], ["41492817", "00000051"], ["41492815", "00000051"]], "Rss": 8236, "Pss": 6611, "Private_Dirty": 4392, "threads": 3, "switches": 104, "fd": 14, "cpu_s": 0.0, "wait_ns": 3020120, "slices": 104}
+DATA {"at": 1798526983.1224103, "case": "namespace", "variant": "C", "stage": "after burst", "ns": "net:[4026532711]", "netlink": [["41492814", "00000000"], ["41492190", "00000051"], ["41492189", "00000000"], ["41492815", "00000051"]], "Rss": 10296, "Pss": 8671, "Private_Dirty": 6452, "threads": 4, "switches": 4692, "fd": 14, "cpu_s": 0.05, "wait_ns": 69831400, "slices": 4692}
+DATA {"at": 1798526983.1545956, "case": "failure", "variant": "C", "trial": 1, "node": "r1", "log": "process=nos-router 0.1.0 pid=3707605\nrunning_us=318 source=file version=1 read_us=18 integrity_us=19 decode_us=42 validate_us=10\nlistening_us=800 socket=\"/tmp/tmp0vg3vz1r/lab/r1.sock\" tasks=4\ninterface_us=1136 version=1\nrib_us=1206 version=102 rows=Some(102)\nfib_us=4727 confirmed_rows=102 rib_version=102\nshutdown reason=SIGTERM\nstopped Management\nstopped Forwarding\nstopped Route\nstopped Interface\nremaining_tasks=2\n"}
+removed namespaces t14-169caf986a0b4688acf4f91ca166419d

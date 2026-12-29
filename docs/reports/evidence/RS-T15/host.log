@@ -1,0 +1,990 @@
+Tue Dec 29 06:34:41 UTC 2026
+3.42 3.84 4.02 4/381 3671903
+cpu  10025693 11978 5498099 121335461 524252 0 436218 344160 0 0
+COMMAND         %CPU
+rustc            108
+cc1             85.7
+agy              7.8
+cargo            0.8
+codex            0.8
+python3          0.1
+python3          0.1
+Tue Dec 29 06:34:51 UTC 2026
+3.35 3.81 4.01 5/383 3671988
+cpu  10027587 11978 5498200 121335462 524252 0 436221 344172 0 0
+COMMAND         %CPU
+rustc            100
+agy              7.8
+cargo            2.6
+codex            0.8
+python3          0.1
+python3          0.1
+kworker/1:0-mm_  0.1
+Tue Dec 29 06:35:01 UTC 2026
+3.53 3.83 4.02 4/382 3672084
+cpu  10029471 11978 5498308 121335463 524252 0 436223 344188 0 0
+COMMAND         %CPU
+rustc            105
+cc1             79.6
+agy              7.8
+codex            0.8
+cargo            0.4
+kworker/1:0-eve  0.1
+python3          0.1
+Tue Dec 29 06:35:11 UTC 2026
+3.37 3.79 4.00 5/380 3672194
+cpu  10031326 11978 5498431 121335479 524252 0 436227 344203 0 0
+COMMAND         %CPU
+rustc            111
+cc1             88.3
+agy              7.8
+cargo            6.6
+python3          4.0
+codex            0.8
+kworker/1:0-eve  0.1
+Tue Dec 29 06:35:21 UTC 2026
+3.23 3.75 3.98 4/382 3672330
+cpu  10033192 11978 5498555 121335481 524254 0 436234 344218 0 0
+COMMAND         %CPU
+rustc           59.6
+rustc           45.3
+agy              7.8
+cargo            2.4
+codex            0.8
+python3          0.4
+python3          0.4
+Tue Dec 29 06:35:31 UTC 2026
+3.34 3.75 3.98 5/382 3672445
+cpu  10035076 11978 5498666 121335483 524254 0 436239 344233 0 0
+COMMAND         %CPU
+rustc           97.5
+cc1             87.3
+agy              7.8
+codex            0.8
+cargo            0.4
+python3          0.2
+python3          0.2
+Tue Dec 29 06:35:41 UTC 2026
+3.29 3.73 3.97 4/380 3672507
+cpu  10036978 11978 5498762 121335483 524254 0 436242 344252 0 0
+COMMAND         %CPU
+rustc            104
+cc1             79.6
+agy              7.8
+codex            0.8
+cargo            0.2
+python3          0.1
+python3          0.1
+Tue Dec 29 06:35:52 UTC 2026
+3.24 3.70 3.96 4/377 3672597
+cpu  10038867 11978 5498875 121335484 524254 0 436245 344265 0 0
+COMMAND         %CPU
+rustc            105
+cc1             77.7
+agy              7.8
+cargo            1.0
+codex            0.8
+python3          0.4
+python3          0.1
+Tue Dec 29 06:36:02 UTC 2026
+3.28 3.70 3.96 4/376 3672669
+cpu  10040763 11978 5498977 121335484 524254 0 436249 344278 0 0
+COMMAND         %CPU
+rustc            107
+cc1             76.5
+agy              7.8
+codex            0.8
+cargo            0.3
+kworker/1:0-eve  0.1
+python3          0.1
+Tue Dec 29 06:36:12 UTC 2026
+3.23 3.67 3.95 3/377 3672792
+cpu  10042611 11978 5499115 121335488 524254 0 436254 344297 0 0
+COMMAND         %CPU
+rustc            136
+agy              7.8
+codex            0.8
+cargo            0.8
+python3          0.3
+kworker/1:0-eve  0.1
+sshd-session     0.1
+Tue Dec 29 06:36:22 UTC 2026
+2.96 3.60 3.92 6/370 3673066
+cpu  10044370 11978 5499219 121335611 524254 0 436258 344306 0 0
+COMMAND         %CPU
+core-bench       150
+agy              7.8
+python3          2.9
+codex            0.8
+kworker/1:0-mm_  0.1
+sshd-session     0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:36:32 UTC 2026
+2.73 3.53 3.89 3/369 3673900
+cpu  10045917 11978 5499404 121335762 524280 0 436261 344365 0 0
+COMMAND         %CPU
+core-bench       125
+grep            17.4
+agy              7.8
+python3          1.3
+codex            0.8
+kworker/1:0-eve  0.1
+sshd-session     0.1
+Tue Dec 29 06:36:42 UTC 2026
+3.16 3.60 3.91 6/372 3674080
+cpu  10047177 11978 5499619 121335809 524421 0 436264 344707 0 0
+COMMAND         %CPU
+core-bench       134
+grep            32.3
+agy              7.8
+codex            0.8
+python3          0.8
+sshd-session     0.4
+kworker/1:0-mm_  0.1
+Tue Dec 29 06:36:52 UTC 2026
+3.20 3.59 3.91 9/374 3674154
+cpu  10048820 11978 5499730 121335819 524519 0 436268 344841 0 0
+COMMAND         %CPU
+core-bench      95.8
+cc1             77.4
+grep            26.5
+agy              7.8
+python3          1.8
+codex            0.8
+python3          0.6
+Tue Dec 29 06:37:02 UTC 2026
+3.86 3.72 3.95 4/375 3674230
+cpu  10050439 11978 5499881 121335823 524524 0 436272 345074 0 0
+COMMAND         %CPU
+core-bench      70.2
+cc1             65.2
+grep            26.9
+agy              7.8
+codex            0.8
+python3          0.4
+python3          0.4
+Tue Dec 29 06:37:12 UTC 2026
+4.21 3.80 3.97 7/377 3674309
+cpu  10051860 11978 5500117 121335825 524529 0 436275 345448 0 0
+COMMAND         %CPU
+core-bench       108
+cc1             65.9
+grep            27.2
+ps              25.0
+agy              7.8
+codex            0.8
+python3          0.3
+Tue Dec 29 06:37:23 UTC 2026
+4.24 3.82 3.97 4/371 3674363
+cpu  10053338 11978 5500343 121335826 524530 0 436277 345790 0 0
+COMMAND         %CPU
+core-bench      88.8
+aarch64-linux-g 61.9
+grep            27.9
+agy              7.8
+codex            0.8
+python3          0.3
+python3          0.1
+Tue Dec 29 06:37:33 UTC 2026
+4.66 3.93 4.01 7/372 3674444
+cpu  10055189 11978 5500446 121335830 524532 0 436281 345843 0 0
+COMMAND         %CPU
+core-bench       100
+cc1             90.6
+agy              7.8
+codex            0.8
+python3          0.2
+python3          0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:37:43 UTC 2026
+4.79 3.98 4.02 6/375 3674994
+cpu  10057064 11978 5500543 121335850 524532 0 436284 345856 0 0
+COMMAND         %CPU
+core-bench       133
+cc1             98.0
+agy              7.8
+codex            0.8
+python3          0.3
+kworker/0:2-mm_  0.1
+sshd-session     0.1
+Tue Dec 29 06:37:53 UTC 2026
+5.07 4.06 4.05 3/369 3675753
+cpu  10058903 11978 5500679 121335877 524532 0 436286 345865 0 0
+COMMAND         %CPU
+cc1              100
+agy              7.8
+codex            0.8
+python3          0.3
+kworker/0:2-eve  0.1
+sshd-session     0.1
+kworker/1:0-mm_  0.1
+Tue Dec 29 06:38:03 UTC 2026
+5.28 4.14 4.08 5/370 3675870
+cpu  10060650 11978 5500815 121335967 524532 0 436290 345876 0 0
+COMMAND         %CPU
+core-bench       154
+agy              7.8
+codex            0.8
+python3          0.3
+kworker/1:0-eve  0.1
+kworker/0:2-eve  0.1
+sshd-session     0.1
+Tue Dec 29 06:38:13 UTC 2026
+5.47 4.22 4.10 5/371 3675959
+cpu  10062276 11978 5500960 121336133 524532 0 436295 345891 0 0
+COMMAND         %CPU
+core-bench       147
+agy              7.8
+codex            0.8
+python3          0.3
+kworker/1:0-eve  0.1
+kworker/0:2-eve  0.1
+sshd-session     0.1
+Tue Dec 29 06:38:23 UTC 2026
+5.48 4.26 4.12 7/375 3676048
+cpu  10064133 11978 5501043 121336187 524532 0 436298 345901 0 0
+COMMAND         %CPU
+core-bench       100
+cc1             91.4
+agy              7.8
+codex            0.8
+python3          0.7
+python3          0.2
+kworker/1:0-eve  0.1
+Tue Dec 29 06:38:33 UTC 2026
+5.26 4.26 4.12 7/372 3676134
+cpu  10066043 11978 5501131 121336193 524532 0 436305 345916 0 0
+COMMAND         %CPU
+core-bench       105
+cc1             95.0
+agy              7.8
+codex            0.8
+python3          0.2
+python3          0.2
+kworker/1:0-eve  0.1
+Tue Dec 29 06:38:43 UTC 2026
+5.52 4.35 4.15 7/373 3676215
+cpu  10067970 11978 5501212 121336200 524532 0 436308 345929 0 0
+COMMAND         %CPU
+core-bench       100
+cc1              100
+agy              7.8
+codex            0.8
+python3          0.2
+python3          0.2
+kworker/1:0-eve  0.1
+Tue Dec 29 06:38:54 UTC 2026
+4.98 4.27 4.13 3/370 3676542
+cpu  10069857 11978 5501320 121336217 524532 0 436310 345938 0 0
+COMMAND         %CPU
+cc1              100
+route-scale     90.3
+agy              7.8
+python3          3.5
+codex            0.8
+python3          0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:39:04 UTC 2026
+4.52 4.19 4.10 3/365 3676626
+cpu  10071747 11978 5501425 121336219 524532 0 436312 345950 0 0
+COMMAND         %CPU
+route-scale     97.9
+cc1             92.8
+agy              7.8
+python3          1.8
+codex            0.8
+python3          0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:39:14 UTC 2026
+4.13 4.12 4.08 4/363 3676683
+cpu  10073295 11978 5501496 121336600 524533 0 436314 345963 0 0
+COMMAND         %CPU
+route-scale     55.5
+agy              7.8
+python3          1.2
+codex            0.8
+kworker/1:0-eve  0.1
+sshd-session     0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:39:24 UTC 2026
+4.03 4.10 4.07 3/365 3676732
+cpu  10074803 11978 5501562 121337023 524533 0 436317 345972 0 0
+COMMAND         %CPU
+route-scale      100
+cc1             92.2
+agy              7.8
+python3          1.0
+python3          0.9
+codex            0.8
+sshd-session     0.1
+Tue Dec 29 06:39:34 UTC 2026
+3.72 4.03 4.05 7/362 3676801
+cpu  10076640 11978 5501653 121337092 524533 0 436321 345982 0 0
+COMMAND         %CPU
+route-scale     90.9
+agy              7.8
+codex            0.8
+python3          0.8
+sshd-session     0.1
+kworker/1:0-eve  0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:39:44 UTC 2026
+3.47 3.96 4.03 2/365 3676830
+cpu  10077835 11978 5501692 121337845 524539 0 436326 345992 0 0
+COMMAND         %CPU
+route-scale     97.1
+agy              7.8
+codex            0.8
+python3          0.6
+sshd-session     0.1
+kworker/1:0-eve  0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:39:54 UTC 2026
+3.39 3.93 4.02 2/367 3676858
+cpu  10078979 11978 5501719 121338668 524539 0 436330 345999 0 0
+COMMAND         %CPU
+route-scale      100
+agy              7.8
+codex            0.8
+python3          0.5
+sshd-session     0.1
+kworker/1:0-eve  0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:40:04 UTC 2026
+3.18 3.87 3.99 4/366 3676909
+cpu  10080661 11978 5501787 121338910 524539 0 436336 346009 0 0
+COMMAND         %CPU
+route-scale     97.4
+cc1             50.0
+agy              7.8
+codex            0.8
+python3          0.7
+python3          0.5
+sshd-session     0.1
+Tue Dec 29 06:40:14 UTC 2026
+3.15 3.84 3.98 1/365 3677536
+cpu  10082051 11978 5502170 121339115 524541 0 436343 346025 0 0
+COMMAND         %CPU
+python3         34.7
+agy              7.8
+codex            0.8
+sshd-session     0.1
+kworker/1:0-eve  0.1
+kworker/0:2-eve  0.1
+codex            0.1
+Tue Dec 29 06:40:24 UTC 2026
+2.66 3.71 3.94 1/372 3677576
+cpu  10082258 11978 5502208 121340854 524545 0 436345 346031 0 0
+COMMAND         %CPU
+agy              7.8
+python3          0.8
+codex            0.8
+sshd-session     0.1
+sshd-session     0.1
+kworker/1:0-eve  0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:40:34 UTC 2026
+2.25 3.59 3.90 1/370 3677655
+cpu  10082465 11978 5502255 121342582 524548 0 436349 346039 0 0
+COMMAND         %CPU
+agy              7.8
+codex            0.8
+python3          0.5
+sshd-session     0.1
+kworker/1:0-eve  0.1
+codex            0.1
+kworker/0:2-eve  0.1
+Tue Dec 29 06:40:44 UTC 2026
+1.99 3.49 3.86 2/372 3677744
+cpu  10082788 11978 5502303 121344194 524552 0 436352 346044 0 0
+COMMAND         %CPU
+cc1              100
+agy              7.8
+python3          2.2
+codex            0.8
+python3          0.6
+sshd-session     0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:40:54 UTC 2026
+1.92 3.42 3.83 2/371 3677900
+cpu  10083864 11978 5502402 121345005 524552 0 436356 346056 0 0
+COMMAND         %CPU
+cc1             98.2
+agy              7.8
+codex            0.8
+nos-router       0.7
+python3          0.7
+python3          0.4
+sshd-session     0.1
+Tue Dec 29 06:41:04 UTC 2026
+1.85 3.36 3.81 2/371 3678016
+cpu  10084958 11978 5502507 121345792 524552 0 436360 346068 0 0
+COMMAND         %CPU
+cc1             97.9
+agy              7.8
+python3          1.3
+nos-router       1.0
+codex            0.8
+python3          0.2
+sshd-session     0.1
+Tue Dec 29 06:41:14 UTC 2026
+1.88 3.31 3.79 8/371 3678173
+cpu  10086045 11978 5502659 121346540 524552 0 436362 346081 0 0
+COMMAND         %CPU
+cc1              100
+nos-router      43.5
+agy              7.8
+python3          1.9
+codex            0.8
+python3          0.1
+sshd-session     0.1
+Tue Dec 29 06:41:24 UTC 2026
+1.91 3.27 3.77 2/369 3678293
+cpu  10087285 11978 5502915 121347037 524552 0 436366 346092 0 0
+COMMAND         %CPU
+cc1              100
+nos-router      23.9
+agy              7.8
+python3          3.9
+codex            0.8
+python3          0.1
+sshd-session     0.1
+Tue Dec 29 06:41:34 UTC 2026
+1.84 3.21 3.74 5/366 3678376
+cpu  10088052 11978 5503088 121348062 524557 0 436368 346100 0 0
+COMMAND         %CPU
+nos-router       8.5
+agy              7.8
+python3          5.0
+codex            0.8
+sshd-session     0.1
+kworker/1:0-eve  0.1
+codex            0.1
+Tue Dec 29 06:41:44 UTC 2026
+2.17 3.23 3.75 2/373 3678464
+cpu  10089319 11978 5503302 121348569 524557 0 436372 346111 0 0
+COMMAND         %CPU
+cc1              100
+agy              7.8
+python3          6.0
+nos-router       5.8
+codex            0.8
+python3          0.5
+sshd-session     0.1
+Tue Dec 29 06:41:54 UTC 2026
+2.30 3.23 3.74 3/376 3678903
+cpu  10090629 11978 5503600 121348939 524560 0 436377 346127 0 0
+COMMAND         %CPU
+cc1             98.2
+nos-router      16.6
+python3         10.4
+agy              7.8
+codex            0.8
+python3          0.2
+sshd-session     0.1
+Tue Dec 29 06:42:04 UTC 2026
+2.33 3.20 3.72 3/370 3679199
+cpu  10091991 11978 5503995 121349177 524561 0 436379 346139 0 0
+COMMAND         %CPU
+cc1             97.5
+nos-router      40.7
+python3         19.3
+agy              7.8
+codex            0.8
+python3          0.1
+sshd-session     0.1
+Tue Dec 29 06:42:14 UTC 2026
+2.36 3.18 3.71 3/371 3679333
+cpu  10093443 11978 5504420 121349296 524562 0 436381 346152 0 0
+COMMAND         %CPU
+cc1              100
+nos-router      35.7
+python3         25.3
+agy              7.8
+codex            0.8
+python3          0.1
+sshd-session     0.1
+Tue Dec 29 06:42:24 UTC 2026
+2.39 3.16 3.70 3/368 3679472
+cpu  10094879 11978 5504876 121349396 524563 0 436382 346166 0 0
+COMMAND         %CPU
+nos-router      40.6
+python3         28.1
+agy              7.8
+codex            0.8
+sshd-session     0.1
+codex            0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:42:35 UTC 2026
+2.47 3.15 3.69 4/372 3680884
+cpu  10095859 11978 5505158 121350108 524565 0 436386 346175 0 0
+COMMAND         %CPU
+nos-router      89.5
+python3         31.6
+agy              7.8
+codex            0.8
+sshd-session     0.1
+codex            0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:42:45 UTC 2026
+2.39 3.11 3.67 2/370 3681205
+cpu  10097325 11978 5505277 121350508 524565 0 436390 346184 0 0
+COMMAND         %CPU
+cc1              100
+nos-router      72.3
+python3         24.4
+agy              7.8
+codex            0.8
+python3          0.7
+sshd-session     0.1
+Tue Dec 29 06:42:55 UTC 2026
+2.56 3.12 3.67 2/371 3681605
+cpu  10098471 11978 5505576 121351026 524572 0 436394 346205 0 0
+COMMAND         %CPU
+nos-router      63.3
+python3         20.4
+agy              7.8
+codex            0.8
+sshd-session     0.1
+codex            0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:43:05 UTC 2026
+2.16 3.02 3.63 1/370 3681944
+cpu  10099050 11978 5505851 121352126 524575 0 436400 346215 0 0
+COMMAND         %CPU
+nos-router      12.1
+python3          9.4
+agy              7.8
+codex            0.8
+sshd-session     0.1
+codex            0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:43:15 UTC 2026
+1.90 2.94 3.60 5/379 3682403
+cpu  10099777 11978 5506107 121353111 524582 0 436405 346229 0 0
+COMMAND         %CPU
+cc1             76.7
+nos-router      46.1
+python3         28.5
+python3         12.2
+python3          9.1
+agy              7.8
+codex            0.8
+Tue Dec 29 06:43:25 UTC 2026
+2.14 2.95 3.60 5/384 3682604
+cpu  10101130 11978 5506283 121353567 524586 0 436410 346246 0 0
+COMMAND         %CPU
+cc1             56.5
+nos-router      24.0
+python3          8.3
+agy              7.8
+codex            0.8
+python3          0.5
+sshd-session     0.1
+Tue Dec 29 06:43:35 UTC 2026
+1.96 2.89 3.57 3/372 3682838
+cpu  10102470 11978 5506477 121354017 524590 0 436414 346262 0 0
+COMMAND         %CPU
+cc1              100
+nos-router      14.1
+python3          7.9
+agy              7.8
+codex            0.8
+python3          0.2
+sshd-session     0.1
+Tue Dec 29 06:43:45 UTC 2026
+1.97 2.86 3.55 2/370 3683122
+cpu  10103834 11978 5506703 121354411 524593 0 436418 346277 0 0
+COMMAND         %CPU
+cc1             95.9
+nos-router       9.4
+python3          7.9
+agy              7.8
+codex            0.8
+python3          0.1
+sshd-session     0.1
+Tue Dec 29 06:43:55 UTC 2026
+2.06 2.85 3.54 4/374 3683408
+cpu  10105180 11978 5506950 121354802 524598 0 436420 346292 0 0
+COMMAND         %CPU
+ip              80.0
+cc1             66.6
+nos-router      54.5
+python3          7.9
+agy              7.8
+codex            0.8
+python3          0.1
+Tue Dec 29 06:44:05 UTC 2026
+2.50 2.92 3.55 3/374 3683682
+cpu  10106403 11978 5507163 121355349 524601 0 436423 346305 0 0
+COMMAND         %CPU
+nos-router      29.3
+agy              7.8
+python3          7.8
+codex            0.8
+sshd-session     0.1
+codex            0.1
+kworker/1:0-eve  0.1
+Tue Dec 29 06:44:15 UTC 2026
+2.34 2.87 3.53 3/376 3683890
+cpu  10107405 11978 5507347 121356145 524604 0 436426 346318 0 0
+COMMAND         %CPU
+cc1              100
+nos-router      15.0
+agy              7.8
+python3          7.7
+codex            0.8
+python3          0.8
+sshd-session     0.1
+Tue Dec 29 06:44:25 UTC 2026
+2.21 2.83 3.51 2/366 3684145
+cpu  10108821 11978 5507565 121356497 524608 0 436431 346332 0 0
+COMMAND         %CPU
+cc1             99.5
+nos-router      11.9
+agy              7.8
+python3          7.7
+codex            0.8
+python3          0.3
+sshd-session     0.1
+Tue Dec 29 06:44:35 UTC 2026
+2.18 2.80 3.49 5/379 3684440
+cpu  10110194 11978 5507798 121356876 524611 0 436433 346346 0 0
+COMMAND         %CPU
+nos-router      95.0
+cc1             91.3
+agy              7.8
+python3          7.7
+codex            0.8
+python3          0.2
+sshd-session     0.1
+Tue Dec 29 06:44:45 UTC 2026
+2.15 2.77 3.48 5/386 3684703
+cpu  10111541 11978 5507985 121357339 524614 0 436435 346358 0 0
+COMMAND         %CPU
+cc1              100
+nos-router      32.8
+agy              7.8
+python3          7.6
+codex            0.8
+python3          0.1
+sshd-session     0.1
+Tue Dec 29 06:44:55 UTC 2026
+1.97 2.71 3.45 4/382 3684927
+cpu  10112869 11978 5508216 121357782 524616 0 436438 346370 0 0
+COMMAND         %CPU
+cc1             97.5
+nos-router      23.1
+agy              7.8
+python3          7.6
+codex            0.8
+sshd-session     0.1
+python3          0.1
+Tue Dec 29 06:45:05 UTC 2026
+2.20 2.74 3.45 8/383 3685190
+cpu  10113619 11978 5508884 121358233 524618 0 436565 346383 0 0
+COMMAND         %CPU
+iperf3          95.5
+iperf3          43.1
+agy              7.8
+python3          1.3
+codex            0.8
+sshd-session     0.1
+codex            0.1
+Tue Dec 29 06:45:16 UTC 2026
+2.32 2.75 3.44 2/377 3685302
+cpu  10114534 11978 5509534 121358508 524618 0 436715 346393 0 0
+COMMAND         %CPU
+cc1             75.0
+iperf3          35.8
+agy              7.8
+codex            0.8
+python3          0.6
+python3          0.6
+sshd-session     0.1
+Tue Dec 29 06:45:26 UTC 2026
+2.19 2.71 3.42 3/373 3685468
+cpu  10115196 11978 5510151 121359010 524620 0 436884 346406 0 0
+COMMAND         %CPU
+iperf3          33.1
+agy              7.8
+codex            0.8
+python3          0.5
+sshd-session     0.1
+codex            0.1
+codex            0.1
+Tue Dec 29 06:45:36 UTC 2026
+2.69 2.80 3.45 1/377 3687159
+cpu  10115536 11978 5511199 121359342 524620 0 437121 346419 0 0
+COMMAND         %CPU
+iperf3          35.4
+iperf3          33.3
+agy              7.8
+python3          2.0
+nos-router       1.4
+codex            0.8
+sshd-session     0.1
+Tue Dec 29 06:45:46 UTC 2026
+3.13 2.89 3.47 3/380 3687374
+cpu  10115788 11978 5512031 121359908 524625 0 437391 346430 0 0
+COMMAND         %CPU
+cc1             94.4
+iperf3          38.5
+python3         20.0
+iperf3          12.1
+agy              7.8
+python3          1.9
+nos-router       1.7
+Tue Dec 29 06:45:56 UTC 2026
+3.85 3.05 3.52 6/380 3688529
+cpu  10116774 11978 5512749 121360033 524625 0 437549 346440 0 0
+COMMAND         %CPU
+iperf3          58.9
+cc1             40.0
+iperf3          33.9
+agy              7.8
+python3          2.3
+nos-router       1.7
+codex            0.8
+Tue Dec 29 06:46:06 UTC 2026
+3.70 3.05 3.51 6/375 3688754
+cpu  10117475 11978 5513383 121360468 524625 0 437738 346454 0 0
+COMMAND         %CPU
+iperf3           125
+iperf3          32.4
+agy              7.8
+python3          2.2
+nos-router       1.8
+codex            0.8
+sshd-session     0.1
+Tue Dec 29 06:46:16 UTC 2026
+3.44 3.02 3.49 6/380 3690535
+cpu  10117744 11978 5514394 121360903 524626 0 437988 346464 0 0
+COMMAND         %CPU
+iperf3           128
+iperf3          33.1
+agy              7.8
+python3          2.8
+nos-router       1.9
+codex            0.8
+sshd-session     0.1
+Tue Dec 29 06:46:26 UTC 2026
+3.15 2.97 3.47 3/378 3690753
+cpu  10118512 11978 5515050 121361262 524628 0 438189 346477 0 0
+COMMAND         %CPU
+cc1             94.4
+iperf3          60.7
+iperf3          32.2
+agy              7.8
+python3          2.7
+nos-router       2.0
+codex            0.8
+Tue Dec 29 06:46:36 UTC 2026
+3.76 3.10 3.51 6/382 3691762
+cpu  10119564 11978 5515727 121361364 524628 0 438344 346493 0 0
+COMMAND         %CPU
+cc1             78.0
+iperf3          35.0
+iperf3          30.9
+agy              7.8
+python3          2.8
+nos-router       1.9
+codex            0.8
+Tue Dec 29 06:46:46 UTC 2026
+4.04 3.18 3.53 3/382 3692071
+cpu  10120592 11978 5516330 121361551 524628 0 438507 346509 0 0
+COMMAND         %CPU
+cc1              100
+iperf3          30.3
+iperf3          12.3
+agy              7.8
+python3          2.7
+nos-router       2.0
+codex            0.8
+Tue Dec 29 06:46:56 UTC 2026
+4.10 3.22 3.54 8/394 3692639
+cpu  10121678 11978 5516865 121361716 524629 0 438706 346522 0 0
+COMMAND         %CPU
+cc1             83.8
+iperf3          46.6
+iperf3          22.3
+agy              7.8
+python3          2.7
+codex            0.8
+nos-router       0.6
+Tue Dec 29 06:47:06 UTC 2026
+4.08 3.25 3.55 10/391 3693419
+cpu  10122889 11978 5517456 121361734 524630 0 438896 346542 0 0
+COMMAND         %CPU
+cc1             52.4
+cc1             52.0
+iperf3          51.8
+iperf3          21.6
+agy              7.8
+python3          2.7
+nos-router       1.3
+Tue Dec 29 06:47:17 UTC 2026
+4.07 3.28 3.55 4/386 3693809
+cpu  10124231 11978 5517963 121361735 524630 0 439073 346555 0 0
+COMMAND         %CPU
+cc1             69.9
+cc1             46.2
+iperf3          31.6
+iperf3          21.0
+agy              7.8
+python3          2.7
+nos-router       1.5
+Tue Dec 29 06:47:27 UTC 2026
+4.72 3.45 3.61 4/381 3694648
+cpu  10125557 11978 5518487 121361735 524630 0 439225 346571 0 0
+COMMAND         %CPU
+cc1             68.8
+iperf3          28.5
+iperf3          20.4
+agy              7.8
+python3          2.7
+nos-router       1.5
+codex            0.8
+Tue Dec 29 06:47:37 UTC 2026
+5.48 3.65 3.67 3/381 3694874
+cpu  10126727 11978 5519001 121361852 524631 0 439413 346585 0 0
+COMMAND         %CPU
+cc1             96.9
+iperf3          50.0
+iperf3          20.8
+agy              7.8
+python3          2.7
+nos-router       1.6
+codex            0.8
+Tue Dec 29 06:47:47 UTC 2026
+5.46 3.71 3.69 3/388 3695994
+cpu  10127744 11978 5519678 121361931 524631 0 439628 346598 0 0
+COMMAND         %CPU
+iperf3          21.1
+iperf3          13.5
+agy              7.8
+python3          2.8
+nos-router       1.6
+codex            0.8
+python3          0.1
+Tue Dec 29 06:47:57 UTC 2026
+5.45 3.77 3.71 4/384 3696192
+cpu  10128796 11978 5520213 121362125 524631 0 439833 346610 0 0
+COMMAND         %CPU
+cc1             81.3
+iperf3          58.0
+iperf3          21.4
+agy              7.8
+python3          2.7
+nos-router       1.8
+codex            0.8
+Tue Dec 29 06:48:07 UTC 2026
+5.62 3.86 3.74 7/385 3697354
+cpu  10129827 11978 5520881 121362232 524631 0 440031 346623 0 0
+COMMAND         %CPU
+cc1              100
+iperf3          69.0
+iperf3          21.2
+agy              7.8
+python3          2.8
+nos-router       1.7
+codex            0.8
+Tue Dec 29 06:48:17 UTC 2026
+4.83 3.75 3.70 2/376 3697669
+cpu  10130301 11978 5521494 121362829 524635 0 440265 346637 0 0
+COMMAND         %CPU
+forwarding-chec 73.0
+agy              7.8
+python3          5.1
+codex            0.8
+kworker/0:0-eve  0.1
+sshd-session     0.1
+codex            0.1
+Tue Dec 29 06:48:27 UTC 2026
+4.24 3.65 3.68 2/372 3697690
+cpu  10131018 11978 5521835 121363755 524635 0 440270 346644 0 0
+COMMAND         %CPU
+forwarding-chec 89.0
+agy              7.8
+python3          1.4
+codex            0.8
+forwarding-chec  0.3
+forwarding-chec  0.3
+kworker/0:0-eve  0.1
+Tue Dec 29 06:48:37 UTC 2026
+3.90 3.60 3.66 7/397 3697787
+cpu  10132314 11978 5522228 121364052 524636 0 440275 346657 0 0
+COMMAND         %CPU
+forwarding-chec 84.9
+python3         49.2
+cc1             48.5
+agy              7.8
+python3          1.9
+python3          1.4
+codex            0.8
+Tue Dec 29 06:48:47 UTC 2026
+4.30 3.70 3.69 8/394 3698747
+cpu  10133677 11978 5522854 121364052 524636 0 440279 346679 0 0
+COMMAND         %CPU
+forwarding-chec 82.0
+cc1             21.2
+python3         15.5
+ld              14.2
+agy              7.8
+python3          1.5
+codex            0.8
+Tue Dec 29 06:48:57 UTC 2026
+4.65 3.79 3.72 10/392 3701422
+cpu  10134927 11978 5523580 121364053 524636 0 440286 346708 0 0
+COMMAND         %CPU
+cc1             27.0
+python3         11.8
+agy              7.8
+python3          7.0
+codex            0.8
+python3          0.4
+python3          0.2
+Tue Dec 29 06:49:07 UTC 2026
+4.92 3.88 3.75 5/384 3703465
+cpu  10136417 11978 5524070 121364054 524636 0 440291 346731 0 0
+COMMAND         %CPU
+cc1             77.5
+python3         21.1
+agy              7.8
+python3          6.5
+codex            0.8
+python3          0.3
+python3          0.1
+Tue Dec 29 06:49:17 UTC 2026
+4.95 3.92 3.76 5/382 3705806
+cpu  10137770 11978 5524705 121364056 524636 0 440295 346748 0 0
+COMMAND         %CPU
+python3         38.8
+python3         28.5
+aarch64-linux-g 25.0
+python3         14.2
+agy              7.8
+make             7.5
+python3          6.5
+Tue Dec 29 06:49:28 UTC 2026
+4.64 3.89 3.75 3/375 3707101
+cpu  10139383 11978 5525069 121364058 524638 0 440296 346780 0 0
+COMMAND         %CPU
+python3         94.2
+ld              88.8
+agy              7.8
+codex            0.9
+python3          0.8
+kworker/0:0-eve  0.1
+sshd-session     0.1
+Tue Dec 29 06:49:38 UTC 2026
+4.16 3.81 3.73 4/376 3707231
+cpu  10140518 11978 5525155 121364813 524647 0 440300 346794 0 0
+COMMAND         %CPU
+nos-router      25.0
+python3         13.8
+agy              7.8
+codex            0.9
+kworker/0:0-eve  0.1
+sshd-session     0.1
+codex            0.1
