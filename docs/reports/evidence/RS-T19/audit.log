@@ -1,0 +1,11 @@
+external locked package versions 44
+crates/contract/src/lib.rs 18 39
+crates/platform/src/data/mod.rs 212 219
+crates/platform/src/data/reader.rs 0 322
+crates/platform/src/data/storage.rs 63 107
+crates/platform/src/data/shared.rs 545 594
+crates/platform/src/data/subscription.rs 418 470
+crates/platform/src/data/directory.rs 0 230
+5b8bb7f74e5229e4d8202c670c6c89ee869c13f3 src lines including inline tests 6433 pub declarations incl reexports 317
+HEAD src lines including inline tests 7158 pub declarations incl reexports 365
+PASS M1 sources preserved, dependency lock unchanged, no new unsafe

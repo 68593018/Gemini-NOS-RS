@@ -1,0 +1,187 @@
+Tue Dec 29 22:23:08 UTC 2026
+rss=2264 pss=812 fd=4 threads=3 tasks=0
+PASS 100 directories
+instance=1 seconds=10 batches=39984 version=639744
+instance=2 seconds=10 batches=39968 version=639488
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=20 batches=79952 version=1279232
+instance=1 seconds=20 batches=79968 version=1279488
+rss=6508 pss=4729 fd=4 threads=3 tasks=10
+instance=2 seconds=30 batches=119928 version=1918848
+instance=1 seconds=30 batches=119944 version=1919104
+rss=6508 pss=4729 fd=4 threads=3 tasks=10
+instance=1 seconds=40 batches=159928 version=2558848
+instance=2 seconds=40 batches=159912 version=2558592
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=1 seconds=50 batches=199912 version=3198592
+instance=2 seconds=50 batches=199896 version=3198336
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=1 seconds=60 batches=239896 version=3838336
+instance=2 seconds=60 batches=239880 version=3838080
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=1 seconds=70 batches=279808 version=4476928
+instance=2 seconds=70 batches=279776 version=4476416
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=1 seconds=80 batches=319520 version=5112320
+rss=6508 pss=4720 fd=4 threads=3 tasks=10
+instance=2 seconds=80 batches=319488 version=5111808
+instance=1 seconds=90 batches=359336 version=5749376
+instance=2 seconds=90 batches=359312 version=5748992
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=100 batches=399200 version=6387200
+instance=1 seconds=100 batches=399224 version=6387584
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=110 batches=439128 version=7026048
+instance=1 seconds=110 batches=439152 version=7026432
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=120 batches=478992 version=7663872
+instance=1 seconds=120 batches=479008 version=7664128
+rss=6508 pss=4728 fd=4 threads=3 tasks=10
+instance=2 seconds=130 batches=518960 version=8303360
+instance=1 seconds=130 batches=518984 version=8303744
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=1 seconds=140 batches=558976 version=8943616
+instance=2 seconds=140 batches=558944 version=8943104
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=150 batches=598928 version=9582848
+instance=1 seconds=150 batches=598960 version=9583360
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=160 batches=637200 version=10195200
+instance=1 seconds=160 batches=637032 version=10192512
+rss=6508 pss=4717 fd=4 threads=3 tasks=10
+instance=2 seconds=170 batches=676840 version=10829440
+instance=1 seconds=170 batches=676536 version=10824576
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=1 seconds=180 batches=716536 version=11464576
+instance=2 seconds=180 batches=716832 version=11469312
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=1 seconds=190 batches=756344 version=12101504
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=190 batches=756616 version=12105856
+instance=1 seconds=200 batches=796264 version=12740224
+instance=2 seconds=200 batches=796528 version=12744448
+rss=6508 pss=4733 fd=4 threads=3 tasks=10
+instance=2 seconds=210 batches=836320 version=13381120
+instance=1 seconds=210 batches=836064 version=13377024
+rss=6508 pss=4660 fd=4 threads=3 tasks=10
+instance=2 seconds=220 batches=876008 version=14016128
+instance=1 seconds=220 batches=875768 version=14012288
+rss=6508 pss=4664 fd=4 threads=3 tasks=10
+instance=1 seconds=230 batches=911136 version=14578176
+instance=2 seconds=230 batches=911520 version=14584320
+rss=6508 pss=4650 fd=4 threads=3 tasks=10
+instance=2 seconds=240 batches=948758 version=15180128
+instance=1 seconds=240 batches=948352 version=15173632
+rss=6508 pss=4652 fd=4 threads=3 tasks=10
+instance=2 seconds=250 batches=984776 version=15756416
+instance=1 seconds=250 batches=984224 version=15747584
+rss=6508 pss=4648 fd=4 threads=3 tasks=10
+instance=2 seconds=260 batches=1019968 version=16319488
+instance=1 seconds=260 batches=1019640 version=16314240
+rss=6508 pss=4650 fd=4 threads=3 tasks=10
+instance=2 seconds=270 batches=1056303 version=16900848
+instance=1 seconds=270 batches=1055928 version=16894848
+rss=6508 pss=4644 fd=4 threads=3 tasks=10
+instance=2 seconds=280 batches=1088312 version=17412992
+instance=1 seconds=280 batches=1087976 version=17407616
+rss=6508 pss=4648 fd=4 threads=3 tasks=10
+instance=1 seconds=290 batches=1124760 version=17996160
+rss=6508 pss=4644 fd=4 threads=3 tasks=10
+instance=2 seconds=290 batches=1125280 version=18004480
+instance=2 seconds=300 batches=1161032 version=18576512
+instance=1 seconds=300 batches=1160656 version=18570496
+rss=6508 pss=4662 fd=4 threads=3 tasks=10
+instance=2 seconds=310 batches=1195248 version=19123968
+instance=1 seconds=310 batches=1194928 version=19118848
+rss=6508 pss=4648 fd=4 threads=3 tasks=10
+instance=1 seconds=320 batches=1230032 version=19680512
+rss=6508 pss=4642 fd=4 threads=3 tasks=10
+instance=2 seconds=320 batches=1230392 version=19686272
+instance=2 seconds=330 batches=1265112 version=20241792
+instance=1 seconds=330 batches=1264552 version=20232832
+rss=6508 pss=4643 fd=4 threads=3 tasks=10
+instance=2 seconds=340 batches=1300347 version=20805552
+instance=1 seconds=340 batches=1299744 version=20795904
+rss=6508 pss=4644 fd=4 threads=3 tasks=10
+instance=1 seconds=350 batches=1337400 version=21398400
+rss=6508 pss=4660 fd=4 threads=3 tasks=10
+instance=2 seconds=350 batches=1337976 version=21407616
+instance=1 seconds=360 batches=1372655 version=21962480
+rss=6508 pss=4666 fd=4 threads=3 tasks=10
+instance=2 seconds=360 batches=1373216 version=21971456
+instance=1 seconds=370 batches=1410736 version=22571776
+rss=6508 pss=4679 fd=4 threads=3 tasks=10
+instance=2 seconds=370 batches=1411320 version=22581120
+instance=2 seconds=380 batches=1447616 version=23161856
+instance=1 seconds=380 batches=1446992 version=23151872
+rss=6508 pss=4682 fd=4 threads=3 tasks=10
+instance=1 seconds=390 batches=1481744 version=23707904
+rss=6508 pss=4679 fd=4 threads=3 tasks=10
+instance=2 seconds=390 batches=1482304 version=23716864
+instance=2 seconds=400 batches=1520248 version=24323968
+instance=1 seconds=400 batches=1519624 version=24313984
+rss=6508 pss=4683 fd=4 threads=3 tasks=10
+instance=2 seconds=410 batches=1557464 version=24919424
+instance=1 seconds=410 batches=1556800 version=24908800
+rss=6508 pss=4683 fd=4 threads=3 tasks=10
+instance=2 seconds=420 batches=1594984 version=25519744
+instance=1 seconds=420 batches=1594432 version=25510912
+rss=6508 pss=4674 fd=4 threads=3 tasks=10
+instance=1 seconds=430 batches=1632416 version=26118656
+rss=6508 pss=4674 fd=4 threads=3 tasks=10
+instance=2 seconds=430 batches=1632992 version=26127872
+instance=1 seconds=440 batches=1669832 version=26717312
+rss=6508 pss=4660 fd=4 threads=3 tasks=10
+instance=2 seconds=440 batches=1670504 version=26728064
+instance=2 seconds=450 batches=1704104 version=27265664
+instance=1 seconds=450 batches=1703512 version=27256192
+rss=6508 pss=4643 fd=4 threads=3 tasks=10
+instance=1 seconds=460 batches=1738080 version=27809280
+rss=6508 pss=4642 fd=4 threads=3 tasks=10
+instance=2 seconds=460 batches=1738616 version=27817856
+instance=1 seconds=470 batches=1773904 version=28382464
+rss=6508 pss=4634 fd=4 threads=3 tasks=10
+instance=2 seconds=470 batches=1774496 version=28391936
+instance=2 seconds=480 batches=1809336 version=28949376
+instance=1 seconds=480 batches=1808800 version=28940800
+rss=6508 pss=4631 fd=4 threads=3 tasks=10
+instance=1 seconds=490 batches=1838688 version=29419008
+rss=6508 pss=4630 fd=4 threads=3 tasks=10
+instance=2 seconds=490 batches=1839432 version=29430912
+instance=1 seconds=500 batches=1870704 version=29931264
+rss=6508 pss=4636 fd=4 threads=3 tasks=10
+instance=2 seconds=500 batches=1871152 version=29938432
+instance=1 seconds=510 batches=1900928 version=30414848
+rss=6508 pss=4639 fd=4 threads=3 tasks=10
+instance=2 seconds=510 batches=1901456 version=30423296
+instance=1 seconds=520 batches=1934568 version=30953088
+rss=6508 pss=4633 fd=4 threads=3 tasks=10
+instance=2 seconds=520 batches=1934816 version=30957056
+instance=2 seconds=530 batches=1966248 version=31459968
+instance=1 seconds=530 batches=1966296 version=31460736
+rss=6508 pss=4631 fd=4 threads=3 tasks=10
+instance=2 seconds=540 batches=2001056 version=32016896
+instance=1 seconds=540 batches=2000872 version=32013952
+rss=6508 pss=4649 fd=4 threads=3 tasks=10
+instance=2 seconds=550 batches=2035424 version=32566784
+instance=1 seconds=550 batches=2035152 version=32562432
+rss=6508 pss=4646 fd=4 threads=3 tasks=10
+instance=2 seconds=560 batches=2070536 version=33128576
+instance=1 seconds=560 batches=2070304 version=33124864
+rss=6508 pss=4639 fd=4 threads=3 tasks=10
+instance=1 seconds=570 batches=2102752 version=33644032
+rss=6508 pss=4651 fd=4 threads=3 tasks=10
+instance=2 seconds=570 batches=2102792 version=33644672
+instance=2 seconds=580 batches=2136688 version=34187008
+instance=1 seconds=580 batches=2136696 version=34187136
+rss=6508 pss=4656 fd=4 threads=3 tasks=10
+instance=1 seconds=590 batches=2169920 version=34718720
+rss=6508 pss=4636 fd=4 threads=3 tasks=10
+instance=2 seconds=590 batches=2169608 version=34713728
+instance=2 seconds=600 batches=2205528 version=35288448
+PASS id=2 elapsed_ms=600000 epoch=2205528 version=35288448 deliveries=2171940 scans=1411861 recoveries=[2151943, 2176598]
+instance=1 seconds=600 batches=2205976 version=35295616
+rss=6508 pss=4651 fd=4 threads=3 tasks=5
+PASS id=1 elapsed_ms=600001 epoch=2205976 version=35295616 deliveries=2172939 scans=1412518 recoveries=[2152660, 2177172]
+rss=6508 pss=4651 fd=4 threads=3 tasks=0
+Tue Dec 29 22:33:08 UTC 2026

@@ -1,0 +1,13 @@
+22	1	crates/contract/src/lib.rs
+29	0	crates/platform/examples/t19-generic.rs
+35	0	crates/platform/examples/t19-public.rs
+215	0	crates/platform/examples/t19-soak.rs
+230	0	crates/platform/src/data/directory.rs
+7	0	crates/platform/src/data/mod.rs
+322	0	crates/platform/src/data/reader.rs
+49	0	crates/platform/src/data/shared.rs
+44	0	crates/platform/src/data/storage.rs
+52	0	crates/platform/src/data/subscription.rs
+282	0	crates/platform/tests/capabilities.rs
+369	0	crates/platform/tests/public_tables.rs
+281	0	tools/t19/measure.rs

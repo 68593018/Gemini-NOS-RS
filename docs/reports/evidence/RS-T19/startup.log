@@ -1,0 +1,78 @@
+sudo -n python3 -Bu scripts/t18-compare.py /tmp/t19old target/release startup /tmp/t19ev/startup-t18.bin
+namespaces {'a': 't14-cb10ddcd0ded4115994b770e72d20c72a', 'r1': 't14-cb10ddcd0ded4115994b770e72d20c72r1', 'r2': 't14-cb10ddcd0ded4115994b770e72d20c72r2', 'r3': 't14-cb10ddcd0ded4115994b770e72d20c72r3', 'b': 't14-cb10ddcd0ded4115994b770e72d20c72b'}
+release /tmp/t19old
+r1 pid 1374596 nos-router 0.1.0 started_unix=1798583923 startup=empty initial_version=0 cli_ms 25.515
+r1 stopped SIGTERM
+RS-T16 save 427 f2865dc00b12b19067cd2de99e38d006084e229d22e13b0c2bd25c4a1c963e9c
+release /tmp/t19old
+r1 pid 1374619 nos-router 0.1.0 started_unix=1798583923 startup=file initial_version=1 cli_ms 10.621
+Running version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 198.18.0.0/32 10.0.12.2
+ip route 198.18.0.1/32 10.0.12.2
+ip route 198.18.0.2/32 10.0.12.2
+Startup version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 198.18.0.0/32 10.0.12.2
+ip route 198.18.0.1/32 10.0.12.2
+ip route 198.18.0.2/32 10.0.12.2
+process=nos-router 0.1.0 pid=1374619
+runtime=current workers=0
+running_us=171 source=file version=1 read_us=10 integrity_us=2 decode_us=15 validate_us=2
+listening_us=293 socket="/tmp/tmp0to4g5oi/lab/r1.sock" tasks=4
+interface_us=734 version=1
+rib_us=742 version=5 rows=Some(5)
+fib_us=748 confirmed_rows=5 rib_version=5
+
+r1 stopped SIGTERM
+release /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/release
+r1 pid 1374630 nos-router 0.1.0 started_unix=1798583923 startup=file initial_version=1 cli_ms 13.13
+Running version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 198.18.0.0/32 10.0.12.2
+ip route 198.18.0.1/32 10.0.12.2
+ip route 198.18.0.2/32 10.0.12.2
+Startup version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 198.18.0.0/32 10.0.12.2
+ip route 198.18.0.1/32 10.0.12.2
+ip route 198.18.0.2/32 10.0.12.2
+process=nos-router 0.1.0 pid=1374630
+runtime=current workers=0
+running_us=222 source=file version=1 read_us=9 integrity_us=2 decode_us=26 validate_us=5
+listening_us=367 socket="/tmp/tmp0to4g5oi/lab/r1.sock" tasks=4
+interface_us=3942 version=1
+rib_us=3956 version=5 rows=Some(5)
+fib_us=3963 confirmed_rows=5 rib_version=5
+
+r1 stopped SIGTERM
+PASS identical version and config, RIB/FIB and kernel checked
+removed namespaces t14-cb10ddcd0ded4115994b770e72d20c72

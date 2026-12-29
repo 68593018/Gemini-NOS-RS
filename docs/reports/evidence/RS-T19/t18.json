@@ -1,0 +1,349 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 162595168224,
+      "run_id": 52551619042,
+      "workflow_name": "Verify",
+      "head_branch": "rs-t18",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52551619042",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAl221f4A",
+      "head_sha": "5b8bb7f74e5229e4d8202c670c6c89ee869c13f3",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/162595168224",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52551619042/job/162595168224",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T15:23:15Z",
+      "started_at": "2026-12-29T15:23:17Z",
+      "completed_at": "2026-12-29T15:29:48Z",
+      "name": "verify (ubuntu-24.04)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T15:23:18Z",
+          "completed_at": "2026-12-29T15:23:19Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-29T15:23:19Z",
+          "completed_at": "2026-12-29T15:23:21Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-29T15:23:21Z",
+          "completed_at": "2026-12-29T15:23:33Z"
+        },
+        {
+          "name": "Run ./scripts/verify.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-29T15:23:33Z",
+          "completed_at": "2026-12-29T15:27:42Z"
+        },
+        {
+          "name": "Run python3 scripts/t18-build.py target/verification/selections",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-29T15:27:42Z",
+          "completed_at": "2026-12-29T15:27:56Z"
+        },
+        {
+          "name": "Linux namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-29T15:27:56Z",
+          "completed_at": "2026-12-29T15:27:57Z"
+        },
+        {
+          "name": "Interface namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-29T15:27:57Z",
+          "completed_at": "2026-12-29T15:28:00Z"
+        },
+        {
+          "name": "Route namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-29T15:28:00Z",
+          "completed_at": "2026-12-29T15:28:08Z"
+        },
+        {
+          "name": "Forwarding namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-29T15:28:08Z",
+          "completed_at": "2026-12-29T15:28:26Z"
+        },
+        {
+          "name": "Management CLI namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-29T15:28:26Z",
+          "completed_at": "2026-12-29T15:29:05Z"
+        },
+        {
+          "name": "Router product namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-29T15:29:05Z",
+          "completed_at": "2026-12-29T15:29:07Z"
+        },
+        {
+          "name": "M2 forwarding path and external ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-29T15:29:07Z",
+          "completed_at": "2026-12-29T15:29:09Z"
+        },
+        {
+          "name": "Product runtime modes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-29T15:29:09Z",
+          "completed_at": "2026-12-29T15:29:10Z"
+        },
+        {
+          "name": "RS-T15 Release smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-29T15:29:10Z",
+          "completed_at": "2026-12-29T15:29:43Z"
+        },
+        {
+          "name": "Record verified revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-29T15:29:43Z",
+          "completed_at": "2026-12-29T15:29:43Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-29T15:29:43Z",
+          "completed_at": "2026-12-29T15:29:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-29T15:29:45Z",
+          "completed_at": "2026-12-29T15:29:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-29T15:29:45Z",
+          "completed_at": "2026-12-29T15:29:45Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/162595168224",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000003194,
+      "runner_name": "GitHub Actions 1000003194",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 162595168601,
+      "run_id": 52551619042,
+      "workflow_name": "Verify",
+      "head_branch": "rs-t18",
+      "run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/runs/52551619042",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWk3F788AAAAl221hWQ",
+      "head_sha": "5b8bb7f74e5229e4d8202c670c6c89ee869c13f3",
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/jobs/162595168601",
+      "html_url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52551619042/job/162595168601",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-29T15:23:15Z",
+      "started_at": "2026-12-29T15:23:19Z",
+      "completed_at": "2026-12-29T15:28:36Z",
+      "name": "verify (ubuntu-24.04-arm)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T15:23:19Z",
+          "completed_at": "2026-12-29T15:23:20Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-29T15:23:20Z",
+          "completed_at": "2026-12-29T15:23:22Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-29T15:23:22Z",
+          "completed_at": "2026-12-29T15:23:29Z"
+        },
+        {
+          "name": "Run ./scripts/verify.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-29T15:23:29Z",
+          "completed_at": "2026-12-29T15:26:45Z"
+        },
+        {
+          "name": "Run python3 scripts/t18-build.py target/verification/selections",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-29T15:26:45Z",
+          "completed_at": "2026-12-29T15:26:58Z"
+        },
+        {
+          "name": "Linux namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-29T15:26:58Z",
+          "completed_at": "2026-12-29T15:26:59Z"
+        },
+        {
+          "name": "Interface namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-29T15:26:59Z",
+          "completed_at": "2026-12-29T15:27:02Z"
+        },
+        {
+          "name": "Route namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-29T15:27:02Z",
+          "completed_at": "2026-12-29T15:27:09Z"
+        },
+        {
+          "name": "Forwarding namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-29T15:27:09Z",
+          "completed_at": "2026-12-29T15:27:23Z"
+        },
+        {
+          "name": "Management CLI namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-29T15:27:23Z",
+          "completed_at": "2026-12-29T15:27:57Z"
+        },
+        {
+          "name": "Router product namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-29T15:27:57Z",
+          "completed_at": "2026-12-29T15:28:00Z"
+        },
+        {
+          "name": "M2 forwarding path and external ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-29T15:28:00Z",
+          "completed_at": "2026-12-29T15:28:01Z"
+        },
+        {
+          "name": "Product runtime modes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-29T15:28:01Z",
+          "completed_at": "2026-12-29T15:28:02Z"
+        },
+        {
+          "name": "RS-T15 Release smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-29T15:28:02Z",
+          "completed_at": "2026-12-29T15:28:32Z"
+        },
+        {
+          "name": "Record verified revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-29T15:28:32Z",
+          "completed_at": "2026-12-29T15:28:32Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-29T15:28:32Z",
+          "completed_at": "2026-12-29T15:28:34Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 32,
+          "started_at": "2026-12-29T15:28:34Z",
+          "completed_at": "2026-12-29T15:28:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 33,
+          "started_at": "2026-12-29T15:28:34Z",
+          "completed_at": "2026-12-29T15:28:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/check-runs/162595168601",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": 1000003195,
+      "runner_name": "GitHub Actions 1000003195",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+b1b9607533990d139d96be11f864a15f2836ad94	refs/heads/main
+e653d896997b6a36e86ce02c6fb2d4f67d3c6877	refs/heads/rs-t17
+5b8bb7f74e5229e4d8202c670c6c89ee869c13f3	refs/heads/rs-t18
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+ create mode 100644 scripts/t18-build.py
+ create mode 100644 scripts/t18-compare.py
+To github.com:68593018/Gemini-NOS-RS.git
+   b1b9607..5b8bb7f  main -> main
+From https://github.com/68593018/Gemini-NOS-RS
+ * branch            main       -> FETCH_HEAD
+   b1b9607..5b8bb7f  main       -> origin/main
+5b8bb7f74e5229e4d8202c670c6c89ee869c13f3	refs/heads/main
+5b8bb7f74e5229e4d8202c670c6c89ee869c13f3	refs/heads/rs-t18

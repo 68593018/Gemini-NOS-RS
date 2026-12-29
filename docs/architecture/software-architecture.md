@@ -1,6 +1,6 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · M3 RS-T18
+## 当前实现 · M3 RS-T19
 
 Cargo Workspace 使用 edition 2024 和 resolver 3，共十个成员。Router 在单进程中显式装配四个主任务，使用单个 Tokio Runtime，支持 current 和多线程模式。CLI 客户端独立编译。目录与职责见[工程结构](../reports/RS-T18-crate-structure.md)。
 
@@ -16,6 +16,12 @@ model-forwarding → model-route, contract
 model-interface, model-route, platform → contract
 nos-cli → management (client)
 ```
+
+### Data Core 公共表
+
+每个可信实例在初始化时建立独立 Tables。业务所有者选定后端、注册表并独占 Writer。消费者声明所需能力，统一检查成功后缓存只读句柄。目录冻结后可立即释放。普通访问和订阅直接复用 M1 的表、锁、版本与通知槽，私有表无需注册。当前 Router 仍使用下述 M2 显式装配。
+
+参阅[目录与初始化](../reports/RS-T19-public-table-directory.md)、[读取及订阅 API](../reports/RS-T19-reader-subscription.md)和[后端扩展指南](../reports/RS-T19-storage-interface.md)。
 
 ### M2 已确认的设计方向
 

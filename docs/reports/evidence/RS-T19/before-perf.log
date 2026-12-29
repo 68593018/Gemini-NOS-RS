@@ -1,0 +1,34 @@
+    Finished `release` profile [optimized] target(s) in 0.47s
+{"elapsed_ns":59081,"entry_bytes":8,"items":1000,"key_bytes":8,"notify":0,"op":"insert","rate_s":16925915.268868163,"reads":0,"records":0,"rss_kib":2688,"samples":0,"snapshots":16,"thread_cpu_ns":84600,"writes":16}
+{"elapsed_ns":70601,"entry_bytes":8,"items":1000,"key_bytes":8,"notify":0,"op":"update","rate_s":14164105.324287191,"reads":0,"records":0,"rss_kib":2692,"samples":0,"snapshots":16,"thread_cpu_ns":72560,"writes":16}
+{"elapsed_ns":18760,"entry_bytes":8,"items":1000,"key_bytes":8,"notify":0,"op":"query","rate_s":53304904.05117271,"reads":16,"records":0,"rss_kib":2692,"samples":0,"snapshots":0,"thread_cpu_ns":20320,"writes":0}
+{"elapsed_ns":38760,"entry_bytes":8,"items":1000,"key_bytes":8,"notify":0,"op":"delete","rate_s":25799793.601651188,"reads":0,"records":0,"rss_kib":2692,"samples":0,"snapshots":16,"thread_cpu_ns":40080,"writes":16}
+{"peak_kib":2756}
+{"elapsed_ns":573044,"entry_bytes":8,"items":10000,"key_bytes":8,"notify":0,"op":"insert","rate_s":17450666.964491382,"reads":0,"records":0,"rss_kib":2928,"samples":0,"snapshots":157,"thread_cpu_ns":593800,"writes":157}
+{"elapsed_ns":516723,"entry_bytes":8,"items":10000,"key_bytes":8,"notify":0,"op":"update","rate_s":19352728.63797431,"reads":0,"records":0,"rss_kib":2932,"samples":0,"snapshots":157,"thread_cpu_ns":520120,"writes":157}
+{"elapsed_ns":202561,"entry_bytes":8,"items":10000,"key_bytes":8,"notify":0,"op":"query","rate_s":49367844.748001836,"reads":157,"records":0,"rss_kib":2932,"samples":0,"snapshots":0,"thread_cpu_ns":204800,"writes":0}
+{"elapsed_ns":441603,"entry_bytes":8,"items":10000,"key_bytes":8,"notify":0,"op":"delete","rate_s":22644773.699454036,"reads":0,"records":0,"rss_kib":2932,"samples":0,"snapshots":157,"thread_cpu_ns":446280,"writes":157}
+{"peak_kib":2948}
+{"elapsed_ns":7055443,"entry_bytes":8,"items":100000,"key_bytes":8,"notify":0,"op":"insert","rate_s":14173454.452115905,"reads":0,"records":0,"rss_kib":4840,"samples":0,"snapshots":1563,"thread_cpu_ns":6437120,"writes":1563}
+{"elapsed_ns":7797528,"entry_bytes":8,"items":100000,"key_bytes":8,"notify":0,"op":"update","rate_s":12824577.224987201,"reads":0,"records":0,"rss_kib":4844,"samples":0,"snapshots":1563,"thread_cpu_ns":7798160,"writes":1563}
+{"elapsed_ns":4529668,"entry_bytes":8,"items":100000,"key_bytes":8,"notify":0,"op":"query","rate_s":22076673.168982804,"reads":1563,"records":0,"rss_kib":4844,"samples":0,"snapshots":0,"thread_cpu_ns":4541480,"writes":0}
+{"elapsed_ns":6580761,"entry_bytes":8,"items":100000,"key_bytes":8,"notify":0,"op":"delete","rate_s":15195810.940406436,"reads":0,"records":0,"rss_kib":4844,"samples":0,"snapshots":1563,"thread_cpu_ns":6595240,"writes":1563}
+{"peak_kib":4876}
+{"elapsed_ns":84995083,"entry_bytes":8,"items":1000000,"key_bytes":8,"notify":0,"op":"insert","rate_s":11765386.475356463,"reads":0,"records":0,"rss_kib":37480,"samples":0,"snapshots":15625,"thread_cpu_ns":84398920,"writes":15625}
+{"elapsed_ns":178944822,"entry_bytes":8,"items":1000000,"key_bytes":8,"notify":0,"op":"update","rate_s":5588314.815837476,"reads":0,"records":0,"rss_kib":37484,"samples":0,"snapshots":15625,"thread_cpu_ns":178906960,"writes":15625}
+{"elapsed_ns":151081610,"entry_bytes":8,"items":1000000,"key_bytes":8,"notify":0,"op":"query","rate_s":6618939.26070817,"reads":15625,"records":0,"rss_kib":37484,"samples":0,"snapshots":0,"thread_cpu_ns":150432200,"writes":0}
+{"elapsed_ns":180148909,"entry_bytes":8,"items":1000000,"key_bytes":8,"notify":0,"op":"delete","rate_s":5550963.397730041,"reads":0,"records":0,"rss_kib":37484,"samples":0,"snapshots":15625,"thread_cpu_ns":175660040,"writes":15625}
+{"peak_kib":37424}
+   Compiling nos-model-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/route)
+   Compiling nos-model-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/network/interface)
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-model-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/forwarding)
+   Compiling nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `release` profile [optimized] target(s) in 17.05s
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `release` profile [optimized] target(s) in 1.48s
+030681b0600e34565572d73666b2a956438c87aaea61e6ea062ab4524537521d  /tmp/t19old/nos-cli
+2cb6a87cc588c1b74986c7bcc917ba5423c95425a4bd17203ada825bb070b69a  /tmp/t19old/nos-router

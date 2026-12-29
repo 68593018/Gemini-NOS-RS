@@ -1,0 +1,6 @@
+/tmp/t19base/target/release/examples/t19-generic
+windows=2 allocations=0 positive=100
+/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/release/examples/t19-generic
+windows=2 allocations=0 positive=100
+/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/release/examples/t19-public
+windows=2 allocations=0 positive=100

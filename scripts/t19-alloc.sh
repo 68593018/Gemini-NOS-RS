@@ -13,5 +13,5 @@ uretprobe:$bin:*positive_control* /pid==cpid/ { @phase=0; }
 uprobe:$libc:malloc,uprobe:$libc:calloc,uprobe:$libc:realloc,uprobe:$libc:posix_memalign /pid==cpid/ {
  if (@phase==1) { @hits++; } else if (@phase==2) { @control++; }
 }
-END {printf(\"windows=%lld allocations=%lld positive=%lld\\n\",@windows,@hits,@control);clear(@phase);clear(@windows);clear(@hits);clear(@control);}" |tee /dev/stderr |grep -qx "windows=2 allocations=0 positive=100"
+END {printf(\"windows=%lld allocations=%lld positive=%lld\\n\",@windows,@hits,@control);clear(@phase);clear(@windows);clear(@hits);clear(@control);}" |grep -x "windows=2 allocations=0 positive=100"
 done
