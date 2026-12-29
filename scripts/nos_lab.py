@@ -32,8 +32,10 @@ class Lab(Env):
     def log(self,node):
         return self.file(node,"log").read_text()[self.offset.get(node,0):]
 
+    runtime_args = ()
+
     def args(self,node):
-        return self.execute(node,str(ROUTER),"--socket",str(self.file(node,"sock")),
+        return self.execute(node,str(ROUTER),*self.runtime_args,"--socket",str(self.file(node,"sock")),
                             "--startup",str(self.file(node,"bin")),"--enable-forwarding")
 
     def command(self,node):

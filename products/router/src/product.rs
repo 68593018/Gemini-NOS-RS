@@ -254,12 +254,6 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
     clean &= finish("Forwarding", fsend, fj).await;
     clean &= finish("Route", rs, rj).await;
     clean &= finish("Interface", is, ij).await;
-    eprintln!(
-        "remaining_tasks={}",
-        tokio::runtime::Handle::current()
-            .metrics()
-            .num_alive_tasks()
-    );
     if !clean || reason == "unexpected task exit" {
         return Err(format!("task failure during {reason}"));
     }

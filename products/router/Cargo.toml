@@ -12,7 +12,7 @@ nos-model = { path = "../../crates/model", features = ["running-interface", "run
 nos-platform = { path = "../../crates/platform", features = ["linux-access"] }
 nos-network = { path = "../../crates/network", features = ["interface", "route", "forwarding"] }
 nos-management = { path = "../../crates/management", features = ["interface", "route", "forwarding"] }
-tokio = { version = "1", features = ["rt", "macros", "signal", "sync", "time"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync", "time"] }
 
 [dev-dependencies]
 nos-model = { path = "../../crates/model", features = ["test-model"] }

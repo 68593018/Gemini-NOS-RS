@@ -104,6 +104,7 @@ def soak(n, seconds):
         emit(case="finish", n=n, cycles=i, elapsed=clock()-start, **resources(lab))
         for node in NODES:
             lab.stop(node)
+            emit(case="soak_shutdown", node=node, log=lab.log(node))
             assert "proto 242" not in lab.ip(node,"route")
 
 
@@ -551,7 +552,7 @@ def stop_experiment(lab,node,variant,trial):
         lab.stop(node)
     except AssertionError:
         log=lab.log(node)
-        if variant=="A" or not re.search(r"remaining_tasks=[1-9]",log):
+        if variant not in ("B", "C") or not re.search(r"remaining_tasks=[1-9]",log):
             raise
         assert not lab.file(node,"sock").exists() and not lab.pid(node)
         emit(case="failure", variant=variant, trial=trial, node=node, log=log)

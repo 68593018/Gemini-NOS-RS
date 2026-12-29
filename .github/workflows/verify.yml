@@ -43,6 +43,12 @@ jobs:
           python3 scripts/check-management.py target/verification/management.log
       - name: Router product namespace integration
         run: ./scripts/verify-router.sh functional
+      - name: Product runtime modes
+        run: |
+          set -o pipefail
+          for mode in current 1 2 4 auto; do
+            sudo -n python3 -Bu scripts/runtime_lab.py smoke "$mode" | tee "target/verification/runtime-$mode.log"
+          done
       - name: RS-T15 Release smoke
         run: ./scripts/verify-perf.sh --profile quick --only core,route,interface,product,management,config
       - uses: actions/upload-artifact@v6
