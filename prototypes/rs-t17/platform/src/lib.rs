@@ -1,5 +1,5 @@
+pub mod core;
 pub mod data;
-pub use nos_platform::data as core;
 use std::{
     collections::BTreeSet,
     time::{Duration, Instant},
@@ -39,9 +39,26 @@ pub fn check(point: &str) -> Result<()> {
     Ok(())
 }
 
-pub async fn finish(name: &str, (stop, handle): Job) -> Result<()> {
+pub fn deadline() -> tokio::time::Instant {
+    let ms = std::env::var("LAB_STOP_MS")
+        .ok()
+        .and_then(|v| v.parse::<u32>().ok())
+        .unwrap_or(2000);
+    tokio::time::Instant::now() + Duration::from_millis(ms.into())
+}
+
+pub async fn finish(
+    name: &str,
+    (stop, mut handle): Job,
+    deadline: tokio::time::Instant,
+) -> Result<()> {
     let sent = stop.send(()).is_ok();
-    let result = handle.await;
+    let Ok(result) = tokio::time::timeout_at(deadline, &mut handle).await else {
+        eprintln!("timeout {name}, requesting abort");
+        handle.abort();
+        eprintln!("joined {name} {:?}", handle.await);
+        return Err(format!("stop deadline exceeded: {name}"));
+    };
     eprintln!("joined {name} {result:?}");
     match result {
         Ok(Ok(())) if sent => Ok(()),

@@ -1,0 +1,47 @@
+b1b9607533990d139d96be11f864a15f2836ad94	refs/heads/main
+483bc3d79d453bf8747ea25f5cb4f1b48f6e7dd7	refs/heads/rs-t17
+483bc3d RS-T17 Archive architecture recommendations, regression, native CI and measured prototype evidence
+ca291af RS-T17 Require a distinct ordered read capability and verify process measurements
+f329182 RS-T17 Synchronize CPU probes on separate workers and isolate CI diagnostics
+169de0f RS-T17 Isolate Cargo-driven assembly and typed table experiments with lifecycle and performance probes
+b1b9607 RS-T16 Submit M2 closure review with architecture, measurements, limitations and RS-ADJ-21 through 27
+b9dfe3a RS-T16 Archive product regression, topology evidence, source and license inventory and native CI results
+Working HEAD 483bc3d79d453bf8747ea25f5cb4f1b48f6e7dd7
+**CONDITIONAL READY。M2 具备有条件关闭的工程依据，建议架构审核接受已知限制后关闭。** 本轮未发现阻断最小 IPv4 转发闭环的功能缺陷。保留最终审核权，未启动 M3 或其他专项。
+T16 report 25 PASS, evidence hashes
+baseline.log: OK
+check-forwarding.log: OK
+check-management.log: OK
+features.log: OK
+forwarding.log: OK
+install-fault.log: OK
+interface.log: OK
+inventory.log: OK
+linux.log: OK
+management.log: OK
+network.log: OK
+previous.log: OK
+route.log: OK
+router-1.log: OK
+router-2.log: OK
+router-4.log: OK
+router-auto.log: OK
+router.log: OK
+run.log: OK
+t15.1-integrity.log: OK
+topology.log: OK
+verify.log: OK
+ci-52478468815.json: OK
+ci-52480049168.json: OK
+binaries.sha: OK
+dependencies.csv: OK
+files.csv: OK
+aarch64.tree: OK
+x86_64.tree: OK
+52480049168 387e98a83d37384d858b59269b045b1beceec1b5 verify (ubuntu-24.04-arm) success https://github.com/68593018/Gemini-NOS-RS/actions/runs/52480049168/job/162352094838
+52480049168 387e98a83d37384d858b59269b045b1beceec1b5 verify (ubuntu-24.04) success https://github.com/68593018/Gemini-NOS-RS/actions/runs/52480049168/job/162352095573
+52481144771 b1b9607533990d139d96be11f864a15f2836ad94 verify (ubuntu-24.04) success https://github.com/68593018/Gemini-NOS-RS/actions/runs/52481144771/job/162355726820
+52481144771 b1b9607533990d139d96be11f864a15f2836ad94 verify (ubuntu-24.04-arm) success https://github.com/68593018/Gemini-NOS-RS/actions/runs/52481144771/job/162355727232
+52492731222 483bc3d79d453bf8747ea25f5cb4f1b48f6e7dd7 prototype (ubuntu-24.04) success https://github.com/68593018/Gemini-NOS-RS/actions/runs/52492731222/job/162394669412
+52492731222 483bc3d79d453bf8747ea25f5cb4f1b48f6e7dd7 prototype (ubuntu-24.04-arm) success https://github.com/68593018/Gemini-NOS-RS/actions/runs/52492731222/job/162394669918
+PASS baseline

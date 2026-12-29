@@ -1,55 +1,54 @@
 //! Erase the backend once. Never put writers or untyped values in the directory.
-use nos_platform::data::*;
+use crate::core::*;
 use std::{
     any::{Any, TypeId},
     collections::{BTreeMap, HashMap},
     hash::Hash,
     num::NonZeroUsize,
-    pin::Pin,
+    ops::Bound::{Excluded, Included, Unbounded},
     sync::{Arc, Weak},
 };
 
-type Visit<'a, S> = dyn FnMut(&<S as TableSpec>::Key, &<S as TableSpec>::Entry) + 'a;
-type Next<'a, K> =
-    Pin<Box<dyn Future<Output = Result<SubscriptionUpdate<K>, Poisoned>> + Send + 'a>>;
-
-pub trait Updates<S: TableSpec>: Send {
-    fn resync(&mut self, visit: &mut Visit<'_, S>) -> Result<u64, Poisoned>;
-    fn next(&mut self) -> Next<'_, S::Key>;
-}
-impl<S, B> Updates<S> for Subscription<S, B>
-where
-    S: TableSpec + 'static,
-    S::Key: Send + 'static,
-    B: Storage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static,
-{
-    fn resync(&mut self, visit: &mut Visit<'_, S>) -> Result<u64, Poisoned> {
-        self.resync(visit)
-    }
-    fn next(&mut self) -> Next<'_, S::Key> {
-        Box::pin(self.next())
-    }
-}
-
 pub trait Read<S: TableSpec>: Send + Sync {
-    fn get(&self, key: &S::Key) -> Result<Option<S::Entry>, Poisoned>;
-    fn subscribe(&self, capacity: NonZeroUsize) -> Result<Box<dyn Updates<S>>, Poisoned>;
+    fn visit(&self, key: &S::Key, f: &mut dyn FnMut(Option<&S::Entry>)) -> Result<(), Poisoned>;
+    fn subscribe(&self, n: NonZeroUsize) -> Result<Subscription<S>, Poisoned>;
 }
 pub type Reader<S> = Arc<dyn Read<S>>;
-
-impl<S, B> Read<S> for ReadHandle<S, B>
+impl<S: TableSpec> dyn Read<S> {
+    /// Short synchronous projection only. Never block or re-enter this table.
+    pub fn with_entry<R>(
+        &self,
+        key: &S::Key,
+        mut f: impl FnMut(Option<&S::Entry>) -> R,
+    ) -> Result<R, Poisoned> {
+        let mut out = None;
+        self.visit(key, &mut |entry| out = Some(f(entry)))?;
+        Ok(out.expect("visitor called once"))
+    }
+    pub fn get(&self, key: &S::Key) -> Result<Option<S::Entry>, Poisoned>
+    where
+        S::Entry: Clone,
+    {
+        self.with_entry(key, |v| v.cloned())
+    }
+}
+impl<S: TableSpec + 'static, B: Storage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static>
+    Read<S> for ReadHandle<S, B>
 where
-    S: TableSpec + 'static,
-    S::Key: Clone + Eq + Hash + Send + 'static,
-    S::Entry: Clone,
-    B: Storage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static,
+    S::Key: Send + 'static,
 {
-    fn get(&self, k: &S::Key) -> Result<Option<S::Entry>, Poisoned> {
-        self.with_entry(k, |v| v.cloned())
+    fn visit(&self, key: &S::Key, f: &mut dyn FnMut(Option<&S::Entry>)) -> Result<(), Poisoned> {
+        self.with_entry(key, f)
     }
-    fn subscribe(&self, n: NonZeroUsize) -> Result<Box<dyn Updates<S>>, Poisoned> {
-        Ok(Box::new(self.subscribe(n)?))
+    fn subscribe(&self, n: NonZeroUsize) -> Result<Subscription<S>, Poisoned> {
+        self.subscribe(n)
     }
+}
+
+pub trait PrefixStorage: Storage {
+    fn lpm(&self, key: &Self::Key) -> Option<&Self::Entry>;
+    fn parent(&self, key: &Self::Key) -> Option<&Self::Entry>;
+    fn children(&self, key: &Self::Key) -> impl Iterator<Item = (&Self::Key, &Self::Entry)>;
 }
 
 // Only a tree-backed table can issue this separate capability.
@@ -62,7 +61,53 @@ where
     S::Key: Ord,
 {
     pub fn ascending(&self, f: impl FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
-        self.0.with_all(f)
+        self.0.inspect(|b, v| {
+            let mut f = f;
+            for (k, e) in &b.0 {
+                f(k, e)
+            }
+            v
+        })
+    }
+    pub fn range<R>(
+        &self,
+        lower: std::ops::Bound<&S::Key>,
+        upper: std::ops::Bound<&S::Key>,
+        limit: NonZeroUsize,
+        mut project: impl FnMut(&S::Key, &S::Entry) -> R,
+    ) -> Result<Vec<R>, Poisoned> {
+        self.0.inspect(|b, _| {
+            b.0.range((lower, upper))
+                .take(limit.get())
+                .map(|(k, v)| project(k, v))
+                .collect()
+        })
+    }
+    pub fn page<R>(
+        &self,
+        last: Option<&S::Key>,
+        limit: NonZeroUsize,
+        project: impl FnMut(&S::Key, &S::Entry) -> R,
+    ) -> Result<Vec<R>, Poisoned> {
+        self.range(last.map_or(Unbounded, Excluded), Unbounded, limit, project)
+    }
+    pub fn seek(&self, key: &S::Key) -> Result<Option<S::Key>, Poisoned>
+    where
+        S::Key: Clone,
+    {
+        Ok(self
+            .range(Included(key), Unbounded, NonZeroUsize::MIN, |k, _| {
+                k.clone()
+            })?
+            .pop())
+    }
+    pub fn next(&self, key: &S::Key) -> Result<Option<S::Key>, Poisoned>
+    where
+        S::Key: Clone,
+    {
+        Ok(self
+            .page(Some(key), NonZeroUsize::MIN, |k, _| k.clone())?
+            .pop())
     }
 }
 pub struct Tree<K, V>(BTreeMap<K, V>);
@@ -144,7 +189,6 @@ impl Tables {
     where
         S: TableSpec + 'static,
         S::Key: Clone + Eq + Hash + Send + 'static,
-        S::Entry: Clone,
         B: Storage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static,
     {
         let id = TypeId::of::<S>();
@@ -155,7 +199,7 @@ impl Tables {
                 Error::NameConflict(S::NAME)
             });
         }
-        let (writer, r) = share_table(Table::<S, B>::with_storage(b));
+        let (writer, r) = share::<S, B>(b);
         let reader: Reader<S> = Arc::new(r.clone());
         self.slots.insert(
             S::NAME,
@@ -171,7 +215,6 @@ impl Tables {
     where
         S: TableSpec + 'static,
         S::Key: Clone + Eq + Hash + Send + 'static,
-        S::Entry: Clone,
         B: Storage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static,
     {
         self.register::<S, B>(b, |_| None)
@@ -180,7 +223,7 @@ impl Tables {
     where
         S: TableSpec + 'static,
         S::Key: Ord + Clone + Hash + Send + Sync + 'static,
-        S::Entry: Clone + Send + Sync + 'static,
+        S::Entry: Send + Sync + 'static,
     {
         self.register::<S, _>(Tree::default(), |r| {
             Some(Box::new(Arc::new(Ordered::<S>(r))))
@@ -228,3 +271,49 @@ impl Prepared {
             .ok_or(Error::Unordered(S::NAME))
     }
 }
+
+/// Public API compile-time boundaries.
+///
+/// ```compile_fail,E0599
+/// use lab_platform::core::{TableSpec,WriteHandle};
+/// fn duplicate<S:TableSpec>(w:WriteHandle<S>){let _=w.clone();}
+/// ```
+/// ```compile_fail,E0277
+/// use lab_platform::{core::{TableSpec,WriteHandle},data::Reader};
+/// fn elevate<S:TableSpec>(r:Reader<S>)->WriteHandle<S>{r.into()}
+/// ```
+/// ```compile_fail,E0599
+/// use lab_platform::data::Prepared;
+/// fn fetch(p:Prepared){p.writer();}
+/// ```
+/// ```compile_fail,E0599
+/// use lab_platform::{core::TableSpec,data::Reader};
+/// fn write<S:TableSpec<Key=u32,Entry=u32>>(r:Reader<S>){r.upsert(1,2);}
+/// ```
+/// ```compile_fail,E0277
+/// use lab_platform::data::Tables;
+/// fn private(d:&mut Tables){d.require::<std::collections::HashMap<u32,u32>>();}
+/// ```
+/// ```compile_fail,E0599
+/// use lab_platform::data::Prepared;
+/// fn frozen(mut p:Prepared){p.create_ordered::<()>();}
+/// ```
+/// ```compile_fail
+/// use lab_platform::{core::TableSpec,data::Reader};
+/// fn escape<S:TableSpec<Key=u32,Entry=String>+'static>(r:&Reader<S>)->&String{
+///     r.with_entry(&1,|e|e.unwrap()).unwrap()
+/// }
+/// ```
+/// ```compile_fail
+/// use lab_platform::{core::TableSpec,data::Reader};
+/// async fn hold<S:TableSpec<Key=u32,Entry=String>+'static>(r:Reader<S>){
+///     r.with_entry(&1,|e|async move{tokio::task::yield_now().await;e.unwrap().len()}).unwrap().await;
+/// }
+/// ```
+/// ```compile_fail,E0277
+/// use lab_platform::data::{PrefixStorage,Tree};
+/// fn requires_prefix<T:PrefixStorage>(){}
+/// requires_prefix::<Tree<u32,u32>>();
+/// ```
+#[doc(hidden)]
+pub struct Boundaries;

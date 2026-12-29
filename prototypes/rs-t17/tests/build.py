@@ -33,7 +33,8 @@ def build(name, profile, expected, *flags, missing=False, locked=True):
                        if r["reason"] == "compiler-artifact" and not r["fresh"]})
     print("compiled", compiled)
     tree = command("cargo", "tree", *params, "--edges", "normal", "--no-dedupe")
-    print(tree)
+    print("\n".join(line for line in tree.splitlines() if "lab-" in line))
+    assert "nos-build" not in tree and "toml v" not in tree
     for dep in ("interface", "route", "forwarding", "view"):
         wanted = dep in expected.split() or (missing and dep == "interface")
         assert ("lab-"+dep+" v" in tree) == wanted
@@ -55,10 +56,16 @@ def build(name, profile, expected, *flags, missing=False, locked=True):
 
 with tempfile.TemporaryDirectory(dir=ROOT.parent) as temp:
     copy = Path(temp)
-    shutil.copytree(ROOT, copy, dirs_exist_ok=True, ignore=shutil.ignore_patterns("target", "__pycache__"))
+    shutil.copytree(ROOT, copy, dirs_exist_ok=True, ignore=shutil.ignore_patterns("target", "__pycache__", "evidence"))
     os.chdir(copy)
+    # Fresh target, then only the tool itself with cached dependencies.
+    tool = ["cargo", "build", "-p", "nos-build", "--locked", "--offline"]
+    command(*tool)
+    command("cargo", "clean", "-p", "nos-build")
+    command(*tool)
+    command(*tool)
     all_hooks = "interface route forwarding view"
-    build("edge", "debug", "interface")
+    build("edge", "debug", "interface route")
     build("full", "debug", "interface route view", "--no-default-features")
     build("full", "debug", all_hooks, "--no-default-features", "--features", "dataplane")
     build("full", "debug", all_hooks)
@@ -72,8 +79,30 @@ with tempfile.TemporaryDirectory(dir=ROOT.parent) as temp:
     build("full", "debug", all_hooks, locked=False)
     path.write_text(src)
     build("full", "debug", all_hooks, locked=False)
+    # Active hook metadata changes must invalidate the Product build.
+    def generated():
+        return {p: p.read_bytes() for p in Path("target/debug/build").glob("lab-full*/**/out/assembly.rs")}
+
+    before = generated()
+    assert before
+    view = Path("view/Cargo.toml")
+    original = view.read_text()
+    for change, message in [
+        (original.replace('links = "lab_view"', 'links = "lab_route"'), "links"),
+        (original.replace('init = "init"', 'init = "bad!"'), "invalid Rust identifier"),
+        (original + 'after = ["lab-view"]\n', "lifecycle cycle"),
+        (original + 'after = 1\n', "after must be an array"),
+        (original.replace('init = "init"', 'init = "absent"'), "cannot find function"),
+    ]:
+        view.write_text(change)
+        err = command("cargo", "build", "-p", "lab-full", ok=False)
+        assert message in err, err
+    view.write_text(original)
+    assert "lab-full" in build("full", "debug", all_hooks, locked=False)
+    assert before == generated()
+    print("PASS metadata, links, typed hooks, regeneration")
     for profile in ("release", "thin"):
-        build("edge", profile, "interface")
+        build("edge", profile, "interface route")
         build("full", profile, all_hooks)
     for assembly in sorted(Path("target").glob("*/build/**/out/assembly.rs")):
         print(assembly, assembly.read_text())

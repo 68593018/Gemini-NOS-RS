@@ -6,3 +6,6 @@ publish = false
 
 [lints]
 workspace = true
+
+[dependencies]
+toml = { version = "0.9", default-features = false, features = ["parse", "std", "serde"] }

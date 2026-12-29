@@ -153,3 +153,197 @@ fn init_failure_releases_entries() {
     assert!(matches!(init(), Err(Error::Missing("ports"))));
     assert_eq!(Arc::strong_count(&marker), 1);
 }
+
+#[test]
+fn cursor_after_deleted_key() {
+    let mut d = Tables::default();
+    let req = d.require_ordered::<Ports>();
+    let mut w = d.create_ordered::<Ports>().unwrap();
+    for k in 0..10000 {
+        w.upsert(k, k.into()).unwrap();
+    }
+    let r = d.prepare().unwrap().ordered(&req).unwrap();
+    let n = 3.try_into().unwrap();
+    let keys = r.page(Some(&9992), n, |k, _| *k).unwrap();
+    assert_eq!(keys, [9993, 9994, 9995]);
+    let last = keys.last().unwrap();
+    assert_eq!(r.seek(last), Ok(Some(9995)));
+    w.remove(last).unwrap();
+    assert_eq!(r.next(last), Ok(Some(9996)));
+    assert_eq!(
+        r.page(Some(last), n, |k, _| *k).unwrap(),
+        [9996, 9997, 9998]
+    );
+    assert_eq!(r.next(&9999), Ok(None));
+    use std::ops::Bound::*;
+    assert_eq!(
+        r.range(Included(&5), Excluded(&7), n, |_, v| *v).unwrap(),
+        [5, 6]
+    );
+}
+
+#[test]
+fn borrowed_non_clone() {
+    struct Row(String);
+    struct Names;
+    impl TableSpec for Names {
+        type Key = u32;
+        type Entry = Row;
+        const NAME: &'static str = "names";
+    }
+    let mut d = Tables::default();
+    let req = d.require::<Names>();
+    let mut w = d.create_with::<Names, _>(HashMap::new()).unwrap();
+    let r = d.prepare().unwrap().reader(&req).unwrap();
+    w.upsert(1, Row("eth0".into())).unwrap();
+    let len = r.with_entry(&1, |v| v.unwrap().0.len()).unwrap();
+    w.remove(&1).unwrap();
+    assert_eq!(len, 4);
+    assert!(r.with_entry(&1, |v| v.is_none()).unwrap());
+}
+
+#[tokio::test]
+async fn cancel_wait_and_close() {
+    use tokio::time::{Duration, timeout};
+    let mut d = Tables::default();
+    let req = d.require::<Ports>();
+    let mut w = d.create_ordered::<Ports>().unwrap();
+    let r = d.prepare().unwrap().reader(&req).unwrap();
+    let mut sub = r.subscribe(1.try_into().unwrap()).unwrap();
+    sub.resync(&mut |_, _| {}).unwrap();
+    assert!(timeout(Duration::from_millis(5), sub.next()).await.is_err());
+    w.upsert(1, 2).unwrap();
+    w.upsert(1, 3).unwrap();
+    assert!(matches!(sub.next().await,Ok(Changes{keys,version:2}) if keys.len()==1));
+    drop(sub);
+    let mut sub = r.subscribe(1.try_into().unwrap()).unwrap();
+    assert_eq!(sub.resync(&mut |_, _| {}), Ok(2));
+    let wait = tokio::spawn(async move { sub.next().await });
+    tokio::task::yield_now().await;
+    drop(w);
+    assert!(matches!(
+        timeout(Duration::from_secs(1), wait).await,
+        Ok(Ok(Ok(Closed)))
+    ));
+}
+
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn concurrent_resync_covers_every_version() {
+    use tokio::time::{Duration, timeout};
+    let mut d = Tables::default();
+    let req = d.require::<Ports>();
+    let mut writer = d.create_with::<Ports, _>(HashMap::new()).unwrap();
+    let reader = d.prepare().unwrap().reader(&req).unwrap();
+    let mut sub = reader.subscribe(3.try_into().unwrap()).unwrap();
+    assert_eq!(sub.resync(&mut |_, _| {}), Ok(0));
+    for i in 1..=4 {
+        writer.upsert(i, i.into()).unwrap();
+    }
+    for _ in 0..2 {
+        assert!(matches!(sub.next().await, Ok(ResyncRequired)));
+    }
+    let producer = tokio::spawn(async move {
+        for i in 5..=20000 {
+            writer.upsert(i % 32, i.into()).unwrap();
+            if i % 17 == 0 {
+                tokio::task::yield_now().await;
+            }
+        }
+    });
+    timeout(Duration::from_secs(5), async {
+        let mut last = 0;
+        loop {
+            match sub.next().await.unwrap() {
+                ResyncRequired => {
+                    let mut max = 0;
+                    let version = sub
+                        .resync(&mut |k, v| {
+                            assert_eq!(u64::from(*k), v % 32);
+                            max = max.max(*v);
+                        })
+                        .unwrap();
+                    assert_eq!(version, max);
+                    assert!(version > last);
+                    last = version;
+                }
+                Changes { keys, version } => {
+                    assert!(version > last && version - last <= 3);
+                    for i in last + 1..=version {
+                        assert!(keys.contains(&((i % 32) as u32)));
+                    }
+                    last = version;
+                }
+                Closed => break,
+            }
+        }
+        assert_eq!(last, 20000);
+    })
+    .await
+    .unwrap();
+    producer.await.unwrap();
+}
+
+// Run an identical deterministic write/delete trace against M1 and the
+// prototype. Sample at different intervals to cross the overflow threshold.
+#[tokio::test]
+async fn subscription_matches_m1() {
+    use nos_platform::data as m1;
+    let (mut original, direct) = m1::share_table(m1::Table::<Ports>::new());
+    let mut d = Tables::default();
+    let req = d.require::<Ports>();
+    let mut writer = d.create_ordered::<Ports>().unwrap();
+    let r = d.prepare().unwrap().reader(&req).unwrap();
+    let capacity = 4.try_into().unwrap();
+    let mut a = direct.subscribe(capacity).unwrap();
+    let mut b = r.subscribe(capacity).unwrap();
+    let mut overflows = 0;
+    let mut changes = 0;
+    for round in 0..300u32 {
+        if round > 0 {
+            for i in 0..=round % 8 {
+                let key = (round + i) % 11;
+                let value = u64::from(round * 10 + i);
+                assert_eq!(original.upsert(key, value), writer.upsert(key, value));
+                if i % 3 == 0 {
+                    assert_eq!(original.remove(&key), writer.remove(&key));
+                    assert_eq!(original.remove(&key), writer.remove(&key));
+                }
+            }
+        }
+        match (a.next().await.unwrap(), b.next().await.unwrap()) {
+            (
+                Changes { keys, version },
+                Changes {
+                    keys: other,
+                    version: v,
+                },
+            ) => {
+                assert_eq!((keys, version), (other, v));
+                changes += 1;
+            }
+            (ResyncRequired, ResyncRequired) => {
+                let mut left = HashMap::new();
+                let mut right = HashMap::new();
+                let va = a
+                    .resync(|k, v| {
+                        left.insert(*k, *v);
+                    })
+                    .unwrap();
+                let vb = b
+                    .resync(&mut |k, v| {
+                        right.insert(*k, *v);
+                    })
+                    .unwrap();
+                assert_eq!((left, va), (right, vb));
+                overflows += 1;
+            }
+            pair => panic!("update mismatch {pair:?}"),
+        }
+    }
+    assert!(overflows > 1 && changes > 0);
+    drop((original, writer));
+    assert!(matches!(
+        (a.next().await, b.next().await),
+        (Ok(Closed), Ok(Closed))
+    ));
+}

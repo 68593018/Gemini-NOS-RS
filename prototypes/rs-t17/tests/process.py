@@ -102,7 +102,7 @@ def soak():
                 count, seq, value = map(int, re.findall(r"fib writes=(\d+) seq=(\d+) value=(\d+)", log.read_text())[-1])
                 assert 2*seq+1 == value and seq >= count
                 emit(elapsed=clock()-t, seq=seq, writes=count, **usage(p))
-            once("edge", ("current", "multi-2")[i%2], i, "interface")
+            once("edge", ("current", "multi-2")[i%2], i, "interface route")
             i += 1
             time.sleep(min(5, max(0, 600-(clock()-t))))
         for p, log, _ in jobs:
@@ -122,5 +122,5 @@ if __name__ == "__main__":
         for mode in ("current", "multi-2"):
             failures(mode)
             for i in range(int(sys.argv[1])):
-                once("edge", mode, i, "interface")
+                once("edge", mode, i, "interface route")
                 once("full", mode, i, "interface route forwarding view")

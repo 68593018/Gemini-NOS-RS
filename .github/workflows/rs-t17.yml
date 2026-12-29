@@ -17,6 +17,17 @@ jobs:
         shell: bash
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify production baseline and accepted inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum -c evidence/sources.sha256
+          (cd evidence && sha256sum -c SHA256SUMS)
+          cd ../..
+          base=b1b9607533990d139d96be11f864a15f2836ad94
+          git merge-base --is-ancestor "$base" HEAD
+          git diff --exit-code "$base" HEAD -- crates products Cargo.toml Cargo.lock scripts tools rust-toolchain.toml
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
       - name: Identify revision and prepare locked cache
         run: |
@@ -38,15 +49,17 @@ jobs:
             tail -35 target/proof/test.log | sed 's/^/::error::/'
             exit 1
           }
-      - name: Both runtime modes, failures and real CPU work
+      - name: Edge and Full lifecycle, both runtimes and failure paths
         run: |
           cargo build --offline --release --locked -p lab-full -p lab-edge -p lab-measure
           python3 -Bu tests/process.py 100 | tee target/proof/process.jsonl
-          target/release/parallel multi-2 2>&1 | tee target/proof/parallel.log
-          target/release/lab-measure current 0 | tee target/proof/current.log
-          target/release/lab-measure multi-2 0 | tee target/proof/multi.log
+          python3 -Bu tests/stop.py | tee target/proof/stop.jsonl
       - name: Offline Cargo selection and thin LTO
         run: python3 -Bu tests/build.py 2>&1 | tee target/proof/build.log
+      - name: M0-M2 full production regression
+        run: |
+          bash tests/regression.sh 2>&1 | tee target/proof/regression.log
+          git diff --exit-code HEAD -- ../../crates ../../products ../../Cargo.toml ../../Cargo.lock
       - uses: actions/upload-artifact@v6
         if: always()
         with:

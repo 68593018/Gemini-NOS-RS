@@ -20,9 +20,22 @@ pub fn start(mut writer: WriteHandle<InterfaceTable>, _: &Prepared) -> Result<Jo
                 _=tick.tick()=>{
                     seq+=1;
                     writer.upsert(1,seq).map_err(|_|"write")?;
-                    if seq==5{check("exit")?;}
+                    if seq==5{
+                        check("exit")?;
+                        assert!(check("panic").is_ok(),"injected panic");
+                        if check("early").is_err(){eprintln!("injected early"); return Ok(())}
+                    }
                 }
             }
+        }
+        if check("stall").is_err() {
+            std::future::pending::<()>().await;
+        }
+        if check("block").is_err() {
+            eprintln!("blocking worker");
+            tokio::task::spawn_blocking(|| std::thread::sleep(std::time::Duration::from_secs(60)))
+                .await
+                .unwrap();
         }
         eprintln!("interface writes={seq}");
         Ok(())

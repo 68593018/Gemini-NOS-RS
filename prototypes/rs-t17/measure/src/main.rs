@@ -17,7 +17,7 @@ fn register<const I: usize>(d: &mut Tables, public: bool) -> WriteHandle<Rows<I>
     if public {
         d.create_with::<Rows<I>, _>(HashMap::new()).unwrap()
     } else {
-        let (w, r) = share_table(Table::new());
+        let (w, r) = share(HashMap::new());
         black_box(r);
         w
     }
@@ -75,7 +75,7 @@ fn lookup(n: u32, public: bool) {
         drop(d);
         point(n, true, |k| r.get(&k).unwrap().unwrap());
     } else {
-        let (w, r) = share_table(Table::new());
+        let (w, r) = share(HashMap::new());
         let _w = prefill(n, w);
         let t = Instant::now();
         for _ in 0..reps {
@@ -113,7 +113,7 @@ async fn update(public: bool) {
         let d = d.prepare().unwrap();
         run!(w, d.reader(&req).unwrap());
     } else {
-        let (w, r) = share_table(Table::new());
+        let (w, r) = share(HashMap::new());
         run!(w, r);
     }
 }
@@ -170,7 +170,7 @@ async fn concurrent(k: usize, public: bool) {
         let r = d.prepare().unwrap().reader(&req).unwrap();
         mixed(true, k, w, move |key| r.get(&key).unwrap().unwrap()).await
     } else {
-        let (w, r) = share_table(Table::new());
+        let (w, r) = share(HashMap::new());
         mixed(false, k, prefill(100_000, w), move |key| {
             r.with_entry(&key, |x| *x.unwrap()).unwrap()
         })
@@ -197,7 +197,7 @@ fn instances(public: bool) {
         } else {
             let group: Vec<_> = (0..16)
                 .map(|i| {
-                    let (mut w, r) = share_table(Table::<Rows<0>>::new());
+                    let (mut w, r) = share::<Rows<0>, _>(HashMap::new());
                     w.upsert(0, i).unwrap();
                     (w, r)
                 })
