@@ -25,7 +25,7 @@ def cases(log, flags):
     prefix = ""
     for line in block.splitlines():
         if "Running " in line:
-            target = re.search(r"/deps/nos_(?:model_)?(\w+)-", line)
+            target = re.search(r"/nos_(?:model_)?(\w+)-", line)
             prefix = prefixes.get(target[1], "") if target else ""
         if test := re.fullmatch(r"test (.+) \.\.\. ok", line):
             name = prefix+"::"+test[1] if prefix else test[1]
@@ -34,6 +34,7 @@ def cases(log, flags):
 
 
 base = Path("docs/reports/evidence/RS-T14/baseline.log").read_text()
+m2 = Path("docs/reports/evidence/RS-T16/verify.log").read_text()
 now = Path(sys.argv[1]).read_text()
 for profile in ("", "--release "):
     original = cases(base, profile)
@@ -42,6 +43,9 @@ for profile in ("", "--release "):
         original = cases(base, features + profile)
         assert original.total() == (99 if features else 79)
         current = cases(now, features + profile)
+        required = cases(m2, "--all-features " + profile)
+        assert required.total() == 102
+        assert not required - current, required - current
         assert not original - current, original - current
         print("V1 V42", features, profile, original.total(), "preserved,", current.total(), "passed")
 
