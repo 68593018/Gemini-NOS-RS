@@ -1,0 +1,39 @@
+   Compiling libc v0.2.192
+   Compiling serde_core v1.0.230
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.9
+   Compiling mio v1.2.6
+   Compiling zmij v1.0.23
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling tokio v1.55.1
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.16s
+     Running unittests src/lib.rs (target/debug/build/lab-platform/ffb84e454141f074/out/lab_platform-ffb84e454141f074)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/public.rs (target/debug/build/lab-platform/bfa0103edae8c8f0/out/public-bfa0103edae8c8f0)
+
+running 5 tests
+test capabilities ... ok
+test init_failure_releases_entries ... ok
+test same_spec_independent_instances ... ok
+test backend_independent_updates ... ok
+test unique_writer_name_conflict_and_missing ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lab_platform
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

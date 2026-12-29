@@ -1,0 +1,20 @@
+[package]
+name = "lab-forwarding"
+version = "0.1.0"
+edition = "2024"
+publish = false
+links = "lab_forwarding"
+build = "../announce.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+lab-platform.workspace = true
+lab-model.workspace = true
+tokio.workspace = true
+
+[package.metadata.t17]
+init = "init"
+start = "start"
+after = ["lab-route"]

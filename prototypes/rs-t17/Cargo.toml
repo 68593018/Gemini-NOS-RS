@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["platform","model","interface","route","forwarding","view","build","full","edge","measure"]
+
+[workspace.dependencies]
+nos-platform = { path = "../../crates/platform" }
+lab-platform = { path = "platform" }
+lab-model = { path = "model" }
+nos-build = { path = "build" }
+lab-interface = { path = "interface" }
+tokio = { version = "1", features = ["rt-multi-thread","signal","macros","sync","time"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[profile.thin]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

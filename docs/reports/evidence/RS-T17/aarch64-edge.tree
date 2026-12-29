@@ -1,0 +1,39 @@
+lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/edge)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113 (*)
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113 (*)
+│   │                   ├── quote v1.0.47 (*)
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform) (*)
+│   │   └── tokio v1.55.1 (*)
+│   └── tokio v1.55.1 (*)
+├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/model) (*)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/platform) (*)
+└── tokio v1.55.1 (*)
+[build-dependencies]
+└── nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/build)

@@ -1,0 +1,4 @@
+fa98a30f19e1c68c32b89a178b4b22c7ea7c6e59cda2ed419048f5730deec5df  target/release/lab-full
+d30f95d251436d22b9c67aafe88aa373069c2200a442dbbf8fafe99bffc988c4  target/release/lab-edge
+8306732bbca9a9c5abfed1e60bac140fdd9aae3c07daf084825e1821a5c50267  target/release/lab-measure
+7ba4499fbc819bb521fef656a4304264f7fb644355e2d971a5dc613450dfbdc2  target/release/parallel

@@ -1,0 +1,131 @@
+   Compiling lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/platform)
+warning: lab-edge@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/target/debug/build/lab-edge/b1aab9d9b1cb0387/out/assembly.rs from ['lab-interface']
+warning: lab-full@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/target/debug/build/lab-full/b740197ede392f93/out/assembly.rs from ['lab-interface', 'lab-view', 'lab-route', 'lab-forwarding']
+   Compiling lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/interface)
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/view)
+   Compiling lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/forwarding)
+   Compiling lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/route)
+   Compiling lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/edge)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/full)
+   Compiling lab-measure v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/measure)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+     Running unittests src/main.rs (target/debug/build/lab-edge/03231d3b7a068f06/out/lab_edge-03231d3b7a068f06)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/lab-forwarding/ab47ae31a857d8e9/out/lab_forwarding-ab47ae31a857d8e9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/lab-full/9064644866c710b9/out/lab_full-9064644866c710b9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/lab-interface/26f1901a1cf280a9/out/lab_interface-26f1901a1cf280a9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/lab-measure/6ba73b6e968446eb/out/lab_measure-6ba73b6e968446eb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/parallel.rs (target/debug/build/lab-measure/44f104590ba9adcc/out/parallel-44f104590ba9adcc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/lab-model/5650e4b566fbbe74/out/lab_model-5650e4b566fbbe74)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/lab-platform/ffb84e454141f074/out/lab_platform-ffb84e454141f074)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/public.rs (target/debug/build/lab-platform/bfa0103edae8c8f0/out/public-bfa0103edae8c8f0)
+
+running 5 tests
+test capabilities ... ok
+test init_failure_releases_entries ... ok
+test same_spec_independent_instances ... ok
+test unique_writer_name_conflict_and_missing ... ok
+test backend_independent_updates ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/lab-route/024a11a39e82a366/out/lab_route-024a11a39e82a366)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/lab-view/fb1d736bce7f547e/out/lab_view-fb1d736bce7f547e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nos-build/c0419fb232edcfc3/out/nos_build-c0419fb232edcfc3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lab_forwarding
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lab_interface
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lab_model
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lab_platform
+
+running 1 test
+test platform/src/data.rs - data::OrderedRequest (line 117) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests lab_route
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests lab_view
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_build
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

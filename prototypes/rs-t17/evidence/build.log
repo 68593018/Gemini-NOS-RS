@@ -1,0 +1,736 @@
+$ cargo build -p nos-build --locked --offline
+elapsed_s 4.1054 exit 0
+   Compiling serde_core v1.0.230
+   Compiling winnow v1.0.5
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling winnow v0.7.15
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/build)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.06s
+$ cargo clean -p nos-build
+elapsed_s 0.046 exit 0
+     Removed 87 files, 15.6MiB total
+$ cargo build -p nos-build --locked --offline
+elapsed_s 0.6436 exit 0
+   Compiling nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/build)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+$ cargo build -p nos-build --locked --offline
+elapsed_s 0.0498 exit 0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.01s
+$ cargo build -p lab-edge --offline --locked --profile dev --message-format=json
+elapsed_s 15.114 exit 0
+   Compiling proc-macro2 v1.0.113
+   Compiling libc v0.2.192
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling errno v0.3.15
+   Compiling syn v3.0.12
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling signal-hook-registry v1.4.9
+   Compiling tokio-macros v2.7.2
+   Compiling mio v1.2.6
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.55.1
+   Compiling winnow v1.0.5
+   Compiling nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling winnow v0.7.15
+   Compiling lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+   Compiling lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+   Compiling lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+   Compiling lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/build)
+   Compiling lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/edge)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.07s
+compiled ['build-script-announce', 'build-script-build', 'errno', 'itoa', 'lab-edge', 'lab_interface', 'lab_model', 'lab_platform', 'lab_route', 'libc', 'memchr', 'mio', 'nos_build', 'nos_contract', 'nos_platform', 'pin_project_lite', 'proc_macro2', 'quote', 'serde', 'serde_core', 'serde_json', 'serde_spanned', 'signal_hook_registry', 'syn', 'tokio', 'tokio_macros', 'toml', 'toml_datetime', 'toml_parser', 'unicode_ident', 'winnow', 'zmij']
+$ cargo tree -p lab-edge --offline --locked --edges normal --no-dedupe
+elapsed_s 0.0539 exit 0
+lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/edge)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 18351536
+$ python3 -B tests/process.py check edge interface route
+elapsed_s 0.0522 exit 0
+{"name": "edge", "mode": "multi-2", "iteration": 0, "ready_us": 5109, "pid": 905231, "threads": 3, "fd": 9, "Rss": 7176, "Pss": 5597, "Private_Dirty": 5504, "stop_us": 1167, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\nprepared config={\"mtu\", \"routes\"} cli={\"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nready\nSIGTERM\nroute last=0\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=3660\n"}
+
+$ cargo build -p lab-full --offline --no-default-features --locked --profile dev --message-format=json
+elapsed_s 1.1364 exit 0
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.10s
+compiled ['build-script-announce', 'build-script-build', 'lab-full', 'lab_view']
+$ cargo tree -p lab-full --offline --no-default-features --locked --edges normal --no-dedupe
+elapsed_s 0.0541 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 18355664
+$ python3 -B tests/process.py check full interface route view
+elapsed_s 0.0537 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 6262, "pid": 905362, "threads": 3, "fd": 9, "Rss": 7180, "Pss": 5601, "Private_Dirty": 5508, "stop_us": 1137, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-view\nprepared config={\"mtu\", \"ports\", \"routes\"} cli={\"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nready\nSIGTERM\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=4921\n"}
+
+$ cargo build -p lab-full --offline --no-default-features --features dataplane --locked --profile dev --message-format=json
+elapsed_s 1.7264 exit 0
+   Compiling lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.69s
+compiled ['build-script-announce', 'build-script-build', 'lab-full', 'lab_forwarding']
+$ cargo tree -p lab-full --offline --no-default-features --features dataplane --locked --edges normal --no-dedupe
+elapsed_s 0.0659 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 20025520
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0572 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 7408, "pid": 905590, "threads": 3, "fd": 9, "Rss": 7308, "Pss": 5737, "Private_Dirty": 5644, "stop_us": 1169, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=6337\n"}
+
+$ cargo build -p lab-full --offline --locked --profile dev --message-format=json
+elapsed_s 1.1675 exit 0
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.13s
+compiled ['build-script-build', 'lab-full']
+$ cargo tree -p lab-full --offline --locked --edges normal --no-dedupe
+elapsed_s 0.0536 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 20025520
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0541 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 7336, "pid": 905690, "threads": 3, "fd": 9, "Rss": 7308, "Pss": 5737, "Private_Dirty": 5644, "stop_us": 1147, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=6006\n"}
+
+$ cargo build -p lab-full --offline --locked --profile dev --message-format=json
+elapsed_s 0.0616 exit 0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+compiled []
+$ cargo tree -p lab-full --offline --locked --edges normal --no-dedupe
+elapsed_s 0.0552 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 20025520
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0537 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 4226, "pid": 905703, "threads": 3, "fd": 9, "Rss": 7312, "Pss": 5733, "Private_Dirty": 5640, "stop_us": 3230, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=6202\n"}
+
+$ cargo build -p lab-full --offline --profile dev --message-format=json
+elapsed_s 0.9202 exit 0
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.88s
+compiled ['lab-full']
+$ cargo tree -p lab-full --offline --edges normal --no-dedupe
+elapsed_s 0.0535 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 19671696
+$ target/debug/lab-full current
+elapsed_s 0.0049 exit 1
+runtime=CurrentThread schedulers=1
+init lab-route
+init lab-forwarding
+init lab-view
+shutdown remaining=0 total_us=2430
+Error: "prepare: Missing(\"InterfaceTable\")"
+$ cargo build -p lab-full --offline --profile dev --message-format=json
+elapsed_s 0.8283 exit 0
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.79s
+compiled ['lab-full']
+$ cargo tree -p lab-full --offline --edges normal --no-dedupe
+elapsed_s 0.0547 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 20025520
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0546 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 7358, "pid": 905868, "threads": 3, "fd": 9, "Rss": 7308, "Pss": 5737, "Private_Dirty": 5644, "stop_us": 1159, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=6087\n"}
+
+$ cargo build -p lab-full --offline --profile dev --message-format=json
+elapsed_s 0.8184 exit 0
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.78s
+compiled ['lab-full']
+$ cargo tree -p lab-full --offline --edges normal --no-dedupe
+elapsed_s 0.0535 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 20025520
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.056 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 7419, "pid": 905952, "threads": 3, "fd": 9, "Rss": 7312, "Pss": 5741, "Private_Dirty": 5648, "stop_us": 1147, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=5912\n"}
+
+$ cargo build -p lab-full
+elapsed_s 0.0389 exit 101
+error: Attempting to resolve a dependency with more than one crate with links=lab_route.
+This will not build as is. Consider rebuilding the .lock file.
+$ cargo build -p lab-full
+elapsed_s 0.0988 exit 101
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+error: failed to run custom build command for `lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)`
+
+Caused by:
+  process didn't exit successfully: `/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/target/debug/build/lab-full/a350a281399e5288/out/build_script_build` (exit status: 101)
+  --- stdout
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view/Cargo.toml
+
+  --- stderr
+
+  thread 'main' (905968) panicked at build/src/lib.rs:21:5:
+  invalid Rust identifier: bad!
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...
+$ cargo build -p lab-full
+elapsed_s 0.1037 exit 101
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+error: failed to run custom build command for `lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)`
+
+Caused by:
+  process didn't exit successfully: `/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/target/debug/build/lab-full/a350a281399e5288/out/build_script_build` (exit status: 101)
+  --- stdout
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view/Cargo.toml
+
+  --- stderr
+
+  thread 'main' (905983) panicked at build/src/lib.rs:135:32:
+  lifecycle cycle: ["lab-view"]
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...
+$ cargo build -p lab-full
+elapsed_s 0.097 exit 101
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+error: failed to run custom build command for `lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)`
+
+Caused by:
+  process didn't exit successfully: `/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/target/debug/build/lab-full/a350a281399e5288/out/build_script_build` (exit status: 101)
+  --- stdout
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route/Cargo.toml
+  cargo::rerun-if-changed=/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view/Cargo.toml
+
+  --- stderr
+
+  thread 'main' (905999) panicked at build/src/lib.rs:102:41:
+  after must be an array
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+warning: build failed, waiting for other jobs to finish...
+$ cargo build -p lab-full
+elapsed_s 0.1687 exit 101
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+error[E0425]: cannot find function `absent` in crate `lab_view`
+ --> /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/target/debug/build/lab-full/c086d1cf7e3485c3/out/assembly.rs:7:39
+  |
+7 | eprintln!("init lab-view"); lab_view::absent(&mut p)?;
+  |                                       ^^^^^^ not found in `lab_view`
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `lab-full` (bin "lab-full") due to 1 previous error
+$ cargo build -p lab-full --offline --profile dev --message-format=json
+elapsed_s 0.6547 exit 0
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+compiled ['lab-full', 'lab_view']
+$ cargo tree -p lab-full --offline --edges normal --no-dedupe
+elapsed_s 0.0528 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 20025520
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0527 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 7305, "pid": 906116, "threads": 3, "fd": 9, "Rss": 7316, "Pss": 5737, "Private_Dirty": 5644, "stop_us": 1161, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=6086\n"}
+
+PASS metadata, links, typed hooks, regeneration
+$ cargo build -p lab-edge --offline --locked --profile release --message-format=json
+elapsed_s 21.4312 exit 0
+   Compiling libc v0.2.192
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling errno v0.3.15
+   Compiling syn v3.0.12
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling tokio-macros v2.7.2
+   Compiling signal-hook-registry v1.4.9
+   Compiling mio v1.2.6
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+   Compiling winnow v1.0.5
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling winnow v0.7.15
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+   Compiling lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+   Compiling nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/build)
+   Compiling lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+   Compiling lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+   Compiling lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/edge)
+    Finished `release` profile [optimized] target(s) in 21.39s
+compiled ['build-script-announce', 'build-script-build', 'errno', 'itoa', 'lab-edge', 'lab_interface', 'lab_model', 'lab_platform', 'lab_route', 'libc', 'memchr', 'mio', 'nos_build', 'nos_contract', 'nos_platform', 'pin_project_lite', 'proc_macro2', 'quote', 'serde', 'serde_core', 'serde_json', 'serde_spanned', 'signal_hook_registry', 'syn', 'tokio', 'tokio_macros', 'toml', 'toml_datetime', 'toml_parser', 'unicode_ident', 'winnow', 'zmij']
+$ cargo tree -p lab-edge --offline --locked --edges normal --no-dedupe
+elapsed_s 0.0519 exit 0
+lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/edge)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 1308440
+$ python3 -B tests/process.py check edge interface route
+elapsed_s 0.0508 exit 0
+{"name": "edge", "mode": "multi-2", "iteration": 0, "ready_us": 3938, "pid": 906994, "threads": 3, "fd": 9, "Rss": 6616, "Pss": 5045, "Private_Dirty": 4952, "stop_us": 1162, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\nprepared config={\"mtu\", \"routes\"} cli={\"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nready\nSIGTERM\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=2779\n"}
+
+$ cargo build -p lab-full --offline --locked --profile release --message-format=json
+elapsed_s 2.4064 exit 0
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `release` profile [optimized] target(s) in 2.37s
+compiled ['build-script-announce', 'build-script-build', 'lab-full', 'lab_forwarding', 'lab_view']
+$ cargo tree -p lab-full --offline --locked --edges normal --no-dedupe
+elapsed_s 0.0523 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 1409368
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0561 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 5165, "pid": 907094, "threads": 3, "fd": 9, "Rss": 6692, "Pss": 5113, "Private_Dirty": 5020, "stop_us": 3277, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=4371\n"}
+
+$ cargo build -p lab-edge --offline --locked --profile thin --message-format=json
+elapsed_s 19.9233 exit 0
+   Compiling proc-macro2 v1.0.113
+   Compiling libc v0.2.192
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling errno v0.3.15
+   Compiling syn v3.0.12
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling signal-hook-registry v1.4.9
+   Compiling tokio-macros v2.7.2
+   Compiling mio v1.2.6
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+   Compiling winnow v1.0.5
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling serde_spanned v1.1.3
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling winnow v0.7.15
+   Compiling lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+   Compiling lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+   Compiling lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+   Compiling lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/build)
+   Compiling lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/edge)
+    Finished `thin` profile [optimized] target(s) in 19.88s
+compiled ['build-script-announce', 'build-script-build', 'errno', 'itoa', 'lab-edge', 'lab_interface', 'lab_model', 'lab_platform', 'lab_route', 'libc', 'memchr', 'mio', 'nos_build', 'nos_contract', 'nos_platform', 'pin_project_lite', 'proc_macro2', 'quote', 'serde', 'serde_core', 'serde_json', 'serde_spanned', 'signal_hook_registry', 'syn', 'tokio', 'tokio_macros', 'toml', 'toml_datetime', 'toml_parser', 'unicode_ident', 'winnow', 'zmij']
+$ cargo tree -p lab-edge --offline --locked --edges normal --no-dedupe
+elapsed_s 0.0546 exit 0
+lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/edge)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 725992
+$ python3 -B tests/process.py check edge interface route
+elapsed_s 0.0505 exit 0
+{"name": "edge", "mode": "multi-2", "iteration": 0, "ready_us": 4116, "pid": 907605, "threads": 3, "fd": 9, "Rss": 6552, "Pss": 4974, "Private_Dirty": 4888, "stop_us": 1144, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\nprepared config={\"mtu\", \"routes\"} cli={\"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nready\nSIGTERM\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=2855\n"}
+
+$ cargo build -p lab-full --offline --locked --profile thin --message-format=json
+elapsed_s 6.4666 exit 0
+   Compiling lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+    Finished `thin` profile [optimized] target(s) in 6.42s
+compiled ['build-script-announce', 'build-script-build', 'lab-full', 'lab_forwarding', 'lab_view']
+$ cargo tree -p lab-full --offline --locked --edges normal --no-dedupe
+elapsed_s 0.053 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/model)
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmp9b23so78/platform)
+bytes 791528
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0517 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 5101, "pid": 907734, "threads": 3, "fd": 9, "Rss": 6616, "Pss": 5038, "Private_Dirty": 4952, "stop_us": 1135, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-route\ninit lab-forwarding\ninit lab-view\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=3901\n"}
+
+target/debug/build/lab-edge/0dd25e7ff90f9070/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=lab_route::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(lab_route::start(state1,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+target/debug/build/lab-full/162c7f18a0d1b24a/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-route"); let state0=selection::init(&mut p)?;
+eprintln!("init lab-forwarding"); let state1=lab_forwarding::init(&mut p)?;
+eprintln!("init lab-view"); lab_view::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-route"); job0=Some(selection::start(state0,&data)?);
+eprintln!("start lab-forwarding"); job1=Some(lab_forwarding::start(state1,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-forwarding",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+outcome
+}) }
+
+target/debug/build/lab-full/574d0330f6c25b34/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=selection::init(&mut p)?;
+eprintln!("init lab-forwarding"); let state2=lab_forwarding::init(&mut p)?;
+eprintln!("init lab-view"); lab_view::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut job2=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(selection::start(state1,&data)?);
+eprintln!("start lab-forwarding"); job2=Some(lab_forwarding::start(state2,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished() || job2.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job2 { outcome=outcome.and(lab_platform::finish("lab-forwarding",job,deadline).await); }
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+target/debug/build/lab-full/a89314c3814e9385/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=selection::init(&mut p)?;
+eprintln!("init lab-view"); lab_view::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(selection::start(state1,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+target/debug/build/lab-full/c086d1cf7e3485c3/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=selection::init(&mut p)?;
+eprintln!("init lab-forwarding"); let state2=lab_forwarding::init(&mut p)?;
+eprintln!("init lab-view"); lab_view::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut job2=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(selection::start(state1,&data)?);
+eprintln!("start lab-forwarding"); job2=Some(lab_forwarding::start(state2,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished() || job2.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job2 { outcome=outcome.and(lab_platform::finish("lab-forwarding",job,deadline).await); }
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+target/release/build/lab-edge/e35ecb4643b11bae/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=lab_route::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(lab_route::start(state1,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+target/release/build/lab-full/dec2f39f35f58502/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=selection::init(&mut p)?;
+eprintln!("init lab-forwarding"); let state2=lab_forwarding::init(&mut p)?;
+eprintln!("init lab-view"); lab_view::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut job2=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(selection::start(state1,&data)?);
+eprintln!("start lab-forwarding"); job2=Some(lab_forwarding::start(state2,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished() || job2.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job2 { outcome=outcome.and(lab_platform::finish("lab-forwarding",job,deadline).await); }
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+target/thin/build/lab-edge/676bcf0dd8c97950/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=lab_route::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(lab_route::start(state1,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+target/thin/build/lab-full/aab8d20328f29579/out/assembly.rs fn main()->lab_platform::Result<()> { lab_platform::run(async {
+let mut signals=lab_platform::Signals::install()?;
+let mut p=lab_platform::Platform::default();
+eprintln!("init lab-interface"); let state0=lab_interface::init(&mut p)?;
+eprintln!("init lab-route"); let state1=selection::init(&mut p)?;
+eprintln!("init lab-forwarding"); let state2=lab_forwarding::init(&mut p)?;
+eprintln!("init lab-view"); lab_view::init(&mut p)?;
+let data=p.prepare()?;
+let mut job0=None;
+let mut job1=None;
+let mut job2=None;
+let mut outcome:lab_platform::Result<()>=async {
+eprintln!("start lab-interface"); job0=Some(lab_interface::start(state0,&data)?);
+eprintln!("start lab-route"); job1=Some(selection::start(state1,&data)?);
+eprintln!("start lab-forwarding"); job2=Some(lab_forwarding::start(state2,&data)?);
+signals.wait(|| job0.as_ref().unwrap().1.is_finished() || job1.as_ref().unwrap().1.is_finished() || job2.as_ref().unwrap().1.is_finished()).await }.await;
+let deadline=lab_platform::deadline();
+if let Some(job)=job2 { outcome=outcome.and(lab_platform::finish("lab-forwarding",job,deadline).await); }
+if let Some(job)=job1 { outcome=outcome.and(lab_platform::finish("lab-route",job,deadline).await); }
+if let Some(job)=job0 { outcome=outcome.and(lab_platform::finish("lab-interface",job,deadline).await); }
+outcome
+}) }
+
+PASS cargo matrix

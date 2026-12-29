@@ -1,0 +1,19 @@
+[package]
+name = "lab-view"
+version = "0.1.0"
+edition = "2024"
+publish = false
+links = "lab_view"
+build = "../announce.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+lab-interface.workspace = true
+lab-platform.workspace = true
+lab-model.workspace = true
+tokio.workspace = true
+
+[package.metadata.t17]
+init = "init"

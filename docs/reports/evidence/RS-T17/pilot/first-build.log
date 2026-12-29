@@ -1,0 +1,31 @@
+   Compiling libc v0.2.192
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling errno v0.3.15
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling signal-hook-registry v1.4.9
+   Compiling mio v1.2.6
+   Compiling tokio-macros v2.7.2
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/interface)
+   Compiling lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/platform)
+   Compiling lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/model)
+   Compiling nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/build)
+   Compiling lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/route)
+   Compiling lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/forwarding)
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/full)
+   Compiling lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/edge)
+warning: lab-edge@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/target/release/build/lab-edge/6250b46648eb2a6e/out/assembly.rs from ['lab-interface']
+warning: lab-full@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/target/release/build/lab-full/bf95977247958595/out/assembly.rs from ['lab-interface', 'lab-view', 'lab-route', 'lab-forwarding']
+    Finished `release` profile [optimized] target(s) in 52.93s
