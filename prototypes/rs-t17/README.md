@@ -1,6 +1,6 @@
 # RS-T17 · 独立原型复验
 
-本目录的[验收矩阵](evidence/matrix.md)按本轮 V1～V37 编号。仓库原有 docs/reports/RS-T17-* 描述此前版本，其编号、Python 生成器、Edge 组合和测量值都不能作为本轮结论。
+本轮 [V1～V37 验收矩阵](evidence/matrix.md)全部通过。正式结论为 CONDITIONAL READY，见[交付摘要](../../docs/reports/RS-T17-summary.md)及[证据索引](../../docs/reports/RS-T17-verification.md)。1K、10K 公共借用的等效吞吐下降均超过 10%，具体口径见[性能报告](../../docs/reports/RS-T17-performance-report.md)。
 
 ## 基线
 

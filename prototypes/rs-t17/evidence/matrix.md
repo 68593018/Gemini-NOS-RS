@@ -36,4 +36,4 @@
 |V34|单线程、多线程|PASS|[process.jsonl](process.jsonl) [performance.log](performance.log)|
 |V35|性能与资源|PASS|[process.jsonl](process.jsonl) [performance.log](performance.log) [三组对照](compare.csv) [资源开销](bench.csv) [多核](parallel.log)|
 |V36|重复启停和持续运行|PASS|[process.jsonl](process.jsonl) [soak.jsonl](soak.jsonl) [统计](summary.log)|
-|V37|生产回归及本次双架构 CI|NOT VERIFIED|[regression.log](regression.log) CI NOT VERIFIED|
+|V37|生产回归及本次双架构 CI|PASS|[regression.log](regression.log) CI PASS|

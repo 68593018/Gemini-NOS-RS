@@ -1,49 +1,22 @@
-# RS-T17 M0～M2 生产回归
+# RS-T17 回归与生产完整性
 
-[版本及环境](RS-T17-verification.md) · [回归证据](evidence/RS-T17/regression/) · [命令与结果](evidence/RS-T17/regression/run.log)
+固定基线为 [main b1b9607533990d139d96be11f864a15f2836ad94](https://github.com/68593018/Gemini-NOS-RS/commit/b1b9607533990d139d96be11f864a15f2836ad94)。本轮从远端已有 rs-t17 的 483bc3d79d453bf8747ea25f5cb4f1b48f6e7dd7 延续，未合入 main。
 
-本机 ARM64 在生产 Workspace 完成功能回归。Router 与 CLI 的 [SHA-256](evidence/RS-T17/regression/binaries.sha) 与 [RS-T16](evidence/RS-T16/binaries.sha) 完全相同。原型变更独立于生产包。双架构 RS-T17 CI 验证原型，生产回归的本轮执行范围为本机。
+[原型工作流](../../.github/workflows/rs-t17.yml)对每次分支推送在 ubuntu-24.04-arm 和 ubuntu-24.04 分别执行以下检查。
 
-|领域|实测结果|
-|---|---|
-|基础构建与 Data Core|[verify.log](evidence/RS-T17/regression/verify.log) 覆盖格式、Clippy、构建、架构、特性、Data Core、配置、文档测试。Debug / Release 的默认和全特性四组各通过 102 项，单独文档测试通过 18 项|
-|Linux、Interface、Route、Forwarding、Management|五套 functional 通过，Forwarding 和 Management 分析脚本通过。覆盖真实命名空间、地址与链路变化、候选路由、外部项保护、管理事务|
-|Router|默认、1、2、4、auto 各执行 functional。启动、保存、回滚、重启、退出及清理通过|
-|集成|[三路由器两主机](evidence/RS-T17/regression/topology.log) 在 current 与双 Worker 验证双向通信、换路及外部项保留。另执行 [network 2](evidence/RS-T17/regression/network.log)|
-|负例|[安装故障](evidence/RS-T17/regression/install-fault.log) 两模式验证不可达下一跳拒绝、恢复与外部冲突|
-|性能冒烟|[快速回归](evidence/RS-T17/regression/quick.log) 六套完成，927 条统计序列，退出断言失败 0。[原始日志和汇总](evidence/RS-T17/regression/quick/)|
-|历史证据|重新验证 T15.1、T16 校验清单，并由 runtime_check.py 复算 T15.1 记录。没有重跑全部历史性能矩阵和 1800 秒长稳|
+1. HEAD 与触发 SHA 相同，基线为祖先。对照源码清单与归档摘要，检查生产目录、根 Cargo.toml、Cargo.lock、脚本、工具和 Rust 工具链文件没有变动。
+2. Rust stable 预取锁定依赖，fmt、Clippy、工作区测试和编译反例。Release 运行 Edge、Full 的双模式启停、信号与异常，独立子进程检查停止超时。临时工作区验证离线裁剪、生成代码与 ThinLTO。
+3. [生产回归脚本](../../prototypes/rs-t17/tests/regression.sh)执行生产 verify.sh、Linux、Interface、Route、Forwarding、Management、Router、M2 拓扑、current/1/2/4/auto 及生产 Verify 的 quick 冒烟项。回归完成后再比对生产源码和清单。未在 CI 重跑原型完整性能矩阵和 600 秒持续试验。
+4. 上传各架构 environment、clippy、test、process、stop、build 和 regression 记录。GitHub 工件有保留期限。
 
-T16 的 CONDITIONAL READY 保持不变。真实内核删除拒绝仍为 NOT VERIFIED。异常退出后的资源所有权、换路空窗、大规模全量计算和锁竞争、CLI 尾延迟及高负载 UDP 丢包仍见[已知限制](RS-T16-known-limitations.md)。
+[本机 ARM64 回归日志](../../prototypes/rs-t17/evidence/regression.log)为源码入库前的工作区结果，末行 PASS M0-M2 local。V37 的远端判据取自本轮实际提交的两个 job 及步骤，详见[验收索引](RS-T17-verification.md)。历史 RS-T16 和旧版原型 CI 仅供基线追溯。
 
-## 复现命令
-
-从仓库根目录执行。命名空间集成需要 Linux 网络管理权限和相应工具。
+在仓库根目录可复查生产文件及交付范围。
 
 ```bash
-set -euo pipefail
-out=$(mktemp -d)
-scripts/verify.sh
-for name in linux interface route forwarding management; do
-  scripts/"$name"-test.sh functional 2>&1 | tee "$out/$name.log"
-done
-for name in forwarding management; do
-  python3 scripts/check-"$name".py "$out/$name.log"
-done
-scripts/verify-router.sh functional
-for mode in 1 2 4 auto; do
-  sudo -n python3 -Bu -c 'import sys; sys.path.insert(0,"scripts"); import runtime_lab, verify_router; runtime_lab.configure(sys.argv.pop()); verify_router.main()' functional "$mode"
-done
-sudo -n python3 -Bu scripts/m2_accept.py
-sudo -n python3 -Bu scripts/runtime_lab.py network 2
-sudo -n python3 -Bu -c 'import sys; sys.path.insert(0,"scripts"); from runtime_lab import configure; from perf_lab import failure
-for mode in ("current","2"):
-    configure(mode)
-    failure()'
-scripts/verify-perf.sh --profile quick --only core,route,interface,product,management,config
-python3 -B scripts/runtime_check.py docs/reports/evidence/RS-T15.1
-for task in RS-T15.1 RS-T16; do
-  (cd docs/reports/evidence/"$task" && sha256sum -c SHA256SUMS)
-done
-sha256sum -c docs/reports/evidence/RS-T17/regression/binaries.sha
+base=b1b9607533990d139d96be11f864a15f2836ad94
+git diff --exit-code "$base" HEAD -- crates products Cargo.toml Cargo.lock scripts tools rust-toolchain.toml
+git diff --name-only "$base" HEAD -- . ':!docs' ':!prototypes'
 ```
+
+第一条 diff 应为空，第二条仅列出 .github/workflows/rs-t17.yml。
