@@ -1,0 +1,76 @@
+0cf6a14743c8bd7115614e48f38c952aca0a2b74
+5	0	.github/workflows/verify.yml
+9	0	Cargo.lock
+24	0	crates/management/Cargo.toml
+90	0	crates/management/src/bin/nos-cli.rs
+172	0	crates/management/src/cli/config.rs
+99	0	crates/management/src/cli/forwarding.rs
+103	0	crates/management/src/cli/interface.rs
+107	0	crates/management/src/cli/mod.rs
+22	0	crates/management/src/cli/path.rs
+59	0	crates/management/src/cli/route.rs
+9	2	crates/management/src/lib.rs
+188	0	crates/management/src/server.rs
+77	0	crates/management/src/session.rs
+74	0	crates/management/src/transport.rs
+3	0	crates/model/Cargo.toml
+22	0	crates/model/src/lib.rs
+1234	0	docs/reports/evidence/RS-T13/baseline.log
+15	3	scripts/check-linux.py
+41	0	scripts/check-management.py
+519	0	scripts/management-test.py
+10	0	scripts/management-test.sh
+4	0	scripts/verify.sh
+140	0	tools/management-check.rs
+diff --git a/Cargo.lock b/Cargo.lock
+index ab137c4..3c6f4cb 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -178,6 +178,14 @@ version = "0.1.0"
+ [[package]]
+ name = "nos-management"
+ version = "0.1.0"
++dependencies = [
++ "nos-model",
++ "nos-network",
++ "nos-platform",
++ "serde",
++ "serde_json",
++ "tokio",
++]
+
+ [[package]]
+ name = "nos-model"
+@@ -344,6 +352,7 @@ version = "1.55.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
+ dependencies = [
++ "bytes",
+  "libc",
+  "mio",
+  "pin-project-lite",
+nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/management)
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
+│       ├── proc-macro2 v1.0.113
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.113 (*)
+│       └── syn v3.0.12
+│           ├── proc-macro2 v1.0.113 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    ├── bytes v1.12.2
+    ├── libc v0.2.192
+    ├── mio v1.2.6
+    │   └── libc v0.2.192
+    ├── pin-project-lite v0.2.19
+    └── socket2 v0.6.7
+        └── libc v0.2.192

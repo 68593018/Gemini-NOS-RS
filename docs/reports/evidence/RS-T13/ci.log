@@ -1,0 +1,57 @@
+52428909640 162183201593 verify (ubuntu-24.04-arm) success
+2026-12-29T01:55:09.5605091Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0cf6a14743c8bd7115614e48f38c952aca0a2b74:refs/remotes/origin/main
+2026-12-29T01:55:10.6067467Z  * [new ref]         0cf6a14743c8bd7115614e48f38c952aca0a2b74 -> origin/main
+2026-12-29T01:55:10.6114374Z 0cf6a14743c8bd7115614e48f38c952aca0a2b74
+2026-12-29T01:55:10.6866652Z 0cf6a14743c8bd7115614e48f38c952aca0a2b74
+2026-12-29T01:55:15.9556427Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:55:15.9570715Z 0cf6a14743c8bd7115614e48f38c952aca0a2b74
+2026-12-29T01:56:55.9126619Z V1 V42 --all-features   97 preserved, 99 passed
+2026-12-29T01:56:55.9127076Z V1 V42 --all-features  --release  97 preserved, 99 passed
+2026-12-29T01:56:55.9146500Z PASS Management selection
+2026-12-29T01:56:56.3601369Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:56:59.4235275Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:57:00.7837430Z PASS V32 aarch64
+2026-12-29T01:57:06.4537179Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:57:08.7197675Z PASS V36 aarch64
+2026-12-29T01:57:12.1326485Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:57:13.2423107Z TCP verified 65536 bytes a b
+2026-12-29T01:57:13.2668821Z TCP verified 65536 bytes b a
+2026-12-29T01:57:14.4564472Z PASS functional
+2026-12-29T01:57:15.9794569Z PASS functional
+2026-12-29T01:57:23.0958099Z Linux runnervm0bzw9 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+2026-12-29T01:57:24.2109075Z TCP verified 65536 bytes a b
+2026-12-29T01:57:24.2350320Z TCP verified 65536 bytes b a
+2026-12-29T01:57:29.7378013Z PASS framing timeout and 16 session cap
+2026-12-29T01:57:39.7430404Z PASS interactive recovery and transport errors
+2026-12-29T01:57:40.1952780Z PASS conflict rollback shutdown save abort disconnect restart
+2026-12-29T01:57:40.2969075Z removed t13-0d3f9d0cc0e944adbd2296ce666299f9
+2026-12-29T01:57:40.2971263Z PASS functional
+2026-12-29T01:57:40.3197717Z PASS functional
+52428909640 162183201927 verify (ubuntu-24.04) success
+2026-12-29T01:55:08.5115845Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0cf6a14743c8bd7115614e48f38c952aca0a2b74:refs/remotes/origin/main
+2026-12-29T01:55:09.3437691Z  * [new ref]         0cf6a14743c8bd7115614e48f38c952aca0a2b74 -> origin/main
+2026-12-29T01:55:09.3530853Z 0cf6a14743c8bd7115614e48f38c952aca0a2b74
+2026-12-29T01:55:09.4519889Z 0cf6a14743c8bd7115614e48f38c952aca0a2b74
+2026-12-29T01:55:18.1965924Z Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:55:18.1991580Z 0cf6a14743c8bd7115614e48f38c952aca0a2b74
+2026-12-29T01:58:00.7075395Z V1 V42 --all-features   97 preserved, 99 passed
+2026-12-29T01:58:00.7076198Z V1 V42 --all-features  --release  97 preserved, 99 passed
+2026-12-29T01:58:00.7097749Z PASS Management selection
+2026-12-29T01:58:01.3066482Z Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:58:05.7324063Z Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:58:16.5540731Z Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:58:18.8760745Z PASS V36 x86_64
+2026-12-29T01:58:24.3853285Z Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:58:25.5304086Z TCP verified 65536 bytes a b
+2026-12-29T01:58:25.5684237Z TCP verified 65536 bytes b a
+2026-12-29T01:58:26.8125315Z PASS functional
+2026-12-29T01:58:28.4709373Z PASS functional
+2026-12-29T01:58:39.6125181Z Linux runnervmdxvd2 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2026-12-29T01:58:40.8052429Z TCP verified 65536 bytes a b
+2026-12-29T01:58:40.8430880Z TCP verified 65536 bytes b a
+2026-12-29T01:58:46.3484377Z PASS framing timeout and 16 session cap
+2026-12-29T01:58:56.3559733Z PASS interactive recovery and transport errors
+2026-12-29T01:58:56.8409282Z PASS conflict rollback shutdown save abort disconnect restart
+2026-12-29T01:58:56.9516107Z removed t13-73ee18159925454497717d37c429824e
+2026-12-29T01:58:56.9518894Z PASS functional
+2026-12-29T01:58:56.9854120Z PASS functional

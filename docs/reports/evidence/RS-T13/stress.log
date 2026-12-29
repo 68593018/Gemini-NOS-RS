@@ -1,0 +1,5083 @@
+    Finished `release` profile [optimized] target(s) in 0.07s
+    Finished `release` profile [optimized] target(s) in 0.05s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 01:54:48 UTC 2026
+100
+t13-78d7b0ada3e14aa1b94e4c26e1f18e58
+r1 fd=7 tasks=0 rss_kib=2748 ticks=0+0
+r2 fd=7 tasks=0 rss_kib=2748 ticks=0+0
+r3 fd=7 tasks=0 rss_kib=2748 ticks=0+0
+r1 empty Running version=0
+r1 Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Candidate version=0
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 192.168.3.0/24 10.0.12.2
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.1.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link12
++ interface link12 ip address 10.0.12.1/30
++ interface link12 mtu 1500
++ interface link12 no shutdown
++ ip route 192.168.3.0/24 10.0.12.2
+candidate discarded
+r1 Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r2 empty Running version=0
+r2 Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Candidate version=0
+interface link21
+interface link21 no shutdown
+interface link21 mtu 1500
+interface link21 ip address 10.0.12.2/30
+interface link23
+interface link23 no shutdown
+interface link23 mtu 1500
+interface link23 ip address 10.0.23.1/30
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+Running=0 Candidate base=0
++ interface link21
++ interface link21 ip address 10.0.12.2/30
++ interface link21 mtu 1500
++ interface link21 no shutdown
++ interface link23
++ interface link23 ip address 10.0.23.1/30
++ interface link23 mtu 1500
++ interface link23 no shutdown
++ ip route 192.168.1.0/24 10.0.12.1
++ ip route 192.168.3.0/24 10.0.23.2
+candidate discarded
+r2 Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Committed Running version=1 (application asynchronous)
+r3 empty Running version=0
+r3 Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Candidate version=0
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.3.1/24
+interface link32
+interface link32 no shutdown
+interface link32 mtu 1500
+interface link32 ip address 10.0.23.2/30
+ip route 192.168.1.0/24 10.0.23.1
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.3.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link32
++ interface link32 ip address 10.0.23.2/30
++ interface link32 mtu 1500
++ interface link32 no shutdown
++ ip route 192.168.1.0/24 10.0.23.1
+candidate discarded
+r3 Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r1 mixed_commit_ms 9.079 confirmed_ms 902.479
+r1 show running-config Running version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 192.168.3.0/24 10.0.12.2
+r1 show interface Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=7e:91:c6:8c:38:8e ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=a6:ce:ca:88:0d:40 ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r1 show ip interface brief Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=7e:91:c6:8c:38:8e ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=a6:ce:ca:88:0d:40 ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r1 show interface status Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+r1 show ip route RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+10.0.12.0/30 Connected via - dev link12 ifindex=3
+192.168.1.0/24 Connected via - dev lan ifindex=2
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3
+r1 show ip route candidates RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+192.168.3.0/24 via 10.0.12.2 Selected(NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 })
+r1 show ip route status RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+r1 show ip fib FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.12.0/30 Connected via - dev link12 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Connected via - dev lan ifindex=2 table=254 protocol=2 metric=0
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242
+r1 show ip forwarding status Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 8, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 7 }
+Ready indicates observation only
+10.0.12.0/30 Installed
+192.168.1.0/24 Installed
+192.168.3.0/24 Installed
+r1 show ip forwarding differences Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 8, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 7 }
+Ready indicates observation only
+r1 show system status Running version=1
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 8, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 7 }
+Ready indicates observation only
+r1 2: lan@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-78d7b0ada3e14aa1b94e4c26e1f18e58a
+    inet 192.168.1.1/24 scope global lan
+       valid_lft forever preferred_lft forever
+3: link12@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-78d7b0ada3e14aa1b94e4c26e1f18e58r2
+    inet 10.0.12.1/30 scope global link12
+       valid_lft forever preferred_lft forever 10.0.12.0/30 dev link12 proto kernel scope link src 10.0.12.1
+192.168.1.0/24 dev lan proto kernel scope link src 192.168.1.1
+192.168.3.0/24 via 10.0.12.2 dev link12 proto 242 metric 4242
+r2 mixed_commit_ms 6.936 confirmed_ms 937.35
+r2 show running-config Running version=1
+interface link21
+interface link21 no shutdown
+interface link21 mtu 1500
+interface link21 ip address 10.0.12.2/30
+interface link23
+interface link23 no shutdown
+interface link23 mtu 1500
+interface link23 ip address 10.0.23.1/30
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+r2 show interface Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=12:27:9e:bf:84:51 ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=da:7a:6d:45:8c:40 ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r2 show ip interface brief Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=12:27:9e:bf:84:51 ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=da:7a:6d:45:8c:40 ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r2 show interface status Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+r2 show ip route RIB sync=Ready version=8 config=Some(1) interface=Some(7)
+10.0.12.0/30 Connected via - dev link21 ifindex=2
+10.0.23.0/30 Connected via - dev link23 ifindex=3
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3
+r2 show ip route candidates RIB sync=Ready version=8 config=Some(1) interface=Some(7)
+192.168.1.0/24 via 10.0.12.1 Selected(NextHop { gateway: Some(10.0.12.1), interface: "link21", index: 2 })
+192.168.3.0/24 via 10.0.23.2 Selected(NextHop { gateway: Some(10.0.23.2), interface: "link23", index: 3 })
+r2 show ip route status RIB sync=Ready version=8 config=Some(1) interface=Some(7)
+r2 show ip fib FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(8)
+10.0.12.0/30 Connected via - dev link21 ifindex=2 table=254 protocol=2 metric=0
+10.0.23.0/30 Connected via - dev link23 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3 table=254 protocol=242 metric=4242
+r2 show ip forwarding status Forwarding sync=Ready route=Ready rib=Some(8) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 15, passes: 6 }
+Ready indicates observation only
+10.0.12.0/30 Installed
+10.0.23.0/30 Installed
+192.168.1.0/24 Installed
+192.168.3.0/24 Installed
+r2 show ip forwarding differences Forwarding sync=Ready route=Ready rib=Some(8) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 15, passes: 6 }
+Ready indicates observation only
+r2 show system status Running version=1
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+RIB sync=Ready version=8 config=Some(1) interface=Some(7)
+Forwarding sync=Ready route=Ready rib=Some(8) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 15, passes: 6 }
+Ready indicates observation only
+r2 2: link21@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-78d7b0ada3e14aa1b94e4c26e1f18e58r1
+    inet 10.0.12.2/30 scope global link21
+       valid_lft forever preferred_lft forever
+3: link23@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-78d7b0ada3e14aa1b94e4c26e1f18e58r3
+    inet 10.0.23.1/30 scope global link23
+       valid_lft forever preferred_lft forever 10.0.12.0/30 dev link21 proto kernel scope link src 10.0.12.2
+10.0.23.0/30 dev link23 proto kernel scope link src 10.0.23.1
+192.168.1.0/24 via 10.0.12.1 dev link21 proto 242 metric 4242
+192.168.3.0/24 via 10.0.23.2 dev link23 proto 242 metric 4242
+r3 mixed_commit_ms 7.065 confirmed_ms 952.694
+r3 show running-config Running version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.3.1/24
+interface link32
+interface link32 no shutdown
+interface link32 mtu 1500
+interface link32 ip address 10.0.23.2/30
+ip route 192.168.1.0/24 10.0.23.1
+r3 show interface Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=ca:81:31:9f:2f:e1 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=72:aa:b1:90:0a:d1 ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r3 show ip interface brief Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=ca:81:31:9f:2f:e1 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=72:aa:b1:90:0a:d1 ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r3 show interface status Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+r3 show ip route RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+10.0.23.0/30 Connected via - dev link32 ifindex=2
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2
+192.168.3.0/24 Connected via - dev lan ifindex=3
+r3 show ip route candidates RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+192.168.1.0/24 via 10.0.23.1 Selected(NextHop { gateway: Some(10.0.23.1), interface: "link32", index: 2 })
+r3 show ip route status RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+r3 show ip fib FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.23.0/30 Connected via - dev link32 ifindex=2 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Connected via - dev lan ifindex=3 table=254 protocol=2 metric=0
+r3 show ip forwarding status Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+10.0.23.0/30 Installed
+192.168.1.0/24 Installed
+192.168.3.0/24 Installed
+r3 show ip forwarding differences Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+r3 show system status Running version=1
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+r3 2: link32@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-78d7b0ada3e14aa1b94e4c26e1f18e58r2
+    inet 10.0.23.2/30 scope global link32
+       valid_lft forever preferred_lft forever
+3: lan@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-78d7b0ada3e14aa1b94e4c26e1f18e58b
+    inet 192.168.3.1/24 scope global lan
+       valid_lft forever preferred_lft forever 10.0.23.0/30 dev link32 proto kernel scope link src 10.0.23.2
+192.168.1.0/24 via 10.0.23.1 dev link32 proto 242 metric 4242
+192.168.3.0/24 dev lan proto kernel scope link src 192.168.3.1
+ping a b reachable True
+ping b a reachable True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+r1 fd=11 tasks=3 rss_kib=5772 ticks=1+1
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5772 ticks=1+1
+cycle 0 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5784 ticks=1+1
+cycle 1 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5788 ticks=1+1
+cycle 2 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5792 ticks=1+1
+cycle 3 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5796 ticks=1+2
+cycle 4 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5800 ticks=2+2
+cycle 5 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5800 ticks=2+2
+cycle 6 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5800 ticks=2+3
+cycle 7 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5804 ticks=2+3
+cycle 8 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5804 ticks=2+4
+cycle 9 PASS
+r1 fd=11 tasks=3 rss_kib=5808 ticks=3+5
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5808 ticks=3+5
+cycle 10 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5808 ticks=3+5
+cycle 11 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5808 ticks=3+5
+cycle 12 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=3+5
+cycle 13 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=4+5
+cycle 14 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=4+6
+cycle 15 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=4+6
+cycle 16 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=5+6
+cycle 17 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=5+6
+cycle 18 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=5+6
+cycle 19 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=5+7
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=5+7
+cycle 20 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=5+7
+cycle 21 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=5+7
+cycle 22 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=6+7
+cycle 23 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=6+7
+cycle 24 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=7+7
+cycle 25 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=7+8
+cycle 26 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=7+8
+cycle 27 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=7+9
+cycle 28 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=7+9
+cycle 29 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=7+9
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=7+9
+cycle 30 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=8+9
+cycle 31 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=8+9
+cycle 32 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=8+9
+cycle 33 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=8+10
+cycle 34 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=9+10
+cycle 35 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=9+11
+cycle 36 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=9+11
+cycle 37 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=9+11
+cycle 38 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=9+11
+cycle 39 PASS
+r1 fd=11 tasks=3 rss_kib=5820 ticks=9+11
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=9+11
+cycle 40 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=10+12
+cycle 41 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=10+12
+cycle 42 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=10+12
+cycle 43 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=10+12
+cycle 44 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=10+13
+cycle 45 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=11+13
+cycle 46 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=11+14
+cycle 47 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=11+14
+cycle 48 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=11+14
+cycle 49 PASS
+r1 fd=11 tasks=3 rss_kib=5820 ticks=11+15
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=11+15
+cycle 50 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=11+15
+cycle 51 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5820 ticks=12+15
+cycle 52 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5824 ticks=12+15
+cycle 53 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5824 ticks=12+16
+cycle 54 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5824 ticks=12+16
+cycle 55 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5824 ticks=12+16
+cycle 56 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5824 ticks=12+17
+cycle 57 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=13+17
+cycle 58 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=13+17
+cycle 59 PASS
+r1 fd=11 tasks=3 rss_kib=5828 ticks=13+17
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=13+17
+cycle 60 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=13+18
+cycle 61 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=13+18
+cycle 62 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=14+18
+cycle 63 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=14+19
+cycle 64 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=14+19
+cycle 65 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=14+19
+cycle 66 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=14+20
+cycle 67 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=14+20
+cycle 68 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=14+20
+cycle 69 PASS
+r1 fd=11 tasks=3 rss_kib=5828 ticks=15+20
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=15+20
+cycle 70 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=15+21
+cycle 71 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=15+21
+cycle 72 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=15+21
+cycle 73 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=15+22
+cycle 74 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=15+22
+cycle 75 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=16+22
+cycle 76 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=16+22
+cycle 77 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=16+22
+cycle 78 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=16+23
+cycle 79 PASS
+r1 fd=11 tasks=3 rss_kib=5828 ticks=16+23
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=16+23
+cycle 80 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=17+23
+cycle 81 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=17+23
+cycle 82 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=17+23
+cycle 83 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=17+24
+cycle 84 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=18+24
+cycle 85 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=18+24
+cycle 86 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=18+25
+cycle 87 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=18+25
+cycle 88 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=18+25
+cycle 89 PASS
+r1 fd=11 tasks=3 rss_kib=5828 ticks=19+25
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=19+25
+cycle 90 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=19+26
+cycle 91 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=19+26
+cycle 92 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=19+27
+cycle 93 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=19+27
+cycle 94 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=19+27
+cycle 95 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=20+27
+cycle 96 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=20+27
+cycle 97 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=20+28
+cycle 98 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=20+28
+cycle 99 PASS
+r1 fd=11 tasks=3 rss_kib=5828 ticks=20+28
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5828 ticks=20+28
+cycle 100 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=20+28
+cycle 101 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=20+29
+cycle 102 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=21+29
+cycle 103 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=21+29
+cycle 104 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=21+29
+cycle 105 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=21+29
+cycle 106 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=21+30
+cycle 107 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=22+30
+cycle 108 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=22+30
+cycle 109 PASS
+r1 fd=11 tasks=3 rss_kib=5832 ticks=22+30
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=22+30
+cycle 110 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=22+30
+cycle 111 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5832 ticks=22+31
+cycle 112 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=22+31
+cycle 113 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=23+31
+cycle 114 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=23+32
+cycle 115 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=23+32
+cycle 116 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=23+32
+cycle 117 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=24+32
+cycle 118 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=24+33
+cycle 119 PASS
+r1 fd=11 tasks=3 rss_kib=5836 ticks=24+33
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=24+33
+cycle 120 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=25+34
+cycle 121 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=26+35
+cycle 122 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=26+35
+cycle 123 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=26+35
+cycle 124 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=26+36
+cycle 125 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=26+36
+cycle 126 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=27+36
+cycle 127 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=27+36
+cycle 128 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=27+37
+cycle 129 PASS
+r1 fd=11 tasks=3 rss_kib=5836 ticks=27+37
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=27+37
+cycle 130 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=27+37
+cycle 131 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=28+37
+cycle 132 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=28+38
+cycle 133 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=28+38
+cycle 134 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=28+38
+cycle 135 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=29+38
+cycle 136 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=29+39
+cycle 137 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=29+39
+cycle 138 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=29+39
+cycle 139 PASS
+r1 fd=11 tasks=3 rss_kib=5836 ticks=29+39
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5836 ticks=29+39
+cycle 140 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=30+40
+cycle 141 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=30+40
+cycle 142 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=30+40
+cycle 143 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=30+41
+cycle 144 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=30+41
+cycle 145 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=30+41
+cycle 146 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=31+42
+cycle 147 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=31+42
+cycle 148 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=31+42
+cycle 149 PASS
+r1 fd=11 tasks=3 rss_kib=5840 ticks=31+43
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=31+43
+cycle 150 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=31+43
+cycle 151 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=31+43
+cycle 152 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=32+43
+cycle 153 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=32+44
+cycle 154 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=32+44
+cycle 155 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=32+44
+cycle 156 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=32+44
+cycle 157 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=33+45
+cycle 158 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=33+45
+cycle 159 PASS
+r1 fd=11 tasks=3 rss_kib=5840 ticks=33+45
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=33+45
+cycle 160 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=33+45
+cycle 161 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=33+46
+cycle 162 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5840 ticks=33+46
+cycle 163 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=33+46
+cycle 164 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=33+47
+cycle 165 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+47
+cycle 166 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+47
+cycle 167 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+47
+cycle 168 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+48
+cycle 169 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=34+48
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+48
+cycle 170 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+48
+cycle 171 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+49
+cycle 172 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=34+49
+cycle 173 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=35+49
+cycle 174 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=35+49
+cycle 175 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=35+50
+cycle 176 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=35+50
+cycle 177 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=35+50
+cycle 178 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=35+51
+cycle 179 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=36+51
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=36+51
+cycle 180 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=36+51
+cycle 181 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=36+52
+cycle 182 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=36+52
+cycle 183 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=36+52
+cycle 184 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=36+53
+cycle 185 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=37+53
+cycle 186 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=37+53
+cycle 187 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=37+53
+cycle 188 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=37+54
+cycle 189 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=37+54
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=37+54
+cycle 190 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=38+54
+cycle 191 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=38+54
+cycle 192 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=38+55
+cycle 193 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=38+55
+cycle 194 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=38+55
+cycle 195 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=38+56
+cycle 196 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=38+56
+cycle 197 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=39+56
+cycle 198 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=39+56
+cycle 199 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=39+56
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=39+57
+cycle 200 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=39+57
+cycle 201 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=40+57
+cycle 202 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=40+57
+cycle 203 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=41+57
+cycle 204 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=41+58
+cycle 205 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=41+58
+cycle 206 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=41+58
+cycle 207 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=41+59
+cycle 208 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=41+59
+cycle 209 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=41+60
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=41+60
+cycle 210 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=42+60
+cycle 211 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=42+60
+cycle 212 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=42+61
+cycle 213 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=42+61
+cycle 214 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=42+61
+cycle 215 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=42+62
+cycle 216 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=42+62
+cycle 217 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=43+62
+cycle 218 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=43+62
+cycle 219 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=43+63
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=43+63
+cycle 220 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=43+63
+cycle 221 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=44+63
+cycle 222 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=44+64
+cycle 223 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=44+64
+cycle 224 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=44+64
+cycle 225 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=44+64
+cycle 226 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=44+65
+cycle 227 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=45+65
+cycle 228 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=45+65
+cycle 229 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=45+65
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=45+65
+cycle 230 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=45+66
+cycle 231 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=45+66
+cycle 232 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=46+66
+cycle 233 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=46+66
+cycle 234 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=46+67
+cycle 235 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=46+67
+cycle 236 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=46+67
+cycle 237 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=46+68
+cycle 238 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=46+68
+cycle 239 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=47+68
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=47+68
+cycle 240 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=47+69
+cycle 241 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=47+69
+cycle 242 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=47+69
+cycle 243 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=47+69
+cycle 244 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=48+70
+cycle 245 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=48+70
+cycle 246 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=48+70
+cycle 247 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=48+70
+cycle 248 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=49+70
+cycle 249 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=49+71
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=49+71
+cycle 250 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=49+71
+cycle 251 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=49+71
+cycle 252 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=50+71
+cycle 253 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=50+71
+cycle 254 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=50+72
+cycle 255 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=50+72
+cycle 256 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=50+72
+cycle 257 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=51+72
+cycle 258 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=51+73
+cycle 259 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=51+73
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=51+73
+cycle 260 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=51+73
+cycle 261 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=52+73
+cycle 262 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=52+73
+cycle 263 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=52+74
+cycle 264 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=52+74
+cycle 265 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=52+74
+cycle 266 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=52+75
+cycle 267 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=53+75
+cycle 268 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=53+75
+cycle 269 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=53+75
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=53+75
+cycle 270 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=53+76
+cycle 271 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=53+76
+cycle 272 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=53+77
+cycle 273 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=53+77
+cycle 274 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=54+77
+cycle 275 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=54+77
+cycle 276 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=54+78
+cycle 277 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=54+78
+cycle 278 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=54+78
+cycle 279 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=54+79
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=54+79
+cycle 280 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+79
+cycle 281 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+79
+cycle 282 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+80
+cycle 283 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+80
+cycle 284 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+80
+cycle 285 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+81
+cycle 286 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+81
+cycle 287 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=55+81
+cycle 288 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=56+82
+cycle 289 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=56+82
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=56+82
+cycle 290 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=56+82
+cycle 291 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=56+82
+cycle 292 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=56+83
+cycle 293 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=56+83
+cycle 294 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=56+84
+cycle 295 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=57+84
+cycle 296 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=57+84
+cycle 297 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=57+84
+cycle 298 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+84
+cycle 299 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=58+85
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+85
+cycle 300 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+85
+cycle 301 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+85
+cycle 302 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+86
+cycle 303 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+86
+cycle 304 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+86
+cycle 305 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+87
+cycle 306 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=58+87
+cycle 307 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=59+87
+cycle 308 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=59+88
+cycle 309 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=59+88
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=59+88
+cycle 310 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=59+88
+cycle 311 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=60+88
+cycle 312 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=60+88
+cycle 313 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=61+88
+cycle 314 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=61+89
+cycle 315 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=61+89
+cycle 316 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=61+89
+cycle 317 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=61+89
+cycle 318 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=61+90
+cycle 319 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=62+90
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=62+90
+cycle 320 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=62+90
+cycle 321 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=62+91
+cycle 322 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=62+91
+cycle 323 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=62+91
+cycle 324 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=63+91
+cycle 325 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=63+92
+cycle 326 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=63+92
+cycle 327 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=63+92
+cycle 328 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=63+92
+cycle 329 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=64+93
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=64+93
+cycle 330 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=64+93
+cycle 331 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=64+93
+cycle 332 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=64+93
+cycle 333 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=65+93
+cycle 334 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=65+94
+cycle 335 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=65+94
+cycle 336 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=65+94
+cycle 337 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=65+95
+cycle 338 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=65+95
+cycle 339 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=66+95
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=66+95
+cycle 340 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=66+95
+cycle 341 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=67+95
+cycle 342 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=67+95
+cycle 343 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=67+96
+cycle 344 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=67+96
+cycle 345 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=68+96
+cycle 346 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=68+96
+cycle 347 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=68+97
+cycle 348 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=68+97
+cycle 349 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=68+97
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=68+97
+cycle 350 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=69+97
+cycle 351 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=69+98
+cycle 352 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=69+98
+cycle 353 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=69+98
+cycle 354 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=69+98
+cycle 355 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=70+99
+cycle 356 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=70+99
+cycle 357 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=70+99
+cycle 358 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=71+99
+cycle 359 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=71+99
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=71+99
+cycle 360 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=71+100
+cycle 361 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=71+100
+cycle 362 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=71+100
+cycle 363 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=72+100
+cycle 364 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=72+101
+cycle 365 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=72+101
+cycle 366 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=72+101
+cycle 367 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=72+102
+cycle 368 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=72+102
+cycle 369 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=72+102
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=72+102
+cycle 370 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=73+103
+cycle 371 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=73+103
+cycle 372 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=73+103
+cycle 373 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=73+103
+cycle 374 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=73+104
+cycle 375 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=74+104
+cycle 376 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=74+104
+cycle 377 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=74+104
+cycle 378 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=74+105
+cycle 379 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=74+105
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=74+105
+cycle 380 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=74+105
+cycle 381 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=75+106
+cycle 382 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=75+106
+cycle 383 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=75+106
+cycle 384 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=75+106
+cycle 385 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=76+106
+cycle 386 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=76+107
+cycle 387 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=76+107
+cycle 388 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=76+107
+cycle 389 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=77+107
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=77+107
+cycle 390 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=77+108
+cycle 391 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=77+108
+cycle 392 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=77+108
+cycle 393 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=77+108
+cycle 394 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=77+109
+cycle 395 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=78+109
+cycle 396 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=78+109
+cycle 397 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=78+110
+cycle 398 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=78+110
+cycle 399 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=78+110
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=78+110
+cycle 400 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=78+110
+cycle 401 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=79+111
+cycle 402 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=79+111
+cycle 403 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=79+111
+cycle 404 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=79+111
+cycle 405 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=79+112
+cycle 406 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=79+112
+cycle 407 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=80+112
+cycle 408 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=80+113
+cycle 409 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=80+113
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=80+113
+cycle 410 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=80+113
+cycle 411 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=80+113
+cycle 412 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=80+114
+cycle 413 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=80+114
+cycle 414 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=81+114
+cycle 415 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=81+115
+cycle 416 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=81+115
+cycle 417 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=81+115
+cycle 418 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=81+115
+cycle 419 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=81+116
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=81+116
+cycle 420 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=81+116
+cycle 421 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=82+116
+cycle 422 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=82+117
+cycle 423 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=82+117
+cycle 424 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=82+117
+cycle 425 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=82+117
+cycle 426 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=83+118
+cycle 427 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=83+118
+cycle 428 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=83+118
+cycle 429 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=84+118
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=84+118
+cycle 430 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=84+118
+cycle 431 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=84+119
+cycle 432 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=84+119
+cycle 433 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=85+119
+cycle 434 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=85+119
+cycle 435 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=85+119
+cycle 436 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=85+120
+cycle 437 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=86+120
+cycle 438 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=86+120
+cycle 439 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=86+120
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=86+120
+cycle 440 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=86+121
+cycle 441 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=86+121
+cycle 442 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=86+121
+cycle 443 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=86+122
+cycle 444 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=87+122
+cycle 445 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=87+122
+cycle 446 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=87+122
+cycle 447 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=87+123
+cycle 448 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=87+123
+cycle 449 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=88+123
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=88+123
+cycle 450 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=88+123
+cycle 451 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=88+123
+cycle 452 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=88+124
+cycle 453 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=89+124
+cycle 454 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=89+124
+cycle 455 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=89+124
+cycle 456 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=89+125
+cycle 457 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+125
+cycle 458 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+125
+cycle 459 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=90+126
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+126
+cycle 460 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+126
+cycle 461 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+127
+cycle 462 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+127
+cycle 463 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+127
+cycle 464 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=90+128
+cycle 465 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+128
+cycle 466 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+128
+cycle 467 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+128
+cycle 468 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+129
+cycle 469 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=91+129
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+129
+cycle 470 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+130
+cycle 471 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+130
+cycle 472 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=91+130
+cycle 473 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=92+131
+cycle 474 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=92+131
+cycle 475 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=92+131
+cycle 476 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=92+131
+cycle 477 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=92+132
+cycle 478 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=92+132
+cycle 479 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=93+132
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=93+132
+cycle 480 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=93+132
+cycle 481 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=93+133
+cycle 482 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=93+133
+cycle 483 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=93+133
+cycle 484 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=93+134
+cycle 485 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=94+134
+cycle 486 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=94+134
+cycle 487 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=94+134
+cycle 488 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=94+134
+cycle 489 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=95+134
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=95+135
+cycle 490 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=95+135
+cycle 491 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=95+135
+cycle 492 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=95+135
+cycle 493 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=95+136
+cycle 494 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=95+136
+cycle 495 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=96+136
+cycle 496 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=96+136
+cycle 497 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=96+136
+cycle 498 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=96+137
+cycle 499 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=97+137
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=97+137
+cycle 500 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=97+137
+cycle 501 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=97+137
+cycle 502 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=97+137
+cycle 503 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=98+138
+cycle 504 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=98+138
+cycle 505 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=98+138
+cycle 506 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=98+138
+cycle 507 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=98+139
+cycle 508 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=99+139
+cycle 509 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=99+139
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=99+139
+cycle 510 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=99+139
+cycle 511 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=99+139
+cycle 512 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=99+140
+cycle 513 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=100+140
+cycle 514 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=100+140
+cycle 515 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=100+141
+cycle 516 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=100+141
+cycle 517 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=100+142
+cycle 518 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=100+142
+cycle 519 PASS
+r1 fd=11 tasks=3 rss_kib=5844 ticks=100+142
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=100+142
+cycle 520 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=101+142
+cycle 521 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=101+143
+cycle 522 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=101+143
+cycle 523 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=101+143
+cycle 524 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5844 ticks=101+144
+cycle 525 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=102+144
+cycle 526 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=102+144
+cycle 527 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=102+144
+cycle 528 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=102+145
+cycle 529 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=103+145
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+145
+cycle 530 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+145
+cycle 531 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+146
+cycle 532 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+146
+cycle 533 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+146
+cycle 534 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+147
+cycle 535 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+147
+cycle 536 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=103+147
+cycle 537 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=104+148
+cycle 538 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=104+148
+cycle 539 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=104+148
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=104+149
+cycle 540 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=104+149
+cycle 541 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=104+149
+cycle 542 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=105+150
+cycle 543 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=105+150
+cycle 544 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=105+150
+cycle 545 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=105+150
+cycle 546 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=105+151
+cycle 547 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=106+151
+cycle 548 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=106+151
+cycle 549 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=106+151
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=106+152
+cycle 550 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=106+152
+cycle 551 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=106+152
+cycle 552 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=107+152
+cycle 553 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=107+152
+cycle 554 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=107+152
+cycle 555 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=107+152
+cycle 556 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=107+153
+cycle 557 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=108+153
+cycle 558 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=108+153
+cycle 559 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=108+154
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=108+154
+cycle 560 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=108+154
+cycle 561 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=108+154
+cycle 562 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=108+154
+cycle 563 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=109+155
+cycle 564 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=109+155
+cycle 565 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=109+155
+cycle 566 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=109+155
+cycle 567 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=109+156
+cycle 568 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=110+156
+cycle 569 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=110+156
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=110+156
+cycle 570 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=110+157
+cycle 571 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=110+157
+cycle 572 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=110+157
+cycle 573 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=110+158
+cycle 574 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=110+158
+cycle 575 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+158
+cycle 576 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+158
+cycle 577 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+159
+cycle 578 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+159
+cycle 579 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=111+159
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+159
+cycle 580 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+159
+cycle 581 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+160
+cycle 582 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=111+160
+cycle 583 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=112+160
+cycle 584 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=112+161
+cycle 585 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=112+161
+cycle 586 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=112+161
+cycle 587 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=112+161
+cycle 588 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=112+162
+cycle 589 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=112+162
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=112+162
+cycle 590 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=113+162
+cycle 591 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=113+162
+cycle 592 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=113+162
+cycle 593 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=114+162
+cycle 594 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=114+162
+cycle 595 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=114+162
+cycle 596 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=115+163
+cycle 597 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=115+163
+cycle 598 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=115+163
+cycle 599 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=115+163
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=115+163
+cycle 600 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=115+164
+cycle 601 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=115+164
+cycle 602 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=116+164
+cycle 603 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=116+164
+cycle 604 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=116+164
+cycle 605 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=116+165
+cycle 606 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=116+165
+cycle 607 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=116+165
+cycle 608 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=117+165
+cycle 609 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=117+165
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=117+165
+cycle 610 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=117+166
+cycle 611 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=117+166
+cycle 612 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=117+166
+cycle 613 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=117+166
+cycle 614 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=118+167
+cycle 615 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=118+167
+cycle 616 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=118+167
+cycle 617 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=118+167
+cycle 618 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=118+168
+cycle 619 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=118+168
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=118+168
+cycle 620 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=119+168
+cycle 621 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=119+168
+cycle 622 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=119+168
+cycle 623 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=119+169
+cycle 624 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=119+169
+cycle 625 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=120+169
+cycle 626 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=120+169
+cycle 627 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=120+170
+cycle 628 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=120+170
+cycle 629 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=120+170
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=120+170
+cycle 630 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=120+171
+cycle 631 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=120+171
+cycle 632 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=121+171
+cycle 633 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=121+171
+cycle 634 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=121+171
+cycle 635 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=121+172
+cycle 636 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=121+172
+cycle 637 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=121+172
+cycle 638 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+172
+cycle 639 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=122+173
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+173
+cycle 640 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+173
+cycle 641 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+173
+cycle 642 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+174
+cycle 643 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+174
+cycle 644 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+174
+cycle 645 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+174
+cycle 646 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=122+175
+cycle 647 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=123+175
+cycle 648 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=123+175
+cycle 649 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=123+175
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=123+175
+cycle 650 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=123+176
+cycle 651 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=123+176
+cycle 652 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=123+176
+cycle 653 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=124+176
+cycle 654 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=124+177
+cycle 655 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=124+177
+cycle 656 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=124+177
+cycle 657 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=124+177
+cycle 658 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=124+178
+cycle 659 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=125+178
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=125+178
+cycle 660 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=125+178
+cycle 661 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=125+178
+cycle 662 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=125+178
+cycle 663 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=125+179
+cycle 664 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=125+179
+cycle 665 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=126+179
+cycle 666 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=126+179
+cycle 667 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=126+180
+cycle 668 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=126+180
+cycle 669 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=126+180
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=126+181
+cycle 670 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=126+181
+cycle 671 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=126+181
+cycle 672 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=127+181
+cycle 673 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=127+181
+cycle 674 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=127+181
+cycle 675 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=127+181
+cycle 676 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=127+182
+cycle 677 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=128+182
+cycle 678 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=128+182
+cycle 679 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=128+183
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=128+183
+cycle 680 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=128+183
+cycle 681 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=128+183
+cycle 682 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=128+184
+cycle 683 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=128+184
+cycle 684 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=129+184
+cycle 685 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=129+184
+cycle 686 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=129+184
+cycle 687 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=129+185
+cycle 688 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=129+185
+cycle 689 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=129+185
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=129+185
+cycle 690 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=130+185
+cycle 691 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=130+185
+cycle 692 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=130+186
+cycle 693 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=130+186
+cycle 694 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=130+186
+cycle 695 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=131+186
+cycle 696 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=131+187
+cycle 697 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=131+187
+cycle 698 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=131+187
+cycle 699 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=131+187
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=131+187
+cycle 700 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=131+188
+cycle 701 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=132+188
+cycle 702 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=132+188
+cycle 703 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=132+188
+cycle 704 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=132+189
+cycle 705 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=132+189
+cycle 706 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=132+189
+cycle 707 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=133+189
+cycle 708 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=133+190
+cycle 709 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=133+190
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=133+190
+cycle 710 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=133+190
+cycle 711 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=133+190
+cycle 712 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=133+190
+cycle 713 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=134+191
+cycle 714 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=134+191
+cycle 715 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=134+191
+cycle 716 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=134+191
+cycle 717 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=134+191
+cycle 718 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=135+191
+cycle 719 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=135+192
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=135+192
+cycle 720 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=135+192
+cycle 721 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=135+192
+cycle 722 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=136+192
+cycle 723 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=136+192
+cycle 724 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=136+192
+cycle 725 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=136+193
+cycle 726 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=136+193
+cycle 727 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=137+193
+cycle 728 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=137+193
+cycle 729 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=137+194
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=137+194
+cycle 730 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=137+194
+cycle 731 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=137+194
+cycle 732 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=137+195
+cycle 733 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=138+195
+cycle 734 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=138+195
+cycle 735 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=138+195
+cycle 736 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=138+195
+cycle 737 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=138+196
+cycle 738 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=138+196
+cycle 739 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=139+196
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+196
+cycle 740 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+196
+cycle 741 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+197
+cycle 742 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+197
+cycle 743 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+197
+cycle 744 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+198
+cycle 745 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+198
+cycle 746 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=139+198
+cycle 747 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=140+198
+cycle 748 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=140+199
+cycle 749 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=140+199
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=140+199
+cycle 750 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=140+199
+cycle 751 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=141+199
+cycle 752 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=141+199
+cycle 753 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=141+200
+cycle 754 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=141+200
+cycle 755 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=141+200
+cycle 756 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=141+200
+cycle 757 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=141+201
+cycle 758 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+201
+cycle 759 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=142+201
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+201
+cycle 760 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+202
+cycle 761 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+202
+cycle 762 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+202
+cycle 763 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+202
+cycle 764 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+202
+cycle 765 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=142+203
+cycle 766 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=143+203
+cycle 767 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=143+203
+cycle 768 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=143+204
+cycle 769 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=143+204
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=143+204
+cycle 770 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=143+204
+cycle 771 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=143+204
+cycle 772 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=144+204
+cycle 773 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=144+205
+cycle 774 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=144+205
+cycle 775 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=144+205
+cycle 776 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=144+205
+cycle 777 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=144+206
+cycle 778 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=144+206
+cycle 779 PASS
+r1 fd=11 tasks=3 rss_kib=5812 ticks=144+206
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=145+206
+cycle 780 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=145+206
+cycle 781 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=145+206
+cycle 782 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=145+207
+cycle 783 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=146+207
+cycle 784 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5812 ticks=146+207
+cycle 785 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=146+207
+cycle 786 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=146+208
+cycle 787 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=146+208
+cycle 788 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=146+208
+cycle 789 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=146+208
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=146+209
+cycle 790 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=146+209
+cycle 791 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=147+209
+cycle 792 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=147+209
+cycle 793 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=147+209
+cycle 794 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=147+210
+cycle 795 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=147+210
+cycle 796 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+210
+cycle 797 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+210
+cycle 798 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+211
+cycle 799 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=148+211
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+211
+cycle 800 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+211
+cycle 801 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+211
+cycle 802 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+212
+cycle 803 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+212
+cycle 804 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+212
+cycle 805 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=148+213
+cycle 806 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=149+213
+cycle 807 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=149+213
+cycle 808 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=149+214
+cycle 809 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=149+214
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=149+214
+cycle 810 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=149+214
+cycle 811 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=149+215
+cycle 812 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=150+215
+cycle 813 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=150+215
+cycle 814 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=150+215
+cycle 815 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=150+215
+cycle 816 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=150+216
+cycle 817 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=150+216
+cycle 818 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=150+216
+cycle 819 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=151+216
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=151+216
+cycle 820 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=151+217
+cycle 821 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=151+217
+cycle 822 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=151+217
+cycle 823 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=151+217
+cycle 824 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=151+217
+cycle 825 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=151+218
+cycle 826 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=152+218
+cycle 827 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=152+218
+cycle 828 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=152+218
+cycle 829 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=152+219
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=152+219
+cycle 830 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=152+219
+cycle 831 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=152+219
+cycle 832 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=153+219
+cycle 833 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=153+220
+cycle 834 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=153+220
+cycle 835 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=153+220
+cycle 836 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=153+220
+cycle 837 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=153+221
+cycle 838 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=154+221
+cycle 839 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=154+221
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=154+221
+cycle 840 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=154+221
+cycle 841 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=154+222
+cycle 842 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=154+222
+cycle 843 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=154+222
+cycle 844 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=155+222
+cycle 845 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=155+223
+cycle 846 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=155+223
+cycle 847 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=155+223
+cycle 848 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=155+224
+cycle 849 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=155+224
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=155+224
+cycle 850 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=155+224
+cycle 851 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=156+224
+cycle 852 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=156+224
+cycle 853 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=156+225
+cycle 854 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=156+225
+cycle 855 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=156+225
+cycle 856 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=157+225
+cycle 857 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=157+225
+cycle 858 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=157+226
+cycle 859 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=157+226
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=157+226
+cycle 860 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=158+226
+cycle 861 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=158+226
+cycle 862 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=158+227
+cycle 863 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=158+227
+cycle 864 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=158+227
+cycle 865 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=159+227
+cycle 866 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=159+228
+cycle 867 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=159+228
+cycle 868 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=159+228
+cycle 869 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=159+228
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=159+228
+cycle 870 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=159+229
+cycle 871 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=160+229
+cycle 872 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=160+229
+cycle 873 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=160+229
+cycle 874 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+229
+cycle 875 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+230
+cycle 876 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+230
+cycle 877 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+230
+cycle 878 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+230
+cycle 879 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=161+231
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+231
+cycle 880 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+231
+cycle 881 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=161+231
+cycle 882 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=162+232
+cycle 883 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=162+232
+cycle 884 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=162+232
+cycle 885 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=162+233
+cycle 886 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=162+233
+cycle 887 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=162+233
+cycle 888 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=162+233
+cycle 889 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=163+234
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=163+234
+cycle 890 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=163+234
+cycle 891 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=163+234
+cycle 892 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=163+234
+cycle 893 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=163+234
+cycle 894 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=164+235
+cycle 895 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=164+235
+cycle 896 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=164+235
+cycle 897 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=164+235
+cycle 898 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=165+235
+cycle 899 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=165+235
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=165+236
+cycle 900 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=165+236
+cycle 901 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=165+236
+cycle 902 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=165+236
+cycle 903 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=165+237
+cycle 904 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=165+237
+cycle 905 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=166+237
+cycle 906 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=166+237
+cycle 907 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=166+237
+cycle 908 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=166+238
+cycle 909 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=167+238
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=167+238
+cycle 910 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=167+238
+cycle 911 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=167+238
+cycle 912 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=167+239
+cycle 913 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=167+239
+cycle 914 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=167+239
+cycle 915 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=168+239
+cycle 916 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=168+240
+cycle 917 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=168+240
+cycle 918 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=168+240
+cycle 919 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=168+240
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=168+240
+cycle 920 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=168+240
+cycle 921 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+241
+cycle 922 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+241
+cycle 923 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+241
+cycle 924 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+242
+cycle 925 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+242
+cycle 926 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+242
+cycle 927 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+242
+cycle 928 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=169+243
+cycle 929 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=170+243
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=170+243
+cycle 930 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=170+243
+cycle 931 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=170+243
+cycle 932 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=170+244
+cycle 933 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=170+244
+cycle 934 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=171+244
+cycle 935 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=171+245
+cycle 936 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=171+245
+cycle 937 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=171+245
+cycle 938 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=171+245
+cycle 939 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=171+246
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=171+246
+cycle 940 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=171+246
+cycle 941 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+246
+cycle 942 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+246
+cycle 943 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+246
+cycle 944 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+247
+cycle 945 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+247
+cycle 946 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+247
+cycle 947 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+248
+cycle 948 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=172+248
+cycle 949 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=173+248
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+248
+cycle 950 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+248
+cycle 951 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+249
+cycle 952 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+249
+cycle 953 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+249
+cycle 954 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+249
+cycle 955 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+250
+cycle 956 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=173+250
+cycle 957 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=174+250
+cycle 958 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=174+251
+cycle 959 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=174+251
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=174+251
+cycle 960 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=174+251
+cycle 961 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=174+251
+cycle 962 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+252
+cycle 963 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+252
+cycle 964 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+252
+cycle 965 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+253
+cycle 966 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+253
+cycle 967 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+253
+cycle 968 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+253
+cycle 969 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=175+254
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=175+254
+cycle 970 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+254
+cycle 971 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+254
+cycle 972 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+255
+cycle 973 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+255
+cycle 974 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+255
+cycle 975 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+255
+cycle 976 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+255
+cycle 977 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+256
+cycle 978 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=176+256
+cycle 979 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=177+256
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=177+256
+cycle 980 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=177+256
+cycle 981 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=177+257
+cycle 982 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=177+257
+cycle 983 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=177+257
+cycle 984 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=178+257
+cycle 985 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=178+257
+cycle 986 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=178+258
+cycle 987 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=178+258
+cycle 988 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=178+258
+cycle 989 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=178+259
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=179+259
+cycle 990 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=179+259
+cycle 991 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=179+259
+cycle 992 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=179+259
+cycle 993 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=179+259
+cycle 994 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=179+260
+cycle 995 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=180+260
+cycle 996 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=180+260
+cycle 997 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=180+261
+cycle 998 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=180+261
+cycle 999 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=180+261
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=180+261
+cycle 1000 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=180+261
+cycle 1001 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=181+261
+cycle 1002 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=181+261
+cycle 1003 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=181+262
+cycle 1004 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=181+262
+cycle 1005 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=181+262
+cycle 1006 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=181+263
+cycle 1007 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=182+263
+cycle 1008 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=182+263
+cycle 1009 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=182+263
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=182+263
+cycle 1010 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=182+264
+cycle 1011 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=182+264
+cycle 1012 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=182+264
+cycle 1013 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=183+264
+cycle 1014 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=183+264
+cycle 1015 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=183+265
+cycle 1016 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=183+265
+cycle 1017 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=183+265
+cycle 1018 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=183+266
+cycle 1019 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=183+266
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=183+266
+cycle 1020 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=184+266
+cycle 1021 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=184+266
+cycle 1022 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=184+266
+cycle 1023 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=184+267
+cycle 1024 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=185+267
+cycle 1025 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=185+267
+cycle 1026 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=185+267
+cycle 1027 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=185+267
+cycle 1028 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=185+268
+cycle 1029 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=186+268
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=186+268
+cycle 1030 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=186+268
+cycle 1031 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=186+268
+cycle 1032 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=186+268
+cycle 1033 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=186+269
+cycle 1034 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=186+269
+cycle 1035 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=187+269
+cycle 1036 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=187+269
+cycle 1037 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=187+270
+cycle 1038 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=187+270
+cycle 1039 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=187+270
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=187+270
+cycle 1040 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=188+270
+cycle 1041 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=188+270
+cycle 1042 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=188+271
+cycle 1043 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=189+271
+cycle 1044 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=189+271
+cycle 1045 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=189+271
+cycle 1046 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=189+271
+cycle 1047 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=189+272
+cycle 1048 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=189+272
+cycle 1049 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=189+272
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=189+272
+cycle 1050 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+272
+cycle 1051 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+273
+cycle 1052 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+273
+cycle 1053 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+273
+cycle 1054 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+274
+cycle 1055 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+274
+cycle 1056 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+274
+cycle 1057 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+274
+cycle 1058 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+275
+cycle 1059 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=190+275
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=190+275
+cycle 1060 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=191+275
+cycle 1061 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=191+275
+cycle 1062 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=191+276
+cycle 1063 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=191+276
+cycle 1064 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=192+276
+cycle 1065 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=192+276
+cycle 1066 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=192+277
+cycle 1067 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=192+277
+cycle 1068 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=192+277
+cycle 1069 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=192+277
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=192+277
+cycle 1070 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=192+277
+cycle 1071 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=193+278
+cycle 1072 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=193+278
+cycle 1073 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=193+278
+cycle 1074 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=193+279
+cycle 1075 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=193+279
+cycle 1076 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=193+279
+cycle 1077 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=193+279
+cycle 1078 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+279
+cycle 1079 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=194+280
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+280
+cycle 1080 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+280
+cycle 1081 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+280
+cycle 1082 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+281
+cycle 1083 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+281
+cycle 1084 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+281
+cycle 1085 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+281
+cycle 1086 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=194+282
+cycle 1087 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+282
+cycle 1088 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+282
+cycle 1089 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=195+283
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+283
+cycle 1090 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+283
+cycle 1091 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+283
+cycle 1092 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+284
+cycle 1093 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+284
+cycle 1094 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+284
+cycle 1095 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+285
+cycle 1096 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=195+285
+cycle 1097 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=196+285
+cycle 1098 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=196+285
+cycle 1099 PASS
+r1 fd=11 tasks=3 rss_kib=5816 ticks=196+285
+ping a b reachable True
+ping b a reachable True
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=196+285
+cycle 1100 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=196+286
+cycle 1101 PASS
+ping a b reachable True
+ping b a reachable True
+r1 fd=12 tasks=4 rss_kib=5816 ticks=196+286
+cycle 1102 PASS
+stress elapsed 300.0465937049594
+r1 fd=7 tasks=0 rss_kib=5816 ticks=196+286
+r1 socket removed, kernel routes only
+r2 fd=7 tasks=0 rss_kib=3688 ticks=53+63
+r2 socket removed, kernel routes only
+r3 fd=7 tasks=0 rss_kib=3680 ticks=54+62
+r3 socket removed, kernel routes only
+removed t13-78d7b0ada3e14aa1b94e4c26e1f18e58
+PASS stress

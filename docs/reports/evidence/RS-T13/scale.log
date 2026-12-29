@@ -1,0 +1,403 @@
+    Finished `release` profile [optimized] target(s) in 0.02s
+    Finished `release` profile [optimized] target(s) in 0.06s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 01:54:32 UTC 2026
+100
+t13-f57179c4474944129d2f2da3bd59c167
+r1 fd=7 tasks=0 rss_kib=2756 ticks=0+0
+r2 fd=7 tasks=0 rss_kib=2748 ticks=0+0
+r3 fd=7 tasks=0 rss_kib=2748 ticks=0+0
+r1 empty Running version=0
+r1 Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Candidate version=0
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 192.168.3.0/24 10.0.12.2
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.1.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link12
++ interface link12 ip address 10.0.12.1/30
++ interface link12 mtu 1500
++ interface link12 no shutdown
++ ip route 192.168.3.0/24 10.0.12.2
+candidate discarded
+r1 Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r2 empty Running version=0
+r2 Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Candidate version=0
+interface link21
+interface link21 no shutdown
+interface link21 mtu 1500
+interface link21 ip address 10.0.12.2/30
+interface link23
+interface link23 no shutdown
+interface link23 mtu 1500
+interface link23 ip address 10.0.23.1/30
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+Running=0 Candidate base=0
++ interface link21
++ interface link21 ip address 10.0.12.2/30
++ interface link21 mtu 1500
++ interface link21 no shutdown
++ interface link23
++ interface link23 ip address 10.0.23.1/30
++ interface link23 mtu 1500
++ interface link23 no shutdown
++ ip route 192.168.1.0/24 10.0.12.1
++ ip route 192.168.3.0/24 10.0.23.2
+candidate discarded
+r2 Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Committed Running version=1 (application asynchronous)
+r3 empty Running version=0
+r3 Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Candidate version=0
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.3.1/24
+interface link32
+interface link32 no shutdown
+interface link32 mtu 1500
+interface link32 ip address 10.0.23.2/30
+ip route 192.168.1.0/24 10.0.23.1
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.3.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link32
++ interface link32 ip address 10.0.23.2/30
++ interface link32 mtu 1500
++ interface link32 no shutdown
++ ip route 192.168.1.0/24 10.0.23.1
+candidate discarded
+r3 Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r1 mixed_commit_ms 8.245 confirmed_ms 956.838
+r1 show running-config Running version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 192.168.3.0/24 10.0.12.2
+r1 show interface Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=9e:5e:20:66:44:fa ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=32:dd:c4:5b:9f:da ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r1 show ip interface brief Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=9e:5e:20:66:44:fa ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=32:dd:c4:5b:9f:da ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r1 show interface status Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+r1 show ip route RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+10.0.12.0/30 Connected via - dev link12 ifindex=3
+192.168.1.0/24 Connected via - dev lan ifindex=2
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3
+r1 show ip route candidates RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+192.168.3.0/24 via 10.0.12.2 Selected(NextHop { gateway: Some(10.0.12.2), interface: "link12", index: 3 })
+r1 show ip route status RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+r1 show ip fib FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.12.0/30 Connected via - dev link12 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Connected via - dev lan ifindex=2 table=254 protocol=2 metric=0
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242
+r1 show ip forwarding status Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 8, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 7 }
+Ready indicates observation only
+10.0.12.0/30 Installed
+192.168.1.0/24 Installed
+192.168.3.0/24 Installed
+r1 show ip forwarding differences Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 8, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 7 }
+Ready indicates observation only
+r1 show system status Running version=1
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 8, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 7 }
+Ready indicates observation only
+r1 2: lan@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-f57179c4474944129d2f2da3bd59c167a
+    inet 192.168.1.1/24 scope global lan
+       valid_lft forever preferred_lft forever
+3: link12@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-f57179c4474944129d2f2da3bd59c167r2
+    inet 10.0.12.1/30 scope global link12
+       valid_lft forever preferred_lft forever 10.0.12.0/30 dev link12 proto kernel scope link src 10.0.12.1
+192.168.1.0/24 dev lan proto kernel scope link src 192.168.1.1
+192.168.3.0/24 via 10.0.12.2 dev link12 proto 242 metric 4242
+r2 mixed_commit_ms 5.899 confirmed_ms 992.615
+r2 show running-config Running version=1
+interface link21
+interface link21 no shutdown
+interface link21 mtu 1500
+interface link21 ip address 10.0.12.2/30
+interface link23
+interface link23 no shutdown
+interface link23 mtu 1500
+interface link23 ip address 10.0.23.1/30
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+r2 show interface Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=ae:d7:ac:2d:07:51 ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=4e:ad:06:0e:f9:36 ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r2 show ip interface brief Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=ae:d7:ac:2d:07:51 ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=4e:ad:06:0e:f9:36 ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r2 show interface status Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+r2 show ip route RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link21 ifindex=2
+10.0.23.0/30 Connected via - dev link23 ifindex=3
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3
+r2 show ip route candidates RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+192.168.1.0/24 via 10.0.12.1 Selected(NextHop { gateway: Some(10.0.12.1), interface: "link21", index: 2 })
+192.168.3.0/24 via 10.0.23.2 Selected(NextHop { gateway: Some(10.0.23.2), interface: "link23", index: 3 })
+r2 show ip route status RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+r2 show ip fib FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(4)
+10.0.12.0/30 Connected via - dev link21 ifindex=2 table=254 protocol=2 metric=0
+10.0.23.0/30 Connected via - dev link23 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3 table=254 protocol=242 metric=4242
+r2 show ip forwarding status Forwarding sync=Ready route=Ready rib=Some(4) owned=2 last_loss=None Stats { writes: 2, dumps: 9, losses: 0, rejected: 0, overflows: 0, events: 14, passes: 7 }
+Ready indicates observation only
+10.0.12.0/30 Installed
+10.0.23.0/30 Installed
+192.168.1.0/24 Installed
+192.168.3.0/24 Installed
+r2 show ip forwarding differences Forwarding sync=Ready route=Ready rib=Some(4) owned=2 last_loss=None Stats { writes: 2, dumps: 9, losses: 0, rejected: 0, overflows: 0, events: 14, passes: 7 }
+Ready indicates observation only
+r2 show system status Running version=1
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(4) owned=2 last_loss=None Stats { writes: 2, dumps: 9, losses: 0, rejected: 0, overflows: 0, events: 14, passes: 7 }
+Ready indicates observation only
+r2 2: link21@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-f57179c4474944129d2f2da3bd59c167r1
+    inet 10.0.12.2/30 scope global link21
+       valid_lft forever preferred_lft forever
+3: link23@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-f57179c4474944129d2f2da3bd59c167r3
+    inet 10.0.23.1/30 scope global link23
+       valid_lft forever preferred_lft forever 10.0.12.0/30 dev link21 proto kernel scope link src 10.0.12.2
+10.0.23.0/30 dev link23 proto kernel scope link src 10.0.23.1
+192.168.1.0/24 via 10.0.12.1 dev link21 proto 242 metric 4242
+192.168.3.0/24 via 10.0.23.2 dev link23 proto 242 metric 4242
+r3 mixed_commit_ms 8.392 confirmed_ms 1057.587
+r3 show running-config Running version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.3.1/24
+interface link32
+interface link32 no shutdown
+interface link32 mtu 1500
+interface link32 ip address 10.0.23.2/30
+ip route 192.168.1.0/24 10.0.23.1
+r3 show interface Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=36:09:e5:da:85:a6 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=22:51:1e:b5:29:6d ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r3 show ip interface brief Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=36:09:e5:da:85:a6 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=22:51:1e:b5:29:6d ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+r3 show interface status Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+r3 show ip route RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+10.0.23.0/30 Connected via - dev link32 ifindex=2
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2
+192.168.3.0/24 Connected via - dev lan ifindex=3
+r3 show ip route candidates RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+192.168.1.0/24 via 10.0.23.1 Selected(NextHop { gateway: Some(10.0.23.1), interface: "link32", index: 2 })
+r3 show ip route status RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+r3 show ip fib FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.23.0/30 Connected via - dev link32 ifindex=2 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Connected via - dev lan ifindex=3 table=254 protocol=2 metric=0
+r3 show ip forwarding status Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+10.0.23.0/30 Installed
+192.168.1.0/24 Installed
+192.168.3.0/24 Installed
+r3 show ip forwarding differences Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+r3 show system status Running version=1
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(7)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+r3 2: link32@if3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-f57179c4474944129d2f2da3bd59c167r2
+    inet 10.0.23.2/30 scope global link32
+       valid_lft forever preferred_lft forever
+3: lan@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000 link-netns t13-f57179c4474944129d2f2da3bd59c167b
+    inet 192.168.3.1/24 scope global lan
+       valid_lft forever preferred_lft forever 10.0.23.0/30 dev link32 proto kernel scope link src 10.0.23.2
+192.168.1.0/24 via 10.0.23.1 dev link32 proto 242 metric 4242
+192.168.3.0/24 dev lan proto kernel scope link src 192.168.3.1
+ping a b reachable True
+ping b a reachable True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+target 100
+r1 fd=12 tasks=4 rss_kib=3704 ticks=0+1
+installed 100 commit_ms 0.95 confirmed_ms 7.865
+r1 fd=12 tasks=4 rss_kib=3856 ticks=0+1
+begin show ip route 1
+r1 fd=13 tasks=5 rss_kib=3856 ticks=0+1
+bench show ip route sessions 1 samples 100 output_bytes 5734 us_e2e_query_format_residual 166.68/1617.41/2080.25 8.48/13.64/49.48 61.6/95.4/109.6 92.88/1548.21/2008.29
+r1 fd=12 tasks=4 rss_kib=3856 ticks=1+2
+begin show ip fib 1
+r1 fd=13 tasks=5 rss_kib=3856 ticks=1+2
+bench show ip fib sessions 1 samples 100 output_bytes 9250 us_e2e_query_format_residual 190.64/1605.73/2259.33 8.96/12.4/15.12 84.2/103.6/123.72 91.92/1513.01/2166.77
+r1 fd=12 tasks=4 rss_kib=3856 ticks=2+2
+rollback_confirm_ms 9.25
+target 1000
+r1 fd=12 tasks=4 rss_kib=3856 ticks=2+2
+installed 1000 commit_ms 0.361 confirmed_ms 123.877
+r1 fd=12 tasks=4 rss_kib=5920 ticks=5+4
+begin show ip route 1
+r1 fd=13 tasks=5 rss_kib=5920 ticks=5+4
+bench show ip route sessions 1 samples 100 output_bytes 57602 us_e2e_query_format_residual 1997.69/3364.26/4090.51 114.92/150.12/172.76 610.48/2450.66/2798.1 917.53/2342.18/3117.74
+r1 fd=12 tasks=4 rss_kib=5920 ticks=12+5
+begin show ip fib 1
+r1 fd=13 tasks=5 rss_kib=5920 ticks=12+5
+bench show ip fib sessions 1 samples 100 output_bytes 92618 us_e2e_query_format_residual 1911.53/5022.11/6241.68 124.28/182.84/203.92 839.68/2889.06/3233.26 482.08/3192.62/4288.15
+r1 fd=12 tasks=4 rss_kib=5920 ticks=24+5
+rollback_confirm_ms 164.669
+target 10000
+r1 fd=12 tasks=4 rss_kib=5920 ticks=24+6
+installed 10000 commit_ms 2.235 confirmed_ms 482.949
+r1 fd=13 tasks=5 rss_kib=19124 ticks=43+37
+begin show ip route 1
+r1 fd=13 tasks=5 rss_kib=19124 ticks=43+37
+bench show ip route sessions 1 samples 100 output_bytes 583167 us_e2e_query_format_residual 20909.81/25335.88/30226.79 2716.42/4556.87/5965.0 13007.08/17469.63/18647.83 3861.74/6718.44/7936.97
+r1 fd=12 tasks=4 rss_kib=21172 ticks=138+38
+begin show ip fib 1
+r1 fd=13 tasks=5 rss_kib=21172 ticks=138+39
+bench show ip fib sessions 1 samples 100 output_bytes 933183 us_e2e_query_format_residual 25708.16/51192.24/70159.67 2391.61/6070.6/7592.41 16043.38/34981.06/45747.84 5282.31/12147.88/22067.46
+r1 fd=12 tasks=4 rss_kib=21172 ticks=262+41
+nos-cli process show interface link12 ms 4.091 8.47 13.017
+nos-cli process show ip route 192.168.3.0/24 ms 3.723 6.613 7.722
+nos-cli process show ip fib 192.168.3.0/24 ms 3.448 5.365 6.137
+begin show interface link12 1
+r1 fd=13 tasks=5 rss_kib=21172 ticks=264+43
+bench show interface link12 sessions 1 samples 100 output_bytes 148 us_e2e_query_format_residual 57.28/256.08/1545.05 0.56/1.24/1.72 3.32/5.32/6.92 53.28/251.72/1541.13
+r1 fd=12 tasks=4 rss_kib=21172 ticks=264+43
+begin show ip route 192.168.3.0/24 1
+r1 fd=13 tasks=5 rss_kib=21172 ticks=264+43
+bench show ip route 192.168.3.0/24 sessions 1 samples 100 output_bytes 118 us_e2e_query_format_residual 94.56/2042.05/14785.25 0.4/1.2/1.56 3.72/6.68/8.12 90.28/2035.05/14774.57
+r1 fd=12 tasks=4 rss_kib=21172 ticks=267+44
+begin show ip fib 192.168.3.0/24 1
+r1 fd=13 tasks=5 rss_kib=21172 ticks=267+44
+bench show ip fib 192.168.3.0/24 sessions 1 samples 100 output_bytes 179 us_e2e_query_format_residual 205.72/1193.45/1664.53 0.88/1.36/1.6 4.96/8.32/38.44 200.52/1185.21/1657.69
+r1 fd=12 tasks=4 rss_kib=21172 ticks=267+44
+begin show ip fib 192.168.3.0/24 4
+r1 fd=16 tasks=8 rss_kib=21172 ticks=267+44
+bench show ip fib 192.168.3.0/24 sessions 4 samples 100 output_bytes 179 us_e2e_query_format_residual 76.24/1155.41/1947.13 0.28/1.08/1.32 2.52/5.84/10.32 72.52/1153.49/1940.13
+r1 fd=12 tasks=4 rss_kib=21172 ticks=268+44
+begin show ip fib 192.168.3.0/24 16
+r1 fd=28 tasks=20 rss_kib=21172 ticks=268+44
+bench show ip fib 192.168.3.0/24 sessions 16 samples 112 output_bytes 179 us_e2e_query_format_residual 665.52/2362.57/3001.38 0.44/0.96/1.24 2.96/4.6/6.2 661.32/2360.61/2994.38
+r1 fd=12 tasks=4 rss_kib=21172 ticks=268+44
+slow response timeout 219268
+rollback_confirm_ms 400.948
+ping a b reachable True
+ping b a reachable True
+scale elapsed 15.16353290900588
+r1 fd=7 tasks=0 rss_kib=21172 ticks=286+53
+r1 socket removed, kernel routes only
+r2 fd=7 tasks=0 rss_kib=3720 ticks=3+4
+r2 socket removed, kernel routes only
+r3 fd=7 tasks=0 rss_kib=3708 ticks=3+4
+r3 socket removed, kernel routes only
+removed t13-f57179c4474944129d2f2da3bd59c167
+PASS scale

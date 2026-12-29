@@ -1,6 +1,6 @@
 # Gemini-NOS-RS
 
-面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T12 提供可选 Interface、IPv4 Route 和 Forwarding 业务，正式 Router 组装留待 RS-T14。
+面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。当前 M2 的 RS-T13 提供可选 Interface、IPv4 Route、Forwarding 和本地 Management CLI，正式 Router 组装留待 RS-T14。
 
 安装 Git、Bash、Python 3、rustup 和系统 C 链接器后，在仓库根目录执行
 
@@ -13,7 +13,7 @@ Router 输出 `nos-router 0.1.0` 后退出。工具链由 rust-toolchain.toml �
 
 - [RS-T8 验收](docs/reports/RS-T8-summary.md) · [设计](docs/reports/RS-T8-design.md) · [迁移与性能](docs/reports/RS-T8-migration-report.md) · [验证矩阵](docs/reports/RS-T8-verification.md)
 - 新模型按需使用 `nos_contract::{TableSpec, Validate}`。原 `nos_platform::data::TableSpec` 和 `nos_platform::config::Validate` 导入继续有效。
-- Model 提供接口、路由和转发模型，Network 负责协调与查询，Management 保留工程边界。Router 尚未组装运行时、Linux 接口或 CLI。
+- Model 提供接口、路由和转发模型，Network 负责协调与查询，Management 提供本地会话、配置和业务展示。Router 尚未组装运行时、Linux 接口或 CLI。
 - [第一阶段验收](docs/reports/RS-T7-summary.md) · [V1～V25 验证](docs/reports/RS-T7-verification.md) · [架构审核](docs/reports/RS-T7-architecture-review.md) · [代码与 API 清单](docs/reports/RS-T7-code-inventory.md)
 - [RS-T6 最终性能](docs/reports/RS-T6.3-performance.md) · [稳定性与已知限制](docs/reports/RS-T6.3-stability.md)。第一阶段以已知限制关闭。
 - [总体架构](docs/architecture/software-architecture.md) · [架构决策](docs/architecture/architecture-decisions.md)
@@ -63,3 +63,16 @@ Linux 上用 `cargo build --locked -p nos-network --features forwarding` 构建�
 ```
 
 [交付](docs/reports/RS-T12-summary.md) · [设计](docs/reports/RS-T12-design.md) · [验收矩阵](docs/reports/RS-T12-verification.md) · [规模与稳定性](docs/reports/RS-T12-stability-report.md)
+
+## RS-T13 本地管理
+
+单独构建客户端不引入 Network 或 Netlink。服务端由调用方注入 Config Center 和业务 Query。测试组装从空配置启动，R1、R2、R3 由独立 nos-cli 配置。需与 RS-T12 相同的 Linux 环境及免交互 sudo。
+
+```bash
+cargo build --locked --release -p nos-management --features client --bin nos-cli
+./scripts/management-test.sh functional
+./scripts/management-test.sh scale
+./scripts/management-test.sh stress
+```
+
+[CLI 命令参考](docs/user-guide/cli-reference.md) · [交付](docs/reports/RS-T13-summary.md) · [设计](docs/reports/RS-T13-design.md) · [验收](docs/reports/RS-T13-verification.md) · [稳定性及性能](docs/reports/RS-T13-stability-report.md)

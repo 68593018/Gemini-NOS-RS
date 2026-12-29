@@ -26,7 +26,7 @@
 
 ## M2 · Minimum NOS
 
-当前只执行 RS-T12。后续条目表示规划，启动需独立任务指令。M3～M5 里程碑沿用上表。
+当前只执行 RS-T13。后续条目表示规划，启动需独立任务指令。M3～M5 里程碑沿用上表。
 
 |任务|范围|状态|
 |---|---|---|
@@ -34,8 +34,8 @@
 |[RS-T9](../reports/RS-T9-summary.md)|Linux 系统适配|READY|
 |[RS-T10](../reports/RS-T10-summary.md)|Interface 业务|CONDITIONAL READY|
 |[RS-T11](../reports/RS-T11-summary.md)|Route 业务|READY|
-|[RS-T12](../reports/RS-T12-summary.md)|Forwarding 业务|提交架构审核|
-|RS-T13|Management 与 CLI|未启动|
+|[RS-T12](../reports/RS-T12-summary.md)|Forwarding 业务|CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS|
+|[RS-T13](../reports/RS-T13-summary.md)|Management 与 CLI|提交架构审核|
 |RS-T14|Router 产品集成|未启动|
 |RS-T15|性能及稳定性验证|未启动|
 |RS-T16|M2 阶段验收|未启动|
@@ -51,3 +51,9 @@ M2 暂时保留 nos-network 单 Crate，Interface、Route、Forwarding 按内部
 RS-T15 同时复核 [RS-T10](../reports/RS-T10-stability-report.md) 的全量扫描成本、配置确认尾延迟和内存增长。两轮 ARM64 预热后 RSS 增加 248 / 240 KiB，P99 6.161 / 5.492 ms，最大 44.495 / 14.226 ms。RS-T11 的全量选路及跨表收敛开销也需扩大规模观察。上述采样不构成产品性能门槛。
 
 RS-T12 的批量路由全表回读、组播溢出和控制面收敛时间留至 RS-T15 复测。跨进程持久化所有权与崩溃后接管留至 M3。
+
+RS-T13 的大表格式化、连接并发、Startup I/O 和 RSS 长时变化也留至 RS-T15。RS-T8 至 RS-T12 的性能遗留继续保留。
+
+### 产品形态
+
+优先完成盒式设备 NOS，暂缓分布式 NOS。保留多板卡框式设备扩展能力，当前不建设跨节点通信和分布式数据复制。M3 及以后里程碑编号保持不变，M2 验收时统一刷新。

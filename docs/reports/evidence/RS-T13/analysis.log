@@ -1,0 +1,8 @@
+functional
+PASS functional
+scale
+PASS scale
+stress
+seconds 300.0465937049594 cycles 1103 restarts 111
+R1 KiB first/last 20 medians, min/max 5806.0 5816.0 5772 5844
+PASS stress
