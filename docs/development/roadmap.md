@@ -37,7 +37,8 @@
 |[RS-T12](../reports/RS-T12-summary.md)|Forwarding 业务|CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS|
 |[RS-T13](../reports/RS-T13-summary.md)|Management 与 CLI|CONDITIONAL READY|
 |[RS-T14](../reports/RS-T14-summary.md)|Router 产品集成|提交架构审核|
-|RS-T15|性能及稳定性验证|未启动|
+|[RS-T15](../reports/RS-T15-summary.md)|性能及稳定性验证|已评估，V35 转入 RS-T15.1|
+|[RS-T15.1](../reports/RS-T15.1-summary.md)|单线程、多线程及多核 Runtime|等待架构审核|
 |RS-T16|M2 阶段验收|未启动|
 
 ### Network 业务选配
@@ -63,3 +64,20 @@ RS-T13 的大表格式化、连接并发、Startup I/O 和 RSS 长时变化也�
 后续以 Rust 统一声明命令语法、强类型参数和校验、帮助、补全、冲突检测、Handler 绑定及产品编译选配。RS-T14 沿用原命令实现。暂不引入跨板通信、分布式数据同步或主备框架。
 
 RS-T14 保留 CLI 同步格式化与输出容量限制、真实内核失败至 CLI 全链路覆盖缺口和长期稳定性问题。异常退出遗留的 UDS、历史地址和路由仍需人工核实，M3 再设计接管。
+
+### M2 验收前的 RS-ADJ-21～27 跟踪
+
+RS-ADJ-21 要求单进程内支持多线程、多核运行。RS-T15.1 在 Product 提供单 Runtime 的部署选择，保留 CurrentThread 默认值。验收依据见[验证矩阵](../reports/RS-T15.1-verification.md)。RS-T16 须等待架构审核和显式启动。
+
+RS-ADJ-22～27 的逐号裁决原文未随任务提供。下列方向按任务边界及 [T15 问题清单](../reports/RS-T15-bottleneck-analysis.md) 汇总，编号对应关系待架构核对。此次不实施。
+
+|后续方向|计划与前置条件|
+|---|---|
+|多 Storage 扩展|保留同一表契约下选择多种存储的能力。后续规模专项比较前缀索引、有序表和现有实现的内存及更新成本。|
+|Data Core 并发|保留单写多读和业务写权限。先复测争用及尾延迟，锁改动单独审核。|
+|Interface|后续评估增量同步，保留真实事件丢失后的全量恢复与校验。|
+|Route|规模扩展前验证下一跳查找、依赖更新及版本一致性。|
+|Forwarding|评估增量下发与定点回读，保留所有权、确认、失败可见性和周期核对。|
+|Management|后续评估大表分页与同步工作预算，保留 RS-ADJ-10 声明式 CLI 和按产品编译裁剪。|
+
+仍以盒式设备优先，保留多板卡框式设备扩展要求。Network 按业务域拆分独立 Crate 的计划继续有效，建议在 M5 前完成基础拆分。M3 另行处理异常接管，跨板通信、分布式复制和 HA 不在本阶段实施。
