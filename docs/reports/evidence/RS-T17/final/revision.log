@@ -1,0 +1,13 @@
+Tue Dec 29 09:32:04 UTC 2026
+ca291afd75eb49d9c1f1c61454a59ce0ed3e589e
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+fa98a30f19e1c68c32b89a178b4b22c7ea7c6e59cda2ed419048f5730deec5df  /proc/872922/exe
+fa98a30f19e1c68c32b89a178b4b22c7ea7c6e59cda2ed419048f5730deec5df  /proc/872923/exe
+target/release/lab-full: OK
+target/release/lab-edge: OK
+target/release/lab-measure: OK
+target/release/parallel: OK
+target/release/nos-router: OK
+target/release/nos-cli: OK
+b1b9607533990d139d96be11f864a15f2836ad94	refs/heads/main
+ca291afd75eb49d9c1f1c61454a59ce0ed3e589e	refs/heads/rs-t17

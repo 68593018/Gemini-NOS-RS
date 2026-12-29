@@ -1,0 +1,3231 @@
+$ cargo build -p lab-edge --offline --locked --profile dev --message-format=json
+elapsed_s 25.4943 exit 0
+   Compiling proc-macro2 v1.0.113
+   Compiling libc v0.2.192
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling errno v0.3.15
+   Compiling syn v3.0.12
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling signal-hook-registry v1.4.9
+   Compiling mio v1.2.6
+   Compiling tokio-macros v2.7.2
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+   Compiling nos-build v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/build)
+   Compiling lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/edge)
+   Compiling lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+   Compiling lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+warning: lab-edge@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/target/debug/build/lab-edge/dc2398fce72ee0ad/out/assembly.rs from ['lab-interface']
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.43s
+compiled ['build-script-announce', 'build-script-build', 'errno', 'itoa', 'lab-edge', 'lab_interface', 'lab_model', 'lab_platform', 'libc', 'memchr', 'mio', 'nos_build', 'nos_contract', 'nos_platform', 'pin_project_lite', 'proc_macro2', 'quote', 'serde', 'serde_core', 'serde_json', 'signal_hook_registry', 'syn', 'tokio', 'tokio_macros', 'unicode_ident', 'zmij']
+$ cargo tree -p lab-edge --offline --locked --edges normal --no-dedupe
+elapsed_s 0.1124 exit 0
+lab-edge v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/edge)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│       ├── serde v1.0.230
+│       │   └── serde_core v1.0.230
+│       ├── serde_json v1.0.157
+│       │   ├── itoa v1.0.19
+│       │   ├── memchr v2.8.4
+│       │   ├── serde_core v1.0.230
+│       │   └── zmij v1.0.23
+│       └── tokio v1.55.1
+│           ├── libc v0.2.192
+│           ├── mio v1.2.6
+│           │   └── libc v0.2.192
+│           ├── pin-project-lite v0.2.19
+│           ├── signal-hook-registry v1.4.9
+│           │   ├── errno v0.3.15
+│           │   │   └── libc v0.2.192
+│           │   └── libc v0.2.192
+│           └── tokio-macros v2.7.2 (proc-macro)
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── syn v3.0.12
+│                   ├── proc-macro2 v1.0.113
+│                   │   └── unicode-ident v1.0.27
+│                   ├── quote v1.0.47
+│                   │   └── proc-macro2 v1.0.113
+│                   │       └── unicode-ident v1.0.27
+│                   └── unicode-ident v1.0.27
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   ├── serde v1.0.230
+│   │   │   └── serde_core v1.0.230
+│   │   ├── serde_json v1.0.157
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── memchr v2.8.4
+│   │   │   ├── serde_core v1.0.230
+│   │   │   └── zmij v1.0.23
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+└── tokio v1.55.1
+    ├── libc v0.2.192
+    ├── mio v1.2.6
+    │   └── libc v0.2.192
+    ├── pin-project-lite v0.2.19
+    ├── signal-hook-registry v1.4.9
+    │   ├── errno v0.3.15
+    │   │   └── libc v0.2.192
+    │   └── libc v0.2.192
+    └── tokio-macros v2.7.2 (proc-macro)
+        ├── proc-macro2 v1.0.113
+        │   └── unicode-ident v1.0.27
+        ├── quote v1.0.47
+        │   └── proc-macro2 v1.0.113
+        │       └── unicode-ident v1.0.27
+        └── syn v3.0.12
+            ├── proc-macro2 v1.0.113
+            │   └── unicode-ident v1.0.27
+            ├── quote v1.0.47
+            │   └── proc-macro2 v1.0.113
+            │       └── unicode-ident v1.0.27
+            └── unicode-ident v1.0.27
+
+bytes 16269832
+$ python3 -B tests/process.py check edge interface
+elapsed_s 0.085 exit 0
+{"name": "edge", "mode": "multi-2", "iteration": 0, "ready_us": 7568, "pid": 809258, "threads": 3, "fd": 9, "Rss": 7028, "Pss": 5408, "Private_Dirty": 5364, "stop_us": 3482, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\nprepared config={\"mtu\"} cli={\"show ports\"}\nstart lab-interface\nready\nSIGTERM\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=5899\n"}
+
+$ cargo build -p lab-full --offline --no-default-features --locked --profile dev --message-format=json
+elapsed_s 3.8284 exit 0
+   Compiling lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/route)
+   Compiling lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/view)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+warning: lab-full@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/target/debug/build/lab-full/354a5fae9852d3ae/out/assembly.rs from ['lab-interface', 'lab-view', 'lab-route']
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.77s
+compiled ['build-script-announce', 'build-script-build', 'lab-full', 'lab_route', 'lab_view']
+$ cargo tree -p lab-full --offline --no-default-features --locked --edges normal --no-dedupe
+elapsed_s 0.0921 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   ├── serde v1.0.230
+│   │   │   └── serde_core v1.0.230
+│   │   ├── serde_json v1.0.157
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── memchr v2.8.4
+│   │   │   ├── serde_core v1.0.230
+│   │   │   └── zmij v1.0.23
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │       ├── serde v1.0.230
+│   │   │       │   └── serde_core v1.0.230
+│   │   │       ├── serde_json v1.0.157
+│   │   │       │   ├── itoa v1.0.19
+│   │   │       │   ├── memchr v2.8.4
+│   │   │       │   ├── serde_core v1.0.230
+│   │   │       │   └── zmij v1.0.23
+│   │   │       └── tokio v1.55.1
+│   │   │           ├── libc v0.2.192
+│   │   │           ├── mio v1.2.6
+│   │   │           │   └── libc v0.2.192
+│   │   │           ├── pin-project-lite v0.2.19
+│   │   │           ├── signal-hook-registry v1.4.9
+│   │   │           │   ├── errno v0.3.15
+│   │   │           │   │   └── libc v0.2.192
+│   │   │           │   └── libc v0.2.192
+│   │   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── syn v3.0.12
+│   │   │                   ├── proc-macro2 v1.0.113
+│   │   │                   │   └── unicode-ident v1.0.27
+│   │   │                   ├── quote v1.0.47
+│   │   │                   │   └── proc-macro2 v1.0.113
+│   │   │                   │       └── unicode-ident v1.0.27
+│   │   │                   └── unicode-ident v1.0.27
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   │   ├── serde v1.0.230
+│   │   │   │   │   └── serde_core v1.0.230
+│   │   │   │   ├── serde_json v1.0.157
+│   │   │   │   │   ├── itoa v1.0.19
+│   │   │   │   │   ├── memchr v2.8.4
+│   │   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   │   └── zmij v1.0.23
+│   │   │   │   └── tokio v1.55.1
+│   │   │   │       ├── libc v0.2.192
+│   │   │   │       ├── mio v1.2.6
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       ├── pin-project-lite v0.2.19
+│   │   │   │       ├── signal-hook-registry v1.4.9
+│   │   │   │       │   ├── errno v0.3.15
+│   │   │   │       │   │   └── libc v0.2.192
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.113
+│   │   │   │           │   └── unicode-ident v1.0.27
+│   │   │   │           ├── quote v1.0.47
+│   │   │   │           │   └── proc-macro2 v1.0.113
+│   │   │   │           │       └── unicode-ident v1.0.27
+│   │   │   │           └── syn v3.0.12
+│   │   │   │               ├── proc-macro2 v1.0.113
+│   │   │   │               │   └── unicode-ident v1.0.27
+│   │   │   │               ├── quote v1.0.47
+│   │   │   │               │   └── proc-macro2 v1.0.113
+│   │   │   │               │       └── unicode-ident v1.0.27
+│   │   │   │               └── unicode-ident v1.0.27
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+└── tokio v1.55.1
+    ├── libc v0.2.192
+    ├── mio v1.2.6
+    │   └── libc v0.2.192
+    ├── pin-project-lite v0.2.19
+    ├── signal-hook-registry v1.4.9
+    │   ├── errno v0.3.15
+    │   │   └── libc v0.2.192
+    │   └── libc v0.2.192
+    └── tokio-macros v2.7.2 (proc-macro)
+        ├── proc-macro2 v1.0.113
+        │   └── unicode-ident v1.0.27
+        ├── quote v1.0.47
+        │   └── proc-macro2 v1.0.113
+        │       └── unicode-ident v1.0.27
+        └── syn v3.0.12
+            ├── proc-macro2 v1.0.113
+            │   └── unicode-ident v1.0.27
+            ├── quote v1.0.47
+            │   └── proc-macro2 v1.0.113
+            │       └── unicode-ident v1.0.27
+            └── unicode-ident v1.0.27
+
+bytes 18362104
+$ python3 -B tests/process.py check full interface route view
+elapsed_s 0.0831 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 14735, "pid": 810246, "threads": 3, "fd": 9, "Rss": 7172, "Pss": 5544, "Private_Dirty": 5500, "stop_us": 3242, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-view\ninit lab-route\nprepared config={\"mtu\", \"ports\", \"routes\"} cli={\"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nready\nSIGTERM\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=8887\n"}
+
+$ cargo build -p lab-full --offline --no-default-features --features dataplane --locked --profile dev --message-format=json
+elapsed_s 3.4421 exit 0
+   Compiling lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/forwarding)
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+warning: lab-full@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/target/debug/build/lab-full/ffec9570ce926fd1/out/assembly.rs from ['lab-interface', 'lab-view', 'lab-route', 'lab-forwarding']
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.39s
+compiled ['build-script-announce', 'build-script-build', 'lab-full', 'lab_forwarding']
+$ cargo tree -p lab-full --offline --no-default-features --features dataplane --locked --edges normal --no-dedupe
+elapsed_s 0.0892 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   ├── serde v1.0.230
+│   │   │   └── serde_core v1.0.230
+│   │   ├── serde_json v1.0.157
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── memchr v2.8.4
+│   │   │   ├── serde_core v1.0.230
+│   │   │   └── zmij v1.0.23
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │       ├── serde v1.0.230
+│   │   │       │   └── serde_core v1.0.230
+│   │   │       ├── serde_json v1.0.157
+│   │   │       │   ├── itoa v1.0.19
+│   │   │       │   ├── memchr v2.8.4
+│   │   │       │   ├── serde_core v1.0.230
+│   │   │       │   └── zmij v1.0.23
+│   │   │       └── tokio v1.55.1
+│   │   │           ├── libc v0.2.192
+│   │   │           ├── mio v1.2.6
+│   │   │           │   └── libc v0.2.192
+│   │   │           ├── pin-project-lite v0.2.19
+│   │   │           ├── signal-hook-registry v1.4.9
+│   │   │           │   ├── errno v0.3.15
+│   │   │           │   │   └── libc v0.2.192
+│   │   │           │   └── libc v0.2.192
+│   │   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── syn v3.0.12
+│   │   │                   ├── proc-macro2 v1.0.113
+│   │   │                   │   └── unicode-ident v1.0.27
+│   │   │                   ├── quote v1.0.47
+│   │   │                   │   └── proc-macro2 v1.0.113
+│   │   │                   │       └── unicode-ident v1.0.27
+│   │   │                   └── unicode-ident v1.0.27
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   │   ├── serde v1.0.230
+│   │   │   │   │   └── serde_core v1.0.230
+│   │   │   │   ├── serde_json v1.0.157
+│   │   │   │   │   ├── itoa v1.0.19
+│   │   │   │   │   ├── memchr v2.8.4
+│   │   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   │   └── zmij v1.0.23
+│   │   │   │   └── tokio v1.55.1
+│   │   │   │       ├── libc v0.2.192
+│   │   │   │       ├── mio v1.2.6
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       ├── pin-project-lite v0.2.19
+│   │   │   │       ├── signal-hook-registry v1.4.9
+│   │   │   │       │   ├── errno v0.3.15
+│   │   │   │       │   │   └── libc v0.2.192
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.113
+│   │   │   │           │   └── unicode-ident v1.0.27
+│   │   │   │           ├── quote v1.0.47
+│   │   │   │           │   └── proc-macro2 v1.0.113
+│   │   │   │           │       └── unicode-ident v1.0.27
+│   │   │   │           └── syn v3.0.12
+│   │   │   │               ├── proc-macro2 v1.0.113
+│   │   │   │               │   └── unicode-ident v1.0.27
+│   │   │   │               ├── quote v1.0.47
+│   │   │   │               │   └── proc-macro2 v1.0.113
+│   │   │   │               │       └── unicode-ident v1.0.27
+│   │   │   │               └── unicode-ident v1.0.27
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+└── tokio v1.55.1
+    ├── libc v0.2.192
+    ├── mio v1.2.6
+    │   └── libc v0.2.192
+    ├── pin-project-lite v0.2.19
+    ├── signal-hook-registry v1.4.9
+    │   ├── errno v0.3.15
+    │   │   └── libc v0.2.192
+    │   └── libc v0.2.192
+    └── tokio-macros v2.7.2 (proc-macro)
+        ├── proc-macro2 v1.0.113
+        │   └── unicode-ident v1.0.27
+        ├── quote v1.0.47
+        │   └── proc-macro2 v1.0.113
+        │       └── unicode-ident v1.0.27
+        └── syn v3.0.12
+            ├── proc-macro2 v1.0.113
+            │   └── unicode-ident v1.0.27
+            ├── quote v1.0.47
+            │   └── proc-macro2 v1.0.113
+            │       └── unicode-ident v1.0.27
+            └── unicode-ident v1.0.27
+
+bytes 20255848
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.0923 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 10555, "pid": 811219, "threads": 3, "fd": 9, "Rss": 7308, "Pss": 5685, "Private_Dirty": 5644, "stop_us": 3169, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-view\ninit lab-route\ninit lab-forwarding\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=10546\n"}
+
+$ cargo build -p lab-full --offline --locked --profile dev --message-format=json
+elapsed_s 2.0969 exit 0
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+warning: lab-full@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/target/debug/build/lab-full/6ead084d78ab9dc9/out/assembly.rs from ['lab-interface', 'lab-view', 'lab-route', 'lab-forwarding']
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.04s
+compiled ['build-script-build', 'lab-full']
+$ cargo tree -p lab-full --offline --locked --edges normal --no-dedupe
+elapsed_s 0.0979 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   ├── serde v1.0.230
+│   │   │   └── serde_core v1.0.230
+│   │   ├── serde_json v1.0.157
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── memchr v2.8.4
+│   │   │   ├── serde_core v1.0.230
+│   │   │   └── zmij v1.0.23
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │       ├── serde v1.0.230
+│   │   │       │   └── serde_core v1.0.230
+│   │   │       ├── serde_json v1.0.157
+│   │   │       │   ├── itoa v1.0.19
+│   │   │       │   ├── memchr v2.8.4
+│   │   │       │   ├── serde_core v1.0.230
+│   │   │       │   └── zmij v1.0.23
+│   │   │       └── tokio v1.55.1
+│   │   │           ├── libc v0.2.192
+│   │   │           ├── mio v1.2.6
+│   │   │           │   └── libc v0.2.192
+│   │   │           ├── pin-project-lite v0.2.19
+│   │   │           ├── signal-hook-registry v1.4.9
+│   │   │           │   ├── errno v0.3.15
+│   │   │           │   │   └── libc v0.2.192
+│   │   │           │   └── libc v0.2.192
+│   │   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── syn v3.0.12
+│   │   │                   ├── proc-macro2 v1.0.113
+│   │   │                   │   └── unicode-ident v1.0.27
+│   │   │                   ├── quote v1.0.47
+│   │   │                   │   └── proc-macro2 v1.0.113
+│   │   │                   │       └── unicode-ident v1.0.27
+│   │   │                   └── unicode-ident v1.0.27
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   │   ├── serde v1.0.230
+│   │   │   │   │   └── serde_core v1.0.230
+│   │   │   │   ├── serde_json v1.0.157
+│   │   │   │   │   ├── itoa v1.0.19
+│   │   │   │   │   ├── memchr v2.8.4
+│   │   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   │   └── zmij v1.0.23
+│   │   │   │   └── tokio v1.55.1
+│   │   │   │       ├── libc v0.2.192
+│   │   │   │       ├── mio v1.2.6
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       ├── pin-project-lite v0.2.19
+│   │   │   │       ├── signal-hook-registry v1.4.9
+│   │   │   │       │   ├── errno v0.3.15
+│   │   │   │       │   │   └── libc v0.2.192
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.113
+│   │   │   │           │   └── unicode-ident v1.0.27
+│   │   │   │           ├── quote v1.0.47
+│   │   │   │           │   └── proc-macro2 v1.0.113
+│   │   │   │           │       └── unicode-ident v1.0.27
+│   │   │   │           └── syn v3.0.12
+│   │   │   │               ├── proc-macro2 v1.0.113
+│   │   │   │               │   └── unicode-ident v1.0.27
+│   │   │   │               ├── quote v1.0.47
+│   │   │   │               │   └── proc-macro2 v1.0.113
+│   │   │   │               │       └── unicode-ident v1.0.27
+│   │   │   │               └── unicode-ident v1.0.27
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+└── tokio v1.55.1
+    ├── libc v0.2.192
+    ├── mio v1.2.6
+    │   └── libc v0.2.192
+    ├── pin-project-lite v0.2.19
+    ├── signal-hook-registry v1.4.9
+    │   ├── errno v0.3.15
+    │   │   └── libc v0.2.192
+    │   └── libc v0.2.192
+    └── tokio-macros v2.7.2 (proc-macro)
+        ├── proc-macro2 v1.0.113
+        │   └── unicode-ident v1.0.27
+        ├── quote v1.0.47
+        │   └── proc-macro2 v1.0.113
+        │       └── unicode-ident v1.0.27
+        └── syn v3.0.12
+            ├── proc-macro2 v1.0.113
+            │   └── unicode-ident v1.0.27
+            ├── quote v1.0.47
+            │   └── proc-macro2 v1.0.113
+            │       └── unicode-ident v1.0.27
+            └── unicode-ident v1.0.27
+
+bytes 20255856
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.1438 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 11731, "pid": 811849, "threads": 3, "fd": 9, "Rss": 7320, "Pss": 5692, "Private_Dirty": 5648, "stop_us": 7280, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-view\ninit lab-route\ninit lab-forwarding\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=13137\n"}
+
+$ cargo build -p lab-full --offline --locked --profile dev --message-format=json
+elapsed_s 0.0925 exit 0
+warning: lab-full@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/target/debug/build/lab-full/6ead084d78ab9dc9/out/assembly.rs from ['lab-interface', 'lab-view', 'lab-route', 'lab-forwarding']
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+compiled []
+$ cargo tree -p lab-full --offline --locked --edges normal --no-dedupe
+elapsed_s 0.1148 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   ├── serde v1.0.230
+│   │   │   └── serde_core v1.0.230
+│   │   ├── serde_json v1.0.157
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── memchr v2.8.4
+│   │   │   ├── serde_core v1.0.230
+│   │   │   └── zmij v1.0.23
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │       ├── serde v1.0.230
+│   │   │       │   └── serde_core v1.0.230
+│   │   │       ├── serde_json v1.0.157
+│   │   │       │   ├── itoa v1.0.19
+│   │   │       │   ├── memchr v2.8.4
+│   │   │       │   ├── serde_core v1.0.230
+│   │   │       │   └── zmij v1.0.23
+│   │   │       └── tokio v1.55.1
+│   │   │           ├── libc v0.2.192
+│   │   │           ├── mio v1.2.6
+│   │   │           │   └── libc v0.2.192
+│   │   │           ├── pin-project-lite v0.2.19
+│   │   │           ├── signal-hook-registry v1.4.9
+│   │   │           │   ├── errno v0.3.15
+│   │   │           │   │   └── libc v0.2.192
+│   │   │           │   └── libc v0.2.192
+│   │   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── syn v3.0.12
+│   │   │                   ├── proc-macro2 v1.0.113
+│   │   │                   │   └── unicode-ident v1.0.27
+│   │   │                   ├── quote v1.0.47
+│   │   │                   │   └── proc-macro2 v1.0.113
+│   │   │                   │       └── unicode-ident v1.0.27
+│   │   │                   └── unicode-ident v1.0.27
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   │   ├── serde v1.0.230
+│   │   │   │   │   └── serde_core v1.0.230
+│   │   │   │   ├── serde_json v1.0.157
+│   │   │   │   │   ├── itoa v1.0.19
+│   │   │   │   │   ├── memchr v2.8.4
+│   │   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   │   └── zmij v1.0.23
+│   │   │   │   └── tokio v1.55.1
+│   │   │   │       ├── libc v0.2.192
+│   │   │   │       ├── mio v1.2.6
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       ├── pin-project-lite v0.2.19
+│   │   │   │       ├── signal-hook-registry v1.4.9
+│   │   │   │       │   ├── errno v0.3.15
+│   │   │   │       │   │   └── libc v0.2.192
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.113
+│   │   │   │           │   └── unicode-ident v1.0.27
+│   │   │   │           ├── quote v1.0.47
+│   │   │   │           │   └── proc-macro2 v1.0.113
+│   │   │   │           │       └── unicode-ident v1.0.27
+│   │   │   │           └── syn v3.0.12
+│   │   │   │               ├── proc-macro2 v1.0.113
+│   │   │   │               │   └── unicode-ident v1.0.27
+│   │   │   │               ├── quote v1.0.47
+│   │   │   │               │   └── proc-macro2 v1.0.113
+│   │   │   │               │       └── unicode-ident v1.0.27
+│   │   │   │               └── unicode-ident v1.0.27
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+└── tokio v1.55.1
+    ├── libc v0.2.192
+    ├── mio v1.2.6
+    │   └── libc v0.2.192
+    ├── pin-project-lite v0.2.19
+    ├── signal-hook-registry v1.4.9
+    │   ├── errno v0.3.15
+    │   │   └── libc v0.2.192
+    │   └── libc v0.2.192
+    └── tokio-macros v2.7.2 (proc-macro)
+        ├── proc-macro2 v1.0.113
+        │   └── unicode-ident v1.0.27
+        ├── quote v1.0.47
+        │   └── proc-macro2 v1.0.113
+        │       └── unicode-ident v1.0.27
+        └── syn v3.0.12
+            ├── proc-macro2 v1.0.113
+            │   └── unicode-ident v1.0.27
+            ├── quote v1.0.47
+            │   └── proc-macro2 v1.0.113
+            │       └── unicode-ident v1.0.27
+            └── unicode-ident v1.0.27
+
+bytes 20255856
+$ python3 -B tests/process.py check full interface route forwarding view
+elapsed_s 0.1162 exit 0
+{"name": "full", "mode": "multi-2", "iteration": 0, "ready_us": 8287, "pid": 811961, "threads": 3, "fd": 9, "Rss": 7320, "Pss": 5692, "Private_Dirty": 5648, "stop_us": 1508, "log": "runtime=MultiThread schedulers=2\ninit lab-interface\ninit lab-view\ninit lab-route\ninit lab-forwarding\nprepared config={\"install\", \"mtu\", \"ports\", \"routes\"} cli={\"show fib\", \"show platform\", \"show ports\", \"show rib\"}\nstart lab-interface\nstart lab-route\nstart lab-forwarding\nready\nfib writes=1 seq=1 value=3\nSIGTERM\nforwarding writes=1 last=2\njoined lab-forwarding Ok(Ok(()))\nroute last=1\njoined lab-route Ok(Ok(()))\ninterface writes=1\njoined lab-interface Ok(Ok(()))\nshutdown remaining=0 total_us=7606\n"}
+
+$ cargo build -p lab-full --offline --profile dev --message-format=json
+elapsed_s 1.9213 exit 0
+   Compiling lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+warning: lab-full@0.1.0: generated /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/target/debug/build/lab-full/5e0494aef9ce8887/out/assembly.rs from ['lab-route', 'lab-view', 'lab-forwarding']
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.87s
+compiled ['lab-full']
+$ cargo tree -p lab-full --offline --edges normal --no-dedupe
+elapsed_s 0.0833 exit 0
+lab-full v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/full)
+├── lab-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/forwarding)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   ├── serde v1.0.230
+│   │   │   └── serde_core v1.0.230
+│   │   ├── serde_json v1.0.157
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── memchr v2.8.4
+│   │   │   ├── serde_core v1.0.230
+│   │   │   └── zmij v1.0.23
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/route)
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+├── lab-view v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/view)
+│   ├── lab-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/interface)
+│   │   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │       ├── serde v1.0.230
+│   │   │       │   └── serde_core v1.0.230
+│   │   │       ├── serde_json v1.0.157
+│   │   │       │   ├── itoa v1.0.19
+│   │   │       │   ├── memchr v2.8.4
+│   │   │       │   ├── serde_core v1.0.230
+│   │   │       │   └── zmij v1.0.23
+│   │   │       └── tokio v1.55.1
+│   │   │           ├── libc v0.2.192
+│   │   │           ├── mio v1.2.6
+│   │   │           │   └── libc v0.2.192
+│   │   │           ├── pin-project-lite v0.2.19
+│   │   │           ├── signal-hook-registry v1.4.9
+│   │   │           │   ├── errno v0.3.15
+│   │   │           │   │   └── libc v0.2.192
+│   │   │           │   └── libc v0.2.192
+│   │   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── syn v3.0.12
+│   │   │                   ├── proc-macro2 v1.0.113
+│   │   │                   │   └── unicode-ident v1.0.27
+│   │   │                   ├── quote v1.0.47
+│   │   │                   │   └── proc-macro2 v1.0.113
+│   │   │                   │       └── unicode-ident v1.0.27
+│   │   │                   └── unicode-ident v1.0.27
+│   │   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   │   ├── serde v1.0.230
+│   │   │   │   │   └── serde_core v1.0.230
+│   │   │   │   ├── serde_json v1.0.157
+│   │   │   │   │   ├── itoa v1.0.19
+│   │   │   │   │   ├── memchr v2.8.4
+│   │   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   │   └── zmij v1.0.23
+│   │   │   │   └── tokio v1.55.1
+│   │   │   │       ├── libc v0.2.192
+│   │   │   │       ├── mio v1.2.6
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       ├── pin-project-lite v0.2.19
+│   │   │   │       ├── signal-hook-registry v1.4.9
+│   │   │   │       │   ├── errno v0.3.15
+│   │   │   │       │   │   └── libc v0.2.192
+│   │   │   │       │   └── libc v0.2.192
+│   │   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.113
+│   │   │   │           │   └── unicode-ident v1.0.27
+│   │   │   │           ├── quote v1.0.47
+│   │   │   │           │   └── proc-macro2 v1.0.113
+│   │   │   │           │       └── unicode-ident v1.0.27
+│   │   │   │           └── syn v3.0.12
+│   │   │   │               ├── proc-macro2 v1.0.113
+│   │   │   │               │   └── unicode-ident v1.0.27
+│   │   │   │               ├── quote v1.0.47
+│   │   │   │               │   └── proc-macro2 v1.0.113
+│   │   │   │               │       └── unicode-ident v1.0.27
+│   │   │   │               └── unicode-ident v1.0.27
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   ├── lab-model v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/model)
+│   │   └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       ├── serde v1.0.230
+│   │       │   └── serde_core v1.0.230
+│   │       ├── serde_json v1.0.157
+│   │       │   ├── itoa v1.0.19
+│   │       │   ├── memchr v2.8.4
+│   │       │   ├── serde_core v1.0.230
+│   │       │   └── zmij v1.0.23
+│   │       └── tokio v1.55.1
+│   │           ├── libc v0.2.192
+│   │           ├── mio v1.2.6
+│   │           │   └── libc v0.2.192
+│   │           ├── pin-project-lite v0.2.19
+│   │           ├── signal-hook-registry v1.4.9
+│   │           │   ├── errno v0.3.15
+│   │           │   │   └── libc v0.2.192
+│   │           │   └── libc v0.2.192
+│   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113
+│   │                   │   └── unicode-ident v1.0.27
+│   │                   ├── quote v1.0.47
+│   │                   │   └── proc-macro2 v1.0.113
+│   │                   │       └── unicode-ident v1.0.27
+│   │                   └── unicode-ident v1.0.27
+│   ├── lab-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/tmpmub55mxl/platform)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   ├── serde v1.0.230
+│   │   │   │   └── serde_core v1.0.230
+│   │   │   ├── serde_json v1.0.157
+│   │   │   │   ├── itoa v1.0.19
+│   │   │   │   ├── memchr v2.8.4
+│   │   │   │   ├── serde_core v1.0.230
+│   │   │   │   └── zmij v1.0.23
+│   │   │   └── tokio v1.55.1
+│   │   │       ├── libc v0.2.192
+│   │   │       ├── mio v1.2.6
+│   │   │       │   └── libc v0.2.192
+│   │   │       ├── pin-project-lite v0.2.19
+│   │   │       ├── signal-hook-registry v1.4.9
+│   │   │       │   ├── errno v0.3.15
+│   │   │       │   │   └── libc v0.2.192
+│   │   │       │   └── libc v0.2.192
+│   │   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │   │           ├── proc-macro2 v1.0.113
+│   │   │           │   └── unicode-ident v1.0.27
+│   │   │           ├── quote v1.0.47
+│   │   │           │   └── proc-macro2 v1.0.113
+│   │   │           │       └── unicode-ident v1.0.27
+│   │   │           └── syn v3.0.12
+│   │   │               ├── proc-macro2 v1.0.113
+│   │   │               │   └── unicode-ident v1.0.27
+│   │   │               ├── quote v1.0.47
+│   │   │               │   └── proc-macro2 v1.0.113
+│   │   │               │       └── unicode-ident v1.0.27
+│   │   │               └── unicode-ident v1.0.27
+│   │   └── tokio v1.55.1
+│   │       ├── libc v0.2.192
+│   │       ├── mio v1.2.6
+│   │       │   └── libc v0.2.192
+│   │       ├── pin-project-lite v0.2.19
+│   │       ├── signal-hook-registry v1.4.9
+│   │       │   ├── errno v0.3.15
+│   │       │   │   └── libc v0.2.192
+│   │       │   └── libc v0.2.192
+│   │       └── tokio-macros v2.7.2 (proc-macro)
+│   │           ├── proc-macro2 v1.0.113
+│   │           │   └── unicode-ident v1.0.27
+│   │           ├── quote v1.0.47
+│   │           │   └── proc-macro2 v1.0.113
+│   │           │       └── unicode-ident v1.0.27
+│   │           └── syn v3.0.12
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113
+│   │               │       └── unicode-ident v1.0.27
+│   │               └── unicode-ident v1.0.27
+│   └── tokio v1.55.1
+│       ├── libc v0.2.192
+│       ├── mio v1.2.6
+│       │   └── libc v0.2.192
+│       ├── pin-project-lite v0.2.19
+│       ├── signal-hook-registry v1.4.9
+│       │   ├── errno v0.3.15
+│       │   │   └── libc v0.2.192
+│       │   └── libc v0.2.192
+│       └── tokio-macros v2.7.2 (proc-macro)
+│           ├── proc-macro2 v1.0.113
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.113
+│           │       └── unicode-ident v1.0.27
+│           └── syn v3.0.12
+│               ├── proc-macro2 v1.0.113
+│               │   └── unicode-ident v1.0.27
+│               ├── quote v1.0.47
+│               │   └── proc-macro2 v1.0.113
+│               │       └── unicode-ident v1.0.27
+│               └── unicode-ident v1.0.27
+└── tokio v1.55.1
+    ├── libc v0.2.192
+    ├── mio v1.2.6
+    │   └── libc v0.2.192
+    ├── pin-project-lite v0.2.19
+    ├── signal-hook-registry v1.4.9
+    │   ├── errno v0.3.15
+    │   │   └── libc v0.2.192
+    │   └── libc v0.2.192
+    └── tokio-macros v2.7.2 (proc-macro)
+        ├── proc-macro2 v1.0.113
+        │   └── unicode-ident v1.0.27
+        ├── quote v1.0.47
+        │   └── proc-macro2 v1.0.113
+        │       └── unicode-ident v1.0.27
+        └── syn v3.0.12
+            ├── proc-macro2 v1.0.113
+            │   └── unicode-ident v1.0.27
+            ├── quote v1.0.47
+            │   └── proc-macro2 v1.0.113
+            │       └── unicode-ident v1.0.27
+            └── unicode-ident v1.0.27
+
+bytes 19845176
+$ target/debug/lab-full current
+elapsed_s 0.0089 exit 1
+runtime=CurrentThread schedulers=1
+init lab-route
+init lab-view
+init lab-forwarding
+shutdown remaining=0 total_us=3746
+Error: "prepare: Missing(\"InterfaceTable\")"
+Traceback (most recent call last):
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/tests/build.py", line 70, in <module>
+    build("full", "debug", "route forwarding view", missing=True, locked=False)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/prototypes/rs-t17/tests/build.py", line 46, in build
+    assert 'Missing("InterfaceTable")' in text and "start lab-" not in text
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

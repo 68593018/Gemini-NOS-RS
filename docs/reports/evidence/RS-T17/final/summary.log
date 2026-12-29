@@ -1,0 +1,35 @@
+edge current 100
+ready_us min median p95 max 1212 1593.0 2786 4889
+stop_us min median p95 max 1080 1119.0 1179 1423
+Rss min median p95 max 2292 2300.0 2304 4328
+fd min median p95 max 9 9.0 9 9
+threads min median p95 max 1 1.0 1 1
+full current 100
+ready_us min median p95 max 2318 2700.5 3877 6384
+stop_us min median p95 max 1092 1125.5 1408 4614
+Rss min median p95 max 2416 2428.0 4436 4464
+fd min median p95 max 9 9.0 9 9
+threads min median p95 max 1 1.0 1 1
+edge multi-2 100
+ready_us min median p95 max 1555 1739.5 4994 6199
+stop_us min median p95 max 1110 1231.0 3994 15593
+Rss min median p95 max 2308 6544.0 6552 8556
+fd min median p95 max 9 9.0 9 9
+threads min median p95 max 3 3.0 3 3
+full multi-2 100
+ready_us min median p95 max 2667 3855.5 6907 14774
+stop_us min median p95 max 1107 1141.0 4043 5118
+Rss min median p95 max 4624 6684.0 6692 8708
+fd min median p95 max 9 9.0 9 9
+threads min median p95 max 3 3.0 3 3
+edge cycles 120
+runtime=CurrentThread schedulers=1 600.001437362982 samples 120 writes 59993 last 120002
+Rss min max end 2436 2436 2436
+Private_Dirty min max end 184 184 184
+fd min max end 9 9 9
+threads min max end 1 1 1
+runtime=MultiThread schedulers=2 600.0029597730609 samples 120 writes 59993 last 120002
+Rss min max end 6680 6680 6680
+Private_Dirty min max end 4312 4312 4312
+fd min max end 9 9 9
+threads min max end 3 3 3

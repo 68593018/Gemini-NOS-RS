@@ -1,0 +1,302 @@
+quick core route interface product management config
+Tue Dec 29 09:25:06 UTC 2026
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  2211954688  2371944448    46768128  8197246976 10291728384
+Swap:     4294963200   298717184  3996246016
+pid 866758's current affinity list: 0,1
+0::/user.slice/user-1001.slice/session-69.scope
+4.06 8.52 8.58 2/629 866768
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/memory.max
+max
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/cpu.stat
+usage_usec 26251304764
+user_usec 15860558932
+system_usec 10390745831
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+/sys/fs/cgroup/user.slice/user-1001.slice/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/user-1001.slice/memory.max
+max
+/sys/fs/cgroup/user.slice/user-1001.slice/cpu.stat
+usage_usec 167739823060
+user_usec 107032936273
+system_usec 60706886786
+nice_usec 76460915
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+/sys/fs/cgroup/user.slice/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/memory.max
+max
+/sys/fs/cgroup/user.slice/cpu.stat
+usage_usec 167739841002
+user_usec 107032940777
+system_usec 60706900225
+nice_usec 76460915
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+COMMAND         %CPU
+nos_S0_Slot1_Bg  3.2
+nos_system       3.0
+nos_system       3.0
+nos_S0_Slot1_Mg  2.8
+agy              2.8
+nos_S0_Slot1_Mg  2.4
+nos_S0_Slot3_Li  2.3
+codex            1.9
+nos_S0_Slot1_Fw  1.9
+nos_S0_Slot4_Li  1.6
+nos_S0_Slot4_Li  1.5
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+f329182c07cc1770c3f5c0e7a397bb9277bbb4bb
+## rs-t17
+?? docs/reports/evidence/RS-T17/
+6bb9c4ed12e768d7b1a31159a6ab15d26dd289909d2bfb2833a55ccb5ccf87c4  scripts/perf_boundary.py
+3970b0f850d1528b4a7574215239861009aedd18d7d0fe56ccb975d54e3fa854  scripts/perf_build.py
+4c8683129992bb562ff1c5e4c796c77202bea02ed1784ff7c498c1438d3ef8bb  scripts/perf_counts.py
+accf9d69317ad5b647eae3c7909ff90fd2e06f1804925f1e5068cac2417f80e2  scripts/perf_lab.py
+8b3539e961bcb014a812e80a4392906b6948fdffc07d0b3a7d4af5c2b3940d90  scripts/perf_memory.py
+4203fb84c4642a2b3d48ab41d4af1c0b6da046afb65ccb640f0db16c43af07a5  scripts/perf_summary.py
+54d07acfcbe35764da2545d63912dee129585403b8b07957e55210af16339448  scripts/perf_trace.py
+7e6d9bd5999a308cff31b4a2e4da644145d37ed880eb9e74df788bc334de8790  scripts/perf_traffic.py
+32d6487b4467096d9e0258d3e2595724be6d38adb41685a053a831d19fed4a18  scripts/perf_uds.py
+aab45d80b74c32cf224ef8900270f48db6ea7cc52dd506af18cbfd0b53ddaaae  scripts/verify-perf.sh
+270ce7f8fd03465739c81d765d81a000fb603a55060b0be02101a3e83d4edb67  tools/route-scale.rs
+9a71f9688699a88eda789332aca66424df82ff74731a4c9f0bd2a323bd2e1a91  Cargo.lock
+tokio v1.55.1
+├── netlink-sys v0.9.0
+│   ├── netlink-proto v0.14.1
+│   │   └── rtnetlink v0.24.0
+│   │       └── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │           ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/management)
+│   │           │   └── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+│   │           ├── nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network)
+│   │           │   ├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/management) (*)
+│   │           │   └── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+│   │           └── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+│   └── rtnetlink v0.24.0 (*)
+├── nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/management) (*)
+├── nos-network v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network) (*)
+├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform) (*)
+├── nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+└── rtnetlink v0.24.0 (*)
+RUSTFLAGS= CARGO_PROFILE_RELEASE_OPT_LEVEL=3
++ cargo build --release --locked -p nos-router
+    Finished `release` profile [optimized] target(s) in 0.03s
++ cargo build --release --locked -p nos-management --features client --bin nos-cli
+    Finished `release` profile [optimized] target(s) in 0.02s
++ flags=,core,route,interface,product,management,config,
++ [[ ,core,route,interface,product,management,config, == *,core,* ]]
++ [[ quick == quick ]]
++ cargo build --release --locked -p nos-platform --example core-bench --features bench-metrics
+    Finished `release` profile [optimized] target(s) in 0.02s
++ mkdir -p target/perf-bin/T15/bench-metrics
++ cp target/release/examples/core-bench target/perf-bin/T15/bench-metrics/
++ [[ ,core,route,interface,product,management,config, == *,route,* ]]
++ cargo build --release --locked -p nos-network --features route --example route-scale
+    Finished `release` profile [optimized] target(s) in 0.02s
++ [[ ,core,route,interface,product,management,config, == *,trace,* ]]
++ [[ quick != quick ]]
++ [[ ,core,route,interface,product,management,config, == *,runtime,* ]]
++ [[ ,core,route,interface,product,management,config, == *,namespace,* ]]
++ [[ ,core,route,interface,product,management,config, == *,instances,* ]]
++ [[ ,core,route,interface,product,management,config, == *,boundary,* ]]
++ set +x
+cbea806ed611f2b655bec4b9a4229f8441e49a16218e5e51a7d70155e2b7c686  target/release/nos-router
+804833739f3f7755c2abe33a57e2fc72378faf95102375c93d7623f5d7e5b0be  target/release/nos-cli
+a234bcee2d2413a290c063e08b9a0153f6e0a2ef8f7b3e3af04d130b48f0a65b  target/perf-bin/T15/data-bench
+db3e7e931141fe9aa3972d581a9f42ef921f44078319a62e0e7e8eee5be2a39d  target/perf-bin/T15/bench-metrics/core-bench
+ade7c35d5cb38def2d0d93a8aa57dcc18e84dcd925cf983a7dd4d9a26bf2cfb4  target/perf-bin/T15/bench-profile/core-bench
+c0bb43b9486fd033d181295946c013d93d456f378fcb32ad8acf68a74979b4e6  target/perf-bin/trace/nos-router
+1bbc53f47224321dc08bc004ddd57db1c51294cf78167462522a8996926cc03e  target/perf-bin/trace/nos-cli
+c3c2e399375a44ec1e1a38820226d64d2b524845ea5a3b96d0ba144a7e6f8fd7  target/perf-bin/trace/route-scale
+76d7af0ac7e5f60f96dc85dba6a9f2eacee930cbedd73c993b77072fddafb197  target/perf-bin/multi/nos-router
+166d4c1ed7ffd1423ad1127dc8f7acb57fea7c0d8fcdd0ad44b7f113b3af9785  target/perf-bin/T7/bench-metrics/core-bench
+bf9f3580e9ac62740be58b59731ef3ecaf1beb3bc3ce5aee63c458eea4d4f582  target/perf-bin/T7/bench-profile/core-bench
+be741815da5c23187911a228c5733f0aa7f4381f508cae1ce650f0fd71c37051  target/perf-bin/boundary/nos-router
+b651ce6a42346272be4d3522f422a66a32d5ffcc6494322f023cb8f9e3e17bc2  target/perf-bin/T8/bench-metrics/core-bench
+55ddf3c2eb89e24a3fa389cf69808dd86fb3357625e4bd0ff5bc87a8ce020840  target/perf-bin/T8/bench-profile/core-bench
+Tue Dec 29 09:25:06 UTC 2026
+3.82 8.39 8.54 1/630 866828
+Running core in target/verification/perf-eBhSt0MO/PERF-01/core.log
+completed core
+Tue Dec 29 09:25:07 UTC 2026
+3.82 8.39 8.54 1/630 866937
+Running route in target/verification/perf-eBhSt0MO/PERF-03/route.log
+completed route
+Tue Dec 29 09:25:07 UTC 2026
+3.82 8.39 8.54 1/630 866946
+Running interface in target/verification/perf-eBhSt0MO/PERF-02/interface.log
+completed interface
+Tue Dec 29 09:25:07 UTC 2026
+3.82 8.39 8.54 1/630 867091
+Running product in target/verification/perf-eBhSt0MO/PERF-07/product.log
+completed product
+Tue Dec 29 09:25:27 UTC 2026
+4.63 8.29 8.50 1/632 869407
+Running management in target/verification/perf-eBhSt0MO/PERF-05/management.log
+completed management
+Tue Dec 29 09:25:28 UTC 2026
+4.63 8.29 8.50 1/629 869924
+Running config in target/verification/perf-eBhSt0MO/PERF-06/config.log
+completed config
+927 series 0 failed shutdown assertions
+Tue Dec 29 09:25:28 UTC 2026
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:     12503683072  2192490496  2379407360    44306432  8206782464 10311192576
+Swap:     4294963200   298717184  3996246016
+pid 866758's current affinity list: 0,1
+0::/user.slice/user-1001.slice/session-69.scope
+4.63 8.29 8.50 1/629 870013
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/memory.max
+max
+/sys/fs/cgroup/user.slice/user-1001.slice/session-69.scope/cpu.stat
+usage_usec 26256371826
+user_usec 15863311080
+system_usec 10393060745
+nice_usec 0
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+/sys/fs/cgroup/user.slice/user-1001.slice/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/user-1001.slice/memory.max
+max
+/sys/fs/cgroup/user.slice/user-1001.slice/cpu.stat
+usage_usec 167762018789
+user_usec 107045047336
+system_usec 60716971452
+nice_usec 76460915
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+/sys/fs/cgroup/user.slice/cpu.max
+max 100000
+/sys/fs/cgroup/user.slice/memory.max
+max
+/sys/fs/cgroup/user.slice/cpu.stat
+usage_usec 167762040460
+user_usec 107045053935
+system_usec 60716986524
+nice_usec 76460915
+core_sched.force_idle_usec 0
+nr_periods 0
+nr_throttled 0
+throttled_usec 0
+nr_bursts 0
+burst_usec 0
+COMMAND         %CPU
+ps               100
+nos_S0_Slot1_Mg  9.1
+nos_S0_Slot1_Mg  9.0
+nos_S0_Slot3_Li  6.8
+nos_S0_Slot1_Fw  5.7
+nos_S0_Slot3_Li  3.6
+nos_system       3.5
+nos_system       3.5
+nos_S0_Slot4_Li  3.2
+nos_S0_Slot4_Li  3.1
+agy              2.8

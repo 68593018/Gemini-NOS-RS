@@ -1,0 +1,6 @@
+runtime=MultiThread schedulers=2
+worker="872835/task/872837" cpu_ns=1632746960 queries=23300000
+worker="872835/task/872836" cpu_ns=1441543960 queries=20500000
+wall_ns=3010593573 cpu_ns=3074290920 cores=1.0211577369895621
+shutdown remaining=0 total_us=3025287
+Error: "NOT VERIFIED: insufficient overlapping CPU time"

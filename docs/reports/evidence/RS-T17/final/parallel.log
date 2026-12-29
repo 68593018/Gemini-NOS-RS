@@ -1,0 +1,5 @@
+runtime=MultiThread schedulers=2
+worker="876357/task/876359" cpu_ns=1842079600 queries=21500000
+worker="876357/task/876358" cpu_ns=1903888920 queries=22100000
+wall_ns=3006326746 cpu_ns=3745968520 cores=1.2460284049244192
+shutdown remaining=0 total_us=3024479

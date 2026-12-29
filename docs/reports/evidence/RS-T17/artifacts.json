@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 18132995021,
+      "node_id": "MDg6QXJ0aWZhY3QxODEzMjk5NTAyMQ==",
+      "name": "evidence-ubuntu-24.04-arm",
+      "size_in_bytes": 28063,
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18132995021",
+      "archive_download_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18132995021/zip",
+      "expired": false,
+      "digest": "sha256:dd15f5c0fe369cbbe4f3c56ea077de3710af5e886d0f66f1ed7e4618db9fde64",
+      "created_at": "2026-12-29T09:27:52Z",
+      "updated_at": "2026-12-29T09:27:52Z",
+      "expires_at": "2027-03-29T09:26:40Z",
+      "workflow_run": {
+        "id": 52491001649,
+        "repository_id": 1515046383,
+        "head_repository_id": 1515046383,
+        "head_branch": "rs-t17",
+        "head_sha": "ca291afd75eb49d9c1f1c61454a59ce0ed3e589e"
+      }
+    },
+    {
+      "id": 18130729269,
+      "node_id": "MDg6QXJ0aWZhY3QxODEzMDcyOTI2OQ==",
+      "name": "evidence-ubuntu-24.04",
+      "size_in_bytes": 30025,
+      "url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18130729269",
+      "archive_download_url": "https://api.github.com/repos/68593018/Gemini-NOS-RS/actions/artifacts/18130729269/zip",
+      "expired": false,
+      "digest": "sha256:a3cc73b806680a26f810b10f11aec56e75152f61ef003e18368257e41f8bafcb",
+      "created_at": "2026-12-29T09:27:56Z",
+      "updated_at": "2026-12-29T09:27:56Z",
+      "expires_at": "2027-03-29T09:26:40Z",
+      "workflow_run": {
+        "id": 52491001649,
+        "repository_id": 1515046383,
+        "head_repository_id": 1515046383,
+        "head_branch": "rs-t17",
+        "head_sha": "ca291afd75eb49d9c1f1c61454a59ce0ed3e589e"
+      }
+    }
+  ]
+}

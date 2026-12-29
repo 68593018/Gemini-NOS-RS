@@ -1,0 +1,32 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+Tue Dec 29 09:13:57 UTC 2026
+t10a-76ee1641-c7f2-4e81-8233-44d61523f572 t10b-76ee1641-c7f2-4e81-8233-44d61523f572
+uid=0(root) gid=0(root) groups=0(root)
+CapEff:	000001ffffffffff
+net:[4026532711]
+initial overflow Linux(Resync("ENOBUFS (105)"))
+PASS V5 V7 real dump race and overflow, injected open failure
+PASS V28 controlled cancellation after real kernel write, fresh sockets and readback
+PASS V3 V6 V31 initial states [State { name: "lo", index: 1, admin: Down, oper: Down, mtu: 65536, mac: Some([0, 0, 0, 0, 0, 0]), addresses: {} }, State { name: "race", index: 77, admin: Down, oper: Down, mtu: 1301, mac: Some([46, 217, 21, 150, 137, 144]), addresses: {Address { ip: 203.0.113.8, length: 24 }} }, State { name: "veth_nos", index: 2, admin: Down, oper: Down, mtu: 1477, mac: Some([242, 23, 231, 191, 33, 189]), addresses: {} }]
+PASS V13
+PASS V8 V9 V10 V11 V12 V16 V18 V29
+PASS V17 100 commits one write
+partial Report { sync: Ready, version: Some(108), applications: {"veth_nos": Failed("Invalid(\"remove secondary addresses first\")")}, writes: 13, updates: 10, recoveries: 0 }
+PASS V14 V15 V25
+PASS V20 V21 V24
+PASS V22 V23 V26 V30
+lost Report { sync: Lost("Resync(\"ENOBUFS (105)\")"), version: Some(112), applications: {"veth_nos": Pending}, writes: 16, updates: 23, recoveries: 1 }
+PASS V27
+PASS V19 V33 startup restored, pre-existing address retained
+2: veth_nos@if2: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP mode DEFAULT group default qlen 1000\    link/ether f2:17:e7:bf:21:bd brd ff:ff:ff:ff:ff:ff link-netns t10b-76ee1641-c7f2-4e81-8233-44d61523f572
+2: veth_nos    inet 192.0.2.1/24 scope global veth_nos\       valid_lft forever preferred_lft forever
+PING 192.0.2.2 (192.0.2.2) from 192.0.2.1 veth_nos: 56(84) bytes of data.
+64 bytes from 192.0.2.2: icmp_seq=1 ttl=64 time=0.046 ms
+64 bytes from 192.0.2.2: icmp_seq=2 ttl=64 time=0.036 ms
+
+--- 192.0.2.2 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1038ms
+rtt min/avg/max/mdev = 0.036/0.041/0.046/0.005 ms
+PASS V32 aarch64
+removed t10a-76ee1641-c7f2-4e81-8233-44d61523f572 t10b-76ee1641-c7f2-4e81-8233-44d61523f572

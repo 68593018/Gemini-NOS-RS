@@ -1,0 +1,43 @@
+external locked packages 22 production 44 new 0
+Python 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]
+errno 0.3.15 MIT OR Apache-2.0
+itoa 1.0.19 MIT OR Apache-2.0
+lab-edge depends on lab-interface lab-model lab-platform tokio nos-build lab-view
+lab-forwarding depends on lab-model lab-platform tokio
+lab-full depends on lab-forwarding lab-interface lab-platform lab-route tokio nos-build lab-view
+lab-interface depends on lab-model lab-platform tokio
+lab-measure depends on lab-platform tokio
+lab-model depends on nos-platform
+lab-platform depends on nos-platform tokio
+lab-route depends on lab-model lab-platform tokio
+lab-view depends on lab-interface lab-model lab-platform tokio
+libc 0.2.192 MIT OR Apache-2.0
+memchr 2.8.4 Unlicense OR MIT
+mio 1.2.6 MIT
+nos-build depends on
+nos-contract depends on
+nos-platform depends on nos-contract serde serde_json tokio serde tokio rtnetlink
+pin-project-lite 0.2.19 Apache-2.0 OR MIT
+proc-macro2 1.0.113 MIT OR Apache-2.0
+quote 1.0.47 MIT OR Apache-2.0
+serde 1.0.230 MIT OR Apache-2.0
+serde_core 1.0.230 MIT OR Apache-2.0
+serde_derive 1.0.230 MIT OR Apache-2.0
+serde_json 1.0.157 MIT OR Apache-2.0
+signal-hook-registry 1.4.9 MIT OR Apache-2.0
+syn 3.0.12 MIT OR Apache-2.0
+tokio 1.55.1 MIT
+tokio-macros 2.7.2 MIT
+unicode-ident 1.0.27 (MIT OR Apache-2.0) AND Unicode-3.0
+wasi 0.11.1+wasi-snapshot-preview1 Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+windows-link 0.2.1 MIT OR Apache-2.0
+windows-link 0.101.0 MIT OR Apache-2.0
+windows-sys 0.61.2 MIT OR Apache-2.0
+zmij 1.0.23 MIT
+identical build.rs fn main() {
+    nos_build::generate();
+}
+
+identical src/main.rs include!(concat!(env!("OUT_DIR"), "/assembly.rs"));
+
+production unchanged
