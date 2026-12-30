@@ -2,12 +2,12 @@
 mod select;
 use nos_model_interface::InterfaceTable;
 use nos_model_interface::status::{Report as InterfaceReport, SyncState};
-use nos_model_route::{Entry, NextHop, Prefix, RibTable, Routes, StaticRoute};
+use nos_model_route::{Entry, NextHop, Prefix, RibTable, StaticRouteConfigTable, StaticRoute};
 use nos_platform::{
-    config::Subscription,
+    config::tables::{ConfigTables,ConfigSubscription,Registration,ConfigError},
     data::{Mutation, Poisoned, ReadHandle, SubscriptionUpdate, WriteHandle},
 };
-use std::{collections::BTreeMap, num::NonZeroUsize, sync::Arc};
+use std::{collections::{BTreeMap,BTreeSet}, num::NonZeroUsize, sync::Arc};
 use tokio::sync::{oneshot, watch};
 
 type Rib = BTreeMap<Prefix, Entry>;
@@ -110,9 +110,21 @@ impl From<Poisoned> for Error {
     }
 }
 
-pub struct Manager<C> {
-    config: Subscription<C>,
-    project: fn(&C) -> &Routes,
+pub fn register_config(b:&mut ConfigTables)->Result<Registration<StaticRouteConfigTable>,ConfigError>{
+    b.register_persistent::<StaticRouteConfigTable,_>(BTreeMap::new(),StaticRouteConfigTable::check)
+}
+async fn refresh(sub:&mut ConfigSubscription<StaticRouteConfigTable>,routes:&mut BTreeSet<StaticRoute>)->Result<u64,Error>{
+    match sub.next_with(|k,v|{if v.is_some(){routes.insert(*k);}else{routes.remove(k);}}).await.map_err(|_|Error::ConfigClosed)?{
+        SubscriptionUpdate::Closed=>Err(Error::ConfigClosed),
+        SubscriptionUpdate::Changes{version,..}=>Ok(version),
+        SubscriptionUpdate::ResyncRequired=>{
+            routes.clear();
+            sub.resync(|k,_|{routes.insert(*k);Ok(())}).map_err(|_|Error::ConfigClosed)
+        }
+    }
+}
+pub struct Manager {
+    config: ConfigSubscription<StaticRouteConfigTable>,
     inputs: watch::Receiver<Input>,
     capacity: NonZeroUsize,
     writer: WriteHandle<RibTable>,
@@ -121,10 +133,9 @@ pub struct Manager<C> {
     published: Rib,
 }
 
-impl<C> Manager<C> {
+impl Manager {
     pub fn new(
-        config: Subscription<C>,
-        project: fn(&C) -> &Routes,
+        config:ConfigSubscription<StaticRouteConfigTable>,
         inputs: watch::Receiver<Input>,
         capacity: NonZeroUsize,
         writer: WriteHandle<RibTable>,
@@ -137,7 +148,6 @@ impl<C> Manager<C> {
         let (view, rx) = watch::channel(View::default());
         let mut manager = Self {
             config,
-            project,
             inputs,
             capacity,
             writer,
@@ -156,7 +166,7 @@ impl<C> Manager<C> {
         }
     }
     async fn drive(&mut self) -> Result<(), Error> {
-        let mut revision = self.config.next().await.ok_or(Error::ConfigClosed)?;
+        let mut intent=BTreeSet::new();let mut version=refresh(&mut self.config,&mut intent).await?;
         let mut can_replace = true;
         loop {
             let mut input = self.inputs.borrow_and_update().clone();
@@ -177,8 +187,7 @@ impl<C> Manager<C> {
                 let state = (sync.clone(), epoch);
                 let changed = previous.as_ref() != Some(&state);
                 if changed || dirty {
-                    let routes = (self.project)(revision.value());
-                    let version = revision.version();
+                    let routes=&intent;
                     if sync == SyncState::Ready {
                         // watch can coalesce Lost -> Ready. A new recovery epoch
                         // invalidates the old answers even if the rows are identical.
@@ -227,18 +236,14 @@ impl<C> Manager<C> {
                 tokio::select! {
                     replacement = self.inputs.changed(), if can_replace => {
                         if replacement.is_ok() {
-                            self.withdraw((self.project)(revision.value()), revision.version(), SyncState::Starting)?;
+                            self.withdraw(&intent,version, SyncState::Starting)?;
                             break;
                         }
                         can_replace = false;
                     },
-                    next = self.config.next() => {
-                        let next = next.ok_or(Error::ConfigClosed)?;
-                        dirty = (self.project)(next.value()) != (self.project)(revision.value());
-                        revision = next;
-                        if !dirty {
-                            self.view.send_modify(|v| v.report.config_version = Some(revision.version()));
-                        }
+                    next = refresh(&mut self.config,&mut intent) => {
+                        version=next?;
+                        dirty=true;
                     },
                     event = input.status.changed(), if !closed => closed = event.is_err(),
                     update = changes.next(), if sync == SyncState::Ready && !closed => {
@@ -256,14 +261,13 @@ impl<C> Manager<C> {
         }
     }
 
-    fn withdraw(&mut self, routes: &Routes, version: u64, sync: SyncState) -> Result<(), Error> {
+    fn withdraw(&mut self, routes: &BTreeSet<StaticRoute>, version: u64, sync: SyncState) -> Result<(), Error> {
         self.view.send_modify(|v| {
             v.report.sync = Sync::Waiting(sync);
             v.report.config_version = Some(version);
             v.report.interface_version = None;
             v.decisions = Arc::new(
                 routes
-                    .0
                     .iter()
                     .map(|r| (*r, Decision::Configured))
                     .collect(),
@@ -294,7 +298,7 @@ impl<C> Manager<C> {
         Ok(())
     }
 }
-impl<C> Drop for Manager<C> {
+impl Drop for Manager {
     fn drop(&mut self) {
         self.view.send_modify(|v| {
             v.report.sync = Sync::Stopped;
@@ -322,4 +326,10 @@ pub mod test_support {
             x.report.rib_version = version;
         });
     }
+}
+
+pub fn validate_capacity(init:&mut nos_platform::config::tables::Startup<'_>, registration:&Registration<StaticRouteConfigTable>)->Result<(),ConfigError>{
+    let t=init.table(registration)?;
+    init.add_validator(move|v|if v.len(&t)?>16384{Err(ConfigError::Invalid("route limit"))}else{Ok(())});
+    Ok(())
 }

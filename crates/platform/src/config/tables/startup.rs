@@ -231,7 +231,7 @@ impl ConfigCenter {
     pub fn save(&self, path: &Path) -> Result<u64> {
         self.save_with(path, |_| Ok(()))
     }
-    pub(super) fn save_with(
+    pub(in crate::config) fn save_with(
         &self,
         path: &Path,
         before: impl FnMut(Stage) -> io::Result<()>,

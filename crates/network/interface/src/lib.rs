@@ -1,10 +1,10 @@
 #![cfg(target_os = "linux")]
 //! One serial writer. The caller owns the runtime, stop signal and task.
 mod reconcile;
-use nos_model_interface::{Address, InterfaceTable, Interfaces, State};
+use nos_model_interface::{Address, InterfaceConfigTable, InterfaceTable, Interfaces, State};
 use nos_platform::{
-    config::{Snapshot, Subscription},
-    data::{Mutation, Poisoned, ReadHandle, WriteHandle},
+    config::tables::{ConfigSubscription,ConfigTables,Registration,ConfigError},
+    data::{SubscriptionUpdate,Mutation, Poisoned, ReadHandle, WriteHandle},
     linux::{self, Event, Events, Linux},
 };
 use std::{
@@ -67,10 +67,31 @@ impl From<Poisoned> for Error {
     }
 }
 
-pub struct Manager<C = Interfaces> {
-    config: Subscription<C>,
-    view: fn(&C) -> &Interfaces,
-    skip_unchanged: bool,
+pub fn register_config(b:&mut ConfigTables)->Result<Registration<InterfaceConfigTable>,ConfigError>{
+    b.register_persistent::<InterfaceConfigTable,_>(BTreeMap::new(),|k,v| InterfaceConfigTable::check(k,v))
+}
+
+#[derive(Default)]
+struct Intent {version:u64, ports:Interfaces}
+impl Intent {
+    async fn refresh(&mut self,sub:&mut ConfigSubscription<InterfaceConfigTable>)->Result<(),Error>{
+        match sub.next_with(|k,v|match v{
+            Some(s)=>{self.ports.0.insert(k.clone(),s.clone());}
+            None=>{self.ports.0.remove(k);}
+        }).await.map_err(|_|Error::ConfigClosed)?{
+            SubscriptionUpdate::Closed=>return Err(Error::ConfigClosed),
+            SubscriptionUpdate::Changes{version,..}=>self.version=version,
+            SubscriptionUpdate::ResyncRequired=>{
+                self.ports.0.clear();
+                self.version=sub.resync(|k,s|{self.ports.0.insert(k.clone(),s.clone());Ok(())}).map_err(|_|Error::ConfigClosed)?;
+            }
+        }
+        Ok(())
+    }
+}
+
+pub struct Manager {
+    config:ConfigSubscription<InterfaceConfigTable>,
     writer: WriteHandle<InterfaceTable>,
     status: watch::Sender<Report>,
     open: fn() -> linux::Result<Sockets>,
@@ -84,22 +105,7 @@ pub struct Manager<C = Interfaces> {
 impl Manager {
     /// Supply both handles from the same table and a namespace-local socket opener.
     pub fn new(
-        config: Subscription<Interfaces>,
-        writer: WriteHandle<InterfaceTable>,
-        reader: ReadHandle<InterfaceTable>,
-        open: fn() -> linux::Result<Sockets>,
-    ) -> Result<(Self, Query), Error> {
-        let (mut manager, query) = Self::projected(config, |c| c, writer, reader, open)?;
-        // Standalone Interface commits retain the RS-T10 explicit retry semantics.
-        manager.skip_unchanged = false;
-        Ok((manager, query))
-    }
-}
-impl<C> Manager<C> {
-    /// Project one domain from each shared config revision.
-    pub fn projected(
-        config: Subscription<C>,
-        view: fn(&C) -> &Interfaces,
+        config:ConfigSubscription<InterfaceConfigTable>,
         writer: WriteHandle<InterfaceTable>,
         reader: ReadHandle<InterfaceTable>,
         open: fn() -> linux::Result<Sockets>,
@@ -112,8 +118,6 @@ impl<C> Manager<C> {
         Ok((
             Self {
                 config,
-                view,
-                skip_unchanged: true,
                 writer,
                 status,
                 open,
@@ -135,7 +139,7 @@ impl<C> Manager<C> {
         }
     }
     async fn drive(&mut self) -> Result<(), Error> {
-        let mut running = self.config.next().await.ok_or(Error::ConfigClosed)?;
+        let mut running=Intent::default(); running.refresh(&mut self.config).await?;
         let mut sockets = (self.open)()?;
         self.pending(&running);
         // No writes before successful discovery. Initial failure is visible to the caller.
@@ -152,7 +156,8 @@ impl<C> Manager<C> {
                         match self.reopen().await {
                             Ok((fresh, rows)) => {
                                 sockets = fresh;
-                                self.confirm(&running, rows)?;
+                                let applied=self.apply(&mut sockets,&running,rows).await;
+                                match applied {Ok(confirmed)=>self.confirm(&running,confirmed)?,Err(e)=>{self.invalidate(e)?;drop(sockets);continue;}}
                                 break;
                             }
                             Err(e) => self
@@ -162,21 +167,24 @@ impl<C> Manager<C> {
                     }
                 }
             }
+            let retry=self.status.borrow().applications.iter().any(|(name,app)|{
+                matches!(app,Application::Failed(_)) && (self.failures.contains_key(name) || !self.published.contains_key(name))
+            });
             cycle = loop {
                 tokio::select! {
-                    revision = self.config.next() => {
-                        let next = revision.ok_or(Error::ConfigClosed)?;
-                        let unchanged = self.skip_unchanged &&
-                            (self.view)(next.value()) == (self.view)(running.value());
-                        running = next;
-                        if unchanged {
-                            self.status.send_modify(|s| s.version = Some(running.version()));
-                            continue;
-                        }
+                    revision = running.refresh(&mut self.config) => {
+                        revision?;
                         self.pending(&running);
                         break match self.discover(&mut sockets).await {
                             Ok(rows) => self.apply(&mut sockets, &running, rows).await,
                             Err(e) => Err(e),
+                        };
+                    },
+                    _ = tokio::time::sleep(Duration::from_millis(500)), if retry => {
+                        self.pending(&running);
+                        break match self.discover(&mut sockets).await {
+                            Ok(rows)=>self.apply(&mut sockets,&running,rows).await,
+                            Err(e)=>Err(e),
                         };
                     },
                     event = sockets.1.recv() => match event {
@@ -195,11 +203,11 @@ impl<C> Manager<C> {
         Ok((fresh, rows))
     }
 
-    fn pending(&mut self, r: &Snapshot<C>) {
+    fn pending(&mut self, r: &Intent) {
         self.failures.clear();
         self.status.send_modify(|s| {
-            s.version = Some(r.version());
-            s.applications = (self.view)(r.value())
+            s.version = Some(r.version);
+            s.applications = r.ports
                 .0
                 .keys()
                 .chain(self.owned.iter().map(|(n, _, _)| n))
@@ -237,9 +245,15 @@ impl<C> Manager<C> {
         Ok(())
     }
 }
-impl<C> Drop for Manager<C> {
+impl Drop for Manager {
     fn drop(&mut self) {
         self.status.send_modify(|s| s.sync = SyncState::Stopped);
         let _ = self.publish(Rows::new());
     }
+}
+
+pub fn validate_capacity(init:&mut nos_platform::config::tables::Startup<'_>, registration:&Registration<InterfaceConfigTable>)->Result<(),ConfigError>{
+    let t=init.table(registration)?;
+    init.add_validator(move|v|if v.len(&t)?>1024{Err(ConfigError::Invalid("interface limit"))}else{Ok(())});
+    Ok(())
 }

@@ -13,7 +13,7 @@ type Output = Result<String, String>;
 fn help() -> String {
     [
         "help | ? | exit | show version | show system status",
-        "configure terminal | commit | abort | rollback [VERSION] | save",
+        "configure terminal | commit | abort | rollback [VERSION] | rollback to VERSION | show configuration history | save",
         "show candidate-config | show running-config | show startup-config | show configuration diff",
         #[cfg(feature = "interface")]
         "interface NAME | [no] ip address IPv4/LEN | mtu N | [no] shutdown\nshow interface [NAME|status] | show ip interface brief",
@@ -61,7 +61,7 @@ impl Session {
             ["show", "version"] => Ok(m.identity.clone()),
             ["show", "system", "status"] => {
                 let mut lines = vec![
-                    format!("Running version={}", m.config.snapshot().version()),
+                    format!("Running version={}", m.config.version()?),
                     m.identity.clone(),
                 ];
                 #[cfg(feature = "interface")]
@@ -85,14 +85,14 @@ impl Session {
                 forwarding::show(&m.queries.forwarding, domain, rest, ns)
             }
             #[cfg(feature = "interface")]
-            ["interface", _]
+            ["interface", _] | ["no","interface",_]
             | ["ip", "address", _]
             | ["no", "ip", "address", _]
             | ["mtu", _]
             | ["shutdown"]
-            | ["no", "shutdown"] => self.edit_interface(args),
+            | ["no", "shutdown"] => self.edit_interface(m,args),
             #[cfg(feature = "route")]
-            ["ip", "route", _, _] | ["no", "ip", "route", _, _] => self.edit_route(args),
+            ["ip", "route", _, _] | ["no", "ip", "route", _, _] => self.edit_route(m,args),
             _ => self.config(m, args),
         }
     }

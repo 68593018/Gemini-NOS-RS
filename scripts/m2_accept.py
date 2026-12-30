@@ -1,5 +1,7 @@
 """Supplement verify-router functional with post-restart UDP and gateway changes."""
 import json
+from contextlib import contextmanager
+import traceback
 import subprocess as sp
 from nos_env import HOSTS, NODES
 from perf_lab import sandbox, wait
@@ -52,9 +54,36 @@ def path(lab, gateway):
     wait(synced)
 
 
+@contextmanager
+def diagnostics(lab):
+    try:
+        yield
+    except Exception:
+        traceback.print_exc()
+        for node in NODES:
+            print("Failure diagnostics", node, lab.ns[node])
+            for cmd in ("-details link", "-4 addr", "-4 route show table all", "neigh"):
+                try:
+                    print(node, cmd, lab.ip(node, cmd))
+                except Exception as error:
+                    print(error)
+            for cmd in ("show system status", "show running-config", "show interface status",
+                        "show ip route", "show ip fib", "show ip forwarding failures"):
+                try:
+                    if lab.pid(node):
+                        print(node, cmd, lab.cli(node, cmd))
+                except Exception as error:
+                    print(error)
+            try:
+                print(node, lab.log(node))
+            except Exception as error:
+                print(error)
+        raise
+
+
 def exercise(mode):
     configure(mode)
-    with sandbox() as lab:
+    with sandbox() as lab, diagnostics(lab):
         initial(lab)
         udp(lab)
         path(lab, "10.0.12.2")

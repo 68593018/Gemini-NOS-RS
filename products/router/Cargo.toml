@@ -25,3 +25,7 @@ serde = { version = "1", features = ["derive"] }
 [[example]]
 name = "route-check"
 path = "../../tools/route-check.rs"
+
+[[example]]
+name = "model27"
+path = "../../tools/t27/model.rs"

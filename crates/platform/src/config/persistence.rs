@@ -1,11 +1,9 @@
-use super::{Config, Validate};
-use serde::{Serialize, de::DeserializeOwned};
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
-use std::time::{Duration, Instant};
 
-const FORMAT: u32 = 1;
+
+
 
 #[derive(Debug)]
 pub enum StartupError<E> {
@@ -27,7 +25,7 @@ impl<E> From<io::Error> for StartupError<E> {
 }
 
 // CRC-32/ISO-HDLC over the exact bytes, including both version fields.
-pub(super) fn checksum(bytes: &[u8]) -> u32 {
+pub fn checksum(bytes: &[u8]) -> u32 {
     let mut crc = u32::MAX;
     for &byte in bytes {
         crc ^= u32::from(byte);
@@ -38,65 +36,6 @@ pub(super) fn checksum(bytes: &[u8]) -> u32 {
     !crc
 }
 
-/// Time spent inside each step of one Startup load.
-#[derive(Default, Debug)]
-pub struct LoadTimes {
-    pub read: Duration,
-    pub integrity: Duration,
-    pub decode: Duration,
-    pub validate: Duration,
-}
-
-impl<C: Validate + DeserializeOwned> Config<C> {
-    /// Recover and validate Startup. Only an absent file permits the explicit default.
-    pub fn load(path: &Path, default: Option<C>) -> Result<Self, StartupError<C::Error>> {
-        Self::load_timed(path, default).map(|(center, _)| center)
-    }
-
-    /// Same validation and file format as load, without a second read or decode.
-    pub fn load_timed(
-        path: &Path,
-        default: Option<C>,
-    ) -> Result<(Self, LoadTimes), StartupError<C::Error>> {
-        let start = Instant::now();
-        let bytes = match fs::read(path) {
-            Ok(bytes) => bytes,
-            Err(e) if e.kind() == io::ErrorKind::NotFound && !path.is_symlink() => {
-                let read = start.elapsed();
-                let validation = Instant::now();
-                let center = Self::new(default.ok_or(e)?).map_err(StartupError::Invalid)?;
-                return Ok((
-                    center,
-                    LoadTimes {
-                        read,
-                        validate: validation.elapsed(),
-                        ..Default::default()
-                    },
-                ));
-            }
-            Err(e) => return Err(e.into()),
-        };
-        let read = start.elapsed();
-        let check = Instant::now();
-        let (version, payload) = unpack(&bytes, FORMAT)?;
-        let integrity = check.elapsed();
-        let decoding = Instant::now();
-        let value = serde_json::from_slice(payload).map_err(StartupError::Json)?;
-        let decode = decoding.elapsed();
-        let validation = Instant::now();
-        let center = Self::at_version(value, version).map_err(StartupError::Invalid)?;
-        Ok((
-            center,
-            LoadTimes {
-                read,
-                integrity,
-                decode,
-                validate: validation.elapsed(),
-            },
-        ))
-    }
-}
-
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Stage {
     Create,
@@ -104,34 +43,6 @@ pub(super) enum Stage {
     FileSync,
     Rename,
     DirectorySync,
-}
-
-impl<C: Validate + Serialize + DeserializeOwned + PartialEq> Config<C> {
-    /// Blocking Linux file replacement. Assign one center to each destination.
-    /// Saves serialize before selecting Running. Returns the saved version.
-    pub fn save(&self, path: &Path) -> Result<u64, StartupError<C::Error>> {
-        self.save_with(path, |_| Ok(()))
-    }
-
-    fn save_with(
-        &self,
-        path: &Path,
-        before: impl FnMut(Stage) -> io::Result<()>,
-    ) -> Result<u64, StartupError<C::Error>> {
-        let _order = self.saves.lock().map_err(|_| StartupError::SavePoisoned)?;
-        let snapshot = self.snapshot();
-        let mut body = FORMAT.to_le_bytes().to_vec();
-        body.extend(snapshot.version.to_le_bytes());
-        serde_json::to_writer(&mut body, snapshot.value()).map_err(StartupError::Json)?;
-        // Reject e.g. skipped fields or non-finite floats before replacing Startup.
-        let decoded: C = serde_json::from_slice(&body[12..]).map_err(StartupError::Json)?;
-        decoded.validate().map_err(StartupError::Invalid)?;
-        if &decoded != snapshot.value() {
-            return Err(StartupError::LossyEncoding);
-        }
-        replace(path, body, before)?;
-        Ok(snapshot.version)
-    }
 }
 
 pub(super) fn unpack<E>(bytes: &[u8], expected: u32) -> Result<(u64, &[u8]), StartupError<E>> {
@@ -222,8 +133,8 @@ impl Drop for Temp {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::config::CommitError;
-    use serde::Deserialize;
+    use crate::{config::tables::*,data::TableSpec};
+    use serde::{Serialize,Deserialize};
     use std::sync::Barrier;
     use std::{env, process, thread, time};
 
@@ -254,64 +165,46 @@ mod tests {
         }
     }
 
-    #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-    struct Model(u32);
-
-    impl Validate for Model {
-        type Error = &'static str;
-        fn validate(&self) -> Result<(), Self::Error> {
-            if self.0 == 0 { Err("zero") } else { Ok(()) }
-        }
+    struct Model;
+    impl TableSpec for Model{type Key=u8;type Entry=u32;const NAME:&'static str="model";}
+    struct Fixture{ c:ConfigCenter,t:ConfigTable<Model> }
+    impl std::ops::Deref for Fixture{type Target=ConfigCenter;fn deref(&self)->&ConfigCenter{&self.c}}
+    fn open(path:Option<&Path>)->Result<Fixture,StartupError<ConfigError>>{
+        let mut b=ConfigTables::default();
+        b.history_limits(HistoryLimits{records:4,keys:4});
+        let mut rows=std::collections::BTreeMap::new();
+        if path.is_none(){rows.insert(0,1);}
+        let token=b.register_persistent::<Model,_>(rows,|_,v|if v==Some(&0){Err("zero")}else{Ok(())}).unwrap();
+        let c=if let Some(path)=path{b.startup(path,|_|Ok(()))?}else{b.freeze().unwrap()};
+        Ok(Fixture{t:c.table(&token).unwrap(),c})
     }
-    type Center = Config<Model>;
-
-    fn set(c: &Center, n: u32) {
-        let mut tx = c.begin();
-        tx.edit().0 = n;
-        c.commit(tx).unwrap();
+    fn set(c:&Fixture,n:u32){
+        let mut tx=c.begin();tx.edit(&c.t,0,Some(n)).unwrap();c.commit(&mut tx).unwrap();
     }
-    fn check(path: &Path, version: u64, value: u32) {
-        let restored = Center::load(path, None).unwrap().snapshot();
-        assert_eq!((restored.version(), restored.value().0), (version, value));
+    fn check(path:&Path,version:u64,value:u32){
+        let c=open(Some(path)).unwrap();
+        assert_eq!(c.with_running(|v|Ok((v.version(),v.with_entry(&c.t,&0,|s|s.copied())?))).unwrap(),(version,Some(value)));
     }
-
     #[test]
-    fn startup_default_save_commit_rollback_and_restart() {
-        let dir = Dir::new();
-        let path = dir.path();
-        assert!(
-            matches!(Center::load(&path,None),Err(StartupError::Io(e)) if e.kind()==io::ErrorKind::NotFound)
-        );
-        assert!(matches!(
-            Center::load(&path, Some(Model(0))),
-            Err(StartupError::Invalid("zero"))
-        ));
-        let c = Center::load(&path, Some(Model(1))).unwrap();
-        let first = c.snapshot();
-        assert_eq!(first.version(), 0);
-        set(&c, 2);
-        assert!(!path.exists());
-        assert_eq!(c.save(&path).unwrap(), 1);
-        assert_eq!(c.snapshot().version(), 1);
-        set(&c, 3);
-        check(&path, 1, 2);
-        assert_eq!(c.rollback(&first).unwrap().version(), 3);
-        check(&path, 1, 2);
-        drop(c);
-        let restarted = Center::load(&path, Some(Model(9))).unwrap();
-        set(&restarted, 4);
-        assert_eq!(restarted.save(&path).unwrap(), 2);
-        check(&path, 2, 4);
+    fn startup_default_save_commit_rollback_and_restart(){
+        let dir=Dir::new();let path=dir.path();
+        let c=open(Some(&path)).unwrap();
+        assert_eq!(c.t.with_entry(&0,|s|s.copied()),Ok(None));
+        set(&c,2);assert!(!path.exists());assert_eq!(c.save(&path).unwrap(),1);
+        set(&c,3);check(&path,1,2);
+        assert_eq!(c.rollback(0).unwrap().version,3);
+        check(&path,1,2);
+        let restarted=open(Some(&path)).unwrap();set(&restarted,4);
+        assert_eq!(restarted.save(&path).unwrap(),2);check(&path,2,4);
     }
-
     #[test]
     fn reject_corruption_incompatible_invalid_and_handle_exhaustion() {
         assert_eq!(checksum(b"123456789"), 0xcbf43926);
         let dir = Dir::new();
         let path = dir.path();
-        Center::new(Model(1)).unwrap().save(&path).unwrap();
+        open(None).unwrap().save(&path).unwrap();
         let original = fs::read(&path).unwrap();
-        let load = || Center::load(&path, Some(Model(9)));
+        let load = || open(Some(&path));
         for i in 0..original.len() {
             let mut bad = original.clone();
             bad[i] ^= 1;
@@ -325,30 +218,30 @@ mod tests {
         let write = |format: u32, value: u8| {
             let mut body = format.to_le_bytes().to_vec();
             body.extend(u64::MAX.to_le_bytes());
-            body.push(value);
+            body.extend(b"[\"model\",1]\n[0,");body.push(value);body.extend(b"]\n");
             body.extend(checksum(&body).to_le_bytes());
             fs::write(&path, body).unwrap();
         };
-        write(2, b'1');
-        assert!(matches!(load(), Err(StartupError::UnsupportedFormat(2))));
-        write(1, b'?');
+        write(3, b'1');
+        assert!(matches!(load(), Err(StartupError::UnsupportedFormat(3))));
+        write(2, b'?');
         assert!(matches!(load(), Err(StartupError::Json(_))));
-        write(1, b'0');
-        assert!(matches!(load(), Err(StartupError::Invalid("zero"))));
-        write(1, b'1');
+        write(2, b'0');
+        assert!(matches!(load(), Err(StartupError::Invalid(ConfigError::Invalid("zero")))));
+        write(2, b'1');
         let c = load().unwrap();
         assert!(matches!(
-            c.commit(c.begin()),
-            Err(CommitError::VersionExhausted)
+            {let mut t=c.begin();t.edit(&c.t,0,Some(2)).unwrap();c.commit(&mut t)},
+            Err(ConfigError::VersionExhausted)
         ));
-        assert_eq!(c.snapshot().version(), u64::MAX);
+        assert_eq!(c.with_running(|v|Ok(v.version())).unwrap(), u64::MAX);
     }
 
     #[test]
     fn every_save_stage_and_directory_uncertainty() {
         let dir = Dir::new();
         let path = dir.path();
-        let c = Center::new(Model(1)).unwrap();
+        let c = open(None).unwrap();
         c.save(&path).unwrap();
         let old = fs::read(&path).unwrap();
         set(&c, 2);
@@ -377,25 +270,22 @@ mod tests {
             }
         }
         assert!(matches!(c.save(&dir.0), Err(StartupError::Io(_))));
-        assert_eq!(c.snapshot().version(), 1);
+        assert_eq!(c.with_running(|v|Ok(v.version())).unwrap(), 1);
     }
 
     #[test]
     fn lossy_serialization_never_replaces_startup() {
-        #[derive(Serialize, Deserialize, PartialEq)]
+        #[derive(Clone,Serialize, Deserialize, PartialEq)]
         struct Lossy {
             #[serde(skip)]
             value: u32,
         }
-        impl Validate for Lossy {
-            type Error = ();
-            fn validate(&self) -> Result<(), ()> {
-                Ok(())
-            }
-        }
-        let dir = Dir::new();
-        let path = dir.path();
-        let c = Config::new(Lossy { value: 1 }).unwrap();
+        struct Table;
+        impl TableSpec for Table{type Key=u8;type Entry=Lossy;const NAME:&'static str="lossy";}
+        let dir=Dir::new();let path=dir.path();
+        let mut b=ConfigTables::default();
+        b.register_persistent::<Table,_>(std::collections::BTreeMap::from([(0,Lossy{value:1})]),|_,_|Ok(())).unwrap();
+        let c=b.freeze().unwrap();
         assert!(matches!(c.save(&path), Err(StartupError::LossyEncoding)));
         assert!(!path.exists());
     }
@@ -404,7 +294,7 @@ mod tests {
     fn overlapping_saves_choose_snapshot_under_save_lock() {
         let dir = Dir::new();
         let path = dir.path();
-        let c = Center::new(Model(1)).unwrap();
+        let c = open(None).unwrap();
         let gate = Barrier::new(2);
         thread::scope(|scope| {
             let first = scope.spawn(|| {
@@ -444,7 +334,7 @@ mod tests {
         const CHILD: &str = "NOS_T5_CHILD_DIR";
         if let Some(dir) = env::var_os(CHILD) {
             let path = PathBuf::from(dir).join("startup");
-            let c = Center::load(&path, None).unwrap();
+            let c = open(Some(&path)).unwrap();
             set(&c, 2);
             c.save_with(&path, |stage| {
                 if stage == Stage::Rename {
@@ -457,7 +347,7 @@ mod tests {
         }
         let dir = Dir::new();
         let path = dir.path();
-        let c = Center::new(Model(1)).unwrap();
+        let c = open(None).unwrap();
         c.save(&path).unwrap();
         let status = process::Command::new(env::current_exe().unwrap())
             .arg("process_exit_before_rename_leaves_only_untrusted_temp")

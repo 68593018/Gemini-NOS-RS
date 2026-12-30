@@ -1,6 +1,6 @@
 use super::{Decision, Reason, Rib};
 use nos_model_interface::{Admin, Oper, State};
-use nos_model_route::{Entry, NextHop, Prefix, Routes, Source, StaticRoute};
+use nos_model_route::{Entry, NextHop, Prefix, Source, StaticRoute};
 use std::{
     collections::{BTreeMap, BTreeSet},
     net::Ipv4Addr,
@@ -40,7 +40,7 @@ fn resolve(
 
 pub(super) fn calculate(
     rows: Vec<State>,
-    routes: &Routes,
+    routes: &BTreeSet<StaticRoute>,
 ) -> (Rib, BTreeMap<StaticRoute, Decision>) {
     let mut paths = Paths::new();
     let mut local = BTreeSet::new();
@@ -75,9 +75,7 @@ pub(super) fn calculate(
     }
     let mut decisions = BTreeMap::new();
     // Connected entries are already installed. Static ties use numeric gateway order.
-    let mut sorted = routes.0.clone();
-    sorted.sort_unstable();
-    for route in sorted {
+    for &route in routes {
         let destination = route.destination;
         let decision = match resolve(route.gateway, &local, &paths) {
             Err(reason) => Decision::Unresolved(reason),
@@ -126,7 +124,7 @@ mod tests {
     #[test]
     fn unusable_and_unknown_oper() {
         let mut r = row("lo", 1, "127.0.0.1", 8);
-        assert_eq!(calculate(vec![r.clone()], &Routes::default()).0.len(), 1);
+        assert_eq!(calculate(vec![r.clone()], &BTreeSet::new()).0.len(), 1);
         for op in [
             Oper::Down,
             Oper::LowerLayerDown,
@@ -136,7 +134,7 @@ mod tests {
             Oper::Other(7),
         ] {
             r.oper = op;
-            assert!(calculate(vec![r.clone()], &Routes::default()).0.is_empty());
+            assert!(calculate(vec![r.clone()], &BTreeSet::new()).0.is_empty());
         }
     }
     #[test]
@@ -150,7 +148,7 @@ mod tests {
             ("192.0.2.2", Reason::Ambiguous),
             ("203.0.113.7", Reason::Unreachable),
         ];
-        let cfg = Routes(tests.iter().map(|(ip, _)| candidate(ip)).collect());
+        let cfg = tests.iter().map(|(ip, _)| candidate(ip)).collect();
         let first = calculate(vec![a.clone(), b.clone()], &cfg);
         assert_eq!(first, calculate(vec![b, a.clone()], &cfg));
         for (ip, reason) in tests {
@@ -166,7 +164,7 @@ mod tests {
         let a = row("wide", 1, "192.0.2.8", 24);
         let b = row("narrow", 2, "192.0.2.3", 31);
         let route = candidate("192.0.2.2");
-        let cfg = Routes(vec![route]);
+        let cfg = BTreeSet::from([route]);
         let (rib, _) = calculate(vec![a, b], &cfg);
         assert_eq!(rib[&route.destination].next_hop.index, 2);
     }

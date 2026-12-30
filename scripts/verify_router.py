@@ -184,7 +184,7 @@ def faults(lab,saved):
     import struct
     import zlib
 
-    def envelope(payload,fmt=1):
+    def envelope(payload,fmt=2):
         body=struct.pack("<IQ",fmt,1)+payload
         return body+struct.pack("<I",zlib.crc32(body))
 
@@ -192,11 +192,11 @@ def faults(lab,saved):
     bad=lab.file("r1","bad")
     args=lab.args("r1")
     args[-2]=str(bad)
-    obj=json.loads(saved[12:-4])
-    obj["interfaces"]["lan"]["mtu"]=1
+    rows=[json.loads(row) for row in saved[12:-4].splitlines()]
+    next(row for row in rows if row[0]=="lan")[1]["mtu"]=1
     for data,reason in [(b"broken","Corrupt"),(saved[:-1]+bytes([saved[-1]^1]),"Corrupt"),
-                        (envelope(b"{}",2),"UnsupportedFormat"),(envelope(b"{"),"Json"),
-                        (envelope(json.dumps(obj).encode()),"Invalid")]:
+                        (envelope(b"{}",1),"UnsupportedFormat"),(envelope(b"{\n"),"Json"),
+                        (envelope(b"".join(json.dumps(row).encode()+b"\n" for row in rows)),"Invalid")]:
         bad.write_bytes(data)
         reject(args,reason)
         assert bad.read_bytes()==data and not sock.exists()
@@ -225,9 +225,9 @@ def functional(lab):
     initial(lab)
     reject(lab.args("r1"),"Management")
     with sp.Popen(lab.command("r1"),stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.PIPE,text=True) as p:
-        p.stdin.write(EDIT+"no "+ROUTE+"\n")
+        p.stdin.write(EDIT+"interface lan\nmtu 1480\nexit\nno "+ROUTE+"\n")
         p.stdin.flush()
-        assert "Candidate" in p.stdout.readline() and "updated" in p.stdout.readline()
+        assert "Candidate" in p.stdout.readline() and "interface lan" in p.stdout.readline() and "updated" in p.stdout.readline()
         assert ROUTE in lab.cli("r1","show running-config")
         check(lab,"r1")
         print(lab.cli("r1",EDIT+"interface lan\nmtu 1490\ncommit"))

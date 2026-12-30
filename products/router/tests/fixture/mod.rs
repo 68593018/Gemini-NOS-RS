@@ -1,6 +1,6 @@
 use nos_contract::{TableSpec, Validate};
 
-#[derive(Clone)]
+#[derive(Clone,PartialEq)]
 pub struct Number(pub u32);
 
 impl Validate for Number {

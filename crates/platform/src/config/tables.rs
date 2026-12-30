@@ -115,7 +115,7 @@ pub struct ConfigCenter {
     directory: Prepared,
     table_count: usize,
     codecs: startup::Codecs,
-    saves: std::sync::Mutex<()>,
+    pub(super) saves: std::sync::Mutex<()>,
     rules: Vec<Rule>,
     instance: Arc<Boundary>,
 }
@@ -242,6 +242,34 @@ impl Candidate {
                 .delta_mut::<S>()
                 .insert(key, Change { original, desired });
             self.len += 1;
+        }
+        Ok(())
+    }
+
+    /// Apply a field edit using the exact original read for conflict detection.
+    pub fn update<S>(&mut self, table:&ConfigTable<S>,key:S::Key,
+            f:impl FnOnce(Option<S::Entry>)->Result<Option<S::Entry>,ConfigError>)->Result<(),ConfigError>
+    where S:TableSpec+'static,S::Key:Eq+Hash+Send+Sync,S::Entry:Clone+PartialEq+Send+Sync{
+        self.validate(table,&key,None)?;
+        let id=TypeId::of::<S>();
+        if let Some(change)=self.changes.get(&id).and_then(|s|s.delta::<S>().get(&key)){
+            let desired=f(change.desired.clone())?;
+            return self.edit(table,key,desired);
+        }
+        let original=table.with_entry(&key,|x|x.cloned())?;
+        let desired=f(original.clone())?;
+        self.validate(table,&key,desired.as_ref())?;
+        if original!=desired {
+            self.changes.entry(id).or_insert_with(||Pending::new(table)).delta_mut::<S>().insert(key,Change{original,desired});
+            self.len+=1;
+        }
+        Ok(())
+    }
+    /// Visit staged overrides only. None denotes a deletion.
+    pub fn overrides<S:TableSpec+'static>(&self,table:&ConfigTable<S>,mut visit:impl FnMut(&S::Key,Option<&S::Entry>))->Result<(),ConfigError>{
+        if !Arc::ptr_eq(&self.instance,&table.instance){return Err(ConfigError::ForeignInstance);}
+        if let Some(slot)=self.changes.get(&TypeId::of::<S>()){
+            for (k,v) in slot.delta::<S>() {visit(k,v.desired.as_ref());}
         }
         Ok(())
     }

@@ -37,3 +37,7 @@ required-features = ["client"]
 name = "management-check"
 path = "../../../tools/management-check.rs"
 required-features = ["interface", "route", "forwarding"]
+
+[[bin]]
+name = "nos-startup-convert"
+required-features = ["interface", "route"]

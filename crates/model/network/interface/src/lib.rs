@@ -30,21 +30,26 @@ pub struct Settings {
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Interfaces(pub BTreeMap<String, Settings>);
 
-impl Validate for Interfaces {
-    type Error = String;
-    fn validate(&self) -> Result<(), String> {
-        for (name, s) in &self.0 {
+pub struct InterfaceConfigTable;
+impl TableSpec for InterfaceConfigTable {
+    type Key=String;
+    type Entry=Settings;
+    const NAME:&'static str="interface.config";
+}
+impl InterfaceConfigTable {
+    pub fn check(name:&str,value:Option<&Settings>)->Result<(),&'static str>{
             if name.is_empty()
                 || name.len() > 15
-                || matches!(name.as_str(), "." | "..")
+                || matches!(name, "." | "..")
                 || name
                     .chars()
                     .any(|c| c.is_control() || c.is_whitespace() || matches!(c, '/' | ':'))
             {
-                return Err(format!("invalid interface name {name:?}"));
+                return Err("invalid interface name");
             }
-            if s.mtu.is_some_and(|m| !(68..=65535).contains(&m)) {
-                return Err(format!("{name}: invalid IPv4 MTU"));
+let Some(s)=value else{return Ok(())};
+ if s.mtu.is_some_and(|m| !(68..=65535).contains(&m)) {
+                return Err("invalid IPv4 MTU");
             }
             let mut seen = BTreeSet::new();
             for a in &s.addresses {
@@ -53,9 +58,17 @@ impl Validate for Interfaces {
                     || a.ip.octets()[0] >= 224
                     || !seen.insert(a.ip)
                 {
-                    return Err(format!("{name}: invalid or duplicate IPv4 address {a:?}"));
+                    return Err("invalid or duplicate IPv4 address");
                 }
             }
+Ok(())
+    }
+}
+impl Validate for Interfaces {
+    type Error = String;
+    fn validate(&self) -> Result<(), String> {
+        for (name, s) in &self.0 {
+            InterfaceConfigTable::check(name,Some(s)).map_err(|e|format!("{name}: {e}"))?;
         }
         Ok(())
     }

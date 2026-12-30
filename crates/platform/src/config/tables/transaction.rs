@@ -129,6 +129,14 @@ impl Running<'_> {
         }
         self.boundary.available()
     }
+    /// Explicit full visit for display and export of one consistent revision.
+    pub fn for_each<S: TableSpec>(&self,t:&ConfigTable<S>,visit:impl FnMut(&S::Key,&S::Entry))->Result<()>{
+        self.check(t)?;
+        self.busy.set(true);
+        let result=catch_unwind(AssertUnwindSafe(||t.reader.with_all(visit)));
+        self.busy.set(false);
+        result.map_err(|_|self.boundary.fail(ConfigError::Panicked))?.map_err(|_|self.boundary.fail(ConfigError::Poisoned)).map(|_|())
+    }
     pub(super) fn lookup<S: TableSpec, R>(
         &self,
         t: &ConfigTable<S>,
@@ -186,6 +194,18 @@ impl Validation<'_> {
             });
         }
         self.running.lookup(t, key, visit)
+    }
+    /// Final cardinality from backend length and effective changes only.
+    pub fn len<S:TableSpec<Key:Eq+Hash,Entry:PartialEq>+'static>(&self,t:&ConfigTable<S>)->Result<usize>{
+        self.running.check(t)?;
+        let mut n=t.reader.len().map_err(|_|ConfigError::Poisoned)?;
+        self.changed(t,|key|{
+            let before=self.running.lookup(t,key,|x|x.is_some())?;
+            let after=self.with_entry(t,key,|x|x.is_some())?;
+            match (before,after){(true,false)=>n-=1,(false,true)=>n+=1,_=>{}}
+            Ok(())
+        })?;
+        Ok(n)
     }
     /// Visit only effective keys. Query this view for related values.
     pub fn changed<S: TableSpec + 'static>(
@@ -394,8 +414,17 @@ impl ConfigCenter {
     }
     /// Target is a local version in the retained suffix, including its base.
     pub fn rollback(&self, target: u64) -> Result<CommitResult> {
+        self.inverse(Some(target),None)
+    }
+    /// Select the previous revision and check the optional CLI guard under one lock.
+    pub fn rollback_previous(&self, expected:Option<u64>)->Result<CommitResult>{
+        self.inverse(None,expected)
+    }
+    fn inverse(&self,target:Option<u64>,expected:Option<u64>)->Result<CommitResult>{
         self.transact(|state, wake| {
             let mut tx = self.begin();
+            if expected.is_some_and(|v|v!=state.version){return Err(ConfigError::Conflict("stale rollback"));}
+            let target=target.or_else(||state.version.checked_sub(1)).ok_or(ConfigError::HistoryUnavailable)?;
             state.history.reverse(&mut tx, state.version, target)?;
             self.execute(&tx, state, wake, None)
         })

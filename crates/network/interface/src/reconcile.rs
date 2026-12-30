@@ -33,7 +33,7 @@ fn satisfies(row: &State, s: &Settings) -> bool {
         && s.mtu.is_none_or(|m| m == row.mtu)
         && s.addresses.iter().all(|a| row.addresses.contains(a))
 }
-impl<C> Manager<C> {
+impl Manager {
     // Events invalidate observations, they never overwrite a newer dump.
     pub(super) fn observe(&mut self, e: Event) -> bool {
         match e {
@@ -111,11 +111,11 @@ impl<C> Manager<C> {
     pub(super) async fn apply(
         &mut self,
         sockets: &mut Sockets,
-        r: &Snapshot<C>,
+        r: &Intent,
         rows: Rows,
     ) -> linux::Result<Rows> {
         let linux = &mut sockets.0;
-        let desired = &(self.view)(r.value()).0;
+        let desired = &r.ports.0;
         let mut obsolete: Vec<_> = self
             .owned
             .iter()
@@ -134,6 +134,7 @@ impl<C> Manager<C> {
         }
         for (name, s) in desired {
             let Some(actual) = rows.get(name) else {
+                self.failures.insert(name.clone(),"interface absent".into());
                 continue;
             };
             let i = actual.index;
@@ -156,10 +157,10 @@ impl<C> Manager<C> {
         }
         self.discover(sockets).await
     }
-    pub(super) fn confirm(&mut self, r: &Snapshot<C>, rows: Rows) -> Result<(), Error> {
+    pub(super) fn confirm(&mut self, r: &Intent, rows: Rows) -> Result<(), Error> {
         self.publish(rows)?;
         let mut applications = BTreeMap::new();
-        let desired = &(self.view)(r.value()).0;
+        let desired = &r.ports.0;
         for (name, s) in desired {
             let result = match self.published.get(name) {
                 None => Application::Failed("interface absent".into()),
@@ -209,7 +210,7 @@ impl<C> Manager<C> {
 mod tests {
     use super::*;
     use nos_platform::{
-        config::Config,
+        config::tables::ConfigTables,
         data::{Table, share_table},
     };
     fn link(oper_state: Option<u8>) -> Link {
@@ -241,8 +242,8 @@ mod tests {
     #[test]
     fn duplicate_events_do_not_republish_or_transfer_ownership() {
         let (w, r) = share_table(Table::<InterfaceTable>::new());
-        let c = Config::new(Interfaces::default()).unwrap();
-        let (mut m, q) = Manager::new(c.subscribe(), w, r.clone(), || unreachable!()).unwrap();
+        let mut b=ConfigTables::default();let i=register_config(&mut b).unwrap();let c=b.freeze().unwrap();
+        let (mut m, q) = Manager::new(c.table(&i).unwrap().subscribe(1.try_into().unwrap()).unwrap(), w, r.clone(), || unreachable!()).unwrap();
         let rows: Rows = [("test0".into(), state(link(None)))].into();
         for _ in 0..2 {
             assert!(m.observe(Event::LinkUpsert(link(None))));

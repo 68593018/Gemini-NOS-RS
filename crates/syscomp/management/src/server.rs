@@ -1,11 +1,11 @@
-use crate::Running;
+use crate::Configuration;
 use crate::session::Session;
-use nos_platform::config::{Config, Snapshot};
+
 use std::{
     fs, io,
     os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt},
     path::{Path, PathBuf},
-    sync::{Arc, Mutex},
+    sync::Arc,
     time::Duration,
 };
 use tokio::{
@@ -23,24 +23,21 @@ pub struct Queries {
     #[cfg(feature = "forwarding")]
     pub forwarding: nos_forwarding::Query,
 }
-/// Share one instance among listeners. All management writers for a center
-/// must share its history lock, including while rolling back.
+/// Share the same configuration handles among listeners.
 pub struct Management {
     pub(crate) identity: String,
-    pub(crate) config: Arc<Config<Running>>,
+    pub(crate) config: Arc<Configuration>,
     pub(crate) queries: Queries,
     pub(crate) startup: PathBuf,
-    pub(crate) previous: Mutex<Option<(u64, Arc<Snapshot<Running>>)>>,
     pub(crate) disk: Arc<Semaphore>,
 }
 impl Management {
-    pub fn new(config: Arc<Config<Running>>, queries: Queries, startup: PathBuf) -> Self {
+    pub fn new(config: Arc<Configuration>, queries: Queries, startup: PathBuf) -> Self {
         Self {
             identity: format!("Gemini NOS {}", env!("CARGO_PKG_VERSION")),
             config,
             queries,
             startup,
-            previous: Mutex::new(None),
             disk: Arc::new(Semaphore::new(1)),
         }
     }
@@ -145,6 +142,9 @@ impl Server {
             }
         }
         sessions.shutdown().await;
+        // A cancelled session can leave spawn_blocking running. Its permit
+        // stays inside the closure until the filesystem operation has ended.
+        let _drained=self.management.disk.acquire().await.map_err(io::Error::other)?;
         Ok(())
     }
 }
@@ -168,7 +168,7 @@ mod tests {
                 fs::set_permissions(&dir, fs::Permissions::from_mode(0o700)).unwrap();
                 let path = dir.join("cli.sock");
                 let m = Arc::new(Management::new(
-                    Arc::new(Config::new(Running::default()).unwrap()),
+                    Arc::new(Configuration::open(&dir.join("startup"),Default::default()).unwrap()),
                     Queries {},
                     dir.join("startup"),
                 ));

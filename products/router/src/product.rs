@@ -1,13 +1,13 @@
 use crate::args::{Args, VERSION};
 use nos_forwarding as forwarding;
 use nos_interface as interface;
-use nos_management::Running;
+use nos_management::Configuration;
 use nos_management::server::{Management, Queries, Server};
 use nos_model_forwarding::FibTable;
 use nos_model_interface::InterfaceTable;
 use nos_model_route::RibTable;
 use nos_platform::{
-    config::Config,
+    config::tables::HistoryLimits,
     data::{Table, share_table},
     linux::{self, Events, Linux},
 };
@@ -48,25 +48,24 @@ fn private_path(path: &Path) -> Result<PathBuf, String> {
     Ok(fs::canonicalize(dir).map_err(|e| e.to_string())?.join(name))
 }
 
-fn load(path: &Path, start: Instant) -> Result<(Arc<Config<Running>>, &'static str), String> {
-    let (source, default) = match fs::symlink_metadata(path) {
-        Ok(m) if m.is_file() => ("file", None),
-        Ok(_) => return Err(format!("Startup {path:?} must be a regular file")),
-        Err(e) if e.kind() == io::ErrorKind::NotFound => ("empty", Some(Running::default())),
-        Err(e) => return Err(format!("Startup {path:?}: {e}")),
+fn load(path:&Path,start:Instant)->Result<(Arc<Configuration>,&'static str),String>{
+    let source=match fs::symlink_metadata(path){
+        Ok(m) if m.is_file()=>"file",
+        Ok(_)=>return Err(format!("Startup {path:?} must be a regular file")),
+        Err(e) if e.kind()==io::ErrorKind::NotFound=>"empty",
+        Err(e)=>return Err(format!("Startup {path:?}: {e}")),
     };
-    let (config, t) =
-        Config::load_timed(path, default).map_err(|e| format!("Startup {path:?}: {e:?}"))?;
-    eprintln!(
-        "running_us={} source={source} version={} read_us={} integrity_us={} decode_us={} validate_us={}",
-        start.elapsed().as_micros(),
-        config.snapshot().version(),
-        t.read.as_micros(),
-        t.integrity.as_micros(),
-        t.decode.as_micros(),
-        t.validate.as_micros()
-    );
-    Ok((Arc::new(config), source))
+    fn limit(key:&str,default:usize)->Result<usize,String>{
+        match std::env::var(key){
+            Ok(v)=>v.parse().map_err(|_|format!("invalid {key}")),
+            Err(std::env::VarError::NotPresent)=>Ok(default),
+            Err(e)=>Err(e.to_string()),
+        }
+    }
+    let limits=HistoryLimits{records:limit("NOS_HISTORY_RECORDS",128)?,keys:limit("NOS_HISTORY_KEYS",10000)?};
+    let config=Configuration::product(path,limits).map_err(|e|format!("Startup {path:?}: {e}"))?;
+    eprintln!("running_us={} source={source} version={} history={limits:?}",start.elapsed().as_micros(),config.version()?);
+    Ok((Arc::new(config),source))
 }
 
 fn environment(enable: bool) -> Result<(), String> {
@@ -118,11 +117,10 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
         return Err("startup and socket must differ".into());
     }
     let (config, source) = load(&startup, start)?;
-    let version = config.snapshot().version();
+    let version = config.version()?;
     let (iw, it) = share_table(Table::<InterfaceTable>::new());
-    let (im, iq) = interface::Manager::projected(
-        config.subscribe(),
-        |p| &p.interfaces,
+    let (im, iq) = interface::Manager::new(
+        config.interfaces.subscribe(256.try_into().unwrap()).map_err(|e|format!("Interface subscription: {e:?}"))?,
         iw,
         it.clone(),
         sockets,
@@ -135,8 +133,7 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
     });
     let (rw, rt) = share_table(Table::<RibTable>::new());
     let (rm, rq) = route::Manager::new(
-        config.subscribe(),
-        |p| &p.routes,
+        config.routes.subscribe(256.try_into().unwrap()).map_err(|e|format!("Route subscription: {e:?}"))?,
         inputs,
         256.try_into().unwrap(),
         rw,
@@ -241,7 +238,7 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
                 );
                 observing = false;
             }
-            if config.snapshot().version() != version || start.elapsed() > Duration::from_secs(30) {
+            if config.version().ok() != Some(version) || start.elapsed() > Duration::from_secs(30) {
                 observing = false
             }
         }

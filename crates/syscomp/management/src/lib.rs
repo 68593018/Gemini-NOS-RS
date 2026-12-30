@@ -11,4 +11,4 @@ pub mod transport;
 #[cfg(feature = "server")]
 mod running;
 #[cfg(feature = "server")]
-pub use running::Running;
+pub use running::Configuration;

@@ -242,9 +242,9 @@ def protocol():
 def conflicts():
     # Two real clients hold independent editing contexts.
     with sp.Popen(command("r1"),stdin=sp.PIPE,stdout=sp.PIPE,stderr=sp.PIPE,text=True) as a:
-        a.stdin.write(edit+"no "+route+"\n")
+        a.stdin.write(edit+"interface lan\nmtu 1480\nexit\nno "+route+"\n")
         a.stdin.flush()
-        assert "Candidate" in a.stdout.readline() and "updated" in a.stdout.readline()
+        assert "Candidate" in a.stdout.readline() and "interface lan" in a.stdout.readline() and "updated" in a.stdout.readline()
         assert route in cli("r1","show running-config") and installed()
         print("winner",cli("r1",edit+"interface lan\nmtu 1490\ncommit"))
         out,err=a.communicate("commit\n",timeout=5)

@@ -1,9 +1,9 @@
-use crate::Running;
+
 use crate::{
     server::Management,
     transport::{self, IO_TIMEOUT, REQUEST, RESPONSE, Request, Response},
 };
-use nos_platform::config::Transaction;
+use nos_platform::config::tables::Candidate;
 use std::{
     sync::Arc,
     time::{Duration, Instant},
@@ -12,7 +12,8 @@ use tokio::{io::AsyncReadExt, net::UnixStream, time::timeout};
 
 #[derive(Default)]
 pub(crate) struct Session {
-    pub candidate: Option<Transaction<Running>>,
+    pub candidate: Option<Candidate>,
+    pub base:u64,
     #[cfg(feature = "interface")]
     pub interface: Option<String>,
     pub close: bool,
