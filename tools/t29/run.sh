@@ -10,9 +10,15 @@ net(){
 sample(){
     local file=$1
     shift
+    if [[ ${RESUME:-0} == 1 ]] && grep -Fxq "$file" "$dir/completed";then return;fi
+    if [[ -f "$dir/$file" ]];then
+        mkdir -p "$dir/previous"
+        mv "$dir/$file" "$dir/previous/$(date +%s)-$file"
+    fi
     { date -u; uptime; free -k; nproc; ps -eo comm,pcpu --sort=-pcpu|head -10 || true; } >>"$dir/host"
     echo "$(date -u +%FT%TZ) $file" | tee -a "$dir/order"
     "$@" >"$dir/$file" 2>&1
+    echo "$file" >>"$dir/completed"
 }
 series(){
     for n in 1000 10000 100000 1000000;do
@@ -54,5 +60,11 @@ soak)
         pids+=("$!")
     done
     for pid in "${pids[@]}";do wait "$pid";done;;
+risk) bash "$src/risk.sh";;
+regression) bash "$src/regression.sh";;
+report)
+    python3 -B "$src/report.py" "$d" > "$d/performance.md"
+    python3 -B "$src/stability.py" "$d" > "$d/stability.md";;
+verify) python3 -B "$src/verify.py" "$d";;
 *) exit 2;;
 esac
