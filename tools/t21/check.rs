@@ -348,3 +348,100 @@ fn views_and_live_subtree() {
         [Ok(9), Ok(9), Ok(9)]
     );
 }
+
+#[test]
+fn logical_changes_only_and_independent_instances() {
+    use crate::data::*;
+    use std::{
+        num::NonZeroUsize as Size,
+        task::{Context, Poll, Waker},
+    };
+    type S = Nets<128>;
+    let make = || {
+        let mut t = Tables::new();
+        let r = t.require::<S>();
+        let w = t
+            .create_ordered_prefix::<S, _>(Trie::<128>::default())
+            .unwrap();
+        (w, t.prepare().unwrap().reader(&r).unwrap())
+    };
+    let (mut w, r) = make();
+    let (mut other, isolated) = make();
+    let mut a = r.subscribe(Size::new(4).unwrap()).unwrap();
+    let mut b = r.subscribe(Size::MIN).unwrap();
+    let mut cx = Context::from_waker(Waker::noop());
+    assert!(matches!(
+        std::pin::pin!(a.next()).poll(&mut cx),
+        Poll::Ready(Ok(SubscriptionUpdate::ResyncRequired))
+    ));
+    for s in [&mut a, &mut b] {
+        assert_eq!(s.resync(|_, _| panic!()), Ok(0));
+    }
+    let parent = Net::new(0, 57);
+    let left = Net::host(1);
+    let right = Net::host(3);
+    other.upsert(left, 99).unwrap();
+    w.apply_batch(vec![
+        Mutation::Insert(left, 1),
+        Mutation::Insert(right, 2),
+        Mutation::Insert(parent, 3),
+        Mutation::Update(left, 4),
+        Mutation::Remove(right),
+        Mutation::Remove(parent),
+        Mutation::Remove(parent),
+    ])
+    .unwrap();
+    if let Poll::Ready(Ok(SubscriptionUpdate::Changes { keys, version })) =
+        std::pin::pin!(a.next()).poll(&mut cx)
+    {
+        assert_eq!(version, 6);
+        assert_eq!(keys.len(), 3);
+        for k in [left, right, parent] {
+            assert!(keys.contains(&k));
+        }
+    } else {
+        panic!("expected three logical changes")
+    }
+    assert!(matches!(
+        std::pin::pin!(b.next()).poll(&mut cx),
+        Poll::Ready(Ok(SubscriptionUpdate::ResyncRequired))
+    ));
+    assert_eq!(b.resync(|k, v| assert_eq!((*k, *v), (left, 4))), Ok(6));
+    assert_eq!(isolated.get_cloned(&left), Ok(Some(99)));
+    assert_eq!(isolated.version(), Ok(1));
+    drop(w);
+    for s in [&mut a, &mut b] {
+        assert!(matches!(
+            std::pin::pin!(s.next()).poll(&mut cx),
+            Poll::Ready(Ok(SubscriptionUpdate::Closed))
+        ));
+    }
+}
+
+#[test]
+fn route_examples_and_equal_bounds() {
+    let mut t = Trie::<32>::default();
+    let k = |bits: u32, len| Net::new((bits as u128) << 96, len);
+    for len in [32, 16, 8, 24] {
+        t.insert(k(0x0a010203, len), len as u64);
+    }
+    for (bits, len) in [
+        (0x0a010203, 32),
+        (0x0a010204, 24),
+        (0x0a010304, 16),
+        (0x0a020304, 8),
+    ] {
+        assert_eq!(t.longest_match(&k(bits, 32)).unwrap().0.1, len);
+    }
+    let q = k(0x0a010203, 24);
+    assert_eq!(t.longest_match(&k(0x0a010203, 21)).unwrap().0.1, 16);
+    assert_eq!(t.parent(&k(0x0a010203, 21)).unwrap().0.1, 16);
+    assert_eq!(t.descendants(&k(0x0a010203, 21)).count(), 2);
+    assert_eq!(t.range((Included(&q), Included(&q))).count(), 1);
+    assert_eq!(t.range((Excluded(&q), Excluded(&q))).count(), 0);
+    assert_eq!(t.range((Included(&q), Included(&k(0, 0)))).count(), 0);
+    assert_eq!(t.range((Excluded(&q), Included(&q))).count(), 0);
+    assert_eq!(t.range((Included(&q), Excluded(&q))).count(), 0);
+    assert!(t.remove(&q).is_some());
+    assert_eq!(t.parent(&k(0x0a010203, 32)).unwrap().0.1, 16);
+}
