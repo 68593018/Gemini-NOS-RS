@@ -1,6 +1,4 @@
 //! Linux Release probe. No allocation hooks or production instrumentation.
-#[path = "../../../tools/t23/legacy.rs"]
-mod legacy;
 use nos_platform::{config::tables::*, data::TableSpec};
 use std::{
     collections::{BTreeMap, HashMap},
@@ -50,7 +48,9 @@ fn key(i: u64, n: u64) -> u64 {
 
 fn measure(n: u64, tree: bool) {
     let (c, t) = setup(n, tree);
-    let old = legacy::baseline(n);
+    let old = (1..=n)
+        .map(|i| (i, i))
+        .collect::<std::collections::HashMap<_, _>>();
     let backend = if tree { "tree" } else { "hash" };
     for round in 0..4 {
         let log = |op: &str, k: u64, ns: f64| println!("{backend},{n},{round},{op},{k},{ns:.2}");
@@ -60,14 +60,14 @@ fn measure(n: u64, tree: bool) {
             let mut edit = 0;
             for i in 0..reps {
                 let start = Instant::now();
-                let mut a = black_box(old.begin());
+                let mut a = black_box(old.clone());
                 begin += start.elapsed().as_nanos();
-                a.edit().0.insert(key(i, n), n + 1);
+                a.insert(key(i, n), n + 1);
                 black_box(&a);
                 edit += start.elapsed().as_nanos();
             }
-            log("old_begin", 0, begin as f64 / reps as f64);
-            log("old_modify_total", 1, edit as f64 / reps as f64);
+            log("whole_map_clone", 0, begin as f64 / reps as f64);
+            log("whole_map_modify", 1, edit as f64 / reps as f64);
         };
         if round % 2 == 0 {
             legacy()

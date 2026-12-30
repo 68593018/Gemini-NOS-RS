@@ -62,14 +62,18 @@ pub struct StaticRoute {
 pub struct Routes(pub Vec<StaticRoute>);
 /// Every existing attribute participates in identity. Presence is the value.
 pub struct StaticRouteConfigTable;
-impl TableSpec for StaticRouteConfigTable{
-    type Key=StaticRoute;
-    type Entry=();
-    const NAME:&'static str="route.static";
+impl TableSpec for StaticRouteConfigTable {
+    type Key = StaticRoute;
+    type Entry = ();
+    const NAME: &'static str = "route.static";
 }
-impl StaticRouteConfigTable{
-    pub fn check(r:&StaticRoute,_:Option<&()>)->Result<(),&'static str>{
-        if matches!(r.gateway.octets()[0], 0 | 127 | 224..=255) {Err("invalid IPv4 gateway")} else {Ok(())}
+impl StaticRouteConfigTable {
+    pub fn check(r: &StaticRoute, _: Option<&()>) -> Result<(), &'static str> {
+        if matches!(r.gateway.octets()[0], 0 | 127 | 224..=255) {
+            Err("invalid IPv4 gateway")
+        } else {
+            Ok(())
+        }
     }
 }
 impl Validate for Routes {
@@ -77,7 +81,7 @@ impl Validate for Routes {
     fn validate(&self) -> Result<(), String> {
         let mut seen = BTreeSet::new();
         for r in &self.0 {
-            if StaticRouteConfigTable::check(r,None).is_err() {
+            if StaticRouteConfigTable::check(r, None).is_err() {
                 return Err(format!("invalid IPv4 gateway {}", r.gateway));
             }
             if !seen.insert(*r) {

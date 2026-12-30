@@ -3,7 +3,7 @@ use nos_model_interface::status::{Report, SyncState};
 use nos_model_interface::*;
 use nos_model_route::*;
 use nos_platform::{
-    config::Config,
+    config::tables::ConfigTables,
     data::{Table, share_table},
 };
 use nos_route::{Input, Manager, Query, Sync};
@@ -75,15 +75,23 @@ async fn confirm(
 }
 async fn scale(count: usize, direct: usize, extended: bool) {
     println!("memory static_routes={count} direct={direct}");
-    let c = Config::new(Routes(
+    let mut rows = Routes(
         (0..count)
             .map(|n| StaticRoute {
                 destination: Prefix::new((0x0a000000 + n as u32).into(), 32).unwrap(),
                 gateway: "192.0.2.2".parse().unwrap(),
             })
             .collect(),
-    ))
-    .unwrap();
+    );
+    let mut b = ConfigTables::default();
+    let reg = nos_route::register_config(&mut b).unwrap();
+    let c = b.freeze().unwrap();
+    let t = c.table(&reg).unwrap();
+    let mut init = c.begin();
+    for &r in &rows.0 {
+        init.edit(&t, r, Some(())).unwrap();
+    }
+    c.commit(&mut init).unwrap();
     let (mut writer, table) = share_table(Table::<InterfaceTable>::new());
     let mut row = State {
         name: "sim0".into(),
@@ -111,20 +119,30 @@ async fn scale(count: usize, direct: usize, extended: bool) {
     });
     let (_bind, inputs) = watch::channel(Input { table, status });
     let (w, r) = share_table(Table::<RibTable>::new());
-    let (m, q) = Manager::new(c.subscribe(), |s| s, inputs, 4.try_into().unwrap(), w, r).unwrap();
+    let (m, q) = Manager::new(
+        t.subscribe(256.try_into().unwrap()).unwrap(),
+        inputs,
+        4.try_into().unwrap(),
+        w,
+        r,
+    )
+    .unwrap();
     let (stop, rx) = oneshot::channel();
     sample();
+    let table_config = t;
     let t = Instant::now();
     let task = tokio::spawn(m.run(rx));
-    confirm(&q, (0, 1), t, count + direct, 0, count + direct, "build").await;
+    confirm(&q, (1, 1), t, count + direct, 0, count + direct, "build").await;
     let mut tx = c.begin();
-    let key = tx.edit().0[0].destination;
-    tx.edit().0[0].gateway = "192.0.2.3".parse().unwrap();
+    let key = rows.0[0].destination;
+    tx.edit(&table_config, rows.0[0], None).unwrap();
+    rows.0[0].gateway = "192.0.2.3".parse().unwrap();
+    tx.edit(&table_config, rows.0[0], Some(())).unwrap();
     let t = Instant::now();
-    c.commit(tx).unwrap();
+    c.commit(&mut tx).unwrap();
     confirm(
         &q,
-        (1, 1),
+        (2, 1),
         t,
         count + direct,
         (count + direct) as u64,
@@ -136,7 +154,7 @@ async fn scale(count: usize, direct: usize, extended: bool) {
         q.get(key).unwrap().unwrap().next_hop.gateway,
         Some("192.0.2.3".parse().unwrap())
     );
-    let mut version = 1;
+    let mut version = 2;
     if extended {
         for (delta, label, last) in [
             (count / 100, "pct1", 4),
@@ -144,12 +162,14 @@ async fn scale(count: usize, direct: usize, extended: bool) {
             (count, "full", 6),
         ] {
             let mut tx = c.begin();
-            for (i, route) in tx.edit().0.iter_mut().take(delta).enumerate() {
+            for (i, route) in rows.0.iter_mut().take(delta).enumerate() {
+                tx.edit(&table_config, *route, None).unwrap();
                 route.gateway = std::net::Ipv4Addr::new(192, 0, 2, last + (i % 2) as u8 * 10);
+                tx.edit(&table_config, *route, Some(())).unwrap();
             }
             let before = q.report().changes;
             let t = Instant::now();
-            c.commit(tx).unwrap();
+            c.commit(&mut tx).unwrap();
             version += 1;
             confirm(&q, (version, 1), t, count + direct, before, delta, label).await;
         }

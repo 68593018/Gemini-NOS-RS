@@ -60,6 +60,7 @@ def diagnostics(lab):
         yield
     except Exception:
         traceback.print_exc()
+        print("::error::" + traceback.format_exc().replace("%","%25").replace("\n","%0A"))
         for node in NODES:
             print("Failure diagnostics", node, lab.ns[node])
             for cmd in ("-details link", "-4 addr", "-4 route show table all", "neigh"):

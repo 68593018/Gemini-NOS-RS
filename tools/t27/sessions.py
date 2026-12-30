@@ -68,7 +68,7 @@ with sandbox() as lab:
         with ThreadPoolExecutor(2) as pool:
             for i in range(20):
                 call(s,"configure terminal")
-                call(s,"interface independent")
+                call(s,f"interface race{i}")
                 call(s,f"mtu {1430+i}")
                 f=pool.submit(action,"save" if i%2==0 else "rollback")
                 call(s,"commit")

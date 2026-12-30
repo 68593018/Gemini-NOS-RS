@@ -3,19 +3,26 @@ use super::*;
 use nos_model_route::StaticRoute;
 use nos_route::Query;
 impl Session {
-    pub(super) fn edit_route(&mut self,m:&Management, args: &[&str]) -> Output {
-        let tx=self.candidate.as_mut().ok_or("configure terminal first")?;
+    pub(super) fn edit_route(&mut self, m: &Management, args: &[&str]) -> Output {
+        let tx = self.candidate.as_mut().ok_or("configure terminal first")?;
         let r = StaticRoute {
             destination: prefix(args[args.len() - 2])?,
             gateway: args[args.len() - 1]
                 .parse()
                 .map_err(|_| "invalid gateway")?,
         };
-        tx.update(&m.config.routes,r,|value| match (args[0]=="no",value){
-            (true,None)=>Err(nos_platform::config::tables::ConfigError::Invalid("route absent")),
-            (false,Some(_))=>Err(nos_platform::config::tables::ConfigError::Invalid("duplicate static route")),
-            (delete,_)=>Ok((!delete).then_some(())),
-        }).map_err(crate::running::error)?;
+        tx.update(&m.config.routes, r, |value| {
+            match (args[0] == "no", value) {
+                (true, None) => Err(nos_platform::config::tables::ConfigError::Invalid(
+                    "route absent",
+                )),
+                (false, Some(_)) => Err(nos_platform::config::tables::ConfigError::Invalid(
+                    "duplicate static route",
+                )),
+                (delete, _) => Ok((!delete).then_some(())),
+            }
+        })
+        .map_err(crate::running::error)?;
         Ok("candidate updated".into())
     }
 }

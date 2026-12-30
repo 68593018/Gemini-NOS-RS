@@ -1,13 +1,13 @@
 //! Test composition only. All configuration comes through a standalone client.
 use nos_forwarding as forwarding;
 use nos_interface as interface;
-use nos_management::Running;
+use nos_management::Configuration;
 use nos_management::server::{Management, Queries, Server};
 use nos_model_forwarding::FibTable;
 use nos_model_interface::InterfaceTable;
 use nos_model_route::RibTable;
 use nos_platform::{
-    config::Config,
+    config::tables::HistoryLimits,
     data::{Table, share_table},
     linux::{self, Events, Linux},
 };
@@ -66,11 +66,24 @@ async fn run() {
     let path = fs::canonicalize(".").unwrap().join(file("sock"));
     linux::set_forwarding(true).unwrap();
     let baseline = resources(&node);
-    let c = Arc::new(Config::new(Running::default()).unwrap());
+    let c = Arc::new(
+        Configuration::product(
+            &file("startup"),
+            HistoryLimits {
+                records: 128,
+                keys: 10000,
+            },
+        )
+        .unwrap(),
+    );
     let (w, t) = share_table(Table::<InterfaceTable>::new());
-    let (im, iq) =
-        interface::Manager::projected(c.subscribe(), |p| &p.interfaces, w, t.clone(), sockets)
-            .unwrap();
+    let (im, iq) = interface::Manager::new(
+        c.interfaces.subscribe(256.try_into().unwrap()).unwrap(),
+        w,
+        t.clone(),
+        sockets,
+    )
+    .unwrap();
     let (is, ir) = oneshot::channel();
     let ij = tokio::spawn(im.run(ir));
     let (_ib, r) = watch::channel(route::Input {
@@ -79,8 +92,7 @@ async fn run() {
     });
     let (w, t) = share_table(Table::<RibTable>::new());
     let (rm, rq) = route::Manager::new(
-        c.subscribe(),
-        |p| &p.routes,
+        c.routes.subscribe(256.try_into().unwrap()).unwrap(),
         r,
         1.try_into().unwrap(),
         w,

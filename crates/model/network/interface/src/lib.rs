@@ -32,43 +32,43 @@ pub struct Interfaces(pub BTreeMap<String, Settings>);
 
 pub struct InterfaceConfigTable;
 impl TableSpec for InterfaceConfigTable {
-    type Key=String;
-    type Entry=Settings;
-    const NAME:&'static str="interface.config";
+    type Key = String;
+    type Entry = Settings;
+    const NAME: &'static str = "interface.config";
 }
 impl InterfaceConfigTable {
-    pub fn check(name:&str,value:Option<&Settings>)->Result<(),&'static str>{
-            if name.is_empty()
-                || name.len() > 15
-                || matches!(name, "." | "..")
-                || name
-                    .chars()
-                    .any(|c| c.is_control() || c.is_whitespace() || matches!(c, '/' | ':'))
+    pub fn check(name: &str, value: Option<&Settings>) -> Result<(), &'static str> {
+        if name.is_empty()
+            || name.len() > 15
+            || matches!(name, "." | "..")
+            || name
+                .chars()
+                .any(|c| c.is_control() || c.is_whitespace() || matches!(c, '/' | ':'))
+        {
+            return Err("invalid interface name");
+        }
+        let Some(s) = value else { return Ok(()) };
+        if s.mtu.is_some_and(|m| !(68..=65535).contains(&m)) {
+            return Err("invalid IPv4 MTU");
+        }
+        let mut seen = BTreeSet::new();
+        for a in &s.addresses {
+            if a.length > 32
+                || a.ip.octets()[0] == 0
+                || a.ip.octets()[0] >= 224
+                || !seen.insert(a.ip)
             {
-                return Err("invalid interface name");
+                return Err("invalid or duplicate IPv4 address");
             }
-let Some(s)=value else{return Ok(())};
- if s.mtu.is_some_and(|m| !(68..=65535).contains(&m)) {
-                return Err("invalid IPv4 MTU");
-            }
-            let mut seen = BTreeSet::new();
-            for a in &s.addresses {
-                if a.length > 32
-                    || a.ip.octets()[0] == 0
-                    || a.ip.octets()[0] >= 224
-                    || !seen.insert(a.ip)
-                {
-                    return Err("invalid or duplicate IPv4 address");
-                }
-            }
-Ok(())
+        }
+        Ok(())
     }
 }
 impl Validate for Interfaces {
     type Error = String;
     fn validate(&self) -> Result<(), String> {
         for (name, s) in &self.0 {
-            InterfaceConfigTable::check(name,Some(s)).map_err(|e|format!("{name}: {e}"))?;
+            InterfaceConfigTable::check(name, Some(s)).map_err(|e| format!("{name}: {e}"))?;
         }
         Ok(())
     }

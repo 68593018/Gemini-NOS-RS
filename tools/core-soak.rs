@@ -1,5 +1,5 @@
 //! P8. One writer with bounded churn and two independent progress witnesses.
-use nos_platform::config::{Config, Validate};
+use nos_platform::config::tables::ConfigTables;
 use nos_platform::data::*;
 use std::sync::{
     Arc,
@@ -14,15 +14,12 @@ impl TableSpec for Rows {
     type Entry = u64;
     const NAME: &'static str = "soak";
 }
-#[derive(Clone)]
-struct Revision(u64);
-impl Validate for Revision {
-    type Error = ();
-    fn validate(&self) -> Result<(), ()> {
-        Ok(())
-    }
+struct Revision;
+impl TableSpec for Revision {
+    type Key = u8;
+    type Entry = Arc<u64>;
+    const NAME: &'static str = "revision";
 }
-
 fn main() {
     let args: Vec<usize> = std::env::args()
         .skip(1)
@@ -34,7 +31,15 @@ fn main() {
     assert!(batch > 1 && batch <= n && seconds > 0);
     let duration = Duration::from_secs(seconds as u64);
     let (mut w, r) = share_table(Table::<Rows>::new());
-    let config = Config::new(Revision(0)).unwrap();
+    let mut b = ConfigTables::default();
+    let token = b
+        .register::<Revision, _>(
+            std::collections::BTreeMap::from([(0, Arc::new(0))]),
+            |_, _| Ok(()),
+        )
+        .unwrap();
+    let config = b.freeze().unwrap();
+    let revision = config.table(&token).unwrap();
     let mut fast = r.subscribe(NonZeroUsize::new(n).unwrap()).unwrap();
     fast.resync(|_, _| {}).unwrap();
     let progress = Arc::new(AtomicU64::new(0));
@@ -114,12 +119,20 @@ fn main() {
         total += 1;
         w.upsert((total - 1) as usize % n, total).unwrap();
         assert_eq!(metrics::take()[3], 1);
-        let old = Arc::downgrade(&config.snapshot());
+        let old = revision
+            .with_entry(&0, |v| Arc::downgrade(v.unwrap()))
+            .unwrap();
         let mut tx = config.begin();
-        tx.edit().0 = total;
+        tx.edit(&revision, 0, Some(Arc::new(total))).unwrap();
         rounds += 1;
-        let s = config.commit(tx).unwrap();
-        assert_eq!((s.version(), s.value().0), (rounds, total));
+        let s = config.commit(&mut tx).unwrap();
+        assert_eq!(
+            (
+                s.version,
+                revision.with_entry(&0, |v| **v.unwrap()).unwrap()
+            ),
+            (rounds, total)
+        );
         assert!(old.upgrade().is_none());
         max_cycle = max_cycle.max(cycle.elapsed().as_micros());
         if last.elapsed() >= Duration::from_secs(10) {

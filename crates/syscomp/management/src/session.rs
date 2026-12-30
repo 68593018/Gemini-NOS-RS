@@ -1,4 +1,3 @@
-
 use crate::{
     server::Management,
     transport::{self, IO_TIMEOUT, REQUEST, RESPONSE, Request, Response},
@@ -13,7 +12,7 @@ use tokio::{io::AsyncReadExt, net::UnixStream, time::timeout};
 #[derive(Default)]
 pub(crate) struct Session {
     pub candidate: Option<Candidate>,
-    pub base:u64,
+    pub base: u64,
     #[cfg(feature = "interface")]
     pub interface: Option<String>,
     pub close: bool,

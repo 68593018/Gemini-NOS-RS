@@ -2,9 +2,6 @@ use std::fs::{self, File, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
-
-
-
 #[derive(Debug)]
 pub enum StartupError<E> {
     Io(io::Error),
@@ -133,8 +130,8 @@ impl Drop for Temp {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::{config::tables::*,data::TableSpec};
-    use serde::{Serialize,Deserialize};
+    use crate::{config::tables::*, data::TableSpec};
+    use serde::{Deserialize, Serialize};
     use std::sync::Barrier;
     use std::{env, process, thread, time};
 
@@ -166,36 +163,76 @@ mod tests {
     }
 
     struct Model;
-    impl TableSpec for Model{type Key=u8;type Entry=u32;const NAME:&'static str="model";}
-    struct Fixture{ c:ConfigCenter,t:ConfigTable<Model> }
-    impl std::ops::Deref for Fixture{type Target=ConfigCenter;fn deref(&self)->&ConfigCenter{&self.c}}
-    fn open(path:Option<&Path>)->Result<Fixture,StartupError<ConfigError>>{
-        let mut b=ConfigTables::default();
-        b.history_limits(HistoryLimits{records:4,keys:4});
-        let mut rows=std::collections::BTreeMap::new();
-        if path.is_none(){rows.insert(0,1);}
-        let token=b.register_persistent::<Model,_>(rows,|_,v|if v==Some(&0){Err("zero")}else{Ok(())}).unwrap();
-        let c=if let Some(path)=path{b.startup(path,|_|Ok(()))?}else{b.freeze().unwrap()};
-        Ok(Fixture{t:c.table(&token).unwrap(),c})
+    impl TableSpec for Model {
+        type Key = u8;
+        type Entry = u32;
+        const NAME: &'static str = "model";
     }
-    fn set(c:&Fixture,n:u32){
-        let mut tx=c.begin();tx.edit(&c.t,0,Some(n)).unwrap();c.commit(&mut tx).unwrap();
+    struct Fixture {
+        c: ConfigCenter,
+        t: ConfigTable<Model>,
     }
-    fn check(path:&Path,version:u64,value:u32){
-        let c=open(Some(path)).unwrap();
-        assert_eq!(c.with_running(|v|Ok((v.version(),v.with_entry(&c.t,&0,|s|s.copied())?))).unwrap(),(version,Some(value)));
+    impl std::ops::Deref for Fixture {
+        type Target = ConfigCenter;
+        fn deref(&self) -> &ConfigCenter {
+            &self.c
+        }
+    }
+    fn open(path: Option<&Path>) -> Result<Fixture, StartupError<ConfigError>> {
+        let mut b = ConfigTables::default();
+        b.history_limits(HistoryLimits {
+            records: 4,
+            keys: 4,
+        });
+        let mut rows = std::collections::BTreeMap::new();
+        if path.is_none() {
+            rows.insert(0, 1);
+        }
+        let token =
+            b.register_persistent::<Model, _>(rows, |_, v| {
+                if v == Some(&0) { Err("zero") } else { Ok(()) }
+            })
+            .unwrap();
+        let c = if let Some(path) = path {
+            b.startup(path, |_| Ok(()))?
+        } else {
+            b.freeze().unwrap()
+        };
+        Ok(Fixture {
+            t: c.table(&token).unwrap(),
+            c,
+        })
+    }
+    fn set(c: &Fixture, n: u32) {
+        let mut tx = c.begin();
+        tx.edit(&c.t, 0, Some(n)).unwrap();
+        c.commit(&mut tx).unwrap();
+    }
+    fn check(path: &Path, version: u64, value: u32) {
+        let c = open(Some(path)).unwrap();
+        assert_eq!(
+            c.with_running(|v| Ok((v.version(), v.with_entry(&c.t, &0, |s| s.copied())?)))
+                .unwrap(),
+            (version, Some(value))
+        );
     }
     #[test]
-    fn startup_default_save_commit_rollback_and_restart(){
-        let dir=Dir::new();let path=dir.path();
-        let c=open(Some(&path)).unwrap();
-        assert_eq!(c.t.with_entry(&0,|s|s.copied()),Ok(None));
-        set(&c,2);assert!(!path.exists());assert_eq!(c.save(&path).unwrap(),1);
-        set(&c,3);check(&path,1,2);
-        assert_eq!(c.rollback(0).unwrap().version,3);
-        check(&path,1,2);
-        let restarted=open(Some(&path)).unwrap();set(&restarted,4);
-        assert_eq!(restarted.save(&path).unwrap(),2);check(&path,2,4);
+    fn startup_default_save_commit_rollback_and_restart() {
+        let dir = Dir::new();
+        let path = dir.path();
+        let c = open(Some(&path)).unwrap();
+        assert_eq!(c.t.with_entry(&0, |s| s.copied()), Ok(None));
+        set(&c, 2);
+        assert!(!path.exists());
+        assert_eq!(c.save(&path).unwrap(), 1);
+        set(&c, 3);
+        check(&path, 1, 2);
+        assert_eq!(c.rollback(0).unwrap().version, 3);
+        check(&path, 1, 2);
+        let restarted = open(Some(&path)).unwrap();
+        set(&restarted, 4);
+        assert_eq!(restarted.save(&path).unwrap(), 2);
+        check(&path, 2, 4);
     }
     #[test]
     fn reject_corruption_incompatible_invalid_and_handle_exhaustion() {
@@ -218,7 +255,9 @@ mod tests {
         let write = |format: u32, value: u8| {
             let mut body = format.to_le_bytes().to_vec();
             body.extend(u64::MAX.to_le_bytes());
-            body.extend(b"[\"model\",1]\n[0,");body.push(value);body.extend(b"]\n");
+            body.extend(b"[\"model\",1]\n[0,");
+            body.push(value);
+            body.extend(b"]\n");
             body.extend(checksum(&body).to_le_bytes());
             fs::write(&path, body).unwrap();
         };
@@ -227,14 +266,21 @@ mod tests {
         write(2, b'?');
         assert!(matches!(load(), Err(StartupError::Json(_))));
         write(2, b'0');
-        assert!(matches!(load(), Err(StartupError::Invalid(ConfigError::Invalid("zero")))));
+        assert!(matches!(
+            load(),
+            Err(StartupError::Invalid(ConfigError::Invalid("zero")))
+        ));
         write(2, b'1');
         let c = load().unwrap();
         assert!(matches!(
-            {let mut t=c.begin();t.edit(&c.t,0,Some(2)).unwrap();c.commit(&mut t)},
+            {
+                let mut t = c.begin();
+                t.edit(&c.t, 0, Some(2)).unwrap();
+                c.commit(&mut t)
+            },
             Err(ConfigError::VersionExhausted)
         ));
-        assert_eq!(c.with_running(|v|Ok(v.version())).unwrap(), u64::MAX);
+        assert_eq!(c.with_running(|v| Ok(v.version())).unwrap(), u64::MAX);
     }
 
     #[test]
@@ -270,22 +316,31 @@ mod tests {
             }
         }
         assert!(matches!(c.save(&dir.0), Err(StartupError::Io(_))));
-        assert_eq!(c.with_running(|v|Ok(v.version())).unwrap(), 1);
+        assert_eq!(c.with_running(|v| Ok(v.version())).unwrap(), 1);
     }
 
     #[test]
     fn lossy_serialization_never_replaces_startup() {
-        #[derive(Clone,Serialize, Deserialize, PartialEq)]
+        #[derive(Clone, Serialize, Deserialize, PartialEq)]
         struct Lossy {
             #[serde(skip)]
             value: u32,
         }
         struct Table;
-        impl TableSpec for Table{type Key=u8;type Entry=Lossy;const NAME:&'static str="lossy";}
-        let dir=Dir::new();let path=dir.path();
-        let mut b=ConfigTables::default();
-        b.register_persistent::<Table,_>(std::collections::BTreeMap::from([(0,Lossy{value:1})]),|_,_|Ok(())).unwrap();
-        let c=b.freeze().unwrap();
+        impl TableSpec for Table {
+            type Key = u8;
+            type Entry = Lossy;
+            const NAME: &'static str = "lossy";
+        }
+        let dir = Dir::new();
+        let path = dir.path();
+        let mut b = ConfigTables::default();
+        b.register_persistent::<Table, _>(
+            std::collections::BTreeMap::from([(0, Lossy { value: 1 })]),
+            |_, _| Ok(()),
+        )
+        .unwrap();
+        let c = b.freeze().unwrap();
         assert!(matches!(c.save(&path), Err(StartupError::LossyEncoding)));
         assert!(!path.exists());
     }

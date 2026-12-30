@@ -229,30 +229,43 @@ impl ConfigCenter {
     /// Synchronous. One instance owns the destination. DirectorySync means visible
     /// replacement with uncertain durability.
     pub fn save(&self, path: &Path) -> Result<u64> {
-        self.save_with(path, |_| Ok(()))
+        self.save_timed(path).map(|x| x.0)
     }
+    /// Saved revision and time spent encoding within the transaction read scope.
+    pub fn save_timed(&self, path: &Path) -> Result<(u64, std::time::Duration)> {
+        self.write_snapshot(path, |_| Ok(()))
+    }
+    #[cfg(test)]
     pub(in crate::config) fn save_with(
         &self,
         path: &Path,
         before: impl FnMut(Stage) -> io::Result<()>,
     ) -> Result<u64> {
+        self.write_snapshot(path, before).map(|x| x.0)
+    }
+    fn write_snapshot(
+        &self,
+        path: &Path,
+        before: impl FnMut(Stage) -> io::Result<()>,
+    ) -> Result<(u64, std::time::Duration)> {
         transaction::idle().map_err(Error::Invalid)?;
         self.complete()?;
         let _order = self.saves.lock().map_err(|_| Error::SavePoisoned)?;
-        let (version, body) = self
+        let (version, body, elapsed) = self
             .with_running(|view| {
                 catch_unwind(AssertUnwindSafe(|| -> Result<_> {
+                    let start = std::time::Instant::now();
                     let mut out = FORMAT.to_le_bytes().to_vec();
                     out.extend(view.version().to_le_bytes());
                     for codec in self.codecs.values() {
                         codec.encode(self, &mut out)?;
                     }
-                    Ok((view.version(), out))
+                    Ok((view.version(), out, start.elapsed()))
                 }))
                 .map_err(|_| self.instance.fail(ConfigError::Panicked))
             })
             .map_err(Error::Invalid)??;
         persistence::replace(path, body, before)?;
-        Ok(version)
+        Ok((version, elapsed))
     }
 }

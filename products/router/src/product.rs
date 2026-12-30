@@ -48,24 +48,32 @@ fn private_path(path: &Path) -> Result<PathBuf, String> {
     Ok(fs::canonicalize(dir).map_err(|e| e.to_string())?.join(name))
 }
 
-fn load(path:&Path,start:Instant)->Result<(Arc<Configuration>,&'static str),String>{
-    let source=match fs::symlink_metadata(path){
-        Ok(m) if m.is_file()=>"file",
-        Ok(_)=>return Err(format!("Startup {path:?} must be a regular file")),
-        Err(e) if e.kind()==io::ErrorKind::NotFound=>"empty",
-        Err(e)=>return Err(format!("Startup {path:?}: {e}")),
+fn load(path: &Path, start: Instant) -> Result<(Arc<Configuration>, &'static str), String> {
+    let source = match fs::symlink_metadata(path) {
+        Ok(m) if m.is_file() => "file",
+        Ok(_) => return Err(format!("Startup {path:?} must be a regular file")),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => "empty",
+        Err(e) => return Err(format!("Startup {path:?}: {e}")),
     };
-    fn limit(key:&str,default:usize)->Result<usize,String>{
-        match std::env::var(key){
-            Ok(v)=>v.parse().map_err(|_|format!("invalid {key}")),
-            Err(std::env::VarError::NotPresent)=>Ok(default),
-            Err(e)=>Err(e.to_string()),
+    fn limit(key: &str, default: usize) -> Result<usize, String> {
+        match std::env::var(key) {
+            Ok(v) => v.parse().map_err(|_| format!("invalid {key}")),
+            Err(std::env::VarError::NotPresent) => Ok(default),
+            Err(e) => Err(e.to_string()),
         }
     }
-    let limits=HistoryLimits{records:limit("NOS_HISTORY_RECORDS",128)?,keys:limit("NOS_HISTORY_KEYS",10000)?};
-    let config=Configuration::product(path,limits).map_err(|e|format!("Startup {path:?}: {e}"))?;
-    eprintln!("running_us={} source={source} version={} history={limits:?}",start.elapsed().as_micros(),config.version()?);
-    Ok((Arc::new(config),source))
+    let limits = HistoryLimits {
+        records: limit("NOS_HISTORY_RECORDS", 128)?,
+        keys: limit("NOS_HISTORY_KEYS", 10000)?,
+    };
+    let config =
+        Configuration::product(path, limits).map_err(|e| format!("Startup {path:?}: {e}"))?;
+    eprintln!(
+        "running_us={} source={source} version={} history={limits:?}",
+        start.elapsed().as_micros(),
+        config.version()?
+    );
+    Ok((Arc::new(config), source))
 }
 
 fn environment(enable: bool) -> Result<(), String> {
@@ -120,7 +128,10 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
     let version = config.version()?;
     let (iw, it) = share_table(Table::<InterfaceTable>::new());
     let (im, iq) = interface::Manager::new(
-        config.interfaces.subscribe(256.try_into().unwrap()).map_err(|e|format!("Interface subscription: {e:?}"))?,
+        config
+            .interfaces
+            .subscribe(256.try_into().unwrap())
+            .map_err(|e| format!("Interface subscription: {e:?}"))?,
         iw,
         it.clone(),
         sockets,
@@ -133,7 +144,10 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
     });
     let (rw, rt) = share_table(Table::<RibTable>::new());
     let (rm, rq) = route::Manager::new(
-        config.routes.subscribe(256.try_into().unwrap()).map_err(|e|format!("Route subscription: {e:?}"))?,
+        config
+            .routes
+            .subscribe(256.try_into().unwrap())
+            .map_err(|e| format!("Route subscription: {e:?}"))?,
         inputs,
         256.try_into().unwrap(),
         rw,

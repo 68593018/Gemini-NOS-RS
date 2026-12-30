@@ -85,14 +85,15 @@ impl Session {
                 forwarding::show(&m.queries.forwarding, domain, rest, ns)
             }
             #[cfg(feature = "interface")]
-            ["interface", _] | ["no","interface",_]
+            ["interface", _]
+            | ["no", "interface", _]
             | ["ip", "address", _]
             | ["no", "ip", "address", _]
             | ["mtu", _]
             | ["shutdown"]
-            | ["no", "shutdown"] => self.edit_interface(m,args),
+            | ["no", "shutdown"] => self.edit_interface(m, args),
             #[cfg(feature = "route")]
-            ["ip", "route", _, _] | ["no", "ip", "route", _, _] => self.edit_route(m,args),
+            ["ip", "route", _, _] | ["no", "ip", "route", _, _] => self.edit_route(m, args),
             _ => self.config(m, args),
         }
     }

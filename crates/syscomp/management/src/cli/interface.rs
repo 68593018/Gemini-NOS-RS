@@ -3,47 +3,51 @@ use nos_interface::Query;
 use nos_model_interface::{Address, Admin};
 
 impl Session {
-    pub(super) fn edit_interface(&mut self,m:&Management, args: &[&str]) -> Output {
-        use nos_platform::config::tables::ConfigError::Invalid;
+    pub(super) fn edit_interface(&mut self, m: &Management, args: &[&str]) -> Output {
         use crate::running::error;
-        let tx=self.candidate.as_mut().ok_or("configure terminal first")?;
-        let table=&m.config.interfaces;
-        if let ["no","interface",name]=args{
-            tx.edit(table,name.to_string(),None).map_err(error)?;
-            self.interface=None;
+        use nos_platform::config::tables::ConfigError::Invalid;
+        let tx = self.candidate.as_mut().ok_or("configure terminal first")?;
+        let table = &m.config.interfaces;
+        if let ["no", "interface", name] = args {
+            tx.edit(table, name.to_string(), None).map_err(error)?;
+            self.interface = None;
             return Ok("candidate updated".into());
         }
-        if let ["interface",name]=args{
-            tx.update(table,name.to_string(),|v|Ok(Some(v.unwrap_or_default()))).map_err(error)?;
-            self.interface=Some(name.to_string());
+        if let ["interface", name] = args {
+            tx.update(table, name.to_string(), |v| Ok(Some(v.unwrap_or_default())))
+                .map_err(error)?;
+            self.interface = Some(name.to_string());
             return Ok(format!("interface {name}"));
         }
-        let name=self.interface.as_ref().ok_or("select interface first")?;
-        tx.update(table,name.clone(),|old|{
-        let mut s=old.ok_or(Invalid("unknown interface"))?;
-        match args {
-            ["shutdown"] => s.admin = Some(Admin::Down),
-            ["no", "shutdown"] => s.admin = Some(Admin::Up),
-            ["mtu", v] => s.mtu = Some(v.parse().map_err(|_| Invalid("invalid MTU"))?),
-            ["ip", "address", a] | ["no", "ip", "address", a] => {
-                let (ip, length) = cidr(a).map_err(|_|Invalid("invalid CIDR"))?;
-                let addr = Address { ip, length };
-                if args[0] == "no" {
-                    let pos = s
-                        .addresses
-                        .iter()
-                        .position(|x| *x == addr)
-                        .ok_or(Invalid("address absent"))?;
-                    s.addresses.remove(pos);
-                } else if s.addresses.len() < 32 {
-                    s.addresses.push(addr)
-                } else {
-                    return Err(Invalid("address limit"));
+        let name = self.interface.as_ref().ok_or("select interface first")?;
+        tx.update(table, name.clone(), |old| {
+            let mut s = old.ok_or(Invalid("unknown interface"))?;
+            match args {
+                ["shutdown"] => s.admin = Some(Admin::Down),
+                ["no", "shutdown"] => s.admin = Some(Admin::Up),
+                ["mtu", v] => s.mtu = Some(v.parse().map_err(|_| Invalid("invalid MTU"))?),
+                ["ip", "address", a] | ["no", "ip", "address", a] => {
+                    let (ip, length) = cidr(a).map_err(|_| Invalid("invalid CIDR"))?;
+                    let addr = Address { ip, length };
+                    if args[0] == "no" {
+                        let pos = s
+                            .addresses
+                            .iter()
+                            .position(|x| *x == addr)
+                            .ok_or(Invalid("address absent"))?;
+                        s.addresses.remove(pos);
+                    } else if s.addresses.len() < 32 {
+                        s.addresses.push(addr)
+                    } else {
+                        return Err(Invalid("address limit"));
+                    }
                 }
+                _ => return Err(Invalid("invalid interface command")),
             }
-            _ => return Err(Invalid("invalid interface command")),
-        }
-        Ok(Some(s))}).map_err(error)?;Ok("candidate updated".into())
+            Ok(Some(s))
+        })
+        .map_err(error)?;
+        Ok("candidate updated".into())
     }
 }
 pub(super) fn show(q: &Query, args: &[&str], ns: &mut u64) -> Output {

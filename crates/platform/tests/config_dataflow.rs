@@ -3,7 +3,11 @@ use nos_platform::data::{SubscriptionUpdate, Table, TableSpec, share_table};
 use std::num::NonZeroUsize;
 
 struct Desired;
-impl TableSpec for Desired {type Key=u32;type Entry=u32;const NAME:&'static str="desired";}
+impl TableSpec for Desired {
+    type Key = u32;
+    type Entry = u32;
+    const NAME: &'static str = "desired";
+}
 struct Observed;
 impl TableSpec for Observed {
     type Key = u32;
@@ -18,23 +22,31 @@ fn successful_commit_precedes_business_and_public_state() {
         .build()
         .unwrap()
         .block_on(async {
-            let mut b=ConfigTables::default();
-            let r=b.register::<Desired,_>(std::collections::BTreeMap::from([(1,3)]),|_,_|Ok(())).unwrap();
-            let c=b.freeze().unwrap();let t=c.table(&r).unwrap();
-            let mut configs=t.subscribe(NonZeroUsize::MIN).unwrap();
-            assert_eq!(configs.resync(|_,_|Ok(())).unwrap(),0);
+            let mut b = ConfigTables::default();
+            let r = b
+                .register::<Desired, _>(std::collections::BTreeMap::from([(1, 3)]), |_, _| Ok(()))
+                .unwrap();
+            let c = b.freeze().unwrap();
+            let t = c.table(&r).unwrap();
+            let mut configs = t.subscribe(NonZeroUsize::MIN).unwrap();
+            assert_eq!(configs.resync(|_, _| Ok(())).unwrap(), 0);
             let (mut writer, reader) = share_table(Table::<Observed>::new());
             let mut states = reader.subscribe(NonZeroUsize::MIN).unwrap();
             states.resync(|_, _| unreachable!()).unwrap();
             let (release, wait) = tokio::sync::oneshot::channel();
             let worker = tokio::spawn(async move {
-                let mut n=0;let SubscriptionUpdate::Changes{version,..}=configs.next_with(|_,v|n=*v.unwrap()).await.unwrap() else{panic!()};
+                let mut n = 0;
+                let SubscriptionUpdate::Changes { version, .. } =
+                    configs.next_with(|_, v| n = *v.unwrap()).await.unwrap()
+                else {
+                    panic!()
+                };
                 wait.await.unwrap();
                 let calculated = n * 2;
                 writer.insert(1, (version, calculated)).unwrap();
             });
             let mut tx = c.begin();
-            tx.edit(&t,1,Some(9)).unwrap();
+            tx.edit(&t, 1, Some(9)).unwrap();
             assert_eq!(c.commit(&mut tx).unwrap().version, 1);
             assert_eq!(reader.len(), Ok(0));
             release.send(()).unwrap();

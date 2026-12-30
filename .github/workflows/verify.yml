@@ -1,7 +1,7 @@
 name: Verify
 on:
   push:
-    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26]
+    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26, rs-t27]
   pull_request:
   workflow_dispatch:
 
@@ -82,10 +82,20 @@ jobs:
           cat target/verification/t25/{perf,memory,pair,isolated,latency}.csv
       - name: RS-T26 history and startup
         run: |
-          scripts/t26.sh check
+          cargo test --locked --release -p nos-platform --lib config::tables
+          cargo test --locked --release -p nos-platform --test history
+          cargo run --locked --release -p nos-platform --example t26
+          python3 tools/t25/boundary.py
           scripts/t26.sh perf
           scripts/t26.sh pair
           cat target/verification/t26/{raw,pair}.csv
+      - name: RS-T27 production configuration and conversion
+        run: |
+          scripts/t27.sh build
+          scripts/t27.sh check
+          target/release/examples/model27 10000 > target/verification/t27/model-10000.csv
+          cat target/verification/t27/model-10000.csv
+          sudo -n env PYTHONPATH="$PWD/scripts" python3 -Bu tools/t27/sessions.py > target/verification/t27/sessions.log
       - name: Record verified revision
         run: |
           {
@@ -105,4 +115,5 @@ jobs:
             target/verification/t24/**
             target/verification/t25/**
             target/verification/t26/**
+            target/verification/t27/**
             target/verification/perf-*/**

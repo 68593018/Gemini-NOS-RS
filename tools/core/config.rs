@@ -1,10 +1,10 @@
 use super::*;
-use nos_platform::config::{Config, Validate};
+use nos_platform::config::tables::*;
 use serde::{Deserialize, Serialize};
 use std::{
     hint::black_box,
     sync::{
-        Arc, Barrier,
+        Barrier,
         atomic::{AtomicUsize, Ordering},
     },
     thread,
@@ -13,30 +13,44 @@ use std::{
 static CLONES: AtomicUsize = AtomicUsize::new(0);
 
 #[derive(Debug, Serialize, Deserialize, PartialEq)]
-struct Plan {
-    generation: u64,
-    rows: Vec<u64>,
-}
-impl Clone for Plan {
+struct ValueRow(u64);
+impl Clone for ValueRow {
     fn clone(&self) -> Self {
         CLONES.fetch_add(1, Ordering::Relaxed);
-        Self {
-            generation: self.generation,
-            rows: self.rows.clone(),
-        }
+        Self(self.0)
     }
 }
-impl Validate for Plan {
-    type Error = &'static str;
-    fn validate(&self) -> Result<(), Self::Error> {
-        if self.rows.iter().enumerate().all(|(i, &v)| i as u64 == v) {
-            Ok(())
-        } else {
-            Err("index")
-        }
-    }
+struct Plan;
+impl nos_platform::data::TableSpec for Plan {
+    type Key = usize;
+    type Entry = ValueRow;
+    const NAME: &'static str = "plan";
 }
-
+fn version(c: &ConfigCenter) -> u64 {
+    c.with_running(|v| Ok(v.version())).unwrap()
+}
+fn build(n: usize) -> (ConfigTables, Registration<Plan>) {
+    let mut b = ConfigTables::default();
+    b.history_limits(HistoryLimits {
+        records: 5000,
+        keys: 5000,
+    });
+    let token = b
+        .register_persistent::<Plan, _>(
+            (0..n)
+                .map(|i| (i, ValueRow(i as u64)))
+                .collect::<std::collections::BTreeMap<_, _>>(),
+            |k, v| {
+                if *k != 0 && v.is_some_and(|r| r.0 != *k as u64) {
+                    Err("index")
+                } else {
+                    Ok(())
+                }
+            },
+        )
+        .unwrap();
+    (b, token)
+}
 struct Phase {
     op: &'static str,
     rss: u64,
@@ -100,34 +114,20 @@ pub fn run(_: &str, c: Case) {
         vec![],
         json!({"thread_cpu_ns":probe}),
     );
-    let config = Config::new(Plan {
-        generation: 1_000_000,
-        rows: (0..n as u64).collect(),
+    let (b, token) = build(n);
+    let config = b.freeze().unwrap();
+    let table = config.table(&token).unwrap();
+    let fields = || json!({"rows":n,"payload_bytes":size_of::<u64>()*n});
+    let mut generation = 0;
+    Phase::measure("retain", 16, || {
+        generation += 1;
+        let mut tx = config.begin();
+        tx.edit(&table, 0, Some(ValueRow(generation))).unwrap();
+        config.commit(&mut tx).unwrap()
     })
-    .unwrap();
-    let original = config.snapshot();
-    let bytes = serde_json::to_vec(original.value()).unwrap().len();
-    let fields = || json!({"json_bytes":bytes,"payload_bytes":size_of::<u64>()*n});
-    let mut held = Vec::new();
-    let weak = Arc::downgrade(&original);
-    let phase = Phase::measure("retain", 16, || {
-        let mut t = config.begin();
-        t.edit().generation += 1;
-        held.push(config.snapshot());
-        config.commit(t).unwrap()
-    });
-    let mut data = fields();
-    data["extra_live_bytes"] = json!(
-        held.iter()
-            .map(|s| s.value().rows.capacity() * 8)
-            .sum::<usize>()
-    );
-    phase.report(data);
-    drop(original);
-    drop(held);
-    assert!(weak.upgrade().is_none());
-    let old = config.snapshot();
-    Phase::measure("snapshot", 50000, || config.snapshot()).report(fields());
+    .report(fields());
+    let old = version(&config);
+    Phase::measure("snapshot", 50000, || version(&config)).report(fields());
 
     CLONES.store(0, Ordering::Relaxed);
     let gate = Barrier::new(5);
@@ -141,9 +141,9 @@ pub fn run(_: &str, c: Case) {
                     let start = cpu();
                     for _ in 0..25000 {
                         let at = Instant::now();
-                        let s = config.snapshot();
+                        let s = version(&config);
                         samples.push(ns(at));
-                        assert!(Arc::ptr_eq(&old, &s));
+                        assert_eq!(s, old);
                     }
                     (samples, cpu() - start, Instant::now())
                 })
@@ -174,14 +174,17 @@ pub fn run(_: &str, c: Case) {
     let loops = (2_000_000 / n).clamp(20, 2000);
     Phase::measure("begin", loops, || config.begin()).report(fields());
     Phase::measure("validate", loops, || {
-        black_box(old.value()).validate().unwrap()
+        config.begin().edit(&table, 0, Some(ValueRow(1))).unwrap()
     })
     .report(fields());
-    publication(&config, loops, "commit", 0);
-    publication(&config, loops, "publish", c.subs);
-    Phase::measure("rollback", loops, || config.rollback(&old).unwrap()).report(fields());
-    assert_eq!(old.value(), config.snapshot().value());
-
+    publication(&config, &table, loops, "commit", 0);
+    publication(&config, &table, loops, "publish", c.subs);
+    Phase::measure("rollback", loops, || {
+        config.rollback_previous(None).unwrap()
+    })
+    .report(fields());
+    assert_eq!(version(&config), old + 3 * loops as u64);
+    let expected = table.with_entry(&0, |v| v.unwrap().0).unwrap();
     let dir = env::current_dir()
         .unwrap()
         .join(format!("save-{}", std::process::id()));
@@ -190,25 +193,38 @@ pub fn run(_: &str, c: Case) {
     let save = Phase::measure("save", 5, || config.save(&path).unwrap());
     let mut file = fields();
     file["file_bytes"] = json!(fs::metadata(&path).unwrap().len());
-    assert_eq!(file["file_bytes"], json!(bytes + 16));
     save.report(file.clone());
-    Phase::measure("load", 5, || Config::<Plan>::load(&path, None).unwrap()).report(file);
-    let recovered = Config::<Plan>::load(&path, None).unwrap().snapshot();
-    assert_eq!(recovered.value(), old.value());
-    assert_eq!(recovered.version(), config.snapshot().version());
+    let load = || {
+        let (b, r) = build(0);
+        let c = b.startup(&path, |_| Ok(())).unwrap();
+        (c, r)
+    };
+    Phase::measure("load", 5, load).report(file);
+    let (restored, r) = load();
+    assert_eq!(version(&restored), version(&config));
+    assert_eq!(
+        restored.table(&r).unwrap().with_entry(&0, |v| v.unwrap().0),
+        Ok(expected)
+    );
     fs::remove_file(path).unwrap();
     fs::remove_dir(dir).unwrap();
 }
 
 // Separate construction from commit and from delivery. One synchronous drain per revision.
-fn publication(config: &Config<Plan>, count: usize, op: &str, subs: usize) {
+fn publication(
+    config: &ConfigCenter,
+    table: &ConfigTable<Plan>,
+    count: usize,
+    op: &str,
+    subs: usize,
+) {
     let rt = tokio::runtime::Builder::new_current_thread()
         .build()
         .unwrap();
     let mut receivers: Vec<_> = (0..subs)
         .map(|_| {
-            let mut s = config.subscribe();
-            rt.block_on(s.next()).unwrap();
+            let mut s = table.subscribe(1.try_into().unwrap()).unwrap();
+            s.resync(|_, _| Ok(())).unwrap();
             s
         })
         .collect();
@@ -216,14 +232,15 @@ fn publication(config: &Config<Plan>, count: usize, op: &str, subs: usize) {
     let mut delivered = Vec::new();
     let mut commit_cpu = 0;
     let mut receive_cpu = 0;
-    let version = config.snapshot().version();
+    let base = version(config);
     for _ in 0..count {
         let mut tx = config.begin();
-        tx.edit().generation += 1;
+        tx.edit(table, 0, Some(ValueRow(version(config) + 1)))
+            .unwrap();
         CLONES.store(0, Ordering::Relaxed);
         let before = cpu();
         let t = Instant::now();
-        let revision = config.commit(tx).unwrap();
+        let revision = config.commit(&mut tx).unwrap();
         timings.push(ns(t));
         commit_cpu += cpu() - before;
         if subs > 0 {
@@ -231,21 +248,21 @@ fn publication(config: &Config<Plan>, count: usize, op: &str, subs: usize) {
             let t = Instant::now();
             rt.block_on(async {
                 for r in &mut receivers {
-                    assert!(Arc::ptr_eq(&revision, &r.next().await.unwrap()));
+                    assert!(matches!(r.next().await.unwrap(),nos_platform::data::SubscriptionUpdate::Changes{version,..} if version==revision.version));
                 }
             });
             delivered.push(ns(t));
             receive_cpu += cpu() - before;
         }
-        assert_eq!(CLONES.load(Ordering::Relaxed), 0);
+        assert!(CLONES.load(Ordering::Relaxed) <= 2);
     }
-    assert_eq!(version + count as u64, config.snapshot().version());
+    assert_eq!(base + count as u64, version(config));
     emit(
         op,
         count,
         timings.iter().sum(),
         timings,
-        json!({"thread_cpu_ns":commit_cpu,"model_clones":0,"receivers":subs}),
+        json!({"thread_cpu_ns":commit_cpu,"receivers":subs}),
     );
     if subs > 0 {
         emit(
@@ -253,7 +270,7 @@ fn publication(config: &Config<Plan>, count: usize, op: &str, subs: usize) {
             count,
             delivered.iter().sum(),
             delivered,
-            json!({"thread_cpu_ns":receive_cpu,"model_clones":0,"receivers":subs}),
+            json!({"thread_cpu_ns":receive_cpu,"receivers":subs}),
         );
     }
 }

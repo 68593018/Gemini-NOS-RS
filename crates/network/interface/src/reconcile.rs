@@ -134,7 +134,8 @@ impl Manager {
         }
         for (name, s) in desired {
             let Some(actual) = rows.get(name) else {
-                self.failures.insert(name.clone(),"interface absent".into());
+                self.failures
+                    .insert(name.clone(), "interface absent".into());
                 continue;
             };
             let i = actual.index;
@@ -242,12 +243,23 @@ mod tests {
     #[test]
     fn duplicate_events_do_not_republish_or_transfer_ownership() {
         let (w, r) = share_table(Table::<InterfaceTable>::new());
-        let mut b=ConfigTables::default();let i=register_config(&mut b).unwrap();let c=b.freeze().unwrap();
-        let (mut m, q) = Manager::new(c.table(&i).unwrap().subscribe(1.try_into().unwrap()).unwrap(), w, r.clone(), || unreachable!()).unwrap();
+        let mut b = ConfigTables::default();
+        let i = register_config(&mut b).unwrap();
+        let c = b.freeze().unwrap();
+        let (mut m, q) = Manager::new(
+            c.table(&i)
+                .unwrap()
+                .subscribe(1.try_into().unwrap())
+                .unwrap(),
+            w,
+            r.clone(),
+            || unreachable!(),
+        )
+        .unwrap();
         let rows: Rows = [("test0".into(), state(link(None)))].into();
         for _ in 0..2 {
             assert!(m.observe(Event::LinkUpsert(link(None))));
-            m.confirm(&c.snapshot(), rows.clone()).unwrap();
+            m.confirm(&Intent::default(), rows.clone()).unwrap();
         }
         assert_eq!(q.report().updates, 1);
         assert_eq!(r.version().unwrap(), 1);

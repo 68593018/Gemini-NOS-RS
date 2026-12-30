@@ -144,7 +144,12 @@ impl Server {
         sessions.shutdown().await;
         // A cancelled session can leave spawn_blocking running. Its permit
         // stays inside the closure until the filesystem operation has ended.
-        let _drained=self.management.disk.acquire().await.map_err(io::Error::other)?;
+        let _drained = self
+            .management
+            .disk
+            .acquire()
+            .await
+            .map_err(io::Error::other)?;
         Ok(())
     }
 }
@@ -168,7 +173,9 @@ mod tests {
                 fs::set_permissions(&dir, fs::Permissions::from_mode(0o700)).unwrap();
                 let path = dir.join("cli.sock");
                 let m = Arc::new(Management::new(
-                    Arc::new(Configuration::open(&dir.join("startup"),Default::default()).unwrap()),
+                    Arc::new(
+                        Configuration::open(&dir.join("startup"), Default::default()).unwrap(),
+                    ),
                     Queries {},
                     dir.join("startup"),
                 ));

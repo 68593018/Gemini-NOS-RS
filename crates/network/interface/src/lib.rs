@@ -3,8 +3,8 @@
 mod reconcile;
 use nos_model_interface::{Address, InterfaceConfigTable, InterfaceTable, Interfaces, State};
 use nos_platform::{
-    config::tables::{ConfigSubscription,ConfigTables,Registration,ConfigError},
-    data::{SubscriptionUpdate,Mutation, Poisoned, ReadHandle, WriteHandle},
+    config::tables::{ConfigError, ConfigSubscription, ConfigTables, Registration},
+    data::{Mutation, Poisoned, ReadHandle, SubscriptionUpdate, WriteHandle},
     linux::{self, Event, Events, Linux},
 };
 use std::{
@@ -67,23 +67,46 @@ impl From<Poisoned> for Error {
     }
 }
 
-pub fn register_config(b:&mut ConfigTables)->Result<Registration<InterfaceConfigTable>,ConfigError>{
-    b.register_persistent::<InterfaceConfigTable,_>(BTreeMap::new(),|k,v| InterfaceConfigTable::check(k,v))
+pub fn register_config(
+    b: &mut ConfigTables,
+) -> Result<Registration<InterfaceConfigTable>, ConfigError> {
+    b.register_persistent::<InterfaceConfigTable, _>(BTreeMap::new(), |k, v| {
+        InterfaceConfigTable::check(k, v)
+    })
 }
 
 #[derive(Default)]
-struct Intent {version:u64, ports:Interfaces}
+struct Intent {
+    version: u64,
+    ports: Interfaces,
+}
 impl Intent {
-    async fn refresh(&mut self,sub:&mut ConfigSubscription<InterfaceConfigTable>)->Result<(),Error>{
-        match sub.next_with(|k,v|match v{
-            Some(s)=>{self.ports.0.insert(k.clone(),s.clone());}
-            None=>{self.ports.0.remove(k);}
-        }).await.map_err(|_|Error::ConfigClosed)?{
-            SubscriptionUpdate::Closed=>return Err(Error::ConfigClosed),
-            SubscriptionUpdate::Changes{version,..}=>self.version=version,
-            SubscriptionUpdate::ResyncRequired=>{
+    async fn refresh(
+        &mut self,
+        sub: &mut ConfigSubscription<InterfaceConfigTable>,
+    ) -> Result<(), Error> {
+        match sub
+            .next_with(|k, v| match v {
+                Some(s) => {
+                    self.ports.0.insert(k.clone(), s.clone());
+                }
+                None => {
+                    self.ports.0.remove(k);
+                }
+            })
+            .await
+            .map_err(|_| Error::ConfigClosed)?
+        {
+            SubscriptionUpdate::Closed => return Err(Error::ConfigClosed),
+            SubscriptionUpdate::Changes { version, .. } => self.version = version,
+            SubscriptionUpdate::ResyncRequired => {
                 self.ports.0.clear();
-                self.version=sub.resync(|k,s|{self.ports.0.insert(k.clone(),s.clone());Ok(())}).map_err(|_|Error::ConfigClosed)?;
+                self.version = sub
+                    .resync(|k, s| {
+                        self.ports.0.insert(k.clone(), s.clone());
+                        Ok(())
+                    })
+                    .map_err(|_| Error::ConfigClosed)?;
             }
         }
         Ok(())
@@ -91,7 +114,7 @@ impl Intent {
 }
 
 pub struct Manager {
-    config:ConfigSubscription<InterfaceConfigTable>,
+    config: ConfigSubscription<InterfaceConfigTable>,
     writer: WriteHandle<InterfaceTable>,
     status: watch::Sender<Report>,
     open: fn() -> linux::Result<Sockets>,
@@ -105,7 +128,7 @@ pub struct Manager {
 impl Manager {
     /// Supply both handles from the same table and a namespace-local socket opener.
     pub fn new(
-        config:ConfigSubscription<InterfaceConfigTable>,
+        config: ConfigSubscription<InterfaceConfigTable>,
         writer: WriteHandle<InterfaceTable>,
         reader: ReadHandle<InterfaceTable>,
         open: fn() -> linux::Result<Sockets>,
@@ -139,7 +162,8 @@ impl Manager {
         }
     }
     async fn drive(&mut self) -> Result<(), Error> {
-        let mut running=Intent::default(); running.refresh(&mut self.config).await?;
+        let mut running = Intent::default();
+        running.refresh(&mut self.config).await?;
         let mut sockets = (self.open)()?;
         self.pending(&running);
         // No writes before successful discovery. Initial failure is visible to the caller.
@@ -156,8 +180,15 @@ impl Manager {
                         match self.reopen().await {
                             Ok((fresh, rows)) => {
                                 sockets = fresh;
-                                let applied=self.apply(&mut sockets,&running,rows).await;
-                                match applied {Ok(confirmed)=>self.confirm(&running,confirmed)?,Err(e)=>{self.invalidate(e)?;drop(sockets);continue;}}
+                                let applied = self.apply(&mut sockets, &running, rows).await;
+                                match applied {
+                                    Ok(confirmed) => self.confirm(&running, confirmed)?,
+                                    Err(e) => {
+                                        self.invalidate(e)?;
+                                        drop(sockets);
+                                        continue;
+                                    }
+                                }
                                 break;
                             }
                             Err(e) => self
@@ -167,8 +198,9 @@ impl Manager {
                     }
                 }
             }
-            let retry=self.status.borrow().applications.iter().any(|(name,app)|{
-                matches!(app,Application::Failed(_)) && (self.failures.contains_key(name) || !self.published.contains_key(name))
+            let retry = self.status.borrow().applications.iter().any(|(name, app)| {
+                matches!(app, Application::Failed(_))
+                    && (self.failures.contains_key(name) || !self.published.contains_key(name))
             });
             cycle = loop {
                 tokio::select! {
@@ -207,7 +239,8 @@ impl Manager {
         self.failures.clear();
         self.status.send_modify(|s| {
             s.version = Some(r.version);
-            s.applications = r.ports
+            s.applications = r
+                .ports
                 .0
                 .keys()
                 .chain(self.owned.iter().map(|(n, _, _)| n))
@@ -252,8 +285,17 @@ impl Drop for Manager {
     }
 }
 
-pub fn validate_capacity(init:&mut nos_platform::config::tables::Startup<'_>, registration:&Registration<InterfaceConfigTable>)->Result<(),ConfigError>{
-    let t=init.table(registration)?;
-    init.add_validator(move|v|if v.len(&t)?>1024{Err(ConfigError::Invalid("interface limit"))}else{Ok(())});
+pub fn validate_capacity(
+    init: &mut nos_platform::config::tables::Startup<'_>,
+    registration: &Registration<InterfaceConfigTable>,
+) -> Result<(), ConfigError> {
+    let t = init.table(registration)?;
+    init.add_validator(move |v| {
+        if v.len(&t)? > 1024 {
+            Err(ConfigError::Invalid("interface limit"))
+        } else {
+            Ok(())
+        }
+    });
     Ok(())
 }

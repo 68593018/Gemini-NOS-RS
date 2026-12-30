@@ -1,7 +1,7 @@
 use nos_interface::*;
 use nos_model_interface::*;
 use nos_platform::{
-    config::Config,
+    config::tables::*,
     data::{self, SubscriptionUpdate as Update},
     linux::{self, Events, Linux},
 };
@@ -54,11 +54,17 @@ struct Rig {
     task: JoinHandle<Result<(), Error>>,
 }
 impl Rig {
-    fn start(c: &Config<Interfaces>) -> Self {
+    fn start(c: &Fixture) -> Self {
         let (w, r) = data::share_table(data::Table::<InterfaceTable>::new());
         let fast = r.subscribe(16.try_into().unwrap()).unwrap();
         let slow = r.subscribe(1.try_into().unwrap()).unwrap();
-        let (manager, q) = Manager::new(c.subscribe(), w, r, sockets).unwrap();
+        let (manager, q) = Manager::new(
+            c.t.subscribe(256.try_into().unwrap()).unwrap(),
+            w,
+            r,
+            sockets,
+        )
+        .unwrap();
         let (stop, rx) = oneshot::channel();
         let task = tokio::spawn(manager.run(rx));
         Self {
@@ -110,10 +116,39 @@ impl Rig {
         );
     }
 }
-fn commit(c: &Config<Interfaces>, s: Settings) -> u64 {
-    let mut tx = c.begin();
-    tx.edit().0.insert(NAME.into(), s);
-    c.commit(tx).unwrap().version()
+struct Fixture {
+    c: ConfigCenter,
+    t: ConfigTable<InterfaceConfigTable>,
+}
+impl Fixture {
+    fn open(path: Option<&std::path::Path>) -> Self {
+        let mut b = ConfigTables::default();
+        b.history_limits(HistoryLimits {
+            records: 128,
+            keys: 10000,
+        });
+        let i = register_config(&mut b).unwrap();
+        let c = if let Some(p) = path {
+            b.startup(p, |_| Ok(())).unwrap()
+        } else {
+            b.freeze().unwrap()
+        };
+        Self {
+            t: c.table(&i).unwrap(),
+            c,
+        }
+    }
+    fn version(&self) -> u64 {
+        self.c.with_running(|v| Ok(v.version())).unwrap()
+    }
+    fn get(&self, k: &str) -> Option<Settings> {
+        self.t.with_entry(&k.to_owned(), |s| s.cloned()).unwrap()
+    }
+}
+fn commit(c: &Fixture, s: Settings) -> u64 {
+    let mut tx = c.c.begin();
+    tx.edit(&c.t, NAME.into(), Some(s)).unwrap();
+    c.c.commit(&mut tx).unwrap().version
 }
 fn resources() -> usize {
     let n = fs::read_dir("/proc/self/fd").unwrap().count();
@@ -138,7 +173,7 @@ async fn next(sub: &mut Sub) -> Update<String> {
         .unwrap()
 }
 async fn stress() {
-    let c = Config::new(Interfaces::default()).unwrap();
+    let c = Fixture::open(None);
     let before = resources();
     for _ in 0..50 {
         let r = Rig::start(&c);
@@ -201,7 +236,7 @@ async fn stress() {
     assert_eq!(r.row().addresses, [addr("192.0.2.1")].into());
     assert_eq!(r.row().mtu, 1500);
     assert_eq!(r.row().admin, Admin::Up);
-    assert_eq!(c.snapshot().value().0[NAME], base());
+    assert_eq!(c.get(NAME).unwrap(), base());
     let report = r.q.report();
     assert_eq!(report.recoveries, 0);
     delays.sort_unstable();
@@ -238,12 +273,9 @@ fn main() {
         }
     });
 }
-fn manager(
-    c: &Config<Interfaces>,
-    open: fn() -> linux::Result<(Linux, Events)>,
-) -> (Manager, Query) {
+fn manager(c: &Fixture, open: fn() -> linux::Result<(Linux, Events)>) -> (Manager, Query) {
     let (w, r) = data::share_table(data::Table::<InterfaceTable>::new());
-    Manager::new(c.subscribe(), w, r, open).unwrap()
+    Manager::new(c.t.subscribe(256.try_into().unwrap()).unwrap(), w, r, open).unwrap()
 }
 fn overflow() {
     use std::{io::Write, process::Stdio};
@@ -259,7 +291,7 @@ fn overflow() {
     drop(input);
     assert!(process.wait().unwrap().success());
 }
-async fn initial(c: &Config<Interfaces>) {
+async fn initial(c: &Fixture) {
     let (m, q) = manager(c, || {
         Err(linux::Error::Connection("injected open failure".into()))
     });
@@ -302,7 +334,7 @@ async fn initial(c: &Config<Interfaces>) {
     }
     println!("PASS V5 V7 real dump race and overflow, injected open failure");
 }
-async fn cancel(c: &Config<Interfaces>) {
+async fn cancel(c: &Fixture) {
     // Poll exactly one manager step at a time. Drop after kernel mutation, before confirmation.
     let v = commit(
         c,
@@ -336,11 +368,11 @@ async fn change(sub: &mut Sub, name: &str) {
     assert!(matches!(next(sub).await,Update::Changes{keys,..} if keys.contains(name)));
 }
 async fn functional() {
-    let c = Config::new(Interfaces::default()).unwrap();
+    let c = Fixture::open(None);
     initial(&c).await;
     cancel(&c).await;
     let mut r = Rig::start(&c);
-    r.applied(c.snapshot().version()).await;
+    r.applied(c.version()).await;
     assert_eq!(r.q.all().unwrap().len(), 3);
     assert_eq!(r.row().admin, Admin::Down);
     assert!(r.row().addresses.is_empty());
@@ -353,14 +385,13 @@ async fn functional() {
         assert_eq!(n, 3);
     }
     println!("PASS V3 V6 V31 initial states {:?}", r.q.all().unwrap());
-    let mut tx = c.begin();
-    tx.edit().0.insert(NAME.into(), base());
+    let mut tx = c.c.begin();
+    tx.edit(&c.t, NAME.into(), Some(base())).unwrap();
     drop(tx);
-    let old = c.snapshot();
-    let mut bad = c.begin();
-    bad.edit().0.insert("bad/name".into(), base());
-    assert!(c.commit(bad).is_err());
-    assert_eq!(c.snapshot().version(), old.version());
+    let old = c.version();
+    let mut bad = c.c.begin();
+    assert!(bad.edit(&c.t, "bad/name".into(), Some(base())).is_err());
+    assert_eq!(c.version(), old);
     println!("PASS V13");
     let v = commit(&c, base());
     r.applied(v).await;
@@ -368,7 +399,7 @@ async fn functional() {
     assert!(ip("link show veth_nos").contains("mtu 1500"));
     change(&mut r.fast, NAME).await;
     change(&mut r.slow, NAME).await;
-    let good = c.snapshot();
+    let good = c.version();
     let extra = addr("198.51.100.1");
     let mut two = base();
     two.addresses.push(extra);
@@ -383,7 +414,7 @@ async fn functional() {
     r.applied(commit(&c, two)).await;
     assert_eq!(before.writes, r.q.report().writes);
     assert_eq!(before.updates, r.q.report().updates);
-    r.applied(c.rollback(&good).unwrap().version()).await;
+    r.applied(c.c.rollback(good).unwrap().version).await;
     assert_eq!(r.row().admin, Admin::Up);
     assert!(!ip("-4 addr show veth_nos").contains("198.51.100.1"));
     change(&mut r.fast, NAME).await;
@@ -398,21 +429,23 @@ async fn functional() {
             },
         );
     }
-    r.applied(c.snapshot().version()).await;
+    r.applied(c.version()).await;
     assert_eq!(r.row().mtu, 1399);
     assert_eq!(r.q.report().writes, before + 1);
     println!("PASS V17 100 commits one write");
-    let mut failed = c.begin();
-    failed.edit().0.insert("not_present".into(), base());
-    let v = c.commit(failed).unwrap().version();
+    let mut failed = c.c.begin();
+    failed
+        .edit(&c.t, "not_present".into(), Some(base()))
+        .unwrap();
+    let v = c.c.commit(&mut failed).unwrap().version;
     let status = r.settled(v).await;
     assert!(matches!(
         status.applications["not_present"],
         Application::Failed(_)
     ));
-    assert!(c.snapshot().value().0.contains_key("not_present"));
+    assert!(c.get("not_present").is_some());
     assert!(r.q.get("not_present").unwrap().is_none());
-    r.applied(c.rollback(&good).unwrap().version()).await;
+    r.applied(c.c.rollback(good).unwrap().version).await;
     // Force Linux's primary/secondary protection while another field succeeds.
     ip("addr add 192.0.2.9/24 dev veth_nos");
     r.wait(|| r.row().addresses.len() == 2).await;
@@ -425,7 +458,7 @@ async fn functional() {
     assert!(matches!(&status.applications[NAME],Application::Failed(s) if s.contains("secondary")));
     assert_eq!(r.row().mtu, 1440);
     assert_eq!(r.row().addresses.len(), 2);
-    assert_eq!(c.snapshot().value().0[NAME], partial);
+    assert_eq!(c.get(NAME).unwrap(), partial);
     ip("addr del 192.0.2.9/24 dev veth_nos");
     r.wait(|| r.row().addresses.len() == 1).await;
     r.applied(commit(&c, base())).await;
@@ -482,13 +515,13 @@ async fn functional() {
     assert!(r.q.all().unwrap().is_empty());
     change(&mut r.fast, NAME).await;
     ip("link del newdev");
-    r.applied(c.snapshot().version()).await;
+    r.applied(c.version()).await;
     assert!(r.q.get("newdev").unwrap().is_none());
     assert!(r.q.report().recoveries >= 1);
     change(&mut r.fast, NAME).await;
     println!("PASS V27");
     let path = std::path::PathBuf::from(std::env::var("T10_STARTUP").unwrap());
-    let v = c.save(&path).unwrap();
+    let v = c.c.save(&path).unwrap();
     r.stop().await;
     commit(
         &c,
@@ -499,14 +532,14 @@ async fn functional() {
     );
     assert!(ip("link show veth_nos").contains("mtu 1500"));
     ip("link set veth_nos mtu 1333");
-    let startup = Config::<Interfaces>::load(&path, None).unwrap();
+    let startup = Fixture::open(Some(&path));
     let restarted = Rig::start(&startup);
     restarted.applied(v).await;
     assert_eq!(restarted.row().mtu, 1500);
-    let mut remove = startup.begin();
-    remove.edit().0.clear();
+    let mut remove = startup.c.begin();
+    remove.edit(&startup.t, NAME.into(), None).unwrap();
     restarted
-        .settled(startup.commit(remove).unwrap().version())
+        .settled(startup.c.commit(&mut remove).unwrap().version)
         .await;
     assert!(restarted.row().addresses.contains(&addr("192.0.2.1")));
     restarted.stop().await;

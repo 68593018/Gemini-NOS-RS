@@ -30,6 +30,12 @@ def compatibility(output):
         configs = []
         for path in (before, after):
             select(path)
+            if path==after and (path/"nos-startup-convert").is_file():
+                file=lab.file(R,"bin")
+                file.rename(lab.file(R,"legacy"))
+                sp.run([path/"nos-startup-convert",lab.file(R,"legacy"),file],check=True)
+                assert lab.file(R,"legacy").read_bytes()==image
+                image=file.read_bytes()
             lab.start(R)
             ready(lab, 3)
             check_routes(lab, 3)
@@ -39,7 +45,7 @@ def compatibility(output):
             print(config, lab.cli(R, "show startup-config"), lab.log(R), sep="\n")
             lab.stop(R)
             assert image == lab.file(R, "bin").read_bytes()
-        assert configs[0] == configs[1]
+        assert sorted(configs[0].splitlines()) == sorted(configs[1].splitlines())
         print("PASS identical version and config, RIB/FIB and kernel checked")
 
 

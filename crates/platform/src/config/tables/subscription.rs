@@ -12,7 +12,8 @@ use std::{
 };
 use tokio::sync::Notify;
 
-type RowVisitor<'a,S> = dyn FnMut(&<S as TableSpec>::Key,Option<&<S as TableSpec>::Entry>)+Send+'a;
+type RowVisitor<'a, S> =
+    dyn FnMut(&<S as TableSpec>::Key, Option<&<S as TableSpec>::Entry>) + Send + 'a;
 struct Batch<K> {
     version: u64,
     keys: HashSet<K>,
@@ -194,25 +195,36 @@ impl<S: TableSpec> ConfigSubscription<S> {
 
     /// Read only changed rows under the same revision as acknowledgement.
     /// The visitor updates local input state synchronously. No I/O or re-entry.
-    pub async fn next_with(&mut self,mut visit:impl FnMut(&S::Key,Option<&S::Entry>)+Send)->Result<SubscriptionUpdate<S::Key>,ConfigError>{
+    pub async fn next_with(
+        &mut self,
+        mut visit: impl FnMut(&S::Key, Option<&S::Entry>) + Send,
+    ) -> Result<SubscriptionUpdate<S::Key>, ConfigError> {
         self.receive(Some(&mut visit)).await
     }
-    async fn receive(&mut self,mut visit:Option<&mut RowVisitor<'_,S>>)->Result<SubscriptionUpdate<S::Key>,ConfigError>{
+    async fn receive(
+        &mut self,
+        mut visit: Option<&mut RowVisitor<'_, S>>,
+    ) -> Result<SubscriptionUpdate<S::Key>, ConfigError> {
         loop {
             let update = self.instance.read(|_| {
                 let mut pending = self.slot.pending.lock().unwrap();
                 Ok(match pending.as_mut() {
                     None => Some(SubscriptionUpdate::ResyncRequired),
                     Some(batch) if !batch.keys.is_empty() => {
-                        if let Some(f)=visit.as_mut(){
-                            for key in &batch.keys{
-                                self.reader.with_entry(key,|value|f(key,value)).map_err(|_|self.instance.fail(ConfigError::Poisoned))?;
+                        if let Some(f) = visit.as_mut() {
+                            for key in &batch.keys {
+                                std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+                                    self.reader.with_entry(key, |value| f(key, value))
+                                }))
+                                .map_err(|_| self.instance.fail(ConfigError::Panicked))?
+                                .map_err(|_| self.instance.fail(ConfigError::Poisoned))?;
                             }
                         }
                         Some(SubscriptionUpdate::Changes {
-                        version: batch.version,
-                        keys: std::mem::take(&mut batch.keys),
-                    })},
+                            version: batch.version,
+                            keys: std::mem::take(&mut batch.keys),
+                        })
+                    }
                     Some(_) if self.instance.subscribers.closed.load(Ordering::Acquire) => {
                         Some(SubscriptionUpdate::Closed)
                     }

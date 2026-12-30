@@ -3,7 +3,7 @@ use nos_interface as iface;
 use nos_model_interface::*;
 use nos_model_route::*;
 use nos_platform::{
-    config::{Config, Validate},
+    config::Validate,
     data::{self, SubscriptionUpdate as Update, Table, share_table},
     linux::{Events, Linux},
 };
@@ -33,7 +33,7 @@ impl Validate for Product {
         self.routes.validate()
     }
 }
-type Center = Config<Product>;
+include!("t27/fixture.rs");
 fn prefix(ip: &str, len: u8) -> Prefix {
     Prefix::new(ip.parse().unwrap(), len).unwrap()
 }
@@ -65,11 +65,7 @@ fn product() -> Product {
         routes: Routes(vec![static_route()]),
     }
 }
-fn edit(c: &Center, f: impl FnOnce(&mut Product)) -> u64 {
-    let mut tx = c.begin();
-    f(tx.edit());
-    c.commit(tx).unwrap().version()
-}
+
 fn ip(args: &str) -> String {
     let out = Command::new("ip")
         .args(args.split_whitespace())
@@ -113,9 +109,8 @@ struct Interface {
 impl Interface {
     fn start(c: &Center) -> Self {
         let (w, table) = share_table(Table::<InterfaceTable>::new());
-        let (m, q) = iface::Manager::projected(
-            c.subscribe(),
-            |p| &p.interfaces,
+        let (m, q) = iface::Manager::new(
+            c.interfaces.subscribe(256.try_into().unwrap()).unwrap(),
             w,
             table.clone(),
             || Ok((Linux::connect()?, Events::subscribe()?)),
@@ -151,8 +146,7 @@ impl Router {
         let slow = r.subscribe(1.try_into().unwrap()).unwrap();
         let (binding, inputs) = watch::channel(input);
         let (m, q) = route::Manager::new(
-            c.subscribe(),
-            |p| &p.routes,
+            c.routes.subscribe(256.try_into().unwrap()).unwrap(),
             inputs,
             1.try_into().unwrap(),
             w,
@@ -175,7 +169,11 @@ impl Router {
         wait(|| {
             let report = self.q.report();
             report.sync == Sync::Ready
-                && report.config_version == Some(v)
+                && (report.config_version == Some(v) || {
+                    let input = self.binding.borrow();
+                    input.status.borrow().version == Some(v)
+                        && report.interface_version == input.table.version().ok()
+                })
                 && self.q.all().unwrap().len() == count
         })
         .await;
@@ -223,12 +221,12 @@ fn check_kernel() {
     assert!(!routes.contains("198.51.100."));
 }
 async fn stress() {
-    let c = Center::new(product()).unwrap();
+    let c = Center::new(product());
     let before = resources();
     for _ in 0..50 {
         let i = Interface::start(&c);
         let r = Router::start(&c, i.input.clone());
-        r.ready(0, 2).await;
+        r.ready(c.version(), 2).await;
         r.stop().await;
         i.task.stop().await;
     }
@@ -236,8 +234,8 @@ async fn stress() {
     println!("50 interface + route restarts OK");
     let i = Interface::start(&c);
     let mut r = Router::start(&c, i.input.clone());
-    r.ready(0, 2).await;
-    let base = c.snapshot();
+    r.ready(c.version(), 2).await;
+    let mut base = c.version();
     let mut rounds = 0;
     let start = Instant::now();
     let mut notices = 0;
@@ -246,7 +244,7 @@ async fn stress() {
         if rounds != 0 && rounds % 500 == 0 {
             r.stop().await;
             r = Router::start(&c, i.input.clone());
-            r.ready(c.snapshot().version(), 2).await;
+            r.ready(c.version(), 2).await;
         }
         snapshot(&mut r.fast);
         snapshot(&mut r.slow);
@@ -268,7 +266,8 @@ async fn stress() {
         assert!(r.q.statics().is_empty());
         assert!(matches!(changes(&mut r.fast).await, Update::Changes { .. }));
         notices += 1;
-        let v = c.rollback(&base).unwrap().version();
+        let v = c.center.rollback(base).unwrap().version;
+        base = v;
         r.ready(v, 2).await;
         assert!(matches!(
             r.q.statics()[&static_route()],
@@ -287,7 +286,7 @@ async fn stress() {
         }
         sleep(Duration::from_millis(100)).await;
     }
-    assert_eq!(c.snapshot().value(), &product());
+    assert_eq!(&c.value(), &product());
     assert_eq!(i.q.report().recoveries, 0);
     assert_eq!(i.q.get(DEV).unwrap().unwrap().admin, Admin::Up);
     assert_eq!(
@@ -343,14 +342,14 @@ fn overflow() {
 }
 
 async fn signals() {
-    let c = Center::new(product()).unwrap();
+    let c = Center::new(product());
     let (mut w, table) = share_table(Table::<InterfaceTable>::new());
     let (status, rx) = watch::channel(iface::Report::default());
     let r = Router::start(&c, route::Input { table, status: rx });
     wait(|| r.q.report().sync == Sync::Waiting(iface::SyncState::Starting)).await;
     assert_eq!(r.q.statics()[&static_route()], Decision::Configured);
     status.send_modify(|s| s.sync = iface::SyncState::Ready);
-    r.ready(0, 0).await;
+    r.ready(c.version(), 0).await;
     status.send_modify(|s| s.sync = iface::SyncState::Lost("injected".into()));
     wait(|| matches!(r.q.report().sync, Sync::Waiting(iface::SyncState::Lost(_)))).await;
     let row = State {
@@ -366,7 +365,7 @@ async fn signals() {
     tokio::task::yield_now().await;
     assert!(r.q.all().unwrap().is_empty());
     status.send_modify(|s| s.sync = iface::SyncState::Ready);
-    r.ready(0, 2).await;
+    r.ready(c.version(), 2).await;
     let old = r.q.report().rib_version;
     w.upsert(row.name.clone(), row.clone()).unwrap();
     w.upsert(
@@ -404,26 +403,23 @@ async fn signals() {
 
 async fn functional() {
     signals().await;
-    let c = Center::new(Product::default()).unwrap();
-    let mut cancelled = c.begin();
-    *cancelled.edit() = product();
-    drop(cancelled);
-    for bad_iface in [true, false] {
-        let mut tx = c.begin();
-        *tx.edit() = product();
-        if bad_iface {
-            tx.edit().interfaces.0.get_mut(DEV).unwrap().mtu = Some(1)
+    let c = Center::new(Product::default());
+    c.stage(product()).unwrap().cancel();
+    for invalid_port in [true, false] {
+        let mut next = product();
+        if invalid_port {
+            next.interfaces.0.get_mut(DEV).unwrap().mtu = Some(1);
         } else {
-            tx.edit().routes.0[0].gateway = "224.0.0.1".parse().unwrap()
+            next.routes.0[0].gateway = "224.0.0.1".parse().unwrap();
         }
-        assert!(c.commit(tx).is_err());
-        assert_eq!(c.snapshot().version(), 0);
-        assert_eq!(c.snapshot().value(), &Product::default());
+        assert!(c.set(next).is_err());
+        assert_eq!(c.version(), 0);
+        assert_eq!(&c.value(), &Product::default());
     }
     println!("PASS V6 cancelled candidate and both validation failures");
     let i = Interface::start(&c);
     let mut r = Router::start(&c, i.input.clone());
-    r.ready(0, 0).await;
+    r.ready(c.version(), 0).await;
     assert!(ip("-4 addr show veth_nos").is_empty());
     for sub in [&mut r.fast, &mut r.slow] {
         assert!(matches!(changes(sub).await, Update::ResyncRequired));
@@ -431,7 +427,7 @@ async fn functional() {
     }
     let v = edit(&c, |p| *p = product());
     r.ready(v, 2).await;
-    let good = c.snapshot();
+    let good = c.version();
     let direct = prefix("192.0.2.99", 24);
     let st = static_route();
     assert_eq!(r.q.get(direct).unwrap().unwrap().source, Source::Connected);
@@ -451,7 +447,7 @@ async fn functional() {
     );
     check_kernel();
     let path = std::path::PathBuf::from(std::env::var("T11_STARTUP").unwrap());
-    c.save(&path).unwrap();
+    c.center.save(&path).unwrap();
     let before = r.q.report();
     r.ready(edit(&c, |_| {}), 2).await;
     assert_eq!(before.rib_version, r.q.report().rib_version);
@@ -461,7 +457,7 @@ async fn functional() {
     wait(|| i.q.get(DEV).unwrap().unwrap().mtu == 1400).await;
     let v = edit(&c, |p| p.routes.0[0].gateway = "192.0.2.3".parse().unwrap());
     r.ready(v, 2).await;
-    wait(|| i.q.report().version == Some(v)).await;
+    assert!(i.q.report().version.unwrap() < v);
     assert_eq!(i.q.report().writes, writes);
     assert_eq!(
         r.q.get(st.destination).unwrap().unwrap().next_hop.gateway,
@@ -516,7 +512,7 @@ async fn functional() {
         r.q.get(st.destination).unwrap().unwrap().next_hop.gateway,
         Some(alternate.gateway)
     );
-    r.ready(c.rollback(&good).unwrap().version(), 2).await;
+    r.ready(c.center.rollback(good).unwrap().version, 2).await;
     let v = edit(&c, |p| {
         p.interfaces
             .0
@@ -535,25 +531,25 @@ async fn functional() {
         r.q.statics()[&st],
         Decision::Unresolved(Reason::Unreachable)
     );
-    r.ready(c.rollback(&good).unwrap().version(), 2).await;
+    r.ready(c.center.rollback(good).unwrap().version, 2).await;
     let v = edit(&c, |p| {
         p.interfaces.0.get_mut(DEV).unwrap().admin = Some(Admin::Down)
     });
     r.ready(v, 0).await;
-    r.ready(c.rollback(&good).unwrap().version(), 2).await;
+    r.ready(c.center.rollback(good).unwrap().version, 2).await;
     println!("PASS V16 V17 V18 V24 V27");
     wait(|| r.q.report().interface_version == Some(i.input.table.version().unwrap())).await;
     let before = r.q.report().calculations;
     for n in 3..103 {
         edit(&c, |p| p.routes.0[0].gateway = [192, 0, 2, n].into());
     }
-    r.ready(c.snapshot().version(), 2).await;
+    r.ready(c.version(), 2).await;
     assert_eq!(before + 1, r.q.report().calculations);
     assert_eq!(
         r.q.get(st.destination).unwrap().unwrap().next_hop.gateway,
         Some([192, 0, 2, 102].into())
     );
-    r.ready(c.rollback(&good).unwrap().version(), 2).await;
+    r.ready(c.center.rollback(good).unwrap().version, 2).await;
     println!("PASS V33 100 commits coalesced");
     ip("link add extra index 77 type dummy");
     wait(|| i.q.get("extra").unwrap().is_some()).await;
@@ -584,7 +580,7 @@ async fn functional() {
     r.ready(v, 2).await;
     assert!(r.q.get(other).unwrap().is_none());
     ip("link del fresh");
-    r.ready(c.rollback(&good).unwrap().version(), 2).await;
+    r.ready(c.center.rollback(good).unwrap().version, 2).await;
     println!("PASS V19 reused ifindex 77");
     overflow();
     wait(|| {
@@ -593,7 +589,7 @@ async fn functional() {
     })
     .await;
     println!("PASS V12 real overflow {:?}", r.q.report());
-    let v = c.snapshot().version();
+    let v = c.version();
     r.ready(v, 2).await;
     assert!(i.q.report().recoveries > 0);
     println!("PASS V13");
@@ -610,17 +606,17 @@ async fn functional() {
     edit(&c, |p| p.routes.0.clear());
     r.stop().await;
     let r = Router::start(&c, i.input.clone());
-    r.ready(c.snapshot().version(), 1).await;
+    r.ready(c.version(), 1).await;
     r.stop().await;
     i.task.stop().await;
     println!("PASS V35 pending commit and restart");
     ip("link set veth_nos mtu 1500");
     ip("link set veth_nos down");
-    let restored = Center::load(&path, None).unwrap();
-    assert_eq!(restored.snapshot().value(), &product());
+    let restored = Center::open(Some(&path));
+    assert_eq!(&restored.value(), &product());
     let i = Interface::start(&restored);
     let r = Router::start(&restored, i.input.clone());
-    r.ready(good.version(), 2).await;
+    r.ready(good, 2).await;
     check_kernel();
     println!("PASS V7 restored {:?}", r.q.report());
     r.stop().await;

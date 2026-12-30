@@ -126,13 +126,14 @@ fn main() {
             record("single_rollback", 1, t);
         }
         let mut tx = c.begin();
-        tx.edit(ports, "e0".into(), mtu(1400 + r)).unwrap();
+        tx.edit(ports, "e0".into(), mtu(1500 + r)).unwrap();
         c.commit(&mut tx).unwrap();
         rt.block_on(sub.next()).unwrap();
         memory("before_save");
         let t = Instant::now();
-        let v = c.save(&path).unwrap();
+        let (v, held) = c.save_timed(&path).unwrap();
         record("save", n as usize, t);
+        println!("TIME,{n},{r},save_lock,{n},{}", held.as_nanos());
         memory("after_save");
         let t = Instant::now();
         let restored = Configuration::open(&path, limits).unwrap();
@@ -143,7 +144,7 @@ fn main() {
                 .interfaces
                 .with_entry(&"e0".into(), |s| s.cloned())
                 .unwrap(),
-            mtu(1400 + r)
+            mtu(1500 + r)
         );
         memory("after_load");
         drop(restored);
@@ -151,7 +152,8 @@ fn main() {
         std::thread::scope(|scope| {
             let mut writer = c.begin();
             writer.edit(routes, route(n + 1 + r), Some(())).unwrap();
-            let gate=&gate; let worker = scope.spawn(move || {
+            let gate = &gate;
+            let worker = scope.spawn(move || {
                 gate.wait();
                 std::thread::sleep(std::time::Duration::from_micros(100));
                 let t = Instant::now();
@@ -167,7 +169,8 @@ fn main() {
         std::thread::scope(|scope| {
             let mut writer = c.begin();
             writer.edit(routes, route(n + 1 + r), Some(())).unwrap();
-            let gate=&gate; let worker = scope.spawn(move || {
+            let gate = &gate;
+            let worker = scope.spawn(move || {
                 gate.wait();
                 let t = Instant::now();
                 let w = c.commit(&mut writer).unwrap();

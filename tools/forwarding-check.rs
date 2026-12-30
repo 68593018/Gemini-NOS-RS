@@ -5,7 +5,7 @@ use nos_model_forwarding::FibTable;
 use nos_model_interface::*;
 use nos_model_route::*;
 use nos_platform::{
-    config::{Config, Validate},
+    config::Validate,
     data::{SubscriptionUpdate, Table, share_table},
     linux::{self, Events, Linux},
 };
@@ -32,15 +32,11 @@ impl Validate for Product {
         self.routes.validate()
     }
 }
-type Center = Config<Product>;
+include!("t27/fixture.rs");
 fn prefix(ip: &str, len: u8) -> Prefix {
     Prefix::new(ip.parse().unwrap(), len).unwrap()
 }
-fn edit(c: &Center, f: impl FnOnce(&mut Product)) -> u64 {
-    let mut tx = c.begin();
-    f(tx.edit());
-    c.commit(tx).unwrap().version()
-}
+
 fn resources() -> usize {
     let n = fs::read_dir("/proc/self/fd").unwrap().count();
     println!(
@@ -125,26 +121,29 @@ async fn run() {
     let file = |s: &str| format!("{node}.{s}");
     linux::set_forwarding(true).unwrap();
     assert!(linux::forwarding().unwrap());
-    let c = Center::new(product(&node)).unwrap();
-    let good = c.snapshot();
-    let dest = good.value().routes.0[0].destination;
+    let c = Center::new(product(&node));
+    let good = c.version();
+    let dest = product(&node).routes.0[0].destination;
     let baseline = resources();
     let (iw, it) = share_table(Table::<InterfaceTable>::new());
-    let (im, iq) =
-        iface::Manager::projected(c.subscribe(), |p| &p.interfaces, iw, it.clone(), sockets)
-            .unwrap();
+    let (im, iq) = iface::Manager::new(
+        c.interfaces.subscribe(256.try_into().unwrap()).unwrap(),
+        iw,
+        it.clone(),
+        sockets,
+    )
+    .unwrap();
     let (is, ir) = oneshot::channel();
     let ij = tokio::spawn(im.run(ir));
     let (ib, _) = watch::channel(route::Input {
-        table: it,
+        table: it.clone(),
         status: iq.subscribe(),
     });
     let start_route = || {
         let inputs = ib.subscribe();
         let (rw, rt) = share_table(Table::<RibTable>::new());
         let (rm, rq) = route::Manager::new(
-            c.subscribe(),
-            |p| &p.routes,
+            c.routes.subscribe(256.try_into().unwrap()).unwrap(),
             inputs,
             1.try_into().unwrap(),
             rw,
@@ -156,7 +155,7 @@ async fn run() {
         (rt, rq, rs, rj)
     };
     let (mut rt, mut rq, mut rs, mut rj) = start_route();
-    let mut v = good.version();
+    let mut v = good;
     let mut quit = false;
     while !quit {
         let (rb, inputs) = watch::channel(fw::Input {
@@ -231,7 +230,7 @@ async fn run() {
                         p.routes.0[0].gateway = "192.168.1.10".parse().unwrap()
                     })
                 }
-                "rollback" => v = c.rollback(&good).unwrap().version(),
+                "rollback" => v = c.center.rollback(good).unwrap().version,
                 "burst" => {
                     for i in 0..50 {
                         v = edit(&c, |p| {
@@ -291,7 +290,9 @@ async fn run() {
                 loop {
                     let r = rq.report();
                     if r.sync == route::Sync::Ready
-                        && r.config_version == Some(v)
+                        && (r.config_version == Some(v)
+                            || (iq.report().version == Some(v)
+                                && r.interface_version == it.version().ok()))
                         && rt.len().unwrap() == count
                     {
                         rib_time.get_or_insert(start.elapsed());
