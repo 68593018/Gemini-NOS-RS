@@ -158,6 +158,13 @@ impl Running<'_> {
             .map_err(|_| self.boundary.fail(ConfigError::Panicked))?
             .map_err(|_| self.boundary.fail(ConfigError::Poisoned))
     }
+    /// Running values remain immutable inside a read scope.
+    /// ```compile_fail,E0594
+    /// use nos_platform::{data::TableSpec,config::tables::{ConfigTable,Running}};
+    /// fn mutate<S:TableSpec<Key=u32,Entry=u32>>(v:&Running<'_>,t:&ConfigTable<S>){
+    ///     v.with_entry(t,&1,|value| *value.unwrap()=7).unwrap();
+    /// }
+    /// ```
     pub fn with_entry<S: TableSpec, R>(
         &self,
         t: &ConfigTable<S>,

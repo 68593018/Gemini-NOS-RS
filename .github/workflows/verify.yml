@@ -20,7 +20,15 @@ jobs:
         with:
           fetch-depth: 0
       - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
-      - run: ./scripts/verify.sh
+      - name: Workspace verification
+        run: |
+          set -o pipefail
+          ./scripts/verify.sh 2>&1 | tee "$RUNNER_TEMP/workspace.log" || {
+            tail -n 16 "$RUNNER_TEMP/workspace.log" | while IFS= read -r line; do
+              printf '::error::%s\n' "$line"
+            done
+            exit 1
+          }
       - run: python3 scripts/t19-compile.py > target/verification/t19-compile.log
       - run: python3 scripts/t18-build.py target/verification/selections
       - name: Linux namespace integration

@@ -114,3 +114,106 @@ fn real_million_incremental() {
         GETS.get()
     );
 }
+
+#[tokio::test]
+async fn real_change_acknowledgement_recovery_and_closed() {
+    let mut b = ConfigTables::default();
+    b.history_limits(HistoryLimits {
+        records: 2,
+        keys: 3,
+    });
+    let i = nos_interface::register_config(&mut b).unwrap();
+    let r = nos_route::register_config(&mut b).unwrap();
+    let c = b.freeze().unwrap();
+    let interfaces = c.table(&i).unwrap();
+    let routes = c.table(&r).unwrap();
+    let capacity = std::num::NonZeroUsize::MIN;
+    let mut sub = interfaces.subscribe(capacity).unwrap();
+    let mut rs = routes.subscribe(capacity).unwrap();
+    for init in [
+        matches!(sub.next().await, Ok(SubscriptionUpdate::ResyncRequired)),
+        matches!(rs.next().await, Ok(SubscriptionUpdate::ResyncRequired)),
+    ] {
+        assert!(init);
+    }
+    sub.resync(|_, _| unreachable!()).unwrap();
+    rs.resync(|_, _| unreachable!()).unwrap();
+    let route = StaticRoute {
+        destination: Prefix::new(Ipv4Addr::new(10, 0, 0, 7), 24).unwrap(),
+        gateway: Ipv4Addr::new(10, 1, 0, 1),
+    };
+    let mut tx = c.begin();
+    let port = |mtu| {
+        Some(Settings {
+            mtu: Some(mtu),
+            ..Default::default()
+        })
+    };
+    tx.edit(&interfaces, "lan".to_owned(), port(1400)).unwrap();
+    tx.edit(&routes, route, Some(())).unwrap();
+    let first = c.commit(&mut tx).unwrap();
+    assert_eq!(first.changed, 2);
+    // Consume and deliberately discard a batch, as after a failed external call.
+    assert!(matches!(
+        sub.next().await,
+        Ok(SubscriptionUpdate::Changes { version: 1, .. })
+    ));
+    assert!(matches!(
+        rs.next().await,
+        Ok(SubscriptionUpdate::Changes { version: 1, .. })
+    ));
+    let mut applied = None;
+    assert_eq!(
+        sub.resync(|_, v| {
+            applied = v.mtu;
+            Ok(())
+        }),
+        Ok(1)
+    );
+    assert_eq!(applied, Some(1400));
+    drop(rs);
+    let mut rs = routes.subscribe(capacity).unwrap();
+    let mut seen = Vec::new();
+    rs.resync(|k, _| {
+        seen.push(*k);
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(seen, [route]);
+    for mtu in [1410, 1420] {
+        tx.edit(&interfaces, "lan".into(), port(mtu)).unwrap();
+        c.commit(&mut tx).unwrap();
+    }
+    assert!(
+        matches!(sub.next_with(|k,v|{assert_eq!(k,"lan");assert_eq!(v.unwrap().mtu,Some(1420));}).await,Ok(SubscriptionUpdate::Changes{keys,version:3}) if keys.len()==1)
+    );
+    assert_eq!(c.rollback(0), Err(ConfigError::HistoryUnavailable));
+    tx.edit(&interfaces, "lan".into(), None).unwrap();
+    tx.edit(&interfaces, "wan".into(), port(1450)).unwrap();
+    tx.edit(&routes, route, None).unwrap();
+    assert_eq!(c.commit(&mut tx).unwrap().changed, 3);
+    assert!(matches!(
+        sub.next().await,
+        Ok(SubscriptionUpdate::ResyncRequired)
+    ));
+    let mut after = Vec::new();
+    assert_eq!(
+        sub.resync(|k, _| {
+            after.push(k.clone());
+            Ok(())
+        }),
+        Ok(4)
+    );
+    assert_eq!(after, ["wan"]);
+    assert!(matches!(
+        rs.next_with(|k, v| {
+            assert_eq!(*k, route);
+            assert!(v.is_none());
+        })
+        .await,
+        Ok(SubscriptionUpdate::Changes { version: 4, .. })
+    ));
+    drop(c);
+    assert!(matches!(sub.next().await, Ok(SubscriptionUpdate::Closed)));
+    assert!(matches!(rs.next().await, Ok(SubscriptionUpdate::Closed)));
+}

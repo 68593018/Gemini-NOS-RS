@@ -186,6 +186,14 @@ impl Candidate {
     pub fn is_empty(&self) -> bool {
         self.len == 0
     }
+    /// Cancellation consumes this session's edits. A cancelled candidate cannot publish.
+    /// ```compile_fail,E0382
+    /// use nos_platform::config::tables::{Candidate,ConfigCenter};
+    /// fn cancelled(c:&ConfigCenter,mut tx:Candidate){
+    ///     tx.cancel();
+    ///     c.commit(&mut tx).unwrap();
+    /// }
+    /// ```
     pub fn cancel(self) {}
 
     fn validate<S: TableSpec>(

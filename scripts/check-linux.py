@@ -29,6 +29,17 @@ def cases(log, flags):
             prefix = prefixes.get(target[1], "") if target else ""
         if test := re.fullmatch(r"test (.+) \.\.\. ok", line):
             name = prefix+"::"+test[1] if prefix else test[1]
+            # RS-T27 retires Snapshot and the consuming whole-model Transaction.
+            # Match both generations to the same two compile-fail contracts.
+            for api,contract in [
+                ("config::Snapshot<C>::value", "immutable-running"),
+                ("config::tables::transaction::Running<'_>::with_entry", "immutable-running"),
+                ("config::Transaction<C>::edit", "consumed-candidate"),
+                ("config::tables::Candidate::cancel", "consumed-candidate"),
+            ]:
+                if f" - {api} (line " in name and name.endswith(" - compile fail"):
+                    name = "config-contract:" + contract
+                    break
             result[name.replace("forwarding::lifecycle::", "route::forwarding_tests::")] += 1
     return result
 
