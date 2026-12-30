@@ -61,6 +61,10 @@ for file,tag in [("before/lab.log","before"),("lab.log","after"),("trace.log","p
             if isinstance(val,(float,int)) and name not in ("trial","n","at"):
                 add(key,n,case+"_"+name,r,val)
         for name,val in rec.get("events",[]):
+            # The MTU probe stops at kernel confirmation. An asynchronous
+            # route recalculation may finish outside that observation window.
+            if case=="trace_interface" and name in ("calculate","rib_publish"):
+                continue
             add(key,n,case+"_"+name,r,val)
 
 
@@ -82,6 +86,12 @@ def table(header):
 
 def row(*cols):
     print("|"+"|".join(map(str,cols))+"|")
+
+
+for mode in ("current", "2"):
+    for n in (1000, 10000):
+        for event in ("commit", "register", "set_mtu"):
+            values("probe"+mode,n,"trace_interface_"+event)
 
 
 with (root/"summary.csv").open("w") as f:
@@ -163,4 +173,4 @@ for mode in ("current","2"):
             probe=lambda x:fmt("probe"+mode,n,"trace_"+op+"_"+x,1000)
             row(mode,n,op,plain("commit"),plain("edit_server"),probe("commit"),probe("register"),probe("calculate"),probe(syscall),plain("rib"),plain("fib"))
 print("""
-接口的 set_mtu、提交与通知见 summary.csv 的 trace_interface 各项。路由仍全量计算，Forwarding 保留路由转储和所有权核对。Linux 确认耗时包含业务队列、全量计算、内核请求和检测间隔。不能据此推断 Config Center 持锁时长。两种 CI 架构均执行一万行真实模型探针，作业日志按原始 TIME 与 MEM 行输出。""")
+接口的 set_mtu、提交与通知见 summary.csv 的 trace_interface 各项。接口计时截至内核确认 MTU，异步路由重算可能尚未结束，其零散样本只保留在 trace.log。路由仍全量计算，Forwarding 保留路由转储和所有权核对。Linux 确认耗时包含业务队列、全量计算、内核请求和检测间隔。不能据此推断 Config Center 持锁时长。两种 CI 架构均执行一万行真实模型探针，作业日志按原始 TIME 与 MEM 行输出。""")
