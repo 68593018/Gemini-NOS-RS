@@ -1,5 +1,6 @@
 //! Typed configuration. Commits publish desired state without waiting for business logic.
 mod persistence;
+pub mod tables;
 
 pub use persistence::{LoadTimes, StartupError};
 use std::sync::{Arc, Mutex};

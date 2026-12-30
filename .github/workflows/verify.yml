@@ -1,7 +1,7 @@
 name: Verify
 on:
   push:
-    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22]
+    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23]
   pull_request:
   workflow_dispatch:
 
@@ -66,6 +66,10 @@ jobs:
               target/t21-measure 32 10000 "$backend" random | sed "s/^/$round,$backend,/"
             done
           done | tee target/verification/t22-sample.log
+      - name: RS-T23 configuration probes
+        run: |
+          scripts/t23.sh perf
+          sudo -n python3 -Bu scripts/t19-startup.py > target/verification/t23/startup.log
       - name: Record verified revision
         run: |
           {
@@ -81,4 +85,5 @@ jobs:
           path: |
             target/verification/*.log
             target/verification/selections/**
+            target/verification/t23/**
             target/verification/perf-*/**
