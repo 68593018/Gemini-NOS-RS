@@ -1,0 +1,710 @@
+sudo -n python3 -Bu scripts/m2_accept.py
+DATA {"at": 1798590311.935407, "mode": "current", "affinity": [0, 1]}
+namespaces {'a': 't14-504cda40c08a4376b9b0943e95668bf4a', 'r1': 't14-504cda40c08a4376b9b0943e95668bf4r1', 'r2': 't14-504cda40c08a4376b9b0943e95668bf4r2', 'r3': 't14-504cda40c08a4376b9b0943e95668bf4r3', 'b': 't14-504cda40c08a4376b9b0943e95668bf4b'}
+r1 pid 1522811 nos-router 0.1.0 started_unix=1798590311 startup=empty initial_version=0 cli_ms 10.058
+r2 pid 1522813 nos-router 0.1.0 started_unix=1798590311 startup=empty initial_version=0 cli_ms 10.125
+r3 pid 1522815 nos-router 0.1.0 started_unix=1798590312 startup=empty initial_version=0 cli_ms 11.03
+r1 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798590311 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r2 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798590311 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r3 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798590312 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r1
+CLI
+configure terminal
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.1.1/24
+exit
+interface link12
+no shutdown
+mtu 1500
+ip address 10.0.12.1/30
+exit
+ip route 192.168.3.0/24 10.0.12.2
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.1.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link12
++ interface link12 ip address 10.0.12.1/30
++ interface link12 mtu 1500
++ interface link12 no shutdown
++ ip route 192.168.3.0/24 10.0.12.2
+candidate discarded
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r2
+CLI
+configure terminal
+interface link21
+no shutdown
+mtu 1500
+ip address 10.0.12.2/30
+exit
+interface link23
+no shutdown
+mtu 1500
+ip address 10.0.23.1/30
+exit
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Running=0 Candidate base=0
++ interface link21
++ interface link21 ip address 10.0.12.2/30
++ interface link21 mtu 1500
++ interface link21 no shutdown
++ interface link23
++ interface link23 ip address 10.0.23.1/30
++ interface link23 mtu 1500
++ interface link23 no shutdown
++ ip route 192.168.1.0/24 10.0.12.1
++ ip route 192.168.3.0/24 10.0.23.2
+candidate discarded
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Committed Running version=1 (application asynchronous)
+r3
+CLI
+configure terminal
+interface link32
+no shutdown
+mtu 1500
+ip address 10.0.23.2/30
+exit
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.3.1/24
+exit
+ip route 192.168.1.0/24 10.0.23.1
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.3.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link32
++ interface link32 ip address 10.0.23.2/30
++ interface link32 mtu 1500
++ interface link32 no shutdown
++ ip route 192.168.1.0/24 10.0.23.1
+candidate discarded
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r1
+Running version=1
+nos-router 0.1.0 started_unix=1798590311 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=e6:12:9c:c2:67:86 ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=6a:8a:bb:22:49:2e ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link12 ifindex=3
+192.168.1.0/24 Connected via - dev lan ifindex=2
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.12.0/30 Connected via - dev link12 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Connected via - dev lan ifindex=2 table=254 protocol=2 metric=0
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link12', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.1', 'flags': []}, {'dst': '192.168.1.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.1.1', 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.12.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r1 3
+r1 Saved Running version=1
+r2
+Running version=1
+nos-router 0.1.0 started_unix=1798590311 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(4) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 14, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=d2:3b:51:2f:2b:0f ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=c2:0c:75:5e:67:5b ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link21 ifindex=2
+10.0.23.0/30 Connected via - dev link23 ifindex=3
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(4)
+10.0.12.0/30 Connected via - dev link21 ifindex=2 table=254 protocol=2 metric=0
+10.0.23.0/30 Connected via - dev link23 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link21', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.2', 'flags': []}, {'dst': '10.0.23.0/30', 'dev': 'link23', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.1', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.12.1', 'dev': 'link21', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.23.2', 'dev': 'link23', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r2 4
+r2 Saved Running version=1
+r3
+Running version=1
+nos-router 0.1.0 started_unix=1798590312 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=6e:ed:cf:bd:3a:02 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=16:5f:8c:f1:a5:85 ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+10.0.23.0/30 Connected via - dev link32 ifindex=2
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2
+192.168.3.0/24 Connected via - dev lan ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.23.0/30 Connected via - dev link32 ifindex=2 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Connected via - dev lan ifindex=3 table=254 protocol=2 metric=0
+[{'dst': '10.0.23.0/30', 'dev': 'link32', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.2', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.23.1', 'dev': 'link32', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.3.1', 'flags': []}]
+consistent r3 3
+r3 Saved Running version=1
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+UDP verified a b 1024 bytes each way
+UDP verified b a 1024 bytes each way
+path ['RIB sync=Ready version=3 config=Some(1) interface=Some(7)\n192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)\n192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242'] [{'dst': '192.168.3.0/24', 'gateway': '10.0.12.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+Candidate base=1
+interface link21
+candidate updated
+configuration mode
+Committed Running version=2 (application asynchronous)
+Candidate base=1
+interface link12
+candidate updated
+configuration mode
+Committed Running version=2 (application asynchronous)
+Candidate base=2
+candidate updated
+candidate updated
+Committed Running version=3 (application asynchronous)
+path ['RIB sync=Ready version=5 config=Some(3) interface=Some(8)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(5)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242'] [{'dst': '192.168.3.0/24', 'gateway': '10.0.42.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+UDP verified a b 1024 bytes each way
+UDP verified b a 1024 bytes each way
+Saved Running version=3
+Saved Running version=2
+Saved Running version=1
+Candidate base=3
+candidate updated
+Committed Running version=4 (application asynchronous)
+path ['RIB sync=Ready version=6 config=Some(4) interface=Some(8)\nnot found', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(6)\nnot found'] []
+r1 stopped SIGTERM
+r2 stopped SIGTERM
+r3 stopped SIGTERM
+r1 pid 1522957 nos-router 0.1.0 started_unix=1798590312 startup=file initial_version=3 cli_ms 11.138
+r2 pid 1522960 nos-router 0.1.0 started_unix=1798590312 startup=file initial_version=2 cli_ms 11.708
+r3 pid 1522963 nos-router 0.1.0 started_unix=1798590312 startup=file initial_version=1 cli_ms 11.101
+path ['RIB sync=Ready version=4 config=Some(3) interface=Some(3)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(4)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242'] [{'dst': '192.168.3.0/24', 'gateway': '10.0.42.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+UDP verified a b 1024 bytes each way
+UDP verified b a 1024 bytes each way
+foreign 198.51.100.0/24 dev link12 scope link metric 18 Forwarding sync=Ready route=Ready rib=Some(5) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 2, passes: 5 }
+Ready indicates observation only
+198.51.100.0/24 Conflict
+r1 stopped SIGTERM
+r1 process=nos-router 0.1.0 pid=1522957
+runtime=current workers=0
+running_us=219 source=file version=3 read_us=13 integrity_us=2 decode_us=24 validate_us=5
+listening_us=360 socket="/tmp/tmp0mfof6zp/lab/r1.sock" tasks=4
+interface_us=1101 version=3
+rib_us=1109 version=4 rows=Some(4)
+fib_us=1116 confirmed_rows=4 rib_version=4
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+post_join_tasks=0 drain_ns=160 remaining_tasks=0
+scheduler_index=0 busy_ns=3056458 parks=55
+runtime_shutdown=complete
+
+r2 stopped SIGTERM
+r2 process=nos-router 0.1.0 pid=1522960
+runtime=current workers=0
+running_us=185 source=file version=2 read_us=10 integrity_us=2 decode_us=21 validate_us=5
+listening_us=313 socket="/tmp/tmp0mfof6zp/lab/r2.sock" tasks=4
+interface_us=904 version=2
+rib_us=912 version=5 rows=Some(5)
+fib_us=919 confirmed_rows=5 rib_version=5
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+post_join_tasks=0 drain_ns=160 remaining_tasks=0
+scheduler_index=0 busy_ns=1808172 parks=13
+runtime_shutdown=complete
+
+r3 stopped SIGTERM
+r3 process=nos-router 0.1.0 pid=1522963
+runtime=current workers=0
+running_us=260 source=file version=1 read_us=12 integrity_us=2 decode_us=59 validate_us=17
+listening_us=404 socket="/tmp/tmp0mfof6zp/lab/r3.sock" tasks=4
+interface_us=950 version=1
+rib_us=957 version=3 rows=Some(3)
+fib_us=964 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+post_join_tasks=0 drain_ns=120 remaining_tasks=0
+scheduler_index=0 busy_ns=1538208 parks=18
+runtime_shutdown=complete
+
+foreign retained 198.51.100.0/24 dev link12 scope link metric 18
+removed namespaces t14-504cda40c08a4376b9b0943e95668bf4
+PASS M2 current
+DATA {"at": 1798590313.185039, "mode": "2", "affinity": [0, 1]}
+namespaces {'a': 't14-d45a7d72dda147e1865f2d26a9c0f0a7a', 'r1': 't14-d45a7d72dda147e1865f2d26a9c0f0a7r1', 'r2': 't14-d45a7d72dda147e1865f2d26a9c0f0a7r2', 'r3': 't14-d45a7d72dda147e1865f2d26a9c0f0a7r3', 'b': 't14-d45a7d72dda147e1865f2d26a9c0f0a7b'}
+r1 pid 1523026 nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0 cli_ms 9.876
+r2 pid 1523030 nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0 cli_ms 10.23
+r3 pid 1523034 nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0 cli_ms 10.511
+r1 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 1, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 1 }
+Ready indicates observation only
+r2 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r3 Running version=0 Running version=0
+nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0
+Interface sync=Ready config=Some(0) writes=0 recoveries=0
+RIB sync=Ready version=0 config=Some(0) interface=Some(3)
+Forwarding sync=Ready route=Ready rib=Some(0) owned=0 last_loss=None Stats { writes: 0, dumps: 2, losses: 0, rejected: 0, overflows: 0, events: 0, passes: 2 }
+Ready indicates observation only
+r1
+CLI
+configure terminal
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.1.1/24
+exit
+interface link12
+no shutdown
+mtu 1500
+ip address 10.0.12.1/30
+exit
+ip route 192.168.3.0/24 10.0.12.2
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.1.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link12
++ interface link12 ip address 10.0.12.1/30
++ interface link12 mtu 1500
++ interface link12 no shutdown
++ ip route 192.168.3.0/24 10.0.12.2
+candidate discarded
+Candidate base=0
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link12
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r2
+CLI
+configure terminal
+interface link21
+no shutdown
+mtu 1500
+ip address 10.0.12.2/30
+exit
+interface link23
+no shutdown
+mtu 1500
+ip address 10.0.23.1/30
+exit
+ip route 192.168.1.0/24 10.0.12.1
+ip route 192.168.3.0/24 10.0.23.2
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Running=0 Candidate base=0
++ interface link21
++ interface link21 ip address 10.0.12.2/30
++ interface link21 mtu 1500
++ interface link21 no shutdown
++ interface link23
++ interface link23 ip address 10.0.23.1/30
++ interface link23 mtu 1500
++ interface link23 no shutdown
++ ip route 192.168.1.0/24 10.0.12.1
++ ip route 192.168.3.0/24 10.0.23.2
+candidate discarded
+Candidate base=0
+interface link21
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface link23
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+candidate updated
+Committed Running version=1 (application asynchronous)
+r3
+CLI
+configure terminal
+interface link32
+no shutdown
+mtu 1500
+ip address 10.0.23.2/30
+exit
+interface lan
+no shutdown
+mtu 1500
+ip address 192.168.3.1/24
+exit
+ip route 192.168.1.0/24 10.0.23.1
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Running=0 Candidate base=0
++ interface lan
++ interface lan ip address 192.168.3.1/24
++ interface lan mtu 1500
++ interface lan no shutdown
++ interface link32
++ interface link32 ip address 10.0.23.2/30
++ interface link32 mtu 1500
++ interface link32 no shutdown
++ ip route 192.168.1.0/24 10.0.23.1
+candidate discarded
+Candidate base=0
+interface link32
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+interface lan
+candidate updated
+candidate updated
+candidate updated
+configuration mode
+candidate updated
+Committed Running version=1 (application asynchronous)
+r1
+Running version=1
+nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 12, passes: 5 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=2 admin=Up oper=Up mtu=1500 mac=42:92:05:ba:76:10 ipv4=192.168.1.1/24 Applied
+link12 ifindex=3 admin=Up oper=Up mtu=1500 mac=36:9a:cd:ff:90:16 ipv4=10.0.12.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link12 ifindex=3
+192.168.1.0/24 Connected via - dev lan ifindex=2
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.12.0/30 Connected via - dev link12 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Connected via - dev lan ifindex=2 table=254 protocol=2 metric=0
+192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link12', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.1', 'flags': []}, {'dst': '192.168.1.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.1.1', 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.12.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r1 3
+r1 Saved Running version=1
+r2
+Running version=1
+nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 Applied
+link23 Applied
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+Forwarding sync=Ready route=Ready rib=Some(4) owned=2 last_loss=None Stats { writes: 2, dumps: 7, losses: 0, rejected: 0, overflows: 0, events: 14, passes: 6 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+link21 ifindex=2 admin=Up oper=Up mtu=1500 mac=46:7c:62:1c:b6:d6 ipv4=10.0.12.2/30 Applied
+link23 ifindex=3 admin=Up oper=Up mtu=1500 mac=0e:59:dd:e5:6e:a0 ipv4=10.0.23.1/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=4 config=Some(1) interface=Some(6)
+10.0.12.0/30 Connected via - dev link21 ifindex=2
+10.0.23.0/30 Connected via - dev link23 ifindex=3
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(4)
+10.0.12.0/30 Connected via - dev link21 ifindex=2 table=254 protocol=2 metric=0
+10.0.23.0/30 Connected via - dev link23 ifindex=3 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.12.1 dev link21 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Static via 10.0.23.2 dev link23 ifindex=3 table=254 protocol=242 metric=4242
+[{'dst': '10.0.12.0/30', 'dev': 'link21', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.12.2', 'flags': []}, {'dst': '10.0.23.0/30', 'dev': 'link23', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.1', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.12.1', 'dev': 'link21', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'gateway': '10.0.23.2', 'dev': 'link23', 'protocol': '242', 'metric': 4242, 'flags': []}]
+consistent r2 4
+r2 Saved Running version=1
+r3
+Running version=1
+nos-router 0.1.0 started_unix=1798590313 startup=empty initial_version=0
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan Applied
+link32 Applied
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+Forwarding sync=Ready route=Ready rib=Some(3) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 13, passes: 5 }
+Ready indicates observation only
+Interface sync=Ready config=Some(1) writes=4 recoveries=0
+lan ifindex=3 admin=Up oper=Up mtu=1500 mac=ca:24:19:7a:3d:46 ipv4=192.168.3.1/24 Applied
+link32 ifindex=2 admin=Up oper=Up mtu=1500 mac=1e:6d:f7:86:02:8e ipv4=10.0.23.2/30 Applied
+lo ifindex=1 admin=Down oper=Down mtu=65536 mac=00:00:00:00:00:00 ipv4= unmanaged
+RIB sync=Ready version=3 config=Some(1) interface=Some(5)
+10.0.23.0/30 Connected via - dev link32 ifindex=2
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2
+192.168.3.0/24 Connected via - dev lan ifindex=3
+FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)
+10.0.23.0/30 Connected via - dev link32 ifindex=2 table=254 protocol=2 metric=0
+192.168.1.0/24 Static via 10.0.23.1 dev link32 ifindex=2 table=254 protocol=242 metric=4242
+192.168.3.0/24 Connected via - dev lan ifindex=3 table=254 protocol=2 metric=0
+[{'dst': '10.0.23.0/30', 'dev': 'link32', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '10.0.23.2', 'flags': []}, {'dst': '192.168.1.0/24', 'gateway': '10.0.23.1', 'dev': 'link32', 'protocol': '242', 'metric': 4242, 'flags': []}, {'dst': '192.168.3.0/24', 'dev': 'lan', 'protocol': 'kernel', 'scope': 'link', 'prefsrc': '192.168.3.1', 'flags': []}]
+consistent r3 3
+r3 Saved Running version=1
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+UDP verified a b 1024 bytes each way
+UDP verified b a 1024 bytes each way
+path ['RIB sync=Ready version=3 config=Some(1) interface=Some(7)\n192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(3)\n192.168.3.0/24 Static via 10.0.12.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242'] [{'dst': '192.168.3.0/24', 'gateway': '10.0.12.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+Candidate base=1
+interface link21
+candidate updated
+configuration mode
+Committed Running version=2 (application asynchronous)
+Candidate base=1
+interface link12
+candidate updated
+configuration mode
+Committed Running version=2 (application asynchronous)
+Candidate base=2
+candidate updated
+candidate updated
+Committed Running version=3 (application asynchronous)
+path ['RIB sync=Ready version=5 config=Some(3) interface=Some(8)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(5)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242'] [{'dst': '192.168.3.0/24', 'gateway': '10.0.42.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+UDP verified a b 1024 bytes each way
+UDP verified b a 1024 bytes each way
+Saved Running version=3
+Saved Running version=2
+Saved Running version=1
+Candidate base=3
+candidate updated
+Committed Running version=4 (application asynchronous)
+path ['RIB sync=Ready version=6 config=Some(4) interface=Some(8)\nnot found', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(6)\nnot found'] []
+r1 stopped SIGTERM
+r2 stopped SIGTERM
+r3 stopped SIGTERM
+r1 pid 1523157 nos-router 0.1.0 started_unix=1798590314 startup=file initial_version=3 cli_ms 12.012
+r2 pid 1523164 nos-router 0.1.0 started_unix=1798590314 startup=file initial_version=2 cli_ms 18.815
+r3 pid 1523169 nos-router 0.1.0 started_unix=1798590314 startup=file initial_version=1 cli_ms 19.575
+path ['RIB sync=Ready version=4 config=Some(3) interface=Some(3)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3', 'FIB confirmed NOS IPv4 single paths only (Linux main subset) sync=Ready rib=Some(4)\n192.168.3.0/24 Static via 10.0.42.2 dev link12 ifindex=3 table=254 protocol=242 metric=4242'] [{'dst': '192.168.3.0/24', 'gateway': '10.0.42.2', 'dev': 'link12', 'protocol': '242', 'metric': 4242, 'flags': []}]
+ping both True
+TCP verified 65536 bytes a b
+TCP verified 65536 bytes b a
+UDP verified a b 1024 bytes each way
+UDP verified b a 1024 bytes each way
+foreign 198.51.100.0/24 dev link12 scope link metric 18 Forwarding sync=Ready route=Ready rib=Some(5) owned=1 last_loss=None Stats { writes: 1, dumps: 6, losses: 0, rejected: 0, overflows: 0, events: 2, passes: 5 }
+Ready indicates observation only
+198.51.100.0/24 Conflict
+r1 stopped SIGTERM
+r1 process=nos-router 0.1.0 pid=1523157
+runtime=multi workers=2
+running_us=295 source=file version=3 read_us=13 integrity_us=1 decode_us=20 validate_us=6
+listening_us=501 socket="/tmp/tmpyugw8_sc/lab/r1.sock" tasks=4
+interface_us=1385 version=3
+rib_us=1435 version=4 rows=Some(4)
+fib_us=5222 confirmed_rows=4 rib_version=4
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+post_join_tasks=1 drain_ns=256881 remaining_tasks=0
+scheduler_index=0 busy_ns=2816577 parks=37
+scheduler_index=1 busy_ns=1096687 parks=77
+runtime_shutdown=complete
+
+r2 stopped SIGTERM
+r2 process=nos-router 0.1.0 pid=1523164
+runtime=multi workers=2
+running_us=334 source=file version=2 read_us=17 integrity_us=2 decode_us=18 validate_us=5
+listening_us=789 socket="/tmp/tmpyugw8_sc/lab/r2.sock" tasks=4
+interface_us=1891 version=2
+rib_us=1903 version=5 rows=Some(5)
+fib_us=1910 confirmed_rows=5 rib_version=5
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+post_join_tasks=1 drain_ns=1034366 remaining_tasks=0
+scheduler_index=0 busy_ns=1133086 parks=19
+scheduler_index=1 busy_ns=3281421 parks=30
+runtime_shutdown=complete
+
+r3 stopped SIGTERM
+r3 process=nos-router 0.1.0 pid=1523169
+runtime=multi workers=2
+running_us=377 source=file version=1 read_us=20 integrity_us=2 decode_us=17 validate_us=5
+listening_us=542 socket="/tmp/tmpyugw8_sc/lab/r3.sock" tasks=4
+interface_us=1435 version=1
+rib_us=1449 version=3 rows=Some(3)
+fib_us=4920 confirmed_rows=3 rib_version=3
+shutdown reason=SIGTERM
+stopped Management
+stopped Forwarding
+stopped Route
+stopped Interface
+post_join_tasks=1 drain_ns=1534969 remaining_tasks=0
+scheduler_index=0 busy_ns=937565 parks=26
+scheduler_index=1 busy_ns=2279535 parks=8
+runtime_shutdown=complete
+
+foreign retained 198.51.100.0/24 dev link12 scope link metric 18
+removed namespaces t14-d45a7d72dda147e1865f2d26a9c0f0a7
+PASS M2 2

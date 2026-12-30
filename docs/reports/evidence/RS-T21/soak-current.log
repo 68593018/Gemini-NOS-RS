@@ -1,0 +1,69 @@
+Wed Dec 30 00:11:08 UTC 2026
+ms=0 ticks=0 rss=2376 pss=555 threads=1 fd=4 tasks=0
+ms=10001 ticks=203 rss=2464 pss=597 threads=1 fd=4 tasks=8
+ms=20002 ticks=412 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=30003 ticks=620 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=40004 ticks=830 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=50005 ticks=1038 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=60006 ticks=1248 rss=2468 pss=599 threads=1 fd=4 tasks=8
+ms=70007 ticks=1454 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=80008 ticks=1647 rss=2468 pss=599 threads=1 fd=4 tasks=8
+ms=90009 ticks=1846 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=100010 ticks=2055 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=110011 ticks=2254 rss=2468 pss=601 threads=1 fd=4 tasks=8
+ms=120012 ticks=2450 rss=2468 pss=598 threads=1 fd=4 tasks=8
+ms=130013 ticks=2645 rss=2468 pss=597 threads=1 fd=4 tasks=8
+ms=140014 ticks=2843 rss=2468 pss=596 threads=1 fd=4 tasks=8
+ms=150015 ticks=3032 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=160017 ticks=3225 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=170019 ticks=3409 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=180021 ticks=3601 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=190022 ticks=3797 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=200023 ticks=4006 rss=2468 pss=596 threads=1 fd=4 tasks=8
+ms=210024 ticks=4198 rss=2468 pss=596 threads=1 fd=4 tasks=8
+ms=220025 ticks=4395 rss=2468 pss=596 threads=1 fd=4 tasks=8
+ms=230026 ticks=4590 rss=2468 pss=597 threads=1 fd=4 tasks=8
+ms=240028 ticks=4779 rss=2468 pss=593 threads=1 fd=4 tasks=8
+ms=250029 ticks=4938 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=260030 ticks=5088 rss=2468 pss=593 threads=1 fd=4 tasks=8
+ms=270031 ticks=5251 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=280032 ticks=5407 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=290034 ticks=5575 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=300036 ticks=5737 rss=2468 pss=593 threads=1 fd=4 tasks=8
+ms=310038 ticks=5899 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=320039 ticks=6052 rss=2468 pss=593 threads=1 fd=4 tasks=8
+ms=330041 ticks=6210 rss=2468 pss=592 threads=1 fd=4 tasks=8
+ms=340043 ticks=6368 rss=2468 pss=592 threads=1 fd=4 tasks=8
+ms=350044 ticks=6517 rss=2468 pss=592 threads=1 fd=4 tasks=8
+ms=360045 ticks=6661 rss=2468 pss=592 threads=1 fd=4 tasks=8
+ms=370047 ticks=6793 rss=2468 pss=592 threads=1 fd=4 tasks=8
+ms=380048 ticks=6916 rss=2468 pss=593 threads=1 fd=4 tasks=8
+ms=390049 ticks=7059 rss=2468 pss=592 threads=1 fd=4 tasks=8
+ms=400050 ticks=7216 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=410051 ticks=7384 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=420052 ticks=7573 rss=2468 pss=596 threads=1 fd=4 tasks=8
+ms=430053 ticks=7765 rss=2468 pss=597 threads=1 fd=4 tasks=8
+ms=440055 ticks=7958 rss=2468 pss=596 threads=1 fd=4 tasks=8
+ms=450056 ticks=8153 rss=2468 pss=596 threads=1 fd=4 tasks=8
+ms=460057 ticks=8347 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=470058 ticks=8537 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=480059 ticks=8732 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=490060 ticks=8929 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=500061 ticks=9119 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=510062 ticks=9314 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=520063 ticks=9511 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=530065 ticks=9699 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=540066 ticks=9892 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=550067 ticks=10086 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=560069 ticks=10272 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=570070 ticks=10458 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=580071 ticks=10642 rss=2468 pss=595 threads=1 fd=4 tasks=8
+ms=590072 ticks=10829 rss=2468 pss=594 threads=1 fd=4 tasks=8
+ms=600001 ticks=11021 rss=2468 pss=595 threads=1 fd=4 tasks=8
+PASS width=32 ms=600001 batches=1972600 mutations=132164200 version=132164200 rows=65 inferred_nodes=127 resync=246575
+PASS width=128 ms=600001 batches=1966416 mutations=131749872 version=131749872 rows=65 inferred_nodes=127 resync=245802
+PASS tree=false ms=600001 batches=1973664 mutations=130261824 rows=64 version=130261824 deliveries=1973664 resync=1973664 pages=0
+PASS tree=true ms=600001 batches=1973504 mutations=130251264 rows=64 version=130251264 deliveries=1973504 resync=1973504 pages=1973504
+ms=600001 ticks=11021 rss=2468 pss=595 threads=1 fd=4 tasks=0
+runtime dropped threads=1 fd=4
+Wed Dec 30 00:21:08 UTC 2026

@@ -1,0 +1,7 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+   Compiling nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `release` profile [optimized] target(s) in 33.76s

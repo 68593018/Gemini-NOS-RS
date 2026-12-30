@@ -1,0 +1,39 @@
+sudo -n python3 -Bu scripts/t19-startup.py
+docs/reports/evidence/RS-T18/startup.bin 427 f2865dc00b12b19067cd2de99e38d006084e229d22e13b0c2bd25c4a1c963e9c
+namespaces {'a': 't14-7adc62925f0849fd8fa9656de15017f6a', 'r1': 't14-7adc62925f0849fd8fa9656de15017f6r1', 'r2': 't14-7adc62925f0849fd8fa9656de15017f6r2', 'r3': 't14-7adc62925f0849fd8fa9656de15017f6r3', 'b': 't14-7adc62925f0849fd8fa9656de15017f6b'}
+r1 pid 1523580 nos-router 0.1.0 started_unix=1798590316 startup=file initial_version=1 cli_ms 8.929
+Running version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 198.18.0.0/32 10.0.12.2
+ip route 198.18.0.1/32 10.0.12.2
+ip route 198.18.0.2/32 10.0.12.2
+Startup version=1
+interface lan
+interface lan no shutdown
+interface lan mtu 1500
+interface lan ip address 192.168.1.1/24
+interface link12
+interface link12 no shutdown
+interface link12 mtu 1500
+interface link12 ip address 10.0.12.1/30
+ip route 198.18.0.0/32 10.0.12.2
+ip route 198.18.0.1/32 10.0.12.2
+ip route 198.18.0.2/32 10.0.12.2
+process=nos-router 0.1.0 pid=1523580
+runtime=current workers=0
+running_us=274 source=file version=1 read_us=14 integrity_us=2 decode_us=26 validate_us=5
+listening_us=474 socket="/tmp/tmpd41o9u81/lab/r1.sock" tasks=4
+interface_us=1485 version=1
+rib_us=1500 version=5 rows=Some(5)
+fib_us=7587 confirmed_rows=5 rib_version=5
+
+r1 stopped SIGTERM
+PASS T16 archive, running config, RIB/FIB/kernel, unchanged file
+removed namespaces t14-7adc62925f0849fd8fa9656de15017f6

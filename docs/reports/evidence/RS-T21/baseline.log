@@ -1,0 +1,139 @@
+9d1ad08f0d5cda10511a7b97a774a2003a70fc22
+  230 crates/platform/src/data/directory.rs
+  219 crates/platform/src/data/mod.rs
+  322 crates/platform/src/data/reader.rs
+  603 crates/platform/src/data/shared.rs
+  144 crates/platform/src/data/storage.rs
+  470 crates/platform/src/data/subscription.rs
+ 1988 total
+pub enum Capability {
+pub enum DirectoryError {
+pub struct Request<R> {
+pub struct Tables {
+pub struct Prepared {
+    pub fn new() -> Self {
+    pub fn require<S: TableSpec + 'static>(&mut self) -> Request<Reader<S>> {
+    pub fn require_ordered<S: TableSpec<Key: Ord> + 'static>(
+    pub fn require_prefix<S: TableSpec<Key: PrefixKey> + 'static>(
+    pub fn create<S>(&mut self) -> Result<WriteHandle<S>, DirectoryError>
+    pub fn create_with<S, B>(&mut self, storage: B) -> Result<WriteHandle<S, B>, DirectoryError>
+    pub fn create_ordered<S, B>(&mut self, storage: B) -> Result<WriteHandle<S, B>, DirectoryError>
+    pub fn create_prefix<S, B>(&mut self, storage: B) -> Result<WriteHandle<S, B>, DirectoryError>
+    pub fn create_ordered_prefix<S, B>(
+    pub fn prepare(self) -> Result<Prepared, Vec<DirectoryError>> {
+    pub fn reader<R: 'static + Clone>(&self, request: &Request<R>) -> Result<R, DirectoryError> {
+pub use shared::{
+pub use storage::Storage;
+pub use subscription::{Subscription, SubscriptionUpdate};
+pub use nos_contract::TableSpec;
+pub enum WriteError<V> {
+pub struct Table<S: TableSpec, B = HashMap<<S as TableSpec>::Key, <S as TableSpec>::Entry>>
+    pub fn with_storage(storage: B) -> Self {
+    pub fn get(&self, key: &S::Key) -> Option<&S::Entry> {
+    pub fn contains(&self, key: &S::Key) -> bool {
+    pub fn insert(&mut self, key: S::Key, entry: S::Entry) -> Result<(), WriteError<S::Entry>> {
+    pub fn update(&mut self, key: S::Key, entry: S::Entry) -> Result<(), WriteError<S::Entry>> {
+    pub fn upsert(&mut self, key: S::Key, entry: S::Entry) -> Option<S::Entry> {
+    pub fn remove(&mut self, key: &S::Key) -> Option<S::Entry> {
+    pub fn len(&self) -> usize {
+    pub fn is_empty(&self) -> bool {
+    pub fn iter(&self) -> impl Iterator<Item = (&S::Key, &S::Entry)> {
+    pub fn new() -> Self {
+pub mod metrics {
+    pub fn take() -> [u64; 5] {
+    pub fn profile() -> [u64; 9] {
+pub use directory::{Capability, DirectoryError, Prepared, Request, Tables};
+pub use reader::{OrderedReader, Page, PrefixReader, Reader};
+pub use storage::{Bounds, OrderedStorage, PrefixStorage};
+pub use subscription::PublicSubscription;
+pub struct Reader<S: TableSpec>(Arc<dyn Basic<S>>);
+    pub fn with_entry<R>(
+    pub fn get_cloned(&self, key: &S::Key) -> Result<Option<S::Entry>, Poisoned>
+    pub fn with_all(&self, mut visit: impl FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
+    pub fn version(&self) -> Result<u64, Poisoned> {
+    pub fn len(&self) -> Result<usize, Poisoned> {
+    pub fn is_empty(&self) -> Result<bool, Poisoned> {
+    pub fn subscribe(&self, capacity: NonZeroUsize) -> Result<PublicSubscription<S>, Poisoned> {
+pub struct Page<K> {
+pub struct OrderedReader<S: TableSpec>(Reader<S>, Arc<dyn Ordered<S>>);
+    pub fn range(
+    pub fn seek(
+    pub fn next(
+    pub fn page(
+pub struct PrefixReader<S: TableSpec>(Reader<S>, Arc<dyn Prefix<S>>);
+    pub fn longest_match(
+    pub fn parent(
+    pub fn ancestors(
+    pub fn descendants(
+pub struct Poisoned;
+pub enum SharedWriteError<V> {
+pub fn share_table<S, B>(table: Table<S, B>) -> (WriteHandle<S, B>, ReadHandle<S, B>)
+pub struct ReadHandle<S: TableSpec, B = HashMap<<S as TableSpec>::Key, <S as TableSpec>::Entry>>(
+    pub fn version(&self) -> Result<u64, Poisoned> {
+    pub fn with_entry<R>(
+    pub fn with_entries(
+    pub fn with_all(&self, mut visit: impl FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
+    pub fn contains(&self, key: &S::Key) -> Result<bool, Poisoned> {
+    pub fn len(&self) -> Result<usize, Poisoned> {
+    pub fn is_empty(&self) -> Result<bool, Poisoned> {
+pub enum Mutation<K, V> {
+pub enum Outcome<V> {
+pub struct WriteHandle<S: TableSpec, B = HashMap<<S as TableSpec>::Key, <S as TableSpec>::Entry>>(
+    pub fn apply_batch(
+    pub fn upsert_if_changed(&mut self, key: S::Key, entry: S::Entry) -> Result<bool, Poisoned>
+    pub fn insert(
+    pub fn update(
+    pub fn upsert(&mut self, key: S::Key, entry: S::Entry) -> Result<Option<S::Entry>, Poisoned> {
+    pub fn remove(&mut self, key: &S::Key) -> Result<Option<S::Entry>, Poisoned> {
+pub trait Storage {
+pub type Bounds<'a, K> = (std::ops::Bound<&'a K>, std::ops::Bound<&'a K>);
+pub trait OrderedStorage: Storage<Key: Ord> {
+pub trait PrefixStorage: Storage<Key: nos_contract::PrefixKey> {
+pub enum SubscriptionUpdate<K> {
+pub struct Subscription<S: TableSpec, B = HashMap<<S as TableSpec>::Key, <S as TableSpec>::Entry>>
+    pub fn subscribe(&self, capacity: NonZeroUsize) -> Result<Subscription<S, B>, Poisoned> {
+    pub fn resync(&mut self, mut visit: impl FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
+pub struct PublicSubscription<S: TableSpec>(Box<dyn Cursor<S>>);
+    pub fn resync(&mut self, mut visit: impl FnMut(&S::Key, &S::Entry)) -> Result<u64, Poisoned> {
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected

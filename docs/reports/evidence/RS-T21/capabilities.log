@@ -1,0 +1,13 @@
+cargo test --locked -p nos-platform --test capabilities -- --nocapture
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.08s
+     Running tests/capabilities.rs (target/debug/build/nos-platform/04828af11ef24bb3/out/capabilities-04828af11ef24bb3)
+
+running 4 tests
+test capabilities_are_not_inferred_or_emulated ... ok
+test combined_backend_exposes_same_data_and_version ... ok
+test ordered_range_seek_next_deleted_cursor_and_gaps ... ok
+test independent_prefix_family_bounds_and_matches ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess as sp
 
+import sys
 import tempfile
 import shutil
 
@@ -40,3 +41,11 @@ for profile in (False, True):
     binary = "target/t21-profile" if profile else "target/t21-measure"
     sp.run(["rustc", "--edition=2024", "-O", "-Dwarnings", "tools/t21/measure.rs", *args, "-o", binary,
             *sorted({"-Ldependency="+str(Path(f).parent) for f in files})], check=True)
+
+    if profile and "--extended" in sys.argv:
+        load = root/"tools/t21/concurrent.rs"
+        assert load.read_text().count("const END: u64 = 3000;") == 1
+        load.write_text(load.read_text().replace("const END: u64 = 3000;", "const END: u64 = 60000;"))
+        sp.run(["rustc", "--edition=2024", "-O", "-Dwarnings", root/"tools/t21/measure.rs", *args,
+                "-o", "target/t21-extended",
+                *sorted({"-Ldependency="+str(Path(f).parent) for f in files})], check=True)

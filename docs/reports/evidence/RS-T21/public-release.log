@@ -1,0 +1,70 @@
+cargo test --locked --release -p nos-platform --lib --test public_tables -- --nocapture
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `release` profile [optimized] target(s) in 3.10s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 21 tests
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+
+running 1 test
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+
+thread 'data::patricia::check::all_lengths_and_compression' (1519700) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'data::patricia::check::all_lengths_and_compression' (1519700) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+
+thread 'data::patricia::check::all_lengths_and_compression' (1519700) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+
+thread 'data::patricia::check::all_lengths_and_compression' (1519700) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+test data::patricia::check::all_lengths_and_compression ... ok
+W=128 steps=100000 stats=[558, 294, 272, 15719]
+test data::patricia::check::differential_v6 ... ok
+W=32 steps=100000 stats=[403, 243, 190, 2107]
+test data::patricia::check::differential_v4 ... ok
+test data::patricia::check::million_visits ... ignored, release measurement
+test data::patricia::check::logical_changes_only_and_independent_instances ... ok
+test data::patricia::check::views_and_live_subtree ... ok
+test data::patricia::check::wrap_and_cancel ... ok
+test data::shared::batch_tests::locks_registration_notifications_and_mid_batch_wrap ... ok
+test data::shared::public_wrap::btree_single_and_mid_batch_wrap ... ok
+test data::shared::public_wrap::erased_subscribers_recover_after_single_and_mid_batch_wrap ... ok
+test data::shared::tests::conditional_writes_exclude_readers_during_check_and_change ... ok
+test data::shared::version_tests::version_wrap_requires_full_sync ... ok
+test data::patricia::check::route_examples_and_equal_bounds ... ok
+test data::subscription::tests::dropped_subscribers_release_pending_keys_and_registry_entries ... ok
+test tests::version_includes_cargo_release_components ... ok
+
+test result: ok. 20 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+     Running tests/public_tables.rs (target/release/build/nos-platform/705b280c0ffca85f/out/public_tables-705b280c0ffca85f)
+
+running 7 tests
+test actual_wake_cancel_and_writer_drop ... ok
+test last_subscription_owns_non_clone_values_without_writer ... ok
+iterations=100 version=450 overflow=10 rows=15
+iterations=200 version=895 overflow=19 rows=15
+test partial_and_simultaneous_overflow_independent_acknowledgements ... ok
+iterations=300 version=1340 overflow=28 rows=15
+iterations=400 version=1785 overflow=37 rows=14
+iterations=500 version=2230 overflow=46 rows=14
+iterations=600 version=2675 overflow=55 rows=13
+iterations=700 version=3120 overflow=64 rows=13
+iterations=800 version=3565 overflow=73 rows=12
+iterations=900 version=4010 overflow=82 rows=12
+iterations=1000 version=4455 overflow=91 rows=11
+test differential_single_batch_hot_reject_overflow_resync_close ... ok
+test registration_errors_aggregated_and_private_table_invisible ... ok
+test racing_batch_read_resync_and_drop ... ok
+test same_spec_isolated_even_after_drop ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

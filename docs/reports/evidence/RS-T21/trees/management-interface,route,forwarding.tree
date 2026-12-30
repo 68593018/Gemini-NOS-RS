@@ -1,0 +1,106 @@
+nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+├── nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+│   ├── nos-model-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/forwarding)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   └── nos-model-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/route)
+│   │       ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │       └── serde v1.0.230
+│   │           ├── serde_core v1.0.230
+│   │           └── serde_derive v1.0.230 (proc-macro)
+│   │               ├── proc-macro2 v1.0.113
+│   │               │   └── unicode-ident v1.0.27
+│   │               ├── quote v1.0.47
+│   │               │   └── proc-macro2 v1.0.113 (*)
+│   │               └── syn v3.0.12
+│   │                   ├── proc-macro2 v1.0.113 (*)
+│   │                   ├── quote v1.0.47 (*)
+│   │                   └── unicode-ident v1.0.27
+│   ├── nos-model-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/route) (*)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+│   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   ├── rtnetlink v0.24.0
+│   │   │   ├── futures-channel v0.3.34
+│   │   │   │   └── futures-core v0.3.34
+│   │   │   ├── futures-util v0.3.34
+│   │   │   │   ├── futures-core v0.3.34
+│   │   │   │   ├── futures-macro v0.3.34 (proc-macro)
+│   │   │   │   │   ├── proc-macro2 v1.0.113 (*)
+│   │   │   │   │   ├── quote v1.0.47 (*)
+│   │   │   │   │   └── syn v3.0.12 (*)
+│   │   │   │   ├── futures-sink v0.3.34
+│   │   │   │   ├── futures-task v0.3.34
+│   │   │   │   ├── pin-project-lite v0.2.19
+│   │   │   │   └── slab v0.4.12
+│   │   │   ├── log v0.4.35
+│   │   │   ├── netlink-packet-core v0.9.0
+│   │   │   ├── netlink-packet-route v0.34.0
+│   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   ├── libc v0.2.192
+│   │   │   │   ├── log v0.4.35
+│   │   │   │   ├── netlink-packet-core v0.9.0
+│   │   │   │   └── zerocopy v0.8.66
+│   │   │   │       └── zerocopy-derive v0.8.66 (proc-macro)
+│   │   │   │           ├── proc-macro2 v1.0.113 (*)
+│   │   │   │           ├── quote v1.0.47 (*)
+│   │   │   │           └── syn v2.0.119
+│   │   │   │               ├── proc-macro2 v1.0.113 (*)
+│   │   │   │               ├── quote v1.0.47 (*)
+│   │   │   │               └── unicode-ident v1.0.27
+│   │   │   ├── netlink-proto v0.14.1
+│   │   │   │   ├── bytes v1.12.2
+│   │   │   │   ├── futures-channel v0.3.34 (*)
+│   │   │   │   ├── futures-util v0.3.34 (*)
+│   │   │   │   ├── log v0.4.35
+│   │   │   │   ├── netlink-packet-core v0.9.0
+│   │   │   │   └── netlink-sys v0.9.0
+│   │   │   │       ├── bytes v1.12.2
+│   │   │   │       ├── futures-util v0.3.34 (*)
+│   │   │   │       ├── libc v0.2.192
+│   │   │   │       ├── log v0.4.35
+│   │   │   │       └── tokio v1.55.1
+│   │   │   │           ├── bytes v1.12.2
+│   │   │   │           ├── libc v0.2.192
+│   │   │   │           ├── mio v1.2.6
+│   │   │   │           │   └── libc v0.2.192
+│   │   │   │           ├── pin-project-lite v0.2.19
+│   │   │   │           ├── socket2 v0.6.7
+│   │   │   │           │   └── libc v0.2.192
+│   │   │   │           └── tokio-macros v2.7.2 (proc-macro)
+│   │   │   │               ├── proc-macro2 v1.0.113 (*)
+│   │   │   │               ├── quote v1.0.47 (*)
+│   │   │   │               └── syn v3.0.12 (*)
+│   │   │   ├── netlink-sys v0.9.0 (*)
+│   │   │   ├── nix v0.31.4
+│   │   │   │   ├── bitflags v2.13.2
+│   │   │   │   ├── cfg-if v1.0.5
+│   │   │   │   └── libc v0.2.192
+│   │   │   │   [build-dependencies]
+│   │   │   │   └── cfg_aliases v0.2.2
+│   │   │   └── tokio v1.55.1 (*)
+│   │   ├── serde v1.0.230 (*)
+│   │   ├── serde_json v1.0.157
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── memchr v2.8.4
+│   │   │   ├── serde_core v1.0.230
+│   │   │   └── zmij v1.0.23
+│   │   └── tokio v1.55.1 (*)
+│   ├── nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+│   │   ├── nos-model-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/network/interface)
+│   │   │   ├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+│   │   │   └── serde v1.0.230 (*)
+│   │   ├── nos-model-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/route) (*)
+│   │   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform) (*)
+│   │   └── tokio v1.55.1 (*)
+│   └── tokio v1.55.1 (*)
+├── nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+│   ├── nos-model-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/network/interface) (*)
+│   ├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform) (*)
+│   └── tokio v1.55.1 (*)
+├── nos-model-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/network/interface) (*)
+├── nos-model-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/model/router/route) (*)
+├── nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform) (*)
+├── nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route) (*)
+├── serde v1.0.230 (*)
+├── serde_json v1.0.157 (*)
+└── tokio v1.55.1 (*)

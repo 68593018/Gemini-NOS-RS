@@ -1,0 +1,3 @@
+cargo build --locked --release -p nos-platform --example t19-generic --example t19-public
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `release` profile [optimized] target(s) in 2.09s

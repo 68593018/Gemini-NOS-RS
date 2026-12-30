@@ -1,0 +1,55 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `release` profile [optimized] target(s) in 27.76s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 8 tests
+
+thread 'data::patricia::check::all_lengths_and_compression' (1511119) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'data::patricia::check::all_lengths_and_compression' (1511119) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+
+thread 'data::patricia::check::all_lengths_and_compression' (1511119) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+
+thread 'data::patricia::check::all_lengths_and_compression' (1511119) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+test data::patricia::check::all_lengths_and_compression ... ok
+W=32 steps=100000 stats=[403, 243, 190, 2107]
+test data::patricia::check::differential_v4 ... ok
+test data::patricia::check::logical_changes_only_and_independent_instances ... ok
+W=128 steps=100000 stats=[558, 294, 272, 15719]
+test data::patricia::check::differential_v6 ... ok
+test data::patricia::check::route_examples_and_equal_bounds ... ok
+test data::patricia::check::views_and_live_subtree ... ok
+test data::patricia::check::wrap_and_cancel ... ok
+W=32 exact visits=20
+W=32 lpm visits=20
+W=32 miss visits=1
+W=32 parent visits=20
+W=32 ancestors visits=20
+W=32 desc visits=145
+W=32 head visits=152
+W=32 mid visits=152
+W=32 tail visits=147
+W=32 default visits=1
+W=32 node_bytes=80 full=[2000004, 1000005, 999999, 15]
+W=32 retained=[200004, 100005, 99999, 26]
+W=128 exact visits=20
+W=128 lpm visits=20
+W=128 miss visits=1
+W=128 parent visits=20
+W=128 ancestors visits=20
+W=128 desc visits=145
+W=128 head visits=152
+W=128 mid visits=152
+W=128 tail visits=147
+W=128 default visits=1
+W=128 node_bytes=80 full=[2000004, 1000005, 999999, 111]
+W=128 retained=[200004, 100005, 99999, 122]
+test data::patricia::check::million_visits ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 5.19s
+

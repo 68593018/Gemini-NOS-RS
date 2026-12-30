@@ -1,0 +1,21 @@
+PASS rs-t20 9d1ad08f0d5cda10511a7b97a774a2003a70fc22 52637960674
+PASS main 9d1ad08f0d5cda10511a7b97a774a2003a70fc22 52642223840
+PASS rs-t21 030e6b13bd9b457b8a6e5650314c5b751a251b8c 52644492712
+PASS dependencies unchanged, no new unsafe
+16	0	crates/platform/examples/t20-soak.rs
+3	0	crates/platform/src/data/mod.rs
+256	0	crates/platform/src/data/patricia.rs
+7	0	crates/platform/src/data/shared.rs
+
+PASS cargo test --workspace --locked 128 including all 123 historical tests
+PASS cargo test --workspace --all-features --locked 128 including all 123 historical tests
+PASS cargo test --workspace --release --locked 130 including all 123 historical tests
+PASS cargo test --workspace --all-features --release --locked 130 including all 123 historical tests
+PASS 16 selections, 21 regression stages
+PASS 32 trace, structural checks, visit counters
+PASS 128 trace, structural checks, visit counters
+PASS current four tables and task drain
+PASS multi four tables and task drain
+PASS release scales and rounds
+PASS soak source hashes after accounting for test additions and TableSpec re-export
+PASS both final Debug reruns including 7 new cases each

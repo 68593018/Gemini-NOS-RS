@@ -1,0 +1,6 @@
+python3 scripts/check-forwarding.py /tmp/t21/forwarding.log
+functional
+cycles 2 conflict checks 4
+link12 up probe ms median/max 16.93 16.93
+link32 up probe ms median/max 61.974 61.974
+PASS functional
