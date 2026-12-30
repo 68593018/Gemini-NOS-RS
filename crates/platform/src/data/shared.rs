@@ -601,3 +601,10 @@ mod public_wrap {
         }
     }
 }
+
+#[cfg(test)]
+pub(super) fn near_wrap<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>>(
+    r: &ReadHandle<S, B>,
+) {
+    r.0.data.write().unwrap().version = u64::MAX - 1;
+}

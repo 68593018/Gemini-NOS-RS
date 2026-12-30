@@ -217,3 +217,6 @@ pub use directory::{Capability, DirectoryError, Prepared, Request, Tables};
 pub use reader::{OrderedReader, Page, PrefixReader, Reader};
 pub use storage::{Bounds, OrderedStorage, PrefixStorage};
 pub use subscription::PublicSubscription;
+
+mod patricia;
+pub use patricia::PatriciaTrie;

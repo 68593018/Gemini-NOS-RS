@@ -1,4 +1,8 @@
 //! Run both storage types in one instance. Every batch is one observable epoch.
+#[path = "../../../tools/t21/key.rs"]
+mod key;
+#[path = "../../../tools/t21/soak.rs"]
+mod prefixes;
 use nos_platform::data::*;
 use std::{
     collections::BTreeMap,
@@ -183,6 +187,12 @@ fn main() {
         let a = t.require::<Rows<false>>();
         let c = t.require::<Rows<true>>();
         let d = t.require_ordered::<Rows<true>>();
+        let tries = (args.get(3).map(String::as_str) == Some("prefix")).then(|| {
+            (
+                prefixes::launch::<32>(&mut t),
+                prefixes::launch::<128>(&mut t),
+            )
+        });
         let p = t.prepare().unwrap();
         let start = Instant::now();
         resources(start);
@@ -193,6 +203,7 @@ fn main() {
             Some(p.reader(&d).unwrap()),
             duration,
         ));
+        let extra = tries.map(|(v4, v6)| [v4(&p, duration), v6(&p, duration)]);
         drop(p);
         while start.elapsed() < duration {
             sleep(Duration::from_secs(10).min(duration.saturating_sub(start.elapsed()))).await;
@@ -200,6 +211,11 @@ fn main() {
         }
         one.await.unwrap();
         two.await.unwrap();
+        if let Some(tasks) = extra {
+            for task in tasks {
+                task.await.unwrap();
+            }
+        }
         for _ in 0..100 {
             if Handle::current().metrics().num_alive_tasks() == 0 {
                 break;
