@@ -123,10 +123,17 @@ def run(tag, n, trial):
         lab.cli(R, configuration(R).rsplit("\n",1)[0]+"\n"+routes(0,n)+"commit\nsave")
         ready(lab,n)
         finish(lab, R)
+        # Startup milestones are emitted once. Both veth carriers must be ready first.
+        for port in ("lan", "link12"):
+            wait(lambda: "state UP" in lab.ip(R, "link show dev "+port))
         start = now()
         lab.start(R)
         cli = now()-start
-        wait(lambda: f"confirmed_rows={n+2} " in lab.log(R),90)
+        wait(lambda: "fib_us=" in lab.log(R),90)
+        ready(lab,n)
+        print("startup",lab.log(R)[-1200:],lab.cli(R,"show system status")[:1100],
+              "kernel",lab.ip(R,"route show proto 242").count("via "))
+        assert f"confirmed_rows={n+2} " in lab.log(R)
         fields = {k:int(v) for k,v in re.findall(r"\b(\w+_us)=(\d+)",lab.log(R))}
         ready(lab,n)
         emit(case="start", cli=cli, **meta, **fields, **resources(lab))
@@ -152,6 +159,8 @@ def run(tag, n, trial):
             emit(case=op, **result, **meta, **resources(lab))
         state=canonical(lab)
         assert len(state["route"])==len(state["fib"])==n+3
+        if os.getenv("T28_REFERENCE"):
+            print("REFERENCE",json.dumps(state,sort_keys=True))
         emit(case="stop", digest=hashlib.sha256(json.dumps(state,sort_keys=True).encode()).hexdigest(),
              ns=finish(lab,R), **meta)
         for node in ("r2","r3"):
@@ -162,18 +171,40 @@ def compare(tag):
     select(tag)
     configure("current")
     with sandbox() as lab:
-        initial(lab)
+        # Serialize peer carrier, local connected paths and the first route.
+        # Starting all three asynchronously can publish intermediate RIBs.
+        for node in NODES:
+            lab.start(node)
+        for node in ("r3","r2"):
+            lab.cli(node,configuration(node)+"\ncommit")
+        wait(lambda:"link21 Applied" in lab.cli("r2","show system status"))
+        wait(lambda:"UP" in lab.ip("r2","link show link21").split(">")[0])
         def record(name):
             state=canonical(lab)
             assert state["version"]==state["rib_seen"]
             emit(case="diff",tag=tag,step=name,state=state)
+        for count,(port,address) in enumerate([("lan","192.168.1.1/24"),("link12","10.0.12.1/30")],1):
+            lab.cli(R,EDIT+f"interface {port}\nno shutdown\nmtu 1500\nip address {address}\ncommit")
+            target = "192.168.1.0/24" if port=="lan" else "10.0.12.0/30"
+            wait(lambda: "Connected" in lab.cli(R,"show ip fib "+target))
+            assert lab.ip(R,"-4 route show table main").count("proto kernel")==count
+            ready(lab,0)
+            record(port)
+        lab.cli(R,EDIT+"ip route 192.168.3.0/24 10.0.12.2\ncommit")
+        ready(lab,1)
+        ping(lab)
         record("initial")
         for op,cmd,n,gw in [
             ("add",routes(0,1),2,GW),
             ("delete",routes(0,1,True),1,None),
             ("restore",routes(0,1),2,GW),
             ("down","interface link12\nshutdown",0,None),
-            ("up","interface link12\nno shutdown",2,GW)]:
+            ("up","interface link12\nno shutdown",2,GW),
+            ("secondary","interface link12\nip address 10.0.42.1/30",2,GW),
+            ("modify",routes(0,1,True)+routes(0,1).replace(GW,ALT),2,ALT),
+            ("revert",routes(0,1,True).replace(GW,ALT)+routes(0,1),2,GW)]:
+            if op=="secondary":
+                lab.cli("r2",EDIT+"interface link21\nip address 10.0.42.2/30\ncommit")
             change(lab,cmd,n,gw)
             record(op)
         lab.ip(R,"route add 198.18.0.1/32 dev link12 metric 18")
@@ -184,9 +215,14 @@ def compare(tag):
         lab.cli(R,EDIT+routes(2,3)+"commit")
         wait(lambda:'198.18.0.2/32 Failed("Kernel(' in lab.cli(R,"show ip forwarding failures"))
         record("failed")
-        lab.ip(R,"route add 10.0.12.0/30 dev link12 scope link")
+        lab.ip(R,"route add 10.0.12.0/30 dev link12 proto kernel scope link src 10.0.12.1")
         wait(lambda:"protocol=242" in lab.cli(R,"show ip fib 198.18.0.2/32"))
+        wait(lambda: "Connected" in lab.cli(R,"show ip fib 10.0.12.0/30"))
         record("recovered")
+        if tag.endswith("-changes"):
+            for line in lab.log(R).splitlines():
+                if line.startswith("OPS "):
+                    print(line)
         for node in NODES:
             finish(lab,node)
         assert "metric 18" in lab.ip(R,"route show 198.18.0.1/32")

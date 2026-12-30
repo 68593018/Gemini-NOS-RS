@@ -256,3 +256,9 @@ M0 建立工程与约束，M1 验证数据核心，M2 打通最小配置到转�
 ### RS-T27 产品配置路径
 
 Product 指定历史预算、启动文件和 Runtime。Management 的 Configuration 组装强类型句柄，Interface 和 Route 各自注册配置表、存储和校验。目录冻结并恢复成功后才启动业务，随后开放 UDS。CLI 在一个 Candidate 内同时编辑两张表。实例提交时登记变化，业务分别读取本表的新值或删除标记。接口发布实际状态，Route 结合接口状态与静态意图计算完整 RIB，Forwarding 协调 FIB 与 Linux。运行态表继续使用 Data Core，跨表配置原子性只覆盖配置事务。见 [RS-T27 设计](../reports/RS-T27-design.md)。
+
+## RS-T28 路由表与确认转发表
+
+Route 调用 create_rib 选择 PatriciaTrie<Prefix, Entry>。Forwarding 调用 create_fib 选择独立的 PatriciaTrie<Prefix, Confirmed>。两个入口由 Product 调用，创建时分别取得有序和前缀读能力，唯一写句柄分别交给本业务。两表均通过 Data Core 原有批次、版本、订阅及重同步机制更新。Route 仍按接口实际状态与配置意图全量选路，Forwarding 以 Linux 实际回读决定确认路径。内核独立执行逐包转发。
+
+Query 原有 get 和 all 保留。reader().prefixes() 提供最长覆盖、父级、祖先和后代。reader().ordered() 提供范围、定位、后继与实时弱一致分页。完整显示直接复制有序结果，格式化仍在读锁外。大子树通过有限页读取，CLI 协议保持原样。详见[装配图与访问路径](../reports/RS-T28-rib-fib-migration.md)及[查询契约](../reports/RS-T28-prefix-query-report.md)。

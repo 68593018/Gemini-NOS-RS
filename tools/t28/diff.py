@@ -14,7 +14,7 @@ def read(tag):
             if row.get("case") == "diff":
                 assert row["step"] not in states
                 states[row["step"]] = row["state"]
-    assert list(states) == "initial add delete restore down up foreign failed recovered".split()
+    assert list(states) == "lan link12 initial add delete restore down up secondary modify revert foreign failed recovered".split()
     return states
 
 

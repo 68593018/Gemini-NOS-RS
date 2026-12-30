@@ -21,3 +21,7 @@ Ordered 和 Prefix 各自扩展 Basic，二者可独立注册。即便底层索�
 每表一个 RwLock 保护数据和版本。Writer 取得写锁后捕获订阅槽，应用变更，按成功操作推进版本并发布，解锁后唤醒。读端在同一读锁内遍历并确认 Resync 版本。等待者只在就绪时取走独立的变化集合。Writer 析构关闭注册表并唤醒等待者，正常关闭可先排空变化。锁中毒时读写和订阅停止，不能将关闭或错误解释成空表。事务回滚、跨表快照和跨实例共享均无保证。
 
 索引实现见 [BTreeMap 设计](../../reports/RS-T20-storage-report.md)和 [Patricia 设计](../../reports/RS-T21-patricia-design.md)。RS-T22 未改变索引、表装配或并发协议。
+
+## RS-T28 使用实例
+
+RIB 与 FIB 各注册一个独立的 PatriciaTrie，分别由 Route 和 Forwarding 持有写者。局部 Tables 只在各表创建阶段提供同实例的 OrderedReader 和 PrefixReader。Product 显式接线，Interface 保留原句柄。Data Core 的共享内核、公开契约和所有权边界没有改变。详见[迁移图](../../reports/RS-T28-rib-fib-migration.md)和[有界子树查询](../../reports/RS-T28-prefix-query-report.md)。
