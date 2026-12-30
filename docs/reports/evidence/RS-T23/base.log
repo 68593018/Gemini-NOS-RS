@@ -1,0 +1,14 @@
+    Finished `release` profile [optimized] target(s) in 0.10s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 6 tests
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+
+running 1 test
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.07s

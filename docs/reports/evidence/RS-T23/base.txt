@@ -1,0 +1,30 @@
+4887f818e710be31f4c679721ca69f8b28353397
+9485633862f34e89b509f67c687772397e0cf5c7b66003a598f1157523633f38  crates/platform/src/config/mod.rs
+346fce4c05c502088ea953db5c122e31eea9cc962af3408d3af70a70e9d9d805  crates/platform/src/config/persistence.rs
+crates/platform/src/config/mod.rs:4:pub use persistence::{LoadTimes, StartupError};
+crates/platform/src/config/mod.rs:8:pub use nos_contract::Validate;
+crates/platform/src/config/mod.rs:12:pub struct Snapshot<C> {
+crates/platform/src/config/mod.rs:19:    pub fn version(&self) -> u64 {
+crates/platform/src/config/mod.rs:31:    pub fn value(&self) -> &C {
+crates/platform/src/config/mod.rs:37:pub struct Transaction<C> {
+crates/platform/src/config/mod.rs:43:    pub fn base_version(&self) -> u64 {
+crates/platform/src/config/mod.rs:57:    pub fn edit(&mut self) -> &mut C {
+crates/platform/src/config/mod.rs:63:pub enum CommitError<E> {
+crates/platform/src/config/mod.rs:71:pub struct Config<C> {
+crates/platform/src/config/mod.rs:78:    pub fn new(value: C) -> Result<Self, C::Error> {
+crates/platform/src/config/mod.rs:95:    pub fn snapshot(&self) -> Arc<Snapshot<C>> {
+crates/platform/src/config/mod.rs:99:    pub fn subscribe(&self) -> Subscription<C> {
+crates/platform/src/config/mod.rs:106:    pub fn begin(&self) -> Transaction<C>
+crates/platform/src/config/mod.rs:118:    pub fn commit(&self, tx: Transaction<C>) -> Result<Arc<Snapshot<C>>, CommitError<C::Error>> {
+crates/platform/src/config/mod.rs:148:    pub fn rollback(
+crates/platform/src/config/mod.rs:167:pub struct Subscription<C>(watch::Receiver<Arc<Snapshot<C>>>);
+crates/platform/src/config/mod.rs:172:    pub async fn next(&mut self) -> Option<Arc<Snapshot<C>>> {
+crates/platform/src/config/persistence.rs:11:pub enum StartupError<E> {
+crates/platform/src/config/persistence.rs:43:pub struct LoadTimes {
+crates/platform/src/config/persistence.rs:44:    pub read: Duration,
+crates/platform/src/config/persistence.rs:45:    pub integrity: Duration,
+crates/platform/src/config/persistence.rs:46:    pub decode: Duration,
+crates/platform/src/config/persistence.rs:47:    pub validate: Duration,
+crates/platform/src/config/persistence.rs:52:    pub fn load(path: &Path, default: Option<C>) -> Result<Self, StartupError<C::Error>> {
+crates/platform/src/config/persistence.rs:57:    pub fn load_timed(
+crates/platform/src/config/persistence.rs:123:    pub fn save(&self, path: &Path) -> Result<u64, StartupError<C::Error>> {

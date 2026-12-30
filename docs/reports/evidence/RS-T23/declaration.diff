@@ -1,0 +1,9 @@
+diff --git a/crates/platform/src/config/mod.rs b/crates/platform/src/config/mod.rs
+index 885e2cd..35e5e39 100644
+--- a/crates/platform/src/config/mod.rs
++++ b/crates/platform/src/config/mod.rs
+@@ -3 +2,0 @@ mod persistence;
+-pub mod tables;
+@@ -177,0 +177,2 @@ impl<C> Subscription<C> {
++
++pub mod tables;

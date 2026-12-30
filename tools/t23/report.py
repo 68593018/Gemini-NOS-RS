@@ -35,11 +35,11 @@ print("""# RS-T23 性能报告
 ## 创建和单次操作
 
 total 包括 Begin 和首次修改，不包含释放。单项 add/modify/delete 从 Begin 之后计时。
-旧模型的 edit 本身只返回可变引用，整体复制发生在 Begin。""")
+旧模型的 edit 本身只返回可变引用，整体复制发生在 Begin。\n""")
 table([("old_begin",0),("begin",0),("old_modify_total",1),("modify_total",1)])
 table([(x,1) for x in ["add","modify","delete","repeat","hit","fallback"]])
 for op in ["batch_edit","cancel","coexist"]:
-    print("##",op,"\n")
+    print(f"## {op}\n")
     table([(op,k) for k in ([1,4,16,32] if op=="coexist" else [1,10,100,1000])])
 print("""batch_edit 是 K 次不同键修改的合计，cancel 单独计时。coexist 为 K 个同时存活的 Candidate 各编辑一键并整体释放，包含 Vec。
 

@@ -1,0 +1,4 @@
+4887f81 RS-T22 Archive multi-storage acceptance, measured tradeoffs, regression and 1800s evidence
+99ca0aa RS-T22 Exercise isolated faults, four-table soak, matched readers, pagination and contention
+4887f81 main@{0}: merge origin/main: Fast-forward
+8202a49 main@{1}: merge origin/main: Fast-forward

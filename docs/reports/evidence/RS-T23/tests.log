@@ -1,0 +1,14 @@
+
+running 6 tests
+test config::tables::tests::live_fallback_and_recapture ... ok
+n=1000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::merge_overlay_cancel ... ok
+n=10000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::owned_values_released_on_revert_cancel_and_drop ... ok
+test config::tables::tests::registration_and_validation ... ok
+test config::tables::tests::soak::stability ... ignored, Linux timed stability run
+n=100000 get,iter,clone=(2, 0, 1)
+n=1000000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::bounded_work ... ok
+
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 25 filtered out; finished in 0.07s
