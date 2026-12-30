@@ -1,0 +1,92 @@
+    Finished `release` profile [optimized] target(s) in 0.06s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 42 tests
+n=1000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::live_fallback_and_recapture ... ok
+test config::tables::tests::merge_overlay_cancel ... ok
+test config::tables::tests::owned_values_released_on_revert_cancel_and_drop ... ok
+test config::tables::tests::registration_and_validation ... ok
+test config::tables::tests::soak::stability ... ignored, Linux timed stability run
+n=10000 get,iter,clone=(2, 0, 1)
+test config::tables::transaction::tests::barrier_atomic_reads ... ok
+N=1000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+N=10000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+n=100000 get,iter,clone=(2, 0, 1)
+N=100000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+n=1000000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::bounded_work ... ok
+test config::tables::transaction::tests::endurance::endurance ... ignored, RS-T25 600s
+test config::tables::transaction::tests::exact_idempotent_view_and_preimage ... ok
+test config::tables::transaction::tests::independent_centers_and_read_scope ... ok
+test config::tables::transaction::tests::lock_order_and_reentry ... ok
+test config::tables::transaction::tests::mutations_conflict_idempotence_aba ... ok
+test config::tables::transaction::tests::notify::concurrent_registration_and_take ... ok
+test config::tables::transaction::tests::notify::effective_only ... ok
+test config::tables::transaction::tests::notify::merge_overflow_close ... ok
+N=1000000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+test config::tables::transaction::tests::bounded_transaction ... ok
+test config::tables::transaction::tests::notify::no_spurious_wake ... ok
+
+thread 'config::tables::transaction::tests::notify::parked_faults' (2566233) panicked at crates/platform/src/config/tables/transaction/tests.rs:396:9:
+storage read panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'config::tables::transaction::tests::notify::parked_faults' (2566233) panicked at crates/platform/src/config/tables/transaction/tests.rs:410:9:
+storage panic after mutation
+
+thread 'config::tables::transaction::tests::notify::parked_faults' (2566233) panicked at crates/platform/src/config/tables/transaction/../../../../../../tools/t25/notify.rs:142:48:
+visit
+
+thread 'config::tables::transaction::tests::notify::parked_faults' (2566233) panicked at crates/platform/src/config/tables/transaction/tests.rs:410:9:
+storage panic after mutation
+test config::tables::transaction::tests::notify::parked_faults ... ok
+test config::tables::transaction::tests::notify::racing_snapshot ... ok
+test config::tables::transaction::tests::notify::trie ... ok
+test config::tables::transaction::tests::parallel_writers ... ok
+test config::tables::transaction::tests::perf::measure ... ignored, Release transaction measurements
+
+thread 'config::tables::transaction::tests::read_panic_fails_closed' (2566244) panicked at crates/platform/src/config/tables/transaction/tests.rs:396:9:
+storage read panic
+test config::tables::transaction::tests::read_panic_fails_closed ... ok
+test config::tables::transaction::tests::soak::stability ... ignored, RS-T24 timed Linux stability
+
+thread 'config::tables::transaction::tests::storage_panic_and_poison' (2566245) panicked at crates/platform/src/config/tables/transaction/tests.rs:410:9:
+storage panic after mutation
+
+thread 'config::tables::transaction::tests::storage_panic_and_poison' (2566245) panicked at crates/platform/src/config/tables/transaction/tests.rs:410:9:
+storage panic after mutation
+test config::tables::transaction::tests::storage_panic_and_poison ... ok
+test config::tables::transaction::tests::t26::endurance26::mixed ... ignored, RS-T26 mixed endurance
+test config::tables::transaction::tests::t26::images_and_inverse ... ok
+test config::tables::transaction::tests::t26::limits_and_gap ... ok
+test config::tables::transaction::tests::t26::linearized_inverse ... ok
+test config::tables::transaction::tests::notify::million_incremental ... ok
+
+thread 'config::tables::transaction::tests::t26::panic_during_registration' (2566287) panicked at crates/platform/src/config/tables/transaction/tests/t26.rs:422:13:
+assertion `left != right` failed: injected key clone
+  left: 1
+ right: 1
+
+thread 'config::tables::transaction::tests::t26::panic_during_registration' (2566287) panicked at crates/platform/src/config/tables/transaction/tests/t26.rs:422:13:
+assertion `left != right` failed: injected key clone
+  left: 1
+ right: 1
+test config::tables::transaction::tests::t26::panic_during_registration ... ok
+test config::tables::transaction::tests::t26::patricia ... ok
+test config::tables::transaction::tests::t26::performance::disk26 ... ignored, release file costs
+test config::tables::transaction::tests::t26::performance::timings26 ... ignored, release measurements
+test config::tables::transaction::tests::t26::save_failures_and_order ... ok
+million get=7 writes=4 iterations=0
+test config::tables::transaction::tests::t26::million_incremental ... ok
+test config::tables::transaction::tests::timing::matrix ... ignored, RS-T25 Release
+test config::tables::transaction::tests::timing::memory ... ignored, RSS delta
+test config::tables::transaction::tests::undo_and_retry ... ok
+
+thread 'config::tables::transaction::tests::undo_failure_and_poison' (2566312) panicked at crates/platform/src/config/tables/transaction/tests.rs:377:13:
+transaction poison
+test config::tables::transaction::tests::undo_failure_and_poison ... ok
+test config::tables::transaction::tests::validation_retry_and_final_view ... ok
+test config::tables::transaction::tests::t26::startup_rejection ... ok
+
+test result: ok. 33 passed; 0 failed; 9 ignored; 0 measured; 25 filtered out; finished in 0.82s

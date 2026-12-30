@@ -1,0 +1,106 @@
+control let _:SubscriptionUpdate<u32>=sub.next().await.unwrap();
+PASS control
+wrong-key let _:SubscriptionUpdate<String>=sub.next().await.unwrap(); error[E0308]: mismatched types
+ --> /tmp/tmp638ys32y/check.rs:8:38
+  |
+8 |     let _:SubscriptionUpdate<String>=sub.next().await.unwrap();
+  |           -------------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ expected `SubscriptionUpdate<String>`, found `SubscriptionUpdate<u32>`
+  |           |
+  |           expected due to this
+  |
+  = note: expected enum `SubscriptionUpdate<String>`
+             found enum `SubscriptionUpdate<u32>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+
+PASS wrong-key
+no-reader let _=table.reader; error[E0616]: field `reader` of struct `nos_platform::config::tables::ConfigTable` is private
+ --> /tmp/tmp638ys32y/check.rs:8:17
+  |
+8 |     let _=table.reader;
+  |                 ^^^^^^ private field
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0616`.
+
+PASS no-reader
+no-writer let _=center.instance; error[E0616]: field `instance` of struct `nos_platform::config::tables::ConfigCenter` is private
+ --> /tmp/tmp638ys32y/check.rs:8:18
+  |
+8 |     let _=center.instance;
+  |                  ^^^^^^^^ private field
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0616`.
+
+PASS no-writer
+no-slot let _=sub.slot; error[E0616]: field `slot` of struct `ConfigSubscription` is private
+ --> /tmp/tmp638ys32y/check.rs:8:15
+  |
+8 |     let _=sub.slot;
+  |               ^^^^ private field
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0616`.
+
+PASS no-slot
+no-raw let _:PublicSubscription<Rows>=sub; error[E0308]: mismatched types
+ --> /tmp/tmp638ys32y/check.rs:8:36
+  |
+8 |     let _:PublicSubscription<Rows>=sub;
+  |           ------------------------ ^^^ expected `PublicSubscription<Rows>`, found `ConfigSubscription<Rows>`
+  |           |
+  |           expected due to this
+  |
+  = note: expected struct `nos_platform::data::PublicSubscription<Rows>`
+             found struct `ConfigSubscription<Rows>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+
+PASS no-raw
+no-sub-reader let _=sub.reader; error[E0616]: field `reader` of struct `ConfigSubscription` is private
+ --> /tmp/tmp638ys32y/check.rs:8:15
+  |
+8 |     let _=sub.reader;
+  |               ^^^^^^ private field
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0616`.
+
+PASS no-sub-reader
+no-double-wait let a=sub.next();let b=sub.next();drop(a); error[E0499]: cannot borrow `sub` as mutable more than once at a time
+ --> /tmp/tmp638ys32y/check.rs:8:28
+  |
+8 |     let a=sub.next();let b=sub.next();drop(a);
+  |           ---              ^^^             - first borrow later used here
+  |           |                |
+  |           |                second mutable borrow occurs here
+  |           first mutable borrow occurs here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0499`.
+
+PASS no-double-wait
+no-async-visit sub.resync(|_,_|async {Ok(())}); error[E0308]: mismatched types
+ --> /tmp/tmp638ys32y/check.rs:8:21
+  |
+8 |     sub.resync(|_,_|async {Ok(())});
+  |                     ^^^^^^^^^^^^^^ expected `Result<(), ConfigError>`, found `async` block
+  |
+  = note:       expected enum `Result<(), ConfigError>`
+          found `async` block `{async block@/tmp/tmp638ys32y/check.rs:8:21: 8:26}`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+
+PASS no-async-visit

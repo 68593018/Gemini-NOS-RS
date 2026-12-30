@@ -70,9 +70,15 @@ case "${1:-all}" in
     for t in 23 24 25;do scripts/t$t.sh soak "$out/t$t" & pids+=("$!"); done
     for p in "${pids[@]}";do wait "$p";done
     ;;
+ ci)
+    python3 tools/t26/ci.py "$out" "${3:?run id}" "${4:?commit SHA}"
+    cp docs/reports/evidence/RS-T26/ff.txt "$out/"
+    ;;
  verify) python3 tools/t26/verify.py "$out";;
  all)
-    for action in check perf pair soak legacy-soak regression verify; do "$0" "$action" "$out"; done
+    for action in check perf pair soak legacy-soak regression; do "$0" "$action" "$out"; done
+    if [[ -n ${3:-} ]]; then "$0" ci "$out" "$3" "${4:-$(git rev-parse HEAD)}"; fi
+    "$0" verify "$out"
     ;;
  *) exit 2;;
 esac

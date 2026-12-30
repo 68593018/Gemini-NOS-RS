@@ -1,0 +1,10 @@
+    Finished `release` profile [optimized] target(s) in 0.04s
+     Running tests/history.rs (target/release/build/nos-platform/63725c15ea2e4d09/out/history-63725c15ea2e4d09)
+
+running 4 tests
+test actual_preimage_and_rule_recheck ... ok
+test no_nested_disk_operations ... ok
+test evicted_values_are_released ... ok
+test startup_is_exclusive_and_save_is_silent ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s

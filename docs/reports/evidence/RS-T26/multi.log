@@ -1,0 +1,56 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `release` profile [optimized] target(s) in 0.33s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 1 test
+seconds=0.000 Rss:                6204 kB Pss:                3133 kB user_ticks=0 sys_ticks=0 threads=4 fd=4 live=0
+seconds=15.001 Rss:               12684 kB Pss:                9779 kB user_ticks=284 sys_ticks=130 threads=5 fd=4 live=2
+seconds=30.001 Rss:               12684 kB Pss:                9779 kB user_ticks=517 sys_ticks=245 threads=5 fd=4 live=2
+seconds=45.001 Rss:               12684 kB Pss:                9778 kB user_ticks=727 sys_ticks=348 threads=5 fd=6 live=2
+seconds=60.001 Rss:               12684 kB Pss:                9778 kB user_ticks=922 sys_ticks=452 threads=5 fd=4 live=2
+test config::tables::transaction::tests::t26::endurance26::mixed has been running for over 60 seconds
+seconds=75.004 Rss:               12668 kB Pss:                9770 kB user_ticks=1147 sys_ticks=558 threads=5 fd=4 live=2
+seconds=90.001 Rss:               12668 kB Pss:                9770 kB user_ticks=1446 sys_ticks=692 threads=5 fd=4 live=2
+seconds=105.005 Rss:               12668 kB Pss:                9769 kB user_ticks=1636 sys_ticks=789 threads=5 fd=6 live=2
+seconds=120.000 Rss:               12668 kB Pss:                9769 kB user_ticks=1848 sys_ticks=891 threads=5 fd=4 live=2
+seconds=135.003 Rss:               12668 kB Pss:                9769 kB user_ticks=2076 sys_ticks=994 threads=5 fd=4 live=2
+seconds=150.000 Rss:               12668 kB Pss:                9770 kB user_ticks=2269 sys_ticks=1089 threads=5 fd=5 live=4
+seconds=165.000 Rss:               12668 kB Pss:                9769 kB user_ticks=2523 sys_ticks=1202 threads=5 fd=4 live=2
+seconds=180.000 Rss:               12668 kB Pss:                9769 kB user_ticks=2735 sys_ticks=1300 threads=5 fd=5 live=2
+seconds=195.002 Rss:               12668 kB Pss:                9770 kB user_ticks=2937 sys_ticks=1399 threads=5 fd=4 live=2
+seconds=210.000 Rss:               12668 kB Pss:                9770 kB user_ticks=3138 sys_ticks=1493 threads=5 fd=4 live=2
+seconds=225.000 Rss:               12668 kB Pss:                9770 kB user_ticks=3348 sys_ticks=1599 threads=5 fd=4 live=2
+seconds=240.001 Rss:               12668 kB Pss:                9770 kB user_ticks=3560 sys_ticks=1707 threads=5 fd=4 live=2
+seconds=255.000 Rss:               12668 kB Pss:                9769 kB user_ticks=3824 sys_ticks=1838 threads=5 fd=6 live=2
+seconds=270.003 Rss:               12668 kB Pss:                9770 kB user_ticks=4075 sys_ticks=1961 threads=5 fd=6 live=2
+seconds=285.000 Rss:               12668 kB Pss:                9770 kB user_ticks=4278 sys_ticks=2061 threads=5 fd=4 live=2
+seconds=300.002 Rss:               12668 kB Pss:                9770 kB user_ticks=4584 sys_ticks=2186 threads=5 fd=4 live=2
+seconds=315.003 Rss:               12668 kB Pss:                9769 kB user_ticks=4795 sys_ticks=2297 threads=5 fd=4 live=2
+seconds=330.000 Rss:               12668 kB Pss:                9770 kB user_ticks=4996 sys_ticks=2395 threads=5 fd=4 live=2
+seconds=345.020 Rss:               12668 kB Pss:                9770 kB user_ticks=5212 sys_ticks=2505 threads=5 fd=6 live=2
+seconds=360.001 Rss:               12668 kB Pss:                9770 kB user_ticks=5497 sys_ticks=2620 threads=5 fd=6 live=2
+seconds=375.000 Rss:               12668 kB Pss:                9769 kB user_ticks=5727 sys_ticks=2724 threads=5 fd=6 live=2
+seconds=390.000 Rss:               12668 kB Pss:                9770 kB user_ticks=5966 sys_ticks=2840 threads=5 fd=4 live=2
+seconds=405.002 Rss:               12668 kB Pss:                9771 kB user_ticks=6226 sys_ticks=2956 threads=5 fd=4 live=2
+seconds=420.001 Rss:               12668 kB Pss:                9814 kB user_ticks=6481 sys_ticks=3071 threads=5 fd=4 live=2
+seconds=435.001 Rss:               12668 kB Pss:                9861 kB user_ticks=6721 sys_ticks=3189 threads=5 fd=4 live=2
+seconds=450.000 Rss:               12668 kB Pss:                9861 kB user_ticks=6942 sys_ticks=3302 threads=5 fd=4 live=2
+seconds=465.002 Rss:               12668 kB Pss:                9861 kB user_ticks=7193 sys_ticks=3454 threads=5 fd=4 live=2
+seconds=480.000 Rss:               12668 kB Pss:                9860 kB user_ticks=7378 sys_ticks=3545 threads=5 fd=4 live=2
+seconds=495.000 Rss:               12668 kB Pss:                9860 kB user_ticks=7575 sys_ticks=3636 threads=5 fd=4 live=2
+seconds=510.007 Rss:               12668 kB Pss:                9860 kB user_ticks=7847 sys_ticks=3772 threads=5 fd=4 live=2
+seconds=525.002 Rss:               12668 kB Pss:                9860 kB user_ticks=8058 sys_ticks=3871 threads=5 fd=4 live=2
+seconds=540.000 Rss:               12668 kB Pss:                9863 kB user_ticks=8297 sys_ticks=3991 threads=5 fd=4 live=2
+seconds=555.000 Rss:               12668 kB Pss:                9865 kB user_ticks=8517 sys_ticks=4090 threads=5 fd=4 live=2
+seconds=570.003 Rss:               12668 kB Pss:                9800 kB user_ticks=8725 sys_ticks=4185 threads=5 fd=4 live=2
+seconds=585.006 Rss:               12668 kB Pss:                9801 kB user_ticks=8867 sys_ticks=4264 threads=5 fd=6 live=2
+seconds=600.005 Rss:               12668 kB Pss:               11014 kB user_ticks=9056 sys_ticks=4381 threads=5 fd=4 live=2
+cap=1 overflows=2412623 version=18711193 converged=true
+cap=4 overflows=0 version=18711193 converged=true
+mode=multi cycles=4677798 conflicts=4677798 injected=4677798 saves=11082
+seconds=600.012 Rss:               12796 kB Pss:               11021 kB user_ticks=9056 sys_ticks=4381 threads=4 fd=4 live=0
+test config::tables::transaction::tests::t26::endurance26::mixed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 66 filtered out; finished in 600.02s

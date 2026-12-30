@@ -18,7 +18,7 @@ for src in ("raw", "pair"):
             cut = 8 if row[0] == "BENCH" else 2
         groups[tuple(row[:cut])].append(list(map(int, row[cut:])))
     with (out / (src + "-summary.csv")).open("w") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         for key, rows in sorted(groups.items()):
             assert len(rows) == 4, (key, len(rows))
             for label, fn in (("median", median), ("min", min), ("max", max)):

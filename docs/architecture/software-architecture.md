@@ -248,3 +248,7 @@ M0 建立工程与约束，M1 验证数据核心，M2 打通最小配置到转�
 ### RS-T25 配置通知
 
 配置实例在事务写锁内按统一版本登记有效变化，解锁后唤醒业务持有的表订阅。业务自主消费变化或同步当前状态，跨表读取仍使用 `with_running`。详见[设计与锁边界](../reports/RS-T25-design.md)和[订阅指南](../user-guide/data-core.md#rs-t25-配置变化订阅)。
+
+## 配置表
+
+[Config Center 事务、历史和 Startup](config/config-center.md) · [使用指南](../user-guide/config-center.md)

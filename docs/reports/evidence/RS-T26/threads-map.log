@@ -1,0 +1,3 @@
+/proc/2458001/environ MODE=current
+/proc/2458005/environ MODE=multi
+python3 tools/t26/threads.py 2458001 2458005
