@@ -56,7 +56,13 @@ mod latency;' >>"$tmp/crates/platform/src/config/tables/transaction/tests.rs"
  esac
  git archive "$sha" Cargo.toml Cargo.lock crates products tools | tar -xC "$tmp/$rev"
  cp tools/t25/pair.rs "$tmp/$rev/crates/platform/examples/paired.rs"
- (cd "$tmp/$rev"; cargo rustc --locked --release -p nos-platform --example paired -- --check-cfg 'cfg(t22,t24,t25)' --cfg "$rev")
+ # Compile a second, identical Operational-only caller against all archives.
+ # T22 has no ConfigTables and otherwise runs a different main function.
+ cp tools/t25/pair.rs "$tmp/$rev/crates/platform/examples/isolated.rs"
+ (cd "$tmp/$rev"
+  cargo rustc --locked --release -p nos-platform --example paired -- --check-cfg 'cfg(t22,t24,t25)' --cfg "$rev"
+  cargo rustc --locked --release -p nos-platform --example isolated -- --check-cfg 'cfg(t22)' --cfg t22
+ )
  done
  for r in 0 1 2 3; do
  order="t22 t24 t25"
@@ -65,6 +71,14 @@ mod latency;' >>"$tmp/crates/platform/src/config/tables/transaction/tests.rs"
  "$tmp/$rev/target/release/examples/paired" | sed "s/^/$r,$rev,/"
  done
  done >"$out/pair.csv"
+ for r in 0 1 2 3; do
+ order="t22 t24 t25"
+ if ((r%2));then order="t25 t24 t22";fi
+ for rev in $order; do
+ "$tmp/$rev/target/release/examples/isolated" | sed "s/^/$r,$rev,/" | sed 's/operational/isolated/'
+ done
+ done >"$out/isolated.csv"
+ test "$(wc -l <"$out/isolated.csv")" = 12
  if [[ -s "$out/perf.csv" ]]; then python3 tools/t25/stats.py "$out"; fi
  ;;
  regression)

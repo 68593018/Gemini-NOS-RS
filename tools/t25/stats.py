@@ -28,3 +28,5 @@ assert summary("perf", 7, "table n k subscribers mode capacity stat reps commits
 assert summary("memory", 4, "kind subscribers cap stat rss0 pss0 idleR idleP fullR fullP endR endP") == 10
 if (root / "pair.csv").exists():
     assert summary("pair", 3, "revision op stat ns") == 17
+if (root / "isolated.csv").exists():
+    assert summary("isolated", 3, "revision op stat ns") == 3

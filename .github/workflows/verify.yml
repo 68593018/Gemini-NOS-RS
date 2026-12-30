@@ -79,7 +79,7 @@ jobs:
           scripts/t25.sh perf
           scripts/t25.sh pair
           scripts/t25.sh latency
-          cat target/verification/t25/{perf,memory,pair,latency}.csv
+          cat target/verification/t25/{perf,memory,pair,isolated,latency}.csv
       - name: Record verified revision
         run: |
           {
