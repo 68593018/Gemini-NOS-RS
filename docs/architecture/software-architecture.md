@@ -48,9 +48,9 @@ Route 独占 RibTable 写句柄。一个目的前缀仅发布一个优选结果�
 
 ### Forwarding 业务
 
-Linux 上 nos-forwarding 引用 route、nos-model-forwarding 和 Platform linux-access。每个实例的一个 Task 同时订阅 RibTable 和 Route 状态。在 Ready 且版本相符时协调静态路由，观察内核直连并回读 main。仅 Forwarding 写 FibTable。Query 分别提供已确认路径、应用状态、差异、撤回错误和统计。Route 重启时调用方整体替换表和状态源。
+Linux 上 nos-forwarding 引用 route、nos-model-forwarding 和 Platform linux-access。每个实例的一个 Task 同时订阅 RibTable 和 Route 状态。在 Ready 且版本相符时按变化键协调静态路由，以成功 ACK 更新 FIB。直连按需观察 main。仅 Forwarding 写 FibTable。Query 分别提供已确认路径、应用状态、差异、撤回错误和统计。Route 重启时调用方整体替换表和状态源。
 
-调用者显式控制 ip_forward。实际报文由 Linux 转发。协议号 242 加实例内写入记录及实际路径匹配界定静态路由所有权，未知行保持不变。跨对象读取最终一致，停止需等待清理结果。详见 [RS-T12 设计](../reports/RS-T12-design.md)。
+调用者显式控制 ip_forward。实际报文由 Linux 转发。按 RS-ADJ-35 部署独占的路由位置，未知历史行保持不变。跨对象读取最终一致，停止需等待清理结果。详见 [RS-T12 设计](../reports/RS-T12-design.md)。
 
 ### Management 与 CLI
 
@@ -259,7 +259,7 @@ Product 指定历史预算、启动文件和 Runtime。Management 的 Configurat
 
 ## RS-T28 路由表与确认转发表
 
-Route 调用 create_rib 选择 PatriciaTrie<Prefix, Entry>。Forwarding 调用 create_fib 选择独立的 PatriciaTrie<Prefix, Confirmed>。两个入口由 Product 调用，创建时分别取得有序和前缀读能力，唯一写句柄分别交给本业务。两表均通过 Data Core 原有批次、版本、订阅及重同步机制更新。Route 按接口实际状态与配置意图选路，Forwarding 以 Linux 实际回读决定确认路径。内核独立执行逐包转发。
+Route 调用 create_rib 选择 PatriciaTrie<Prefix, Entry>。Forwarding 调用 create_fib 选择独立的 PatriciaTrie<Prefix, Confirmed>。两个入口由 Product 调用，创建时分别取得有序和前缀读能力，唯一写句柄分别交给本业务。两表均通过 Data Core 原有批次、版本、订阅及重同步机制更新。Route 按接口实际状态与配置意图选路，Forwarding 使用静态写 ACK 与直连实际观察确认路径。内核独立执行逐包转发。
 
 Query 原有 get 和 all 保留。reader().prefixes() 提供最长覆盖、父级、祖先和后代。reader().ordered() 提供范围、定位、后继与实时弱一致分页。完整显示直接复制有序结果，格式化仍在读锁外。大子树通过有限页读取，CLI 协议保持原样。详见[装配图与访问路径](../reports/RS-T28-rib-fib-migration.md)及[查询契约](../reports/RS-T28-prefix-query-report.md)。
 
@@ -268,12 +268,10 @@ Query 原有 get 和 all 保留。reader().prefixes() 提供最长覆盖、父�
 
 Route 在 Manager 内维护配置候选、网关到目的的反向依赖及接口拓扑。普通配置变化仅调整变化键，按目的前缀去重，重新比较同一目的的完整候选集合。接口变化通过新旧直连范围和本地地址差集定位受影响网关。未选中与不可达的配置也参与依赖维护。只有实际优选结果变化时才调用原唯一写者的 apply_batch。
 
-首次 Ready、订阅溢出和有效性恢复保留全量路径。配置订阅、Interface 实例替换、RIB 与 FIB 版本及独立存储职责不变。Forwarding 仍执行全量协调与内核回读。详见[事件与恢复设计](../reports/RS-T29-incremental-design.md)。
+首次 Ready、订阅溢出和有效性恢复保留全量路径。配置订阅、Interface 实例替换、RIB 与 FIB 版本及独立存储职责不变。RS-T29 当时的 Forwarding 全量协调已由 RS-T30-R2 替代。详见[事件与恢复设计](../reports/RS-T29-incremental-design.md)。
 
-### RS-T30 修改前审计
+### RS-T30-R2 静态路由增量下发
 
-RS-T29 已快进合入。当前 Forwarding 丢弃变化键，全量读取 RIB、Linux 路由和链路，再与私有 FIB 副本双向比较。静态确认需要 main 同前缀唯一且具有本实例所有权，单次选路无法排除其他路径。保持现行确认、恢复与唯一写者边界。[原局部确认申请](../reports/RS-T30-kernel-consistency-report.md)已被替代，[增量设计](../reports/RS-T30-incremental-design.md)尚未实施。
+按 [RS-ADJ-33～36](../reports/RS-T30-R2-implementation-report.md)，Config → Route → RIB → Forwarding → Linux → FIB 复用唯一写者及原有订阅。按变更键比较 RIB 和 FIB，释放读锁后串行发送排他 Add、直接 Replace 或精确 Delete。正常静态写不查询内核。只发布成功 ACK 对应的真实变化。
 
-### RS-T30-R1 目标与实际边界
-
-[RS-ADJ-33、34](../reports/RS-T30-R1-architecture-decisions.md)规定按 RIB 变化键与 FIB 比较，正常静态路径以 Netlink ACK 确认，异常时恢复核对，允许不同 metric 共存。Platform 仅提供 Linux 基础能力。该目标尚未部署。现有 Replace 与精确 Delete 无法无条件保护其他写者，当前保留原生产实现并等待所有权裁决。
+NOS 独占命名空间内 IPv4 main、TOS 0、目的前缀及长度、metric 4242 的普通单播位置。protocol 242 仅作标识。禁止外部抢占、替换、删除和冒用。不同 metric 可共存，实际选路仍由 Linux 决定。普通多播回声无需再协调。RIB 溢出重比两表，内核状态失信才执行异常恢复。冷启动不接管未确认残留。直连按需观察，local 不下发。[历史反例](../reports/RS-T30-R1-netlink-operation-report.md)继续约束部署。

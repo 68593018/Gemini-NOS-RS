@@ -1,5 +1,11 @@
 # RS-T30 修改前审计与基线
 
+## R2 当前结论
+
+生产 A 继续使用已校验的 [baseline.tar.gz](evidence/RS-T30/baseline.tar.gz) 和同机正式五轮 CSV。基线提交 ef296c95cae8872760d925a7d91e82e36ac37d0a。原始 NOT READY 与实验保留。未重做基线研究。为补全独立内核通知、批量修改与相同网关对照，额外使用已归档 30f7e7b 构建的 Release 路由器。其 crates、products、Cargo.toml 和 Cargo.lock 与 7eee16ea 完全一致，二进制来源见 R2 原始包 A-origin 和 perf/env。原审计的路径与行号对应历史版本。
+
+## 以下为原阶段记录
+
 R1 直接继承 ef296c9 的基线包、原反例及 CSV，原 SHA256SUMS 全部通过。[R1 操作实验](RS-T30-R1-netlink-operation-report.md)是隔离的正确性测试，不补写或重测性能基线。下文描述原生产代码。
 
 对象为 7eee16ea89664bde3ec6beea6252bd94f951bf63。所有探针均在临时 git archive 副本中运行。未改生产代码。
