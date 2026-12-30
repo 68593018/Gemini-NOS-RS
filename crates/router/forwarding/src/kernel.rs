@@ -133,15 +133,29 @@ mod tests {
         assert_eq!(s.connected(&e), Err(Application::Conflict));
     }
     #[test]
-    fn reused_ifindex_breaks_recovery_match() {
+    fn neither_protocol_nor_reused_ifindex_grants_ownership() {
         let (mut s, mut e) = fixture();
         e.source = Source::Static;
         e.next_hop.gateway = Some("192.0.2.1".parse().unwrap());
         let r = path(&e);
         let p = e.destination;
         s.rows.insert(p, vec![r.clone()]);
+        // An exact row with our protocol is not an ownership record.
+        let (_, table) = nos_route::create_rib();
+        let (_, status) = nos_route::test_support::channel();
+        let (_, inputs) = tokio::sync::watch::channel(Input { table, status });
+        let (writer, fib) = create_fib();
+        let (mut manager, _) =
+            Manager::new(inputs, NonZeroUsize::MIN, writer, fib, || unreachable!()).unwrap();
+        manager.verify(&s);
+        assert!(manager.recovery.is_empty());
+        manager.recovery.push(confirmed(e.clone()));
+        manager.verify(&s);
+        assert_eq!(manager.recovery.len(), 1);
         assert!(s.matches(&e));
         s.links.get_mut(&1).unwrap().name = "other".into();
+        manager.verify(&s);
+        assert!(manager.recovery.is_empty());
         assert!(!s.matches(&e));
     }
 }
