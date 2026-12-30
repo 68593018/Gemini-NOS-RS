@@ -38,27 +38,34 @@ fn resolve(
     })
 }
 
-pub(super) fn calculate(
-    rows: Vec<State>,
-    routes: &BTreeSet<StaticRoute>,
-) -> (Rib, BTreeMap<StaticRoute, Decision>) {
-    let mut paths = Paths::new();
-    let mut local = BTreeSet::new();
-    for row in rows {
-        let active = row.admin == Admin::Up && matches!(row.oper, Oper::Up | Oper::Unknown);
-        for a in row.addresses {
-            local.insert(a.ip);
-            if active && let Ok(p) = Prefix::new(a.ip, a.length) {
-                paths
-                    .entry(p)
-                    .or_default()
-                    .insert((row.name.clone(), row.index));
+#[derive(Default)]
+pub(super) struct Topology {
+    pub(super) paths: Paths,
+    pub(super) local: BTreeSet<Ipv4Addr>,
+}
+
+impl Topology {
+    pub(super) fn from_rows<'a>(rows: impl Iterator<Item = &'a State>) -> Self {
+        let mut paths = Paths::new();
+        let mut local = BTreeSet::new();
+        for row in rows {
+            let active = row.admin == Admin::Up && matches!(row.oper, Oper::Up | Oper::Unknown);
+            for a in &row.addresses {
+                local.insert(a.ip);
+                if active && let Ok(p) = Prefix::new(a.ip, a.length) {
+                    paths
+                        .entry(p)
+                        .or_default()
+                        .insert((row.name.clone(), row.index));
+                }
             }
         }
+
+        Self { paths, local }
     }
-    let mut rib = Rib::new();
-    for (&destination, outputs) in &paths {
-        if let Some((name, index)) = outputs.first() {
+
+    fn connected(&self, destination: Prefix, rib: &mut Rib) {
+        if let Some((name, index)) = self.paths.get(&destination).and_then(BTreeSet::first) {
             rib.insert(
                 destination,
                 Entry {
@@ -73,11 +80,15 @@ pub(super) fn calculate(
             );
         }
     }
-    let mut decisions = BTreeMap::new();
-    // Connected entries are already installed. Static ties use numeric gateway order.
-    for &route in routes {
+
+    fn consider(
+        &self,
+        route: StaticRoute,
+        rib: &mut Rib,
+        decisions: &mut BTreeMap<StaticRoute, Decision>,
+    ) {
         let destination = route.destination;
-        let decision = match resolve(route.gateway, &local, &paths) {
+        let decision = match resolve(route.gateway, &self.local, &self.paths) {
             Err(reason) => Decision::Unresolved(reason),
             Ok(hop) => match rib.entry(destination) {
                 std::collections::btree_map::Entry::Occupied(_) => Decision::NotSelected(hop),
@@ -93,7 +104,44 @@ pub(super) fn calculate(
         };
         decisions.insert(route, decision);
     }
-    (rib, decisions)
+
+    // Connected wins. Within a destination the ordered set visits numeric gateways.
+    pub(super) fn select(
+        &self,
+        routes: &BTreeSet<StaticRoute>,
+        affected: Option<&BTreeSet<Prefix>>,
+    ) -> (Rib, BTreeMap<StaticRoute, Decision>) {
+        let mut rib = Rib::new();
+        let mut decisions = BTreeMap::new();
+        if let Some(keys) = affected {
+            for &destination in keys {
+                self.connected(destination, &mut rib);
+                let at = |gateway| StaticRoute {
+                    destination,
+                    gateway,
+                };
+                for &route in routes.range(at(Ipv4Addr::UNSPECIFIED)..=at(Ipv4Addr::BROADCAST)) {
+                    self.consider(route, &mut rib, &mut decisions);
+                }
+            }
+        } else {
+            for &p in self.paths.keys() {
+                self.connected(p, &mut rib);
+            }
+            for &route in routes {
+                self.consider(route, &mut rib, &mut decisions);
+            }
+        }
+        (rib, decisions)
+    }
+}
+
+#[cfg(test)]
+pub(super) fn calculate(
+    rows: Vec<State>,
+    routes: &BTreeSet<StaticRoute>,
+) -> (Rib, BTreeMap<StaticRoute, Decision>) {
+    Topology::from_rows(rows.iter()).select(routes, None)
 }
 
 #[cfg(test)]

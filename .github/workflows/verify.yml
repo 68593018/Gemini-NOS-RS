@@ -1,7 +1,7 @@
 name: Verify
 on:
   push:
-    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26, rs-t27, rs-t28]
+    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26, rs-t27, rs-t28, rs-t29]
   pull_request:
   workflow_dispatch:
 
@@ -110,6 +110,10 @@ jobs:
           cargo test --locked --release -p nos-platform --lib patricia -- --include-ignored
           cargo build --locked --release -p nos-router --example storage28
           for kind in rib fib rib_index fib_index; do target/release/examples/storage28 "$kind" 10000; done
+      - name: RS-T29 incremental Route replay
+        run: |
+          set -o pipefail
+          cargo test --locked --release -p nos-route --lib incremental_replay -- --nocapture | tee target/verification/t29-replay.log
       - name: Record verified revision
         run: |
           {

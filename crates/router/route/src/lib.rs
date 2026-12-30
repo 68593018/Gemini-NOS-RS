@@ -1,5 +1,9 @@
 //! IPv4 selection from confirmed interface snapshots. No kernel route operations.
+#[cfg(test)]
+mod differential;
+mod impact;
 mod select;
+use impact::{Intent, Pending};
 use nos_model_interface::InterfaceTable;
 use nos_model_interface::status::{Report as InterfaceReport, SyncState};
 use nos_model_route::{Entry, NextHop, Prefix, RibTable, StaticRoute, StaticRouteConfigTable};
@@ -55,7 +59,7 @@ pub struct Report {
 #[derive(Clone, Default)]
 struct View {
     report: Report,
-    decisions: Arc<BTreeMap<StaticRoute, Decision>>,
+    decisions: BTreeMap<StaticRoute, Decision>,
 }
 pub type RibWriter = WriteHandle<RibTable, PatriciaTrie<Prefix, Entry>>;
 
@@ -140,7 +144,9 @@ impl Query {
         self.reader.ordered.with_entry(&key, |e| e.cloned())
     }
     pub fn statics(&self) -> Arc<BTreeMap<StaticRoute, Decision>> {
-        self.view.borrow().decisions.clone()
+        // Snapshot cost belongs to the explicit full query. A retained snapshot
+        // must never force the next one-key update to clone the decision tree.
+        Arc::new(self.view.borrow().decisions.clone())
     }
 }
 
@@ -168,33 +174,6 @@ pub fn register_config(
         BTreeMap::new(),
         StaticRouteConfigTable::check,
     )
-}
-async fn refresh(
-    sub: &mut ConfigSubscription<StaticRouteConfigTable>,
-    routes: &mut BTreeSet<StaticRoute>,
-) -> Result<u64, Error> {
-    match sub
-        .next_with(|k, v| {
-            if v.is_some() {
-                routes.insert(*k);
-            } else {
-                routes.remove(k);
-            }
-        })
-        .await
-        .map_err(|_| Error::ConfigClosed)?
-    {
-        SubscriptionUpdate::Closed => Err(Error::ConfigClosed),
-        SubscriptionUpdate::Changes { version, .. } => Ok(version),
-        SubscriptionUpdate::ResyncRequired => {
-            routes.clear();
-            sub.resync(|k, _| {
-                routes.insert(*k);
-                Ok(())
-            })
-            .map_err(|_| Error::ConfigClosed)
-        }
-    }
 }
 pub struct Manager {
     config: ConfigSubscription<StaticRouteConfigTable>,
@@ -239,12 +218,14 @@ impl Manager {
         }
     }
     async fn drive(&mut self) -> Result<(), Error> {
-        let mut intent = BTreeSet::new();
-        let mut version = refresh(&mut self.config, &mut intent).await?;
+        let mut intent = Intent::default();
+        let mut pending = Pending::default();
+        let mut version = intent.refresh(&mut self.config, &mut pending).await?;
         let mut can_replace = true;
         loop {
             let mut input = self.inputs.borrow_and_update().clone();
             let mut changes = input.table.subscribe(self.capacity)?;
+            let mut interfaces = impact::Interfaces::default();
             let mut closed = false;
             let mut dirty = true;
             let mut previous: Option<(SyncState, u64)> = None;
@@ -261,7 +242,7 @@ impl Manager {
                 let state = (sync.clone(), epoch);
                 let changed = previous.as_ref() != Some(&state);
                 if changed || dirty {
-                    let routes = &intent;
+                    let routes = &intent.routes;
                     if sync == SyncState::Ready {
                         // watch can coalesce Lost -> Ready. A new recovery epoch
                         // invalidates the old answers even if the rows are identical.
@@ -272,9 +253,11 @@ impl Manager {
                             self.withdraw(routes, version, SyncState::Starting)?;
                         }
                         self.view.send_modify(|v| v.report.sync = Sync::Computing);
-                        let mut rows = Vec::new();
-                        let table_version = changes.resync(|_, row| rows.push(row.clone()))?;
-                        let (rib, decisions) = select::calculate(rows, routes);
+                        pending.full |= changed || overflow;
+                        let table_version =
+                            interfaces.refresh(&input, &mut changes, &intent, &mut pending)?;
+                        let affected = (!pending.full).then_some(&pending.affected);
+                        let (rib, decisions) = interfaces.topology.select(routes, affected);
                         // Never publish a result across a known loss of validity or input replacement.
                         let valid = {
                             let latest = input.status.borrow();
@@ -291,18 +274,41 @@ impl Manager {
                             previous = None;
                             continue;
                         }
-                        self.publish(rib)?;
+                        if let Some(keys) = affected {
+                            self.publish_delta(keys, rib)?;
+                        } else {
+                            self.publish(rib)?;
+                        }
                         self.view.send_modify(|v| {
                             v.report.sync = Sync::Ready;
                             v.report.config_version = Some(version);
                             v.report.interface_version = Some(table_version);
                             v.report.calculations += 1;
                             v.report.resyncs += u64::from(overflow);
-                            v.decisions = Arc::new(decisions);
+                            if pending.full {
+                                v.decisions = decisions;
+                            } else {
+                                for r in &pending.removed {
+                                    v.decisions.remove(r);
+                                }
+                                v.decisions.extend(decisions);
+                            }
                         });
-                    } else {
+                    } else if changed || pending.full {
                         self.withdraw(routes, version, sync.clone())?;
+                    } else {
+                        // Already withdrawn. Only update the changed configuration keys.
+                        self.view.send_modify(|v| {
+                            for r in &pending.removed {
+                                v.decisions.remove(r);
+                            }
+                            for r in &pending.added {
+                                v.decisions.insert(*r, Decision::Configured);
+                            }
+                            v.report.config_version = Some(version);
+                        });
                     }
+                    pending = Pending::default();
                     dirty = false;
                     overflow = false;
                     previous = Some(state);
@@ -310,12 +316,12 @@ impl Manager {
                 tokio::select! {
                     replacement = self.inputs.changed(), if can_replace => {
                         if replacement.is_ok() {
-                            self.withdraw(&intent,version, SyncState::Starting)?;
+                            self.withdraw(&intent.routes,version, SyncState::Starting)?;
                             break;
                         }
                         can_replace = false;
                     },
-                    next = refresh(&mut self.config,&mut intent) => {
+                    next = intent.refresh(&mut self.config,&mut pending) => {
                         version=next?;
                         dirty=true;
                     },
@@ -327,7 +333,10 @@ impl Manager {
                                 dirty = true;
                                 overflow = true;
                             },
-                            SubscriptionUpdate::Changes { .. } => dirty = true,
+                            SubscriptionUpdate::Changes { keys, version } => {
+                                interfaces.batch=Some((keys.into_iter().collect(),version));
+                                dirty = true;
+                            },
                         }
                     }
                 }
@@ -345,10 +354,25 @@ impl Manager {
             v.report.sync = Sync::Waiting(sync);
             v.report.config_version = Some(version);
             v.report.interface_version = None;
-            v.decisions = Arc::new(routes.iter().map(|r| (*r, Decision::Configured)).collect());
+            v.decisions = routes.iter().map(|r| (*r, Decision::Configured)).collect();
         });
         self.publish(Rib::new())
     }
+    fn publish_delta(&mut self, keys: &BTreeSet<Prefix>, mut selected: Rib) -> Result<(), Error> {
+        let mut ops = Vec::new();
+        for p in keys {
+            match selected.remove(p) {
+                Some(row) if self.published.get(p) != Some(&row) => {
+                    self.published.insert(*p, row.clone());
+                    ops.push(Mutation::Upsert(*p, row));
+                }
+                None if self.published.remove(p).is_some() => ops.push(Mutation::Remove(*p)),
+                _ => {}
+            }
+        }
+        self.apply(ops)
+    }
+
     fn publish(&mut self, rib: Rib) -> Result<(), Error> {
         let mut ops = Vec::new();
         for p in self.published.keys().filter(|p| !rib.contains_key(*p)) {
@@ -359,11 +383,15 @@ impl Manager {
                 ops.push(Mutation::Upsert(*p, e.clone()));
             }
         }
+        self.published = rib;
+        self.apply(ops)
+    }
+
+    fn apply(&mut self, ops: Vec<Mutation<Prefix, Entry>>) -> Result<(), Error> {
         let count = ops.len();
         if count != 0 {
             self.writer.apply_batch(ops)?;
         }
-        self.published = rib;
         let version = self.reader.ordered.version()?;
         self.view.send_modify(|v| {
             v.report.rib_version = version;
@@ -376,7 +404,7 @@ impl Drop for Manager {
     fn drop(&mut self) {
         self.view.send_modify(|v| {
             v.report.sync = Sync::Stopped;
-            v.decisions = Arc::default();
+            v.decisions.clear();
         });
         let _ = self.publish(Rib::new());
     }
