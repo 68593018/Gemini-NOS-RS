@@ -272,4 +272,8 @@ Route 在 Manager 内维护配置候选、网关到目的的反向依赖及接�
 
 ### RS-T30 修改前审计
 
-RS-T29 已快进合入。当前 Forwarding 丢弃变化键，全量读取 RIB、Linux 路由和链路，再与私有 FIB 副本双向比较。静态确认需要 main 同前缀唯一且具有本实例所有权，单次选路无法排除其他路径。保持现行确认、恢复与唯一写者边界。[局部确认裁决申请](../reports/RS-T30-kernel-consistency-report.md)待审，[增量设计](../reports/RS-T30-incremental-design.md)尚未实施。
+RS-T29 已快进合入。当前 Forwarding 丢弃变化键，全量读取 RIB、Linux 路由和链路，再与私有 FIB 副本双向比较。静态确认需要 main 同前缀唯一且具有本实例所有权，单次选路无法排除其他路径。保持现行确认、恢复与唯一写者边界。[原局部确认申请](../reports/RS-T30-kernel-consistency-report.md)已被替代，[增量设计](../reports/RS-T30-incremental-design.md)尚未实施。
+
+### RS-T30-R1 目标与实际边界
+
+[RS-ADJ-33、34](../reports/RS-T30-R1-architecture-decisions.md)规定按 RIB 变化键与 FIB 比较，正常静态路径以 Netlink ACK 确认，异常时恢复核对，允许不同 metric 共存。Platform 仅提供 Linux 基础能力。该目标尚未部署。现有 Replace 与精确 Delete 无法无条件保护其他写者，当前保留原生产实现并等待所有权裁决。

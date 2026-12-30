@@ -1,5 +1,7 @@
 # RS-T30 修改前审计与基线
 
+R1 直接继承 ef296c9 的基线包、原反例及 CSV，原 SHA256SUMS 全部通过。[R1 操作实验](RS-T30-R1-netlink-operation-report.md)是隔离的正确性测试，不补写或重测性能基线。下文描述原生产代码。
+
 对象为 7eee16ea89664bde3ec6beea6252bd94f951bf63。所有探针均在临时 git archive 副本中运行。未改生产代码。
 
 ## 路径审计

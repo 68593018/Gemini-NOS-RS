@@ -1,0 +1,82 @@
+base=ef296c95cae8872760d925a7d91e82e36ac37d0a
+Linux 7.0.0-1017-oracle aarch64 GNU/Linux
+ip utility, iproute2-6.19.0, libbpf 1.6.3
+isolated netns parent=net:[4026531833] test=net:[4026532714]
+01 add, duplicate, replace gateway and output
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Exists(17))
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.3), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 192.0.2.3 dev r1a proto 242 metric 4242
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+02 wrong gateway, output, metric, table
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.3), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(NotFound(Some(3)))
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(NotFound(Some(3)))
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4243), supported: true } => Err(NotFound(Some(3)))
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 255, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(NotFound(Some(3)))
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+03 exact delete, missing delete and replace
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: empty
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(NotFound(Some(3)))
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(NotFound(None))
+main: empty
+04 invalid next hop and output
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(198.18.0.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Kernel(NetworkUnreachable, 101))
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(999999), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Kernel(NetworkUnreachable, 101))
+main: empty
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(198.18.0.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Kernel(NetworkUnreachable, 101))
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(999999), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Kernel(NetworkUnreachable, 101))
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+05 external different metric
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+198.51.100.0/24 via 192.0.2.3 dev r1a proto 4 metric 5000
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 192.0.2.3 dev r1a proto 4 metric 5000
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+198.51.100.0/24 via 192.0.2.3 dev r1a proto 4 metric 5000
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+198.51.100.0/24 via 192.0.2.3 dev r1a proto 4 metric 5000
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 192.0.2.3 dev r1a proto 4 metric 5000
+06 external same metric, different protocol
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Exists(17))
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Invalid("ambiguous, unsupported or foreign route"))
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(NotFound(Some(3)))
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 4 metric 4242
+07 external protocol reuse, independent origin
+main: 198.51.100.0/24 via 192.0.2.3 dev r1a proto 242 metric 4242
+replace Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+08 external takeover in replace interval
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+external writer after existing(), before RTM_NEWROUTE
+main: 198.51.100.0/24 via 192.0.2.3 dev r1a proto 4 metric 4242
+race Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 203.0.113.2 dev r1b proto 242 metric 4242
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(203.0.113.2), output: Some(3), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: empty
+09 external path with preferred source
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 src 192.0.2.1 metric 4242
+checked-delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Err(Invalid("ambiguous, unsupported or foreign route"))
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 src 192.0.2.1 metric 4242
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: empty
+10 external identical path after loss of ownership
+add Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+main: 198.51.100.0/24 via 192.0.2.2 dev r1a proto 242 metric 4242
+delete Route { destination: Prefix { ip: 198.51.100.0, length: 24 }, gateway: Some(192.0.2.2), output: Some(2), table: 254, protocol: 242, scope: 0, kind: 1, metric: Some(4242), supported: true } => Ok(())
+main: empty
+PASS reproduced unsafe replace and delete in disposable netns
