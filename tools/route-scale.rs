@@ -118,7 +118,7 @@ async fn scale(count: usize, direct: usize, extended: bool) {
         ..Default::default()
     });
     let (_bind, inputs) = watch::channel(Input { table, status });
-    let (w, r) = share_table(Table::<RibTable>::new());
+    let (w, r) = nos_route::create_rib();
     let (m, q) = Manager::new(
         t.subscribe(256.try_into().unwrap()).unwrap(),
         inputs,

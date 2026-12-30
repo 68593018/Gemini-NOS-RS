@@ -3,9 +3,7 @@ use nos_forwarding as forwarding;
 use nos_interface as interface;
 use nos_management::Configuration;
 use nos_management::server::{Management, Queries, Server};
-use nos_model_forwarding::FibTable;
 use nos_model_interface::InterfaceTable;
-use nos_model_route::RibTable;
 use nos_platform::{
     config::tables::HistoryLimits,
     data::{Table, share_table},
@@ -142,7 +140,7 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
         table: it.clone(),
         status: iq.subscribe(),
     });
-    let (rw, rt) = share_table(Table::<RibTable>::new());
+    let (rw, rt) = route::create_rib();
     let (rm, rq) = route::Manager::new(
         config
             .routes
@@ -159,7 +157,7 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
         table: rt.clone(),
         status: rq.subscribe(),
     });
-    let (fw, ft) = share_table(Table::<FibTable>::new());
+    let (fw, ft) = forwarding::create_fib();
     let (fm, fq) =
         forwarding::Manager::new(inputs, 256.try_into().unwrap(), fw, ft.clone(), sockets)
             .map_err(|e| format!("Forwarding: {e:?}"))?;
@@ -224,13 +222,13 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
                 && r.sync == route::Sync::Ready
                 && r.config_version == Some(version)
                 && it.version().ok() == r.interface_version
-                && rt.version().ok() == Some(r.rib_version);
+                && rt.ordered().version().ok() == Some(r.rib_version);
             if selected && !seen_rib {
                 eprintln!(
                     "rib_us={} version={} rows={:?}",
                     start.elapsed().as_micros(),
                     r.rib_version,
-                    rt.len().ok()
+                    rt.ordered().len().ok()
                 );
                 seen_rib = true;
             }
@@ -241,8 +239,8 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
                 && f.applications
                     .values()
                     .all(|a| *a == forwarding::Application::Installed)
-                && rt.len().ok() == Some(f.applications.len())
-                && ft.len().ok() == Some(f.applications.len())
+                && rt.ordered().len().ok() == Some(f.applications.len())
+                && ft.ordered().len().ok() == Some(f.applications.len())
             {
                 eprintln!(
                     "fib_us={} confirmed_rows={} rib_version={}",

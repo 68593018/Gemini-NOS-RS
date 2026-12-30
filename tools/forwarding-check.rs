@@ -1,7 +1,6 @@
 //! One test process per isolated router namespace.
 use nos_forwarding as fw;
 use nos_interface as iface;
-use nos_model_forwarding::FibTable;
 use nos_model_interface::*;
 use nos_model_route::*;
 use nos_platform::{
@@ -141,7 +140,7 @@ async fn run() {
     });
     let start_route = || {
         let inputs = ib.subscribe();
-        let (rw, rt) = share_table(Table::<RibTable>::new());
+        let (rw, rt) = nos_route::create_rib();
         let (rm, rq) = route::Manager::new(
             c.routes.subscribe(256.try_into().unwrap()).unwrap(),
             inputs,
@@ -162,10 +161,10 @@ async fn run() {
             table: rt.clone(),
             status: rq.subscribe(),
         });
-        let (w, t) = share_table(Table::<FibTable>::new());
-        let mut slow = t.subscribe(1.try_into().unwrap()).unwrap();
+        let (w, t) = fw::create_fib();
+        let mut slow = t.ordered().subscribe(1.try_into().unwrap()).unwrap();
         slow.resync(|_, _| {}).unwrap();
-        let mut fast = t.subscribe(64.try_into().unwrap()).unwrap();
+        let mut fast = t.ordered().subscribe(64.try_into().unwrap()).unwrap();
         let (fm, q) = fw::Manager::new(inputs, 1.try_into().unwrap(), w, t, sockets).unwrap();
         let (stop, rx) = oneshot::channel();
         let join = tokio::spawn(fm.run(rx));
@@ -293,7 +292,7 @@ async fn run() {
                         && (r.config_version == Some(v)
                             || (iq.report().version == Some(v)
                                 && r.interface_version == it.version().ok()))
-                        && rt.len().unwrap() == count
+                        && rt.ordered().len().unwrap() == count
                     {
                         rib_time.get_or_insert(start.elapsed());
                         let f = q.report();

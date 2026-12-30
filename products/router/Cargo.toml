@@ -29,3 +29,7 @@ path = "../../tools/route-check.rs"
 [[example]]
 name = "model27"
 path = "../../tools/t27/model.rs"
+
+[[example]]
+name = "storage28"
+path = "../../tools/t28/index.rs"

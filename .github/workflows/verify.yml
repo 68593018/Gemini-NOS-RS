@@ -1,7 +1,7 @@
 name: Verify
 on:
   push:
-    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26, rs-t27]
+    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26, rs-t27, rs-t28]
   pull_request:
   workflow_dispatch:
 
@@ -104,6 +104,12 @@ jobs:
           target/release/examples/model27 10000 > target/verification/t27/model-10000.csv
           cat target/verification/t27/model-10000.csv
           sudo -n env PYTHONPATH="$PWD/scripts" python3 -Bu tools/t27/sessions.py > target/verification/t27/sessions.log
+      - name: RS-T28 RIB and FIB Patricia verification
+        run: |
+          cargo test --locked --release -p nos-router --test prefix28
+          cargo test --locked --release -p nos-platform --lib patricia -- --include-ignored
+          cargo build --locked --release -p nos-router --example storage28
+          for kind in rib fib rib_index fib_index; do target/release/examples/storage28 "$kind" 10000; done
       - name: Record verified revision
         run: |
           {

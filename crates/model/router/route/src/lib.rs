@@ -21,7 +21,27 @@ impl TryFrom<WirePrefix> for Prefix {
         Self::new(p.network, p.length)
     }
 }
+impl nos_contract::PrefixKey for Prefix {
+    const MAX_BITS: u16 = 32;
+
+    fn prefix_len(&self) -> u16 {
+        self.length.into()
+    }
+
+    fn bit_at(&self, index: u16) -> Option<bool> {
+        (index < Self::MAX_BITS).then(|| u32::from(self.network) & (1 << (31 - index)) != 0)
+    }
+}
+
 impl Prefix {
+    /// Inclusive upper endpoint for an ordered walk of this network, even for /31 and /32.
+    pub fn last_host(self) -> Self {
+        Self {
+            network: (u32::from(self.network) | !mask(self.length)).into(),
+            length: 32,
+        }
+    }
+
     /// Host bits are cleared for both construction and persisted input.
     pub fn new(ip: Ipv4Addr, length: u8) -> Result<Self, &'static str> {
         if length > 32 {

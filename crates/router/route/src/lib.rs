@@ -5,7 +5,10 @@ use nos_model_interface::status::{Report as InterfaceReport, SyncState};
 use nos_model_route::{Entry, NextHop, Prefix, RibTable, StaticRoute, StaticRouteConfigTable};
 use nos_platform::{
     config::tables::{ConfigError, ConfigSubscription, ConfigTables, Registration},
-    data::{Mutation, Poisoned, ReadHandle, SubscriptionUpdate, WriteHandle},
+    data::{
+        Mutation, OrderedReader, PatriciaTrie, Poisoned, PrefixReader, ReadHandle,
+        SubscriptionUpdate, Tables, WriteHandle,
+    },
 };
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -54,9 +57,46 @@ struct View {
     report: Report,
     decisions: Arc<BTreeMap<StaticRoute, Decision>>,
 }
+pub type RibWriter = WriteHandle<RibTable, PatriciaTrie<Prefix, Entry>>;
+
+/// Both capabilities refer to the same live table. No cursor or snapshot is retained.
+#[derive(Clone)]
+pub struct RibReader {
+    ordered: OrderedReader<RibTable>,
+    prefixes: PrefixReader<RibTable>,
+}
+impl RibReader {
+    pub fn ordered(&self) -> &OrderedReader<RibTable> {
+        &self.ordered
+    }
+    pub fn prefixes(&self) -> &PrefixReader<RibTable> {
+        &self.prefixes
+    }
+}
+
+/// The directory is private to this one registration and discarded before startup.
+pub fn create_rib() -> (RibWriter, RibReader) {
+    let mut tables = Tables::new();
+    let writer = tables
+        .create_ordered_prefix::<RibTable, _>(PatriciaTrie::default())
+        .expect("fresh directory");
+    let ordered = tables.require_ordered::<RibTable>();
+    let prefixes = tables.require_prefix::<RibTable>();
+    let views = tables
+        .prepare()
+        .expect("both capabilities registered above");
+    (
+        writer,
+        RibReader {
+            ordered: views.reader(&ordered).expect("same directory"),
+            prefixes: views.reader(&prefixes).expect("same directory"),
+        },
+    )
+}
+
 #[derive(Clone)]
 pub struct Query {
-    reader: ReadHandle<RibTable>,
+    reader: RibReader,
     view: watch::Receiver<View>,
 }
 #[derive(Clone)]
@@ -76,6 +116,10 @@ impl Status {
     }
 }
 impl Query {
+    pub fn reader(&self) -> &RibReader {
+        &self.reader
+    }
+
     pub fn subscribe(&self) -> Status {
         Status(self.view.clone())
     }
@@ -85,12 +129,15 @@ impl Query {
     /// Check report().sync and the RIB version when combining separate reads.
     pub fn all(&self) -> Result<Vec<Entry>, Poisoned> {
         let mut rows = Vec::new();
-        self.reader.with_all(|_, e| rows.push(e.clone()))?;
-        rows.sort_by_key(|e| e.destination);
+        self.reader.ordered.range(
+            (std::ops::Bound::Unbounded, std::ops::Bound::Unbounded),
+            NonZeroUsize::MAX,
+            |_, e| rows.push(e.clone()),
+        )?;
         Ok(rows)
     }
     pub fn get(&self, key: Prefix) -> Result<Option<Entry>, Poisoned> {
-        self.reader.with_entry(&key, |e| e.cloned())
+        self.reader.ordered.with_entry(&key, |e| e.cloned())
     }
     pub fn statics(&self) -> Arc<BTreeMap<StaticRoute, Decision>> {
         self.view.borrow().decisions.clone()
@@ -153,8 +200,8 @@ pub struct Manager {
     config: ConfigSubscription<StaticRouteConfigTable>,
     inputs: watch::Receiver<Input>,
     capacity: NonZeroUsize,
-    writer: WriteHandle<RibTable>,
-    reader: ReadHandle<RibTable>,
+    writer: RibWriter,
+    reader: RibReader,
     view: watch::Sender<View>,
     published: Rib,
 }
@@ -164,11 +211,11 @@ impl Manager {
         config: ConfigSubscription<StaticRouteConfigTable>,
         inputs: watch::Receiver<Input>,
         capacity: NonZeroUsize,
-        writer: WriteHandle<RibTable>,
-        reader: ReadHandle<RibTable>,
+        writer: RibWriter,
+        reader: RibReader,
     ) -> Result<(Self, Query), Error> {
         let mut published = Rib::new();
-        reader.with_all(|p, e| {
+        reader.ordered.with_all(|p, e| {
             published.insert(*p, e.clone());
         })?;
         let (view, rx) = watch::channel(View::default());
@@ -317,7 +364,7 @@ impl Manager {
             self.writer.apply_batch(ops)?;
         }
         self.published = rib;
-        let version = self.reader.version()?;
+        let version = self.reader.ordered.version()?;
         self.view.send_modify(|v| {
             v.report.rib_version = version;
             v.report.changes += count as u64;

@@ -2,18 +2,14 @@
 //! from a live producer. Only the namespace test performs kernel mutations.
 use super::*;
 use crate as fw;
-use nos_model_forwarding::FibTable;
 use nos_model_interface::status::SyncState;
 use nos_model_route::{NextHop, Source};
-use nos_platform::{
-    data::{Table, share_table},
-    linux::{self, Events, Linux},
-};
+use nos_platform::linux::{self, Events, Linux};
 use nos_route::test_support::{self, Publisher, signal};
 use tokio::time::{Duration, sleep, timeout};
 
-fn source() -> (WriteHandle<RibTable>, Publisher, fw::Input) {
-    let (w, table) = share_table(Table::<RibTable>::new());
+fn source() -> (nos_route::RibWriter, Publisher, fw::Input) {
+    let (w, table) = nos_route::create_rib();
     let (tx, rx) = test_support::channel();
     (w, tx, fw::Input { table, status: rx })
 }
@@ -43,7 +39,7 @@ fn empty_rib_validity_reconnect_and_abort() {
         static FIRST: AtomicBool = AtomicBool::new(true);
         let (_w, tx, input) = source();
         let (_binding, rx) = watch::channel(input);
-        let (w, t) = share_table(Table::<FibTable>::new());
+        let (w, t) = fw::create_fib();
         let (m, q) = fw::Manager::new(rx, NonZeroUsize::MIN, w, t, || {
             if FIRST.swap(false, Ordering::SeqCst) {
                 Err(linux::Error::Connection("injected".into()))
@@ -90,7 +86,7 @@ fn kernel_lifecycle() {
         .unwrap();
         let (mut w, tx, input) = source();
         let (binding, rx) = watch::channel(input.clone());
-        let (writer, t) = share_table(Table::<FibTable>::new());
+        let (writer, t) = fw::create_fib();
         let (m, q) = fw::Manager::new(rx, NonZeroUsize::MIN, writer, t, open).unwrap();
         let (stop, rx) = oneshot::channel();
         let j = tokio::spawn(m.run(rx));
@@ -212,7 +208,7 @@ fn kernel_lifecycle() {
         // Fault injection: the request socket cannot be reopened for cleanup.
         use std::sync::atomic::{AtomicBool, Ordering};
         static OPENED: AtomicBool = AtomicBool::new(false);
-        let (writer, t) = share_table(Table::<FibTable>::new());
+        let (writer, t) = fw::create_fib();
         let (m, q) = fw::Manager::new(inputs.clone(), NonZeroUsize::MIN, writer, t, || {
             if OPENED.swap(true, Ordering::SeqCst) {
                 Err(linux::Error::Connection("cleanup fault".into()))
@@ -234,7 +230,7 @@ fn kernel_lifecycle() {
         assert!(matches!(q.report().state, fw::State::Lost(_)));
         assert_eq!(q.report().remaining, 1);
         println!("cleanup failure {:?}", q.report());
-        let (writer, t) = share_table(Table::<FibTable>::new());
+        let (writer, t) = fw::create_fib();
         let (m, q) = fw::Manager::new(inputs, NonZeroUsize::MIN, writer, t, open).unwrap();
         let (stop, rx) = oneshot::channel();
         let j = tokio::spawn(m.run(rx));

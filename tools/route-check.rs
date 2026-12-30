@@ -131,7 +131,7 @@ impl Interface {
         }
     }
 }
-type Sub = data::Subscription<RibTable>;
+type Sub = data::PublicSubscription<RibTable>;
 struct Router {
     q: route::Query,
     fast: Sub,
@@ -141,9 +141,9 @@ struct Router {
 }
 impl Router {
     fn start(c: &Center, input: route::Input) -> Self {
-        let (w, r) = share_table(Table::<RibTable>::new());
-        let fast = r.subscribe(32.try_into().unwrap()).unwrap();
-        let slow = r.subscribe(1.try_into().unwrap()).unwrap();
+        let (w, r) = nos_route::create_rib();
+        let fast = r.ordered().subscribe(32.try_into().unwrap()).unwrap();
+        let slow = r.ordered().subscribe(1.try_into().unwrap()).unwrap();
         let (binding, inputs) = watch::channel(input);
         let (m, q) = route::Manager::new(
             c.routes.subscribe(256.try_into().unwrap()).unwrap(),

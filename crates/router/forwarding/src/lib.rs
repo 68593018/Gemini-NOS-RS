@@ -4,9 +4,12 @@ mod kernel;
 pub use kernel::PROTOCOL;
 use kernel::{Owned, Snapshot, path};
 use nos_model_forwarding::{Confirmed, FibTable};
-use nos_model_route::{Entry, Prefix, RibTable, Source};
+use nos_model_route::{Entry, Prefix, Source};
 use nos_platform::{
-    data::{Mutation, Poisoned, ReadHandle, SubscriptionUpdate, WriteHandle},
+    data::{
+        Mutation, OrderedReader, PatriciaTrie, Poisoned, PrefixReader, SubscriptionUpdate, Tables,
+        WriteHandle,
+    },
     linux::{self, Events, Linux},
 };
 use nos_route::{Status, Sync};
@@ -19,7 +22,7 @@ use tokio::{
 #[derive(Clone)]
 /// Replace both handles in a single watch update on Route restart.
 pub struct Input {
-    pub table: ReadHandle<RibTable>,
+    pub table: nos_route::RibReader,
     pub status: Status,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -63,23 +66,67 @@ pub struct Report {
     pub remaining: usize,
     pub last_loss: Option<String>,
 }
+pub type FibWriter = WriteHandle<FibTable, PatriciaTrie<Prefix, Confirmed>>;
+
+/// Both capabilities refer to the same live table. No cursor or snapshot is retained.
+#[derive(Clone)]
+pub struct FibReader {
+    ordered: OrderedReader<FibTable>,
+    prefixes: PrefixReader<FibTable>,
+}
+impl FibReader {
+    pub fn ordered(&self) -> &OrderedReader<FibTable> {
+        &self.ordered
+    }
+    pub fn prefixes(&self) -> &PrefixReader<FibTable> {
+        &self.prefixes
+    }
+}
+
+/// The directory is private to this one registration and discarded before startup.
+pub fn create_fib() -> (FibWriter, FibReader) {
+    let mut tables = Tables::new();
+    let writer = tables
+        .create_ordered_prefix::<FibTable, _>(PatriciaTrie::default())
+        .expect("fresh directory");
+    let ordered = tables.require_ordered::<FibTable>();
+    let prefixes = tables.require_prefix::<FibTable>();
+    let views = tables
+        .prepare()
+        .expect("both capabilities registered above");
+    (
+        writer,
+        FibReader {
+            ordered: views.reader(&ordered).expect("same directory"),
+            prefixes: views.reader(&prefixes).expect("same directory"),
+        },
+    )
+}
+
 #[derive(Clone)]
 pub struct Query {
-    table: ReadHandle<FibTable>,
+    table: FibReader,
     rx: watch::Receiver<Report>,
 }
 impl Query {
+    pub fn reader(&self) -> &FibReader {
+        &self.table
+    }
+
     pub fn report(&self) -> Report {
         self.rx.borrow().clone()
     }
     pub fn all(&self) -> Result<Vec<Confirmed>, Poisoned> {
         let mut v = vec![];
-        self.table.with_all(|_, e| v.push(e.clone()))?;
-        v.sort_by_key(|e| e.path.destination);
+        self.table.ordered.range(
+            (std::ops::Bound::Unbounded, std::ops::Bound::Unbounded),
+            NonZeroUsize::MAX,
+            |_, e| v.push(e.clone()),
+        )?;
         Ok(v)
     }
     pub fn get(&self, p: Prefix) -> Result<Option<Confirmed>, Poisoned> {
-        self.table.with_entry(&p, |e| e.cloned())
+        self.table.ordered.with_entry(&p, |e| e.cloned())
     }
     pub fn application(&self, p: Prefix) -> Option<Application> {
         self.rx.borrow().applications.get(&p).cloned()
@@ -117,7 +164,7 @@ type Open = fn() -> linux::Result<(Linux, Events)>;
 pub struct Manager {
     inputs: watch::Receiver<Input>,
     capacity: NonZeroUsize,
-    writer: WriteHandle<FibTable>,
+    writer: FibWriter,
     open: Open,
     tx: watch::Sender<Report>,
     report: Report,
@@ -128,13 +175,13 @@ impl Manager {
     pub fn new(
         inputs: watch::Receiver<Input>,
         capacity: NonZeroUsize,
-        writer: WriteHandle<FibTable>,
-        table: ReadHandle<FibTable>,
+        writer: FibWriter,
+        table: FibReader,
         open: Open,
     ) -> Result<(Self, Query), Error> {
         let (tx, rx) = watch::channel(Report::default());
         let mut published = Fib::new();
-        table.with_all(|p, e| {
+        table.ordered.with_all(|p, e| {
             published.insert(*p, e.clone());
         })?;
         let mut m = Self {
@@ -234,7 +281,7 @@ impl Manager {
         let mut replace = true;
         loop {
             let mut input = self.inputs.borrow_and_update().clone();
-            let mut sub = input.table.subscribe(self.capacity)?;
+            let mut sub = input.table.ordered().subscribe(self.capacity)?;
             let mut closed = false;
             loop {
                 if stop.try_recv() != Err(oneshot::error::TryRecvError::Empty) {
@@ -270,7 +317,7 @@ impl Manager {
                             && now.sync == sync
                             && (!ready
                                 || (now.rib_version == version
-                                    && input.table.version() == Ok(version)))
+                                    && input.table.ordered().version() == Ok(version)))
                     };
                     self.report.version = ready.then_some(version);
                     self.notify(State::Reconciling);

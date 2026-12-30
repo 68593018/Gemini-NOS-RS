@@ -3,9 +3,7 @@ use nos_forwarding as forwarding;
 use nos_interface as interface;
 use nos_management::Configuration;
 use nos_management::server::{Management, Queries, Server};
-use nos_model_forwarding::FibTable;
 use nos_model_interface::InterfaceTable;
-use nos_model_route::RibTable;
 use nos_platform::{
     config::tables::HistoryLimits,
     data::{Table, share_table},
@@ -90,7 +88,7 @@ async fn run() {
         table: t,
         status: iq.subscribe(),
     });
-    let (w, t) = share_table(Table::<RibTable>::new());
+    let (w, t) = nos_route::create_rib();
     let (rm, rq) = route::Manager::new(
         c.routes.subscribe(256.try_into().unwrap()).unwrap(),
         r,
@@ -105,7 +103,7 @@ async fn run() {
         table: t,
         status: rq.subscribe(),
     });
-    let (w, t) = share_table(Table::<FibTable>::new());
+    let (w, t) = forwarding::create_fib();
     let (fm, fq) = forwarding::Manager::new(r, 1.try_into().unwrap(), w, t, sockets).unwrap();
     let (fsend, fr) = oneshot::channel();
     let fj = tokio::spawn(fm.run(fr));
