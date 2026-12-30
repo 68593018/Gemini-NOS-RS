@@ -1,0 +1,12 @@
+current samples 42 cpu_pct 20.5 end [600.065, 5892, 4330, 12252, 52, 2, 4, 0]
+rss 5892 5908
+pss 3346 4330
+threads 2 2
+fd 4 4
+live 0 12
+multi samples 42 cpu_pct 27.4 end [600.054, 10144, 7509, 16387, 62, 4, 4, 0]
+rss 10144 10160
+pss 7509 7595
+threads 4 4
+fd 4 4
+live 0 12

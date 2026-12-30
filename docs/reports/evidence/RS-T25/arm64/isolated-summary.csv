@@ -1,0 +1,10 @@
+revision,op,stat,ns
+t22,isolated,min,443
+t22,isolated,median,445
+t22,isolated,max,448
+t24,isolated,min,439
+t24,isolated,median,440
+t24,isolated,max,446
+t25,isolated,min,444
+t25,isolated,median,448
+t25,isolated,max,450

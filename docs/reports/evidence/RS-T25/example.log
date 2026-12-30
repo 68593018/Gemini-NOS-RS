@@ -1,0 +1,12 @@
+sync 0
+delta 1
+delta 3
+delta 4
+sync 6
+exit Ok(())
+sync 0
+delta 1
+delta 3
+delta 4
+sync 6
+exit Err(Unavailable)

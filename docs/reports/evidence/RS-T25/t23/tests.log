@@ -1,0 +1,44 @@
+
+running 31 tests
+test config::tables::tests::live_fallback_and_recapture ... ok
+n=1000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::merge_overlay_cancel ... ok
+n=10000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::owned_values_released_on_revert_cancel_and_drop ... ok
+test config::tables::tests::registration_and_validation ... ok
+test config::tables::tests::soak::stability ... ignored, Linux timed stability run
+n=100000 get,iter,clone=(2, 0, 1)
+test config::tables::transaction::tests::barrier_atomic_reads ... ok
+N=1000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+N=10000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+N=100000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+n=1000000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::bounded_work ... ok
+test config::tables::transaction::tests::endurance::endurance ... ignored, RS-T25 600s
+test config::tables::transaction::tests::exact_idempotent_view_and_preimage ... ok
+test config::tables::transaction::tests::independent_centers_and_read_scope ... ok
+test config::tables::transaction::tests::lock_order_and_reentry ... ok
+test config::tables::transaction::tests::mutations_conflict_idempotence_aba ... ok
+test config::tables::transaction::tests::notify::concurrent_registration_and_take ... ok
+test config::tables::transaction::tests::notify::effective_only ... ok
+test config::tables::transaction::tests::notify::merge_overflow_close ... ok
+N=1000000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+test config::tables::transaction::tests::bounded_transaction ... ok
+test config::tables::transaction::tests::notify::no_spurious_wake ... ok
+test config::tables::transaction::tests::notify::parked_faults ... ok
+test config::tables::transaction::tests::notify::racing_snapshot ... ok
+test config::tables::transaction::tests::notify::trie ... ok
+test config::tables::transaction::tests::parallel_writers ... ok
+test config::tables::transaction::tests::perf::measure ... ignored, Release transaction measurements
+test config::tables::transaction::tests::read_panic_fails_closed ... ok
+test config::tables::transaction::tests::soak::stability ... ignored, RS-T24 timed Linux stability
+test config::tables::transaction::tests::storage_panic_and_poison ... ok
+test config::tables::transaction::tests::timing::matrix ... ignored, RS-T25 Release
+test config::tables::transaction::tests::timing::memory ... ignored, RSS delta
+test config::tables::transaction::tests::undo_and_retry ... ok
+test config::tables::transaction::tests::undo_failure_and_poison ... ok
+test config::tables::transaction::tests::validation_retry_and_final_view ... ok
+test config::tables::transaction::tests::notify::million_incremental ... ok
+
+test result: ok. 25 passed; 0 failed; 6 ignored; 0 measured; 25 filtered out; finished in 0.18s
+

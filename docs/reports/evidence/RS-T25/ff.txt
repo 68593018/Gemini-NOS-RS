@@ -1,0 +1,9 @@
+git ls-remote origin refs/heads/{main,rs-t24,rs-t25}
+fdab5ba65a8a6df0e284e9c7ec322ed7a561ccb9 refs/heads/main
+65b520b46460ae761715fa8d3c68af0aec776920 refs/heads/rs-t24
+git merge-base --is-ancestor origin/main HEAD => 0
+GitHub update_ref branch_name=main expected_sha=fdab5ba65a8a6df0e284e9c7ec322ed7a561ccb9 force=false sha=65b520b46460ae761715fa8d3c68af0aec776920
+git fetch origin main
+fdab5ba..65b520b  main -> origin/main
+git ls-remote origin refs/heads/main
+65b520b46460ae761715fa8d3c68af0aec776920 refs/heads/main

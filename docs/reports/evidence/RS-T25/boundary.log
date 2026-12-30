@@ -1,0 +1,3 @@
+48:    writers: Slots,
+99:/// fn steal(center: ConfigCenter) { let _ = center.writers; }
+132:    reader: Reader<S>,

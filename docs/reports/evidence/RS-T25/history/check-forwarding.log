@@ -1,0 +1,6 @@
+python3 scripts/check-forwarding.py /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/target/verification/t25/history/forwarding.log
+functional
+cycles 2 conflict checks 4
+link12 up probe ms median/max 17.822 17.822
+link32 up probe ms median/max 17.144 17.144
+PASS functional

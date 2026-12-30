@@ -1,0 +1,226 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+control r.with_entry(&0,|v|v.is_some()).unwrap(); 
+PASS control
+writer-clone let _=writer.clone(); error[E0599]: no method named `clone` found for struct `WriteHandle<S, B>` in the current scope
+  --> /tmp/tmpmvv_dw2o/check.rs:15:18
+   |
+15 |     let _=writer.clone();
+   |                  ^^^^^ method not found in `WriteHandle<Rows, HashMap<u32, Item>>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.
+
+PASS writer-clone
+writer-move let _owner=writer; writer.remove(&0).unwrap(); error[E0382]: borrow of moved value: `writer`
+  --> /tmp/tmpmvv_dw2o/check.rs:15:24
+   |
+12 |     let mut writer=tables.create::<Rows>().unwrap();
+   |         ---------- move occurs because `writer` has type `WriteHandle<Rows, HashMap<u32, Item>>`, which does not implement the `Copy` trait
+...
+15 |     let _owner=writer; writer.remove(&0).unwrap();
+   |                ------  ^^^^^^ value borrowed here after move
+   |                |
+   |                value moved here
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.
+
+PASS writer-move
+no-write r.upsert(0,Item); error[E0599]: no method named `upsert` found for struct `Reader<S>` in the current scope
+  --> /tmp/tmpmvv_dw2o/check.rs:15:7
+   |
+15 |     r.upsert(0,Item);
+   |       ^^^^^^ method not found in `Reader<Rows>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.
+
+PASS no-write
+no-elevation let _:WriteHandle<Rows>=r.into(); error[E0277]: the trait bound `nos_platform::data::WriteHandle<Rows, HashMap<u32, Item>>: From<Reader<Rows>>` is not satisfied
+  --> /tmp/tmpmvv_dw2o/check.rs:15:31
+   |
+15 |     let _:WriteHandle<Rows>=r.into();
+   |                               ^^^^ the trait `From<Reader<Rows>>` is not implemented for `nos_platform::data::WriteHandle<Rows, HashMap<u32, Item>>`
+   |
+   = note: required for `Reader<Rows>` to implement `Into<nos_platform::data::WriteHandle<Rows, HashMap<u32, Item>>>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+
+PASS no-elevation
+wrong-spec let _:Reader<Other>=r; error[E0308]: mismatched types
+  --> /tmp/tmpmvv_dw2o/check.rs:15:25
+   |
+15 |     let _:Reader<Other>=r;
+   |           ------------- ^ expected `Reader<Other>`, found `Reader<Rows>`
+   |           |
+   |           expected due to this
+   |
+   = note: expected struct `Reader<Other>`
+              found struct `Reader<Rows>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0308`.
+
+PASS wrong-spec
+frozen ready.create::<Rows>(); error[E0599]: no method named `create` found for struct `Prepared` in the current scope
+  --> /tmp/tmpmvv_dw2o/check.rs:15:11
+   |
+15 |     ready.create::<Rows>();
+   |           ^^^^^^ method not found in `Prepared`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.
+
+PASS frozen
+consumed tables.create::<Rows>(); error[E0382]: borrow of moved value: `tables`
+   --> /tmp/tmpmvv_dw2o/check.rs:15:5
+    |
+ 10 |     let mut tables=Tables::new();
+    |         ---------- move occurs because `tables` has type `nos_platform::data::Tables`, which does not implement the `Copy` trait
+...
+ 13 |     let mut ready=tables.prepare().unwrap();
+    |                          --------- `tables` moved due to this method call
+ 14 |     let mut r=ready.reader(&req).unwrap();
+ 15 |     tables.create::<Rows>();
+    |     ^^^^^^ value borrowed here after move
+    |
+note: `nos_platform::data::Tables::prepare` takes ownership of the receiver `self`, which moves `tables`
+   --> crates/platform/src/data/directory.rs:194:20
+    |
+ 61 | impl Tables {
+...
+194 |     pub fn prepare(self) -> Result<Prepared, Vec<DirectoryError>> {
+    |                    ^^^^
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0382`.
+
+PASS consumed
+basic-only r.seek(&0, |_|{}); error[E0599]: no method named `seek` found for struct `Reader<S>` in the current scope
+  --> /tmp/tmpmvv_dw2o/check.rs:15:7
+   |
+15 |     r.seek(&0, |_|{});
+   |       ^^^^ method not found in `Reader<Rows>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.
+
+PASS basic-only
+not-prefix r.longest_match(&0, |_|{}); error[E0599]: no method named `longest_match` found for struct `Reader<S>` in the current scope
+  --> /tmp/tmpmvv_dw2o/check.rs:15:7
+   |
+15 |     r.longest_match(&0, |_|{});
+   |       ^^^^^^^^^^^^^ method not found in `Reader<Rows>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.
+
+PASS not-prefix
+no-clone r.get_cloned(&0); error[E0277]: the trait bound `Item: Clone` is not satisfied
+  --> /tmp/tmpmvv_dw2o/check.rs:15:7
+   |
+15 |     r.get_cloned(&0);
+   |       ^^^^^^^^^^ the trait `Clone` is not implemented for `Item`
+   |
+note: required by a bound in `Reader::<S>::get_cloned`
+  --> crates/platform/src/data/reader.rs:86:19
+   |
+64 | impl<S: TableSpec> Reader<S> {
+...
+84 |     pub fn get_cloned(&self, key: &S::Key) -> Result<Option<S::Entry>, Poisoned>
+85 |     where
+86 |         S::Entry: Clone,
+   |                   ^^^^^ required by this bound in `Reader::<S>::get_cloned`
+help: consider annotating `Item` with `#[derive(Clone)]`
+   |
+ 6 + #[derive(Clone)]
+ 7 | struct Item;
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+
+PASS no-clone
+escape let _=r.with_entry(&0,|v|v.unwrap()); error: lifetime may not live long enough
+  --> /tmp/tmpmvv_dw2o/check.rs:15:30
+   |
+15 |     let _=r.with_entry(&0,|v|v.unwrap());
+   |                            --^^^^^^^^^^ returning this value requires that `'1` must outlive `'2`
+   |                            ||
+   |                            |return type of closure is `&'2 Item`
+   |                            has type `Option<&'1 Item>`
+
+error: aborting due to 1 previous error
+
+
+PASS escape
+await let _=r.with_entry(&0,|v|async move {std::future::ready(()).await;v.is_some()}); error: lifetime may not live long enough
+  --> /tmp/tmpmvv_dw2o/check.rs:15:30
+   |
+15 |     let _=r.with_entry(&0,|v|async move {std::future::ready(()).await;v.is_some()});
+   |                            --^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ returning this value requires that `'1` must outlive `'2`
+   |                            ||
+   |                            |return type of closure `bool` contains a lifetime `'2`
+   |                            has type `Option<&'1 Item>`
+
+error: aborting due to 1 previous error
+
+
+PASS await
+hash-unordered Tables::new().create_ordered::<Rows,_>(std::collections::HashMap::new()); error[E0277]: the trait bound `HashMap<u32, Item>: OrderedStorage` is not satisfied
+   --> /tmp/tmpmvv_dw2o/check.rs:15:41
+    |
+ 15 |     Tables::new().create_ordered::<Rows,_>(std::collections::HashMap::new());
+    |                   --------------        ^ the trait `OrderedStorage` is not implemented for `HashMap<u32, Item>`
+    |                   |
+    |                   required by a bound introduced by this call
+    |
+help: the following other types implement trait `OrderedStorage`
+   --> crates/platform/src/data/storage.rs:134:1
+    |
+134 | impl<K: Ord, V> OrderedStorage for BTreeMap<K, V> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `BTreeMap<K, V>`
+    |
+   ::: crates/platform/src/data/patricia.rs:232:1
+    |
+232 | impl<K: PrefixKey + Clone + Ord, V> OrderedStorage for PatriciaTrie<K, V> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `PatriciaTrie<K, V>`
+note: required by a bound in `nos_platform::data::Tables::create_ordered`
+   --> crates/platform/src/data/directory.rs:150:12
+    |
+ 61 | impl Tables {
+...
+146 |     pub fn create_ordered<S, B>(&mut self, storage: B) -> Result<WriteHandle<S, B>, DirectoryError>
+...
+150 |         B: OrderedStorage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static,
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ required by this bound in `Tables::create_ordered`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+
+PASS hash-unordered
+tree-owner let w=Tables::new().create_ordered::<Rows,_>(std::collections::BTreeMap::new()).unwrap(); 
+PASS tree-owner
+tree-no-clone let w=Tables::new().create_ordered::<Rows,_>(std::collections::BTreeMap::new()).unwrap(); w.clone(); error[E0599]: no method named `clone` found for struct `WriteHandle<S, B>` in the current scope
+  --> /tmp/tmpmvv_dw2o/check.rs:15:97
+   |
+15 |     let w=Tables::new().create_ordered::<Rows,_>(std::collections::BTreeMap::new()).unwrap(); w.clone();
+   |                                                                                                 ^^^^^ method not found in `WriteHandle<Rows, BTreeMap<u32, Item>>`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.
+
+PASS tree-no-clone

@@ -1,0 +1,27 @@
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling serde_derive v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/tmp/tmp.mVsqaw2PYB/crates/contract)
+   Compiling nos-platform v0.1.0 (/tmp/tmp.mVsqaw2PYB/crates/platform)
+    Finished `release` profile [optimized] target(s) in 31.13s
+     Running unittests src/lib.rs (/tmp/tmp.mVsqaw2PYB/target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 1 test
+LAT,0,8000,5720,6200,8320,23080,246002
+LAT,1,8000,5760,6240,9320,35001,633004
+LAT,2,8000,5760,6280,10160,35280,703804
+LAT,3,8000,5760,6240,10760,30121,425042
+test config::tables::transaction::tests::latency::parked_latency ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.38s
+

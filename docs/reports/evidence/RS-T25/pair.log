@@ -1,0 +1,54 @@
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling serde_derive v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/tmp/tmp.5hcFqI4xyh/t22/crates/contract)
+   Compiling nos-platform v0.1.0 (/tmp/tmp.5hcFqI4xyh/t22/crates/platform)
+    Finished `release` profile [optimized] target(s) in 12.64s
+   Compiling nos-platform v0.1.0 (/tmp/tmp.5hcFqI4xyh/t22/crates/platform)
+    Finished `release` profile [optimized] target(s) in 0.71s
+   Compiling proc-macro2 v1.0.113
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling serde_derive v1.0.230
+   Compiling pin-project-lite v0.2.19
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/tmp/tmp.5hcFqI4xyh/t24/crates/contract)
+   Compiling nos-platform v0.1.0 (/tmp/tmp.5hcFqI4xyh/t24/crates/platform)
+    Finished `release` profile [optimized] target(s) in 14.07s
+   Compiling nos-platform v0.1.0 (/tmp/tmp.5hcFqI4xyh/t24/crates/platform)
+    Finished `release` profile [optimized] target(s) in 0.71s
+   Compiling proc-macro2 v1.0.113
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.12
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling serde_derive v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.55.1
+   Compiling nos-contract v0.1.0 (/tmp/tmp.5hcFqI4xyh/t25/crates/contract)
+   Compiling nos-platform v0.1.0 (/tmp/tmp.5hcFqI4xyh/t25/crates/platform)
+    Finished `release` profile [optimized] target(s) in 13.42s
+   Compiling nos-platform v0.1.0 (/tmp/tmp.5hcFqI4xyh/t25/crates/platform)
+    Finished `release` profile [optimized] target(s) in 0.71s

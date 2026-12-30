@@ -1,0 +1,12 @@
+Wed Dec 30 04:54:27 UTC 2026
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+2
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+41577e723c092d94037e1b91b88105161d797d24d00e10f540ed3b7ba06e4674  target/release/examples/t23
+67ff75eb6a0cceadc9bc83ecee1636d4e5c55844a3487d73bc069febfe42623b  crates/platform/src/config/tables.rs

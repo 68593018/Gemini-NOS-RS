@@ -1,0 +1,15 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+
+running 4 tests
+test crates/platform/src/config/tables.rs - config::tables::ConfigCenter (line 97) - compile fail ... ok
+test crates/platform/src/config/tables.rs - config::tables::Candidate (line 154) - compile fail ... ok
+test crates/platform/src/config/tables.rs - config::tables::ConfigTables (line 39) - compile fail ... ok
+test crates/platform/src/config/tables/transaction.rs - config::tables::transaction::ConfigCenter::with_running (line 342) - compile fail ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.08s
+
+all doctests ran in 0.66s; merged doctests compilation took 0.57s
