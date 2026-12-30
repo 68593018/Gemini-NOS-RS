@@ -1,7 +1,7 @@
 name: Verify
 on:
   push:
-    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24]
+    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25]
   pull_request:
   workflow_dispatch:
 
@@ -72,6 +72,10 @@ jobs:
           sudo -n python3 -Bu scripts/t19-startup.py > target/verification/t23/startup.log
       - name: RS-T24 transaction probes
         run: scripts/t24.sh perf
+      - name: RS-T25 subscription probes
+        run: |
+          scripts/t25.sh perf
+          cat target/verification/t25/{perf,memory}.csv
       - name: Record verified revision
         run: |
           {
@@ -89,4 +93,5 @@ jobs:
             target/verification/selections/**
             target/verification/t23/**
             target/verification/t24/**
+            target/verification/t25/**
             target/verification/perf-*/**

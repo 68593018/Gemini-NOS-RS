@@ -8,6 +8,9 @@ use std::{
     sync::Arc,
 };
 
+mod subscription;
+pub use subscription::ConfigSubscription;
+use subscription::{Subscribers, Wake};
 mod transaction;
 use transaction::{Boundary, Pending, Prepare, Rule, prepare};
 pub use transaction::{CommitResult, Running, Validation};

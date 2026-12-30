@@ -15,19 +15,22 @@ type Result<T> = std::result::Result<T, ConfigError>;
 pub(super) type Rule = Box<dyn Fn(&Validation<'_>) -> Result<()> + Send + Sync>;
 
 thread_local! { static ACTIVE: Cell<bool> = const { Cell::new(false) }; }
-struct Scope;
-impl Scope {
-    fn enter() -> Result<Self> {
+struct Scope<'a>(&'a Boundary);
+impl<'a> Scope<'a> {
+    fn enter(boundary: &'a Boundary) -> Result<Self> {
         if ACTIVE.replace(true) {
             Err(ConfigError::Reentrant)
         } else {
-            Ok(Self)
+            Ok(Self(boundary))
         }
     }
 }
-impl Drop for Scope {
+impl Drop for Scope<'_> {
     fn drop(&mut self) {
         ACTIVE.set(false);
+        if self.0.failed.load(Ordering::Acquire) || self.0.state.is_poisoned() {
+            self.0.subscribers.close();
+        }
     }
 }
 
@@ -38,6 +41,7 @@ struct State {
 pub(super) struct Boundary {
     state: RwLock<State>,
     failed: AtomicBool,
+    pub(super) subscribers: Subscribers,
 }
 impl Boundary {
     pub(super) fn new(writers: Slots) -> Self {
@@ -47,9 +51,10 @@ impl Boundary {
                 writers,
             }),
             failed: AtomicBool::new(false),
+            subscribers: Subscribers::default(),
         }
     }
-    fn fail(&self, err: ConfigError) -> ConfigError {
+    pub(super) fn fail(&self, err: ConfigError) -> ConfigError {
         self.failed.store(true, Ordering::Release);
         err
     }
@@ -61,7 +66,7 @@ impl Boundary {
         }
     }
     pub(super) fn read<R>(&self, f: impl FnOnce(&Running<'_>) -> Result<R>) -> Result<R> {
-        let _scope = Scope::enter()?;
+        let _scope = Scope::enter(self)?;
         self.available()?;
         #[cfg(test)]
         let timer = probe::wait();
@@ -219,6 +224,7 @@ pub(super) trait Work {
     fn spec(&self) -> TypeId;
     fn len(&self) -> usize;
     fn key(&self, i: usize) -> &dyn Any;
+    fn record(&self, subs: &Subscribers, version: u64, wake: &mut Wake);
     fn apply(&mut self, w: &mut Erased, i: usize) -> Result<()>;
     fn undo(&mut self, w: &mut Erased, i: usize) -> Result<()>;
 }
@@ -282,6 +288,9 @@ where
     fn key(&self, i: usize) -> &dyn Any {
         self.rows[i].key
     }
+    fn record(&self, subs: &Subscribers, version: u64, wake: &mut Wake) {
+        subs.record::<S>(version, self.rows.iter().map(|row| row.key), wake);
+    }
     fn apply(&mut self, w: &mut Erased, i: usize) -> Result<()> {
         let row = &mut self.rows[i];
         // Move out the exact preimage, even when PartialEq ignores fields.
@@ -343,8 +352,9 @@ impl ConfigCenter {
         if !Arc::ptr_eq(&self.instance, &candidate.instance) {
             return Err(ConfigError::ForeignInstance);
         }
-        let _scope = Scope::enter()?;
+        let _scope = Scope::enter(&self.instance)?;
         self.instance.available()?;
+        let mut wake = Wake::default();
         let result = catch_unwind(AssertUnwindSafe(|| {
             #[cfg(test)]
             let timer = probe::wait();
@@ -356,7 +366,7 @@ impl ConfigCenter {
             #[cfg(test)]
             let _held = probe::acquired(timer);
             self.instance.available()?;
-            match self.execute(candidate, &mut state) {
+            match self.execute(candidate, &mut state, &mut wake) {
                 Err(e @ (ConfigError::Poisoned | ConfigError::UndoFailed)) => {
                     Err(self.instance.fail(e))
                 }
@@ -364,12 +374,19 @@ impl ConfigCenter {
             }
         }))
         .map_err(|_| self.instance.fail(ConfigError::Panicked))??;
+        drop(_scope);
+        wake.send();
         candidate.changes.clear();
         candidate.len = 0;
         Ok(result)
     }
 
-    fn execute(&self, candidate: &Candidate, state: &mut State) -> Result<CommitResult> {
+    fn execute(
+        &self,
+        candidate: &Candidate,
+        state: &mut State,
+        wake: &mut Wake,
+    ) -> Result<CommitResult> {
         let mut plans = Vec::with_capacity(candidate.changes.len());
         let mut changed = 0;
         for slot in candidate.changes.values() {
@@ -422,7 +439,18 @@ impl ConfigCenter {
             return Err(error);
         }
         state.version = version;
-        // RS-T25: sequence these effective keys under the same lock, only here.
+        let subs = &self.instance.subscribers;
+        if subs.active() {
+            #[cfg(test)]
+            let start = probe::wait();
+            for plan in &plans {
+                plan.record(subs, version, wake);
+            }
+            #[cfg(test)]
+            if let Some(start) = start {
+                probe::REGISTER.set(Some((start, start.elapsed())));
+            }
+        }
         Ok(CommitResult { version, changed })
     }
 }

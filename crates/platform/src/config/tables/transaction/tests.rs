@@ -598,3 +598,12 @@ fn exact_idempotent_view_and_preimage() {
     probe::FAIL.set(None);
     assert_eq!(labels.with_entry(&2, |v| v.unwrap().1), Ok(34));
 }
+#[cfg(target_os = "linux")]
+#[path = "../../../../../../tools/t25/endurance.rs"]
+mod endurance;
+#[cfg(target_os = "linux")]
+#[path = "../../../../../../tools/t25/notify.rs"]
+mod notify;
+#[cfg(target_os = "linux")]
+#[path = "../../../../../../tools/t25/timing.rs"]
+mod timing;

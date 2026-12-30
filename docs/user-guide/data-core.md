@@ -24,3 +24,13 @@ Writer 唯一，批量写在正常路径一并可见。逐项检查 Outcome，�
 Panic 可能留下部分写入。遇到 Poisoned 应停用该表、上报并保留诊断，不能清毒重用或把错误视为空结果。观察 Writer Task 的 JoinError，单凭 Closed 无法区分外部异常和正常退出。多线程可并行处理互不依赖的工作，单表写入仍串行。当前线程模式也要主动让出执行权。线程数按可用核和尾延迟实测，不把增加 Reader 当作无成本扩容。
 
 [接口与并发边界](../architecture/data/RS-T22-data-core.md) · [性能与限制](../reports/RS-T22-performance-report.md)
+
+## RS-T25 配置变化订阅
+
+业务在初始化时缓存 `ConfigTable<S>`，调用 `table.subscribe(NonZeroUsize::new(1024).unwrap())?`。容量按未消费的不同 Key 计数。一个 `ConfigSubscription<S>` 由一个消费者持有，多个消费者分别订阅。业务在已有 Tokio runtime 中循环等待 `sub.next().await?`，匹配 `nos_platform::data::SubscriptionUpdate`。
+
+- 收到 `ResyncRequired` 时创建空的派生状态，在 `sub.resync(|key, entry| { /* 同步提取 */ Ok(()) })?` 成功后替换旧状态，避免保留已删除项。返回值是扫描对应的统一版本。回调只做短时同步提取，禁止重入、I/O 或等待。失败可重试，实例故障须退出。
+- `Changes { keys, version }` 返回时即确认。对每个 Key 读取最新 Running，缺失即删除。处理失败或取消后若不能保证已应用整批，应主动 resync。相邻版本允许跳跃，变化可合并。多个表需要同一视图时在一次 `center.with_running(|v| { ... })` 中顺序调用 `v.with_entry(...)`，同时提取 `v.version()`。离开作用域再执行异步业务。
+- `Closed` 表示中心已释放且待处理状态已消费。`Err(ConfigError::Unavailable)` 表示实例不可用，停止消费。唤醒本身不保证每次提交都被单独观察。取消尚未完成的等待保留待处理状态，释放订阅自动注销。
+
+运行 `cargo run --release -p nos-platform --example t25` 查看[合成业务示例](../../crates/platform/examples/t25.rs)。第二轮故意触发异常以演示故障退出，默认 panic hook 会输出注入信息。
