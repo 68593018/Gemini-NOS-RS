@@ -12,6 +12,7 @@ case "${1:-all}" in
     git diff --exit-code "$base" -- Cargo.lock Cargo.toml crates/{contract,model,network,router,syscomp} products crates/platform/{Cargo.toml,src/data,src/config/mod.rs}
     python3 scripts/check-workspace.py
     "${testcmd[@]}" config::tables -- --nocapture >"$out/tests.log" 2>&1
+    cargo test --locked --release -p nos-platform --test history >"$out/public.log" 2>&1
     cargo run --locked --release -p nos-platform --example t26 >"$out/example.log"
     python3 tools/t25/boundary.py >"$out/api.log"
     ;;
@@ -45,16 +46,18 @@ case "${1:-all}" in
       mkdir "$tmp/$rev"
       git archive "$sha" Cargo.lock Cargo.toml crates products tools | tar -xC "$tmp/$rev"
       cp tools/t25/pair.rs "$tmp/$rev/crates/platform/examples/paired.rs"
-      (cd "$tmp/$rev"; cargo rustc --locked --release -p nos-platform --example paired -- --check-cfg 'cfg(t22)' )
+      cp tools/t26/batch.rs "$tmp/$rev/crates/platform/examples/batch26.rs"
+      (cd "$tmp/$rev"; cargo build --locked --release -p nos-platform --example batch26; cargo rustc --locked --release -p nos-platform --example paired -- --check-cfg 'cfg(t22)' )
     done
     for r in 0 1 2 3; do
       order="t25 t26"
       if ((r%2));then order="t26 t25";fi
       for rev in $order;do
+        "$tmp/$rev/target/release/examples/batch26" | sed "s/^/$r,$rev,/"
         "$tmp/$rev/target/release/examples/paired" | sed "s/^/$r,$rev,/"
       done
     done >"$out/pair.csv"
-    test "$(wc -l <"$out/pair.csv")" = 64
+    test "$(wc -l <"$out/pair.csv")" = 192
     python3 tools/t26/stats.py "$out"
     ;;
  regression)

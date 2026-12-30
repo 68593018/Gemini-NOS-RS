@@ -162,6 +162,7 @@ impl ConfigTables {
         path: &Path,
         configure: impl FnOnce(&mut Startup<'_>) -> std::result::Result<(), ConfigError>,
     ) -> Result<ConfigCenter> {
+        transaction::idle().map_err(Error::Invalid)?;
         let mut c = self.freeze().map_err(|_| invalid("directory"))?;
         c.complete()?;
         c.instance
