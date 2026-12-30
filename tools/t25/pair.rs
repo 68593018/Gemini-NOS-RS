@@ -2,19 +2,18 @@
 #[cfg(not(t22))]
 use nos_platform::config::tables::*;
 use nos_platform::data::*;
-use std::{
-    collections::{BTreeMap, HashMap},
-    hint::black_box,
-    num::NonZeroUsize,
-    time::Instant,
-};
+#[cfg(not(t22))]
+use std::collections::{BTreeMap, HashMap};
+use std::{hint::black_box, num::NonZeroUsize, time::Instant};
 struct A;
+#[cfg(not(t22))]
 struct B;
 impl TableSpec for A {
     type Key = u64;
     type Entry = u64;
     const NAME: &'static str = "a";
 }
+#[cfg(not(t22))]
 impl TableSpec for B {
     type Key = u64;
     type Entry = u64;
@@ -49,6 +48,15 @@ fn main() {
         let c = b.freeze().unwrap();
         let a = c.table(&a).unwrap();
         let t = c.table(&t).unwrap();
+        // Batch timing avoids quantizing every read to a 40ns clock tick.
+        for op in ["hot_read", "spread_read"] {
+            let start = Instant::now();
+            for i in 0..n {
+                let k = if op == "hot_read" { 1 } else { ops(i) };
+                black_box(a.with_entry(&k, |v| v.copied()).unwrap());
+            }
+            println!("{op},{}", start.elapsed().as_nanos() / u128::from(n));
+        }
         for op in ["begin", "edit", "running", "single", "cross"] {
             let mut ns = vec![];
             for i in 0..50000 {

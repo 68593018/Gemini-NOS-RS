@@ -10,6 +10,7 @@ case "$1" in
  check)
  grep -nE "steal|reader: Reader|writers: Slots" crates/platform/src/config/tables.rs >"$out/boundary.log"
  scripts/t24.sh check "$out"
+ python3 tools/t25/boundary.py >"$out/api.log"
  cargo run --locked --release -p nos-platform --example t25 >"$out/example.log"
  git diff --exit-code "$base" -- Cargo.toml Cargo.lock crates/platform/src/data crates/contract products crates/network crates/model crates/router crates/syscomp crates/platform/Cargo.toml crates/platform/src/config/{mod,persistence}.rs
  ;;
@@ -32,6 +33,17 @@ case "$1" in
  done; done; done >"$out/memory.csv"
  python3 tools/t25/stats.py "$out"
  ;;
+ latency)
+ tmp=$(mktemp -d)
+ trap 'rm -rf "$tmp"' EXIT
+ git archive HEAD Cargo.toml Cargo.lock crates products tools | tar -xC "$tmp"
+ cp tools/t25/latency.rs "$tmp/tools/t25/"
+ echo '#[path = "../../../../../../tools/t25/latency.rs"]
+mod latency;' >>"$tmp/crates/platform/src/config/tables/transaction/tests.rs"
+ "${testcmd[@]}" --manifest-path "$tmp/Cargo.toml" ::latency::parked_latency -- --ignored --nocapture >"$out/latency.log" 2>&1
+ grep -o 'LAT,.*' "$out/latency.log" >"$out/latency.csv"
+ test "$(wc -l <"$out/latency.csv")" = 4
+ ;;
  pair)
  tmp=$(mktemp -d)
  trap 'rm -rf "$tmp"' EXIT
@@ -44,7 +56,7 @@ case "$1" in
  esac
  git archive "$sha" Cargo.toml Cargo.lock crates products tools | tar -xC "$tmp/$rev"
  cp tools/t25/pair.rs "$tmp/$rev/crates/platform/examples/paired.rs"
- (cd "$tmp/$rev"; cargo rustc --locked --release -p nos-platform --example paired -- --cfg "$rev")
+ (cd "$tmp/$rev"; cargo rustc --locked --release -p nos-platform --example paired -- --check-cfg 'cfg(t22,t24,t25)' --cfg "$rev")
  done
  for r in 0 1 2 3; do
  order="t22 t24 t25"
@@ -53,12 +65,18 @@ case "$1" in
  "$tmp/$rev/target/release/examples/paired" | sed "s/^/$r,$rev,/"
  done
  done >"$out/pair.csv"
+ if [[ -s "$out/perf.csv" ]]; then python3 tools/t25/stats.py "$out"; fi
  ;;
  regression)
  bash scripts/t22-regression.sh "$out/history"
  scripts/t23.sh check "$out/t23"
  scripts/t23.sh perf "$out/t23"
  scripts/t24.sh perf "$out/t24"
+ ;;
+ all)
+ for step in check perf latency pair soak regression verify; do
+    "$0" "$step" "$out"
+ done
  ;;
  verify) python3 tools/t25/verify.py "$out";;
  *) exit 2;;

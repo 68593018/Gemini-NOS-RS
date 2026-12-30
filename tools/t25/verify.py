@@ -40,10 +40,10 @@ for case, numbers in [
     ("racing_snapshot",[29]),("independent_centers_and_read_scope",[4]),
     ("no_spurious_wake",[23]),("million_incremental",[36])]:
     record(numbers,"scripts/t25.sh check · "+case,"tests.log",bool(re.search(r"::"+case+r" \.\.\. ok",tests)) and "test result: ok" in tests)
-record([5],"scripts/t25.sh check","doc.log, edges.log","test result: ok" in read("doc.log") and "steal" in read("boundary.log"))
-record([37],"scripts/t25.sh perf","perf.csv, memory.csv",len(read("perf.csv").splitlines())==340 and len(read("memory.csv").splitlines())==40)
+record([5],"scripts/t25.sh check","doc.log, api.log, edges.log",read("api.log").count("PASS ")==9 and "test result: ok" in read("doc.log") and "steal" in read("boundary.log"))
+record([37],"scripts/t25.sh perf + latency","perf.csv, memory.csv, latency.csv",len(read("latency.csv").splitlines())==4 and len(read("perf.csv").splitlines())==340 and len(read("memory.csv").splitlines())==40)
 record([38],"scripts/t25.sh perf","perf.log",read("perf.log").count("BLOCK,")==16)
-record([39],"scripts/t25.sh pair","pair.csv",len(read("pair.csv").splitlines())==52)
+record([39],"scripts/t25.sh pair","pair.csv",len(read("pair.csv").splitlines())==68)
 for n,mode in enumerate(["current","multi"],40):
     raw=read(mode+".log")
     samples=re.findall(r"seconds=([\d.]+).*threads=(\d+) fd=(\d+) live=(\d+)",raw)

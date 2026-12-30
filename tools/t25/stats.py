@@ -16,7 +16,7 @@ def summary(name, offset, labels):
         assert r not in data[group]
         data[group][r] = list(map(int, row[offset:]))
     with (root / (name + "-summary.csv")).open("w") as f:
-        out = csv.writer(f)
+        out = csv.writer(f, lineterminator="\n")
         out.writerow(labels.split())
         for group, rounds in data.items():
             assert sorted(rounds) == [0, 1, 2, 3]
@@ -27,4 +27,4 @@ def summary(name, offset, labels):
 assert summary("perf", 7, "table n k subscribers mode capacity stat reps commits_s p50 p95 p99 p999 max wait hold register take lag read scan batches keys overflow rss pss ticks threads fd tasks elapsed") == 85
 assert summary("memory", 4, "kind subscribers cap stat rss0 pss0 idleR idleP fullR fullP endR endP") == 10
 if (root / "pair.csv").exists():
-    assert summary("pair", 3, "revision op stat ns") == 13
+    assert summary("pair", 3, "revision op stat ns") == 17
