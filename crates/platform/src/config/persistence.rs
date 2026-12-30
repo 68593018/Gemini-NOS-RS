@@ -27,7 +27,7 @@ impl<E> From<io::Error> for StartupError<E> {
 }
 
 // CRC-32/ISO-HDLC over the exact bytes, including both version fields.
-fn checksum(bytes: &[u8]) -> u32 {
+pub(super) fn checksum(bytes: &[u8]) -> u32 {
     let mut crc = u32::MAX;
     for &byte in bytes {
         crc ^= u32::from(byte);
@@ -78,21 +78,10 @@ impl<C: Validate + DeserializeOwned> Config<C> {
         };
         let read = start.elapsed();
         let check = Instant::now();
-        if bytes.len() < 16 {
-            return Err(StartupError::Corrupt);
-        }
-        let (body, trailer) = bytes.split_at(bytes.len() - 4);
-        if checksum(body).to_le_bytes() != trailer {
-            return Err(StartupError::Corrupt);
-        }
-        let format = u32::from_le_bytes(body[..4].try_into().unwrap());
-        if format != FORMAT {
-            return Err(StartupError::UnsupportedFormat(format));
-        }
-        let version = u64::from_le_bytes(body[4..12].try_into().unwrap());
+        let (version, payload) = unpack(&bytes, FORMAT)?;
         let integrity = check.elapsed();
         let decoding = Instant::now();
-        let value = serde_json::from_slice(&body[12..]).map_err(StartupError::Json)?;
+        let value = serde_json::from_slice(payload).map_err(StartupError::Json)?;
         let decode = decoding.elapsed();
         let validation = Instant::now();
         let center = Self::at_version(value, version).map_err(StartupError::Invalid)?;
@@ -109,7 +98,7 @@ impl<C: Validate + DeserializeOwned> Config<C> {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Stage {
+pub(super) enum Stage {
     Create,
     Write,
     FileSync,
@@ -127,7 +116,7 @@ impl<C: Validate + Serialize + DeserializeOwned + PartialEq> Config<C> {
     fn save_with(
         &self,
         path: &Path,
-        mut before: impl FnMut(Stage) -> io::Result<()>,
+        before: impl FnMut(Stage) -> io::Result<()>,
     ) -> Result<u64, StartupError<C::Error>> {
         let _order = self.saves.lock().map_err(|_| StartupError::SavePoisoned)?;
         let snapshot = self.snapshot();
@@ -140,30 +129,53 @@ impl<C: Validate + Serialize + DeserializeOwned + PartialEq> Config<C> {
         if &decoded != snapshot.value() {
             return Err(StartupError::LossyEncoding);
         }
-        body.extend(checksum(&body).to_le_bytes());
-
-        let parent = path
-            .parent()
-            .filter(|p| !p.as_os_str().is_empty())
-            .unwrap_or(Path::new("."));
-        let directory = File::open(parent)?;
-        before(Stage::Create)?;
-        let (mut temp, mut file) = Temp::create(parent, path)?;
-        before(Stage::Write)?;
-        file.write_all(&body)?;
-        before(Stage::FileSync)?;
-        file.sync_all()?;
-        drop(file);
-        before(Stage::Rename)?;
-        fs::rename(&temp.path, path)?;
-        temp.renamed = true;
-        before(Stage::DirectorySync)
-            .and_then(|_| directory.sync_all())
-            .map_err(StartupError::DirectorySync)?;
+        replace(path, body, before)?;
         Ok(snapshot.version)
     }
 }
 
+pub(super) fn unpack<E>(bytes: &[u8], expected: u32) -> Result<(u64, &[u8]), StartupError<E>> {
+    if bytes.len() < 16 {
+        return Err(StartupError::Corrupt);
+    }
+    let (body, trailer) = bytes.split_at(bytes.len() - 4);
+    if checksum(body).to_le_bytes() != trailer {
+        return Err(StartupError::Corrupt);
+    }
+    let format = u32::from_le_bytes(body[..4].try_into().unwrap());
+    if format != expected {
+        return Err(StartupError::UnsupportedFormat(format));
+    }
+    let version = u64::from_le_bytes(body[4..12].try_into().unwrap());
+    Ok((version, &body[12..]))
+}
+pub(super) fn replace<E>(
+    path: &Path,
+    mut body: Vec<u8>,
+    mut before: impl FnMut(Stage) -> io::Result<()>,
+) -> Result<(), StartupError<E>> {
+    body.extend(checksum(&body).to_le_bytes());
+
+    let parent = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    let directory = File::open(parent)?;
+    before(Stage::Create)?;
+    let (mut temp, mut file) = Temp::create(parent, path)?;
+    before(Stage::Write)?;
+    file.write_all(&body)?;
+    before(Stage::FileSync)?;
+    file.sync_all()?;
+    drop(file);
+    before(Stage::Rename)?;
+    fs::rename(&temp.path, path)?;
+    temp.renamed = true;
+    before(Stage::DirectorySync)
+        .and_then(|_| directory.sync_all())
+        .map_err(StartupError::DirectorySync)?;
+    Ok(())
+}
 // Never truncate or adopt an existing temporary file, even after PID reuse.
 struct Temp {
     path: PathBuf,

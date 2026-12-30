@@ -10,7 +10,8 @@ case "$1" in
     "${testcmd[@]}" config::tables -- --nocapture >"$out/tests.log" 2>&1
     cargo test --locked -p nos-platform --doc >"$out/doc.log" 2>&1
     python3 scripts/check-workspace.py >"$out/edges.log"
-    git diff --exit-code fdab5ba -- Cargo.toml Cargo.lock crates/platform/src/data crates/contract products crates/network crates/model crates/router crates/syscomp crates/platform/Cargo.toml crates/platform/src/config/{mod,persistence}.rs
+    git diff --exit-code fdab5ba -- Cargo.toml Cargo.lock crates/platform/src/data crates/contract products crates/network crates/model crates/router crates/syscomp crates/platform/Cargo.toml crates/platform/src/config/mod.rs
+    bash tools/t26/legacy.sh fdab5ba
     ;;
  perf)
     "${testcmd[@]}" "$testname::perf::measure" -- --ignored --nocapture --test-threads=1 >"$out/perf.log" 2>&1

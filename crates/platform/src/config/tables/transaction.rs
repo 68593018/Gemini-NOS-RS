@@ -11,6 +11,16 @@ use std::{
     },
 };
 
+mod history;
+pub use history::{CommitInfo, HistoryInfo, HistoryLimits};
+use history::{History, Reversible};
+pub(super) fn idle() -> Result<()> {
+    if ACTIVE.get() {
+        Err(ConfigError::Reentrant)
+    } else {
+        Ok(())
+    }
+}
 type Result<T> = std::result::Result<T, ConfigError>;
 pub(super) type Rule = Box<dyn Fn(&Validation<'_>) -> Result<()> + Send + Sync>;
 
@@ -37,19 +47,25 @@ impl Drop for Scope<'_> {
 struct State {
     version: u64,
     writers: Slots,
+    history: History,
+    restored: bool,
 }
 pub(super) struct Boundary {
     state: RwLock<State>,
     failed: AtomicBool,
+    pub(super) initializing: AtomicBool,
     pub(super) subscribers: Subscribers,
 }
 impl Boundary {
-    pub(super) fn new(writers: Slots) -> Self {
+    pub(super) fn new(writers: Slots, limits: HistoryLimits) -> Self {
         Self {
             state: RwLock::new(State {
                 version: 0,
                 writers,
+                history: History::new(limits),
+                restored: false,
             }),
+            initializing: AtomicBool::new(false),
             failed: AtomicBool::new(false),
             subscribers: Subscribers::default(),
         }
@@ -67,6 +83,9 @@ impl Boundary {
     }
     pub(super) fn read<R>(&self, f: impl FnOnce(&Running<'_>) -> Result<R>) -> Result<R> {
         let _scope = Scope::enter(self)?;
+        if self.initializing.load(Ordering::Acquire) {
+            return Err(ConfigError::Unavailable);
+        }
         self.available()?;
         #[cfg(test)]
         let timer = probe::wait();
@@ -81,6 +100,8 @@ impl Boundary {
             boundary: self,
             version: state.version,
             busy: Cell::new(false),
+            history: &state.history,
+            restored: state.restored,
         })?;
         self.available()?;
         Ok(value)
@@ -90,6 +111,8 @@ impl Boundary {
 /// Synchronous read scope. Use this view for every table in the same revision.
 pub struct Running<'a> {
     boundary: &'a Boundary,
+    history: &'a History,
+    restored: bool,
     version: u64,
     busy: Cell<bool>,
 }
@@ -221,6 +244,8 @@ impl Pending {
 }
 
 pub(super) trait Work {
+    fn stage(&self) -> Box<Erased>;
+    fn seal(&mut self, image: Box<Erased>) -> Box<dyn Reversible>;
     fn spec(&self) -> TypeId;
     fn len(&self) -> usize;
     fn key(&self, i: usize) -> &dyn Any;
@@ -234,12 +259,14 @@ struct Row<'a, S: TableSpec> {
     before: Option<S::Entry>,
 }
 struct Plan<'a, S: TableSpec, B> {
+    bucket: &'a Bucket<S>,
     rows: Vec<Row<'a, S>>,
     backend: std::marker::PhantomData<B>,
 }
 pub(super) fn prepare<S, B>(data: &Erased) -> Result<Box<dyn Work + '_>>
 where
-    S: TableSpec<Key: Clone + Eq + Hash + Send + Sync, Entry: Clone + PartialEq> + 'static,
+    S: TableSpec<Key: Clone + Eq + Hash + Send + Sync, Entry: Clone + PartialEq + Send + Sync>
+        + 'static,
     B: Storage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static,
 {
     let bucket = data.downcast_ref::<Bucket<S>>().expect("registered spec");
@@ -269,6 +296,7 @@ where
     #[cfg(test)]
     probe::allocation(rows.capacity() * size_of::<Row<S>>() + size_of::<Plan<S, B>>());
     Ok(Box::new(Plan::<S, B> {
+        bucket,
         rows,
         backend: std::marker::PhantomData,
     }))
@@ -276,9 +304,16 @@ where
 
 impl<S, B> Work for Plan<'_, S, B>
 where
-    S: TableSpec<Key: Clone + Eq + Hash + Send + Sync, Entry: Clone> + 'static,
+    S: TableSpec<Key: Clone + Eq + Hash + Send + Sync, Entry: Clone + PartialEq + Send + Sync>
+        + 'static,
     B: Storage<Key = S::Key, Entry = S::Entry> + Send + Sync + 'static,
 {
+    fn stage(&self) -> Box<Erased> {
+        self.capture()
+    }
+    fn seal(&mut self, image: Box<Erased>) -> Box<dyn Reversible> {
+        self.finish(image)
+    }
     fn spec(&self) -> TypeId {
         TypeId::of::<S>()
     }
@@ -332,7 +367,7 @@ impl ConfigCenter {
         &mut self,
         rule: impl Fn(&Validation<'_>) -> Result<()> + Send + Sync + 'static,
     ) -> Result<()> {
-        if self.with_running(|v| Ok(v.version()))? != 0 {
+        if self.with_running(|v| Ok(v.version() != 0 || v.restored))? {
             return Err(ConfigError::AlreadyStarted);
         }
         self.rules.push(Box::new(rule));
@@ -352,6 +387,27 @@ impl ConfigCenter {
         if !Arc::ptr_eq(&self.instance, &candidate.instance) {
             return Err(ConfigError::ForeignInstance);
         }
+        let result = self.transact(|state, wake| self.execute(candidate, state, wake, None))?;
+        candidate.changes.clear();
+        candidate.len = 0;
+        Ok(result)
+    }
+    /// Target is a local version in the retained suffix, including its base.
+    pub fn rollback(&self, target: u64) -> Result<CommitResult> {
+        self.transact(|state, wake| {
+            let mut tx = self.begin();
+            state.history.reverse(&mut tx, state.version, target)?;
+            self.execute(&tx, state, wake, None)
+        })
+    }
+    pub(super) fn restore(&self, tx: &Candidate, version: u64) -> Result<()> {
+        self.transact(|state, wake| self.execute(tx, state, wake, Some(version)))
+            .map(|_| ())
+    }
+    fn transact(
+        &self,
+        f: impl FnOnce(&mut State, &mut Wake) -> Result<CommitResult>,
+    ) -> Result<CommitResult> {
         let _scope = Scope::enter(&self.instance)?;
         self.instance.available()?;
         let mut wake = Wake::default();
@@ -366,7 +422,7 @@ impl ConfigCenter {
             #[cfg(test)]
             let _held = probe::acquired(timer);
             self.instance.available()?;
-            match self.execute(candidate, &mut state, &mut wake) {
+            match f(&mut state, &mut wake) {
                 Err(e @ (ConfigError::Poisoned | ConfigError::UndoFailed)) => {
                     Err(self.instance.fail(e))
                 }
@@ -376,8 +432,7 @@ impl ConfigCenter {
         .map_err(|_| self.instance.fail(ConfigError::Panicked))??;
         drop(_scope);
         wake.send();
-        candidate.changes.clear();
-        candidate.len = 0;
+
         Ok(result)
     }
 
@@ -386,7 +441,10 @@ impl ConfigCenter {
         candidate: &Candidate,
         state: &mut State,
         wake: &mut Wake,
+        restore: Option<u64>,
     ) -> Result<CommitResult> {
+        #[cfg(test)]
+        let start = restore.map(|_| std::time::Instant::now());
         let mut plans = Vec::with_capacity(candidate.changes.len());
         let mut changed = 0;
         for slot in candidate.changes.values() {
@@ -396,29 +454,39 @@ impl ConfigCenter {
                 plans.push(plan);
             }
         }
-        if changed == 0 {
+        if changed == 0 && restore.is_none() {
             return Ok(CommitResult {
                 version: state.version,
                 changed,
             });
         }
-        let version = state
-            .version
-            .checked_add(1)
-            .ok_or(ConfigError::VersionExhausted)?;
+        let version = match restore {
+            Some(v) => v,
+            None => state
+                .version
+                .checked_add(1)
+                .ok_or(ConfigError::VersionExhausted)?,
+        };
         let view = Validation {
             running: Running {
                 boundary: &self.instance,
                 version: state.version,
                 busy: Cell::new(false),
+                history: &state.history,
+                restored: state.restored,
             },
             candidate,
             plans: &plans,
         };
+
         for rule in &self.rules {
             rule(&view)?;
         }
         self.instance.available()?;
+        #[cfg(test)]
+        if let Some(start) = start {
+            VALIDATION.set(start.elapsed().as_nanos());
+        }
         // Allocate all reverse-order journal slots before the first write.
         let mut journal = Vec::with_capacity(changed);
         #[cfg(test)]
@@ -426,6 +494,11 @@ impl ConfigCenter {
             journal.capacity() * size_of::<(usize, usize)>()
                 + plans.capacity() * size_of::<Box<dyn Work>>(),
         );
+        let draft = if restore.is_none() {
+            state.history.stage(&plans, changed)
+        } else {
+            None
+        };
         let result = apply(&mut plans, &mut state.writers, &mut journal);
         if let Err(error) = result {
             for (p, i) in journal.into_iter().rev() {
@@ -439,6 +512,11 @@ impl ConfigCenter {
             return Err(error);
         }
         state.version = version;
+        if restore.is_some() {
+            state.restored = true;
+            return Ok(CommitResult { version, changed });
+        }
+        state.history.publish(version, changed, &mut plans, draft);
         let subs = &self.instance.subscribers;
         if subs.active() {
             #[cfg(test)]
@@ -478,3 +556,10 @@ fn apply(
 mod probe;
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+thread_local! {static VALIDATION:Cell<u128>=const{Cell::new(0)};}
+#[cfg(test)]
+pub(super) fn validation_time() -> u128 {
+    VALIDATION.get()
+}

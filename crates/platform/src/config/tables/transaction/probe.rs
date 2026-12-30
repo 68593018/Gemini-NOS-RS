@@ -13,6 +13,8 @@ pub(super) struct Metrics {
     pub bytes: usize,
 }
 thread_local! {
+ pub(super) static EVICT:Cell<u128>=const{Cell::new(0)};
+ pub(super) static HISTORY:Cell<u128>=const{Cell::new(0)};
     pub(super) static REGISTER:Cell<Option<(Instant,std::time::Duration)>>=const{Cell::new(None)};
     pub(super) static FAIL:Cell<Option<usize>>=const{Cell::new(None)};
     pub(super) static UNDO:Cell<bool>=const{Cell::new(false)};

@@ -604,6 +604,7 @@ mod endurance;
 #[cfg(target_os = "linux")]
 #[path = "../../../../../../tools/t25/notify.rs"]
 mod notify;
+mod t26;
 #[cfg(target_os = "linux")]
 #[path = "../../../../../../tools/t25/timing.rs"]
 mod timing;

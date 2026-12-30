@@ -15,7 +15,8 @@ case "$1" in
     cargo test --locked --release -p nos-platform --lib config::tables -- --nocapture | tee "$out/tests.log"
     cargo test --locked -p nos-platform --doc config::tables | tee "$out/doc.log"
     python3 scripts/check-workspace.py
-    git diff --exit-code 4887f818 -- Cargo.toml Cargo.lock crates/platform/src/data crates/contract products crates/network crates/model crates/router crates/syscomp crates/platform/Cargo.toml crates/platform/src/config/persistence.rs
+    git diff --exit-code 4887f818 -- Cargo.toml Cargo.lock crates/platform/src/data crates/contract products crates/network crates/model crates/router crates/syscomp crates/platform/Cargo.toml
+    bash tools/t26/legacy.sh 4887f818
     ;;
  perf)
     cargo build --locked -p nos-platform --release --example t23

@@ -12,7 +12,8 @@ case "$1" in
  scripts/t24.sh check "$out"
  python3 tools/t25/boundary.py >"$out/api.log"
  cargo run --locked --release -p nos-platform --example t25 >"$out/example.log"
- git diff --exit-code "$base" -- Cargo.toml Cargo.lock crates/platform/src/data crates/contract products crates/network crates/model crates/router crates/syscomp crates/platform/Cargo.toml crates/platform/src/config/{mod,persistence}.rs
+ git diff --exit-code "$base" -- Cargo.toml Cargo.lock crates/platform/src/data crates/contract products crates/network crates/model crates/router crates/syscomp crates/platform/Cargo.toml crates/platform/src/config/mod.rs
+ bash tools/t26/legacy.sh "$base"
  ;;
  soak)
  "${testcmd[@]}" --no-run

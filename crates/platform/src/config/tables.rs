@@ -11,8 +11,11 @@ use std::{
 mod subscription;
 pub use subscription::ConfigSubscription;
 use subscription::{Subscribers, Wake};
+mod startup;
+pub use startup::Startup;
 mod transaction;
 use transaction::{Boundary, Pending, Prepare, Rule, prepare};
+pub use transaction::{CommitInfo, HistoryInfo, HistoryLimits};
 pub use transaction::{CommitResult, Running, Validation};
 
 type Slots = HashMap<TypeId, Box<dyn Any + Send + Sync>>;
@@ -33,6 +36,7 @@ pub enum ConfigError {
     Panicked,
     Unavailable,
     AlreadyStarted,
+    HistoryUnavailable,
 }
 
 /// Initialization only. Freeze consumes the builder.
@@ -46,6 +50,8 @@ pub enum ConfigError {
 pub struct ConfigTables {
     directory: Tables,
     writers: Slots,
+    limits: HistoryLimits,
+    codecs: startup::Codecs,
 }
 
 /// Issued only by successful registration. S identifies the owning model.
@@ -84,10 +90,17 @@ impl ConfigTables {
         })
     }
 
+    /// Default is disabled for existing memory-only callers.
+    pub fn history_limits(&mut self, limits: HistoryLimits) {
+        self.limits = limits;
+    }
     pub fn freeze(self) -> Result<ConfigCenter, Vec<DirectoryError>> {
         Ok(ConfigCenter {
             directory: self.directory.prepare()?,
-            instance: Arc::new(Boundary::new(self.writers)),
+            table_count: self.writers.len(),
+            codecs: self.codecs,
+            saves: std::sync::Mutex::new(()),
+            instance: Arc::new(Boundary::new(self.writers, self.limits)),
             rules: Vec::new(),
         })
     }
@@ -100,6 +113,9 @@ impl ConfigTables {
 /// ```
 pub struct ConfigCenter {
     directory: Prepared,
+    table_count: usize,
+    codecs: startup::Codecs,
+    saves: std::sync::Mutex<()>,
     rules: Vec<Rule>,
     instance: Arc<Boundary>,
 }
