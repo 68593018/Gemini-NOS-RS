@@ -1,0 +1,36 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+   Doc-tests nos_platform
+
+running 4 tests
+test crates/platform/src/data/shared.rs - data::shared::share_table (line 32) ... ok
+test crates/platform/src/data/subscription.rs - data::subscription::ReadHandle<S,B>::subscribe (line 251) ... ok
+test crates/platform/src/lib.rs - VERSION (line 8) ... ok
+test crates/platform/src/data/mod.rs - data (line 3) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 18 tests
+test crates/platform/src/config/mod.rs - config::Snapshot<C>::value (line 25) - compile fail ... ok
+test crates/platform/src/config/mod.rs - config::Transaction<C>::edit (line 49) - compile fail ... ok
+test crates/platform/src/config/tables.rs - config::tables::ConfigCenter (line 94) - compile fail ... ok
+test crates/platform/src/config/tables.rs - config::tables::ConfigTables (line 36) - compile fail ... ok
+test crates/platform/src/config/tables/transaction.rs - config::tables::transaction::ConfigCenter::with_running (line 333) - compile fail ... ok
+test crates/platform/src/config/tables.rs - config::tables::Candidate (line 151) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 42) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 51) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 60) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 69) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 55) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 79) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 62) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entries (line 122) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 69) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entry (line 103) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 191) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 198) - compile fail ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+
+all doctests ran in 1.28s; merged doctests compilation took 0.61s

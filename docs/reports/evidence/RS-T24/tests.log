@@ -1,0 +1,48 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `release` profile [optimized] target(s) in 16.86s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 20 tests
+test config::tables::tests::live_fallback_and_recapture ... ok
+n=1000 get,iter,clone=(2, 0, 1)
+n=10000 get,iter,clone=(2, 0, 1)
+test config::tables::tests::merge_overlay_cancel ... ok
+test config::tables::tests::owned_values_released_on_revert_cancel_and_drop ... ok
+test config::tables::tests::registration_and_validation ... ok
+test config::tables::tests::soak::stability ... ignored, Linux timed stability run
+n=100000 get,iter,clone=(2, 0, 1)
+test config::tables::transaction::tests::barrier_atomic_reads ... ok
+N=1000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+N=10000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+N=100000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+N=1000000 (gets,writes,iter) undo=(2, 2, 0) commit=(2, 1, 0)
+test config::tables::transaction::tests::bounded_transaction ... ok
+test config::tables::transaction::tests::exact_idempotent_view_and_preimage ... ok
+test config::tables::transaction::tests::independent_centers_and_read_scope ... ok
+test config::tables::transaction::tests::lock_order_and_reentry ... ok
+test config::tables::transaction::tests::mutations_conflict_idempotence_aba ... ok
+n=1000000 get,iter,clone=(2, 0, 1)
+test config::tables::transaction::tests::parallel_writers ... ok
+test config::tables::tests::bounded_work ... ok
+test config::tables::transaction::tests::perf::measure ... ignored, Release transaction measurements
+test config::tables::transaction::tests::soak::stability ... ignored, RS-T24 timed Linux stability
+
+thread 'config::tables::transaction::tests::read_panic_fails_closed' (2234494) panicked at crates/platform/src/config/tables/transaction/tests.rs:396:9:
+storage read panic
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'config::tables::transaction::tests::storage_panic_and_poison' (2234495) panicked at crates/platform/src/config/tables/transaction/tests.rs:410:9:
+storage panic after mutation
+
+thread 'config::tables::transaction::tests::storage_panic_and_poison' (2234495) panicked at crates/platform/src/config/tables/transaction/tests.rs:410:9:
+storage panic after mutation
+test config::tables::transaction::tests::read_panic_fails_closed ... ok
+test config::tables::transaction::tests::storage_panic_and_poison ... ok
+
+thread 'config::tables::transaction::tests::undo_failure_and_poison' (2234497) panicked at crates/platform/src/config/tables/transaction/tests.rs:377:13:
+transaction poison
+test config::tables::transaction::tests::undo_and_retry ... ok
+test config::tables::transaction::tests::undo_failure_and_poison ... ok
+test config::tables::transaction::tests::validation_retry_and_final_view ... ok
+
+test result: ok. 17 passed; 0 failed; 3 ignored; 0 measured; 25 filtered out; finished in 0.11s

@@ -1,0 +1,57 @@
+    Blocking waiting for file lock on package cache
+    Finished `release` profile [optimized] target(s) in 0.03s
+     Running unittests src/lib.rs (target/release/build/nos-platform/3a2b596eea1a9781/out/nos_platform-3a2b596eea1a9781)
+
+running 1 test
+seconds=0.000 Rss:                5644 kB Pss:                4065 kB user_ticks=0 sys_ticks=0 threads=2 fd=4 live=0
+seconds=15.024 Rss:                5708 kB Pss:                3232 kB user_ticks=1103 sys_ticks=10 threads=2 fd=4 live=3
+seconds=30.016 Rss:                5708 kB Pss:                3247 kB user_ticks=2066 sys_ticks=18 threads=2 fd=4 live=3
+seconds=45.021 Rss:                5708 kB Pss:                3240 kB user_ticks=2742 sys_ticks=24 threads=2 fd=4 live=3
+test config::tables::transaction::tests::soak::stability has been running for over 60 seconds
+seconds=60.035 Rss:                5708 kB Pss:                3244 kB user_ticks=3695 sys_ticks=27 threads=2 fd=4 live=3
+seconds=75.020 Rss:                5708 kB Pss:                3239 kB user_ticks=4317 sys_ticks=30 threads=2 fd=4 live=3
+seconds=90.006 Rss:                5708 kB Pss:                3231 kB user_ticks=4949 sys_ticks=34 threads=2 fd=4 live=3
+seconds=105.033 Rss:                5708 kB Pss:                3228 kB user_ticks=5461 sys_ticks=38 threads=2 fd=4 live=3
+seconds=120.040 Rss:                5708 kB Pss:                3225 kB user_ticks=5998 sys_ticks=42 threads=2 fd=4 live=3
+seconds=135.006 Rss:                5708 kB Pss:                3224 kB user_ticks=6561 sys_ticks=49 threads=2 fd=4 live=3
+mode=current editors=1 candidates=53856772 attempts=53856772 changed_tx=13464193 keys=40392579 conflicts=13464193 idempotent=13464193 rejected=13464193 version=13464193 reader_checks=53856870
+seconds=150.044 Rss:                5708 kB Pss:                3224 kB user_ticks=7081 sys_ticks=57 threads=2 fd=4 live=0
+seconds=150.044 Rss:                5708 kB Pss:                3224 kB user_ticks=7081 sys_ticks=57 threads=2 fd=4 live=6
+seconds=165.033 Rss:                5708 kB Pss:                3223 kB user_ticks=7604 sys_ticks=65 threads=2 fd=4 live=6
+seconds=180.011 Rss:                5708 kB Pss:                3222 kB user_ticks=8137 sys_ticks=75 threads=2 fd=4 live=6
+seconds=195.005 Rss:                5708 kB Pss:                3223 kB user_ticks=8637 sys_ticks=86 threads=2 fd=4 live=6
+seconds=210.033 Rss:                5708 kB Pss:                3221 kB user_ticks=9151 sys_ticks=95 threads=2 fd=4 live=6
+seconds=225.015 Rss:                5708 kB Pss:                3221 kB user_ticks=9640 sys_ticks=106 threads=2 fd=4 live=6
+seconds=240.038 Rss:                5708 kB Pss:                3221 kB user_ticks=10141 sys_ticks=117 threads=2 fd=4 live=6
+seconds=255.011 Rss:                5708 kB Pss:                3221 kB user_ticks=10637 sys_ticks=126 threads=2 fd=4 live=6
+seconds=270.048 Rss:                5708 kB Pss:                3220 kB user_ticks=11158 sys_ticks=137 threads=2 fd=4 live=6
+seconds=285.034 Rss:                5708 kB Pss:                3221 kB user_ticks=11671 sys_ticks=147 threads=2 fd=4 live=6
+mode=current editors=4 candidates=94875400 attempts=94875400 changed_tx=23718850 keys=71156550 conflicts=23718850 idempotent=23718850 rejected=23718850 version=23718850 reader_checks=64111590
+seconds=300.012 Rss:                5708 kB Pss:                3221 kB user_ticks=12185 sys_ticks=159 threads=2 fd=4 live=0
+seconds=300.012 Rss:                5708 kB Pss:                3220 kB user_ticks=12185 sys_ticks=159 threads=2 fd=4 live=18
+seconds=315.053 Rss:                5708 kB Pss:                3222 kB user_ticks=12718 sys_ticks=169 threads=2 fd=4 live=18
+seconds=330.005 Rss:                5708 kB Pss:                3221 kB user_ticks=13260 sys_ticks=180 threads=2 fd=4 live=18
+seconds=345.009 Rss:                5708 kB Pss:                3221 kB user_ticks=13771 sys_ticks=193 threads=2 fd=4 live=18
+seconds=360.033 Rss:                5708 kB Pss:                3222 kB user_ticks=14328 sys_ticks=203 threads=2 fd=4 live=18
+seconds=375.037 Rss:                5708 kB Pss:                3221 kB user_ticks=14943 sys_ticks=214 threads=2 fd=4 live=18
+seconds=390.040 Rss:                5708 kB Pss:                3221 kB user_ticks=15518 sys_ticks=225 threads=2 fd=4 live=18
+seconds=405.014 Rss:                5708 kB Pss:                3235 kB user_ticks=16149 sys_ticks=233 threads=2 fd=4 live=18
+seconds=420.018 Rss:                5708 kB Pss:                3248 kB user_ticks=16771 sys_ticks=234 threads=2 fd=4 live=18
+seconds=435.016 Rss:                5708 kB Pss:                3240 kB user_ticks=17442 sys_ticks=237 threads=2 fd=4 live=18
+mode=current editors=16 candidates=144992632 attempts=144992632 changed_tx=36248158 keys=108744474 conflicts=36248158 idempotent=36248158 rejected=36248158 version=36248158 reader_checks=67244006
+seconds=450.031 Rss:                5708 kB Pss:                3233 kB user_ticks=17987 sys_ticks=239 threads=2 fd=4 live=0
+seconds=450.031 Rss:                5708 kB Pss:                3233 kB user_ticks=17987 sys_ticks=239 threads=2 fd=4 live=34
+seconds=465.037 Rss:                5708 kB Pss:                3229 kB user_ticks=18533 sys_ticks=242 threads=2 fd=4 live=34
+seconds=480.030 Rss:                5708 kB Pss:                3226 kB user_ticks=19089 sys_ticks=249 threads=2 fd=4 live=34
+seconds=495.016 Rss:                5708 kB Pss:                3226 kB user_ticks=19603 sys_ticks=258 threads=2 fd=4 live=34
+seconds=510.015 Rss:                5708 kB Pss:                3226 kB user_ticks=20122 sys_ticks=268 threads=2 fd=4 live=34
+seconds=525.012 Rss:                5708 kB Pss:                3223 kB user_ticks=20631 sys_ticks=277 threads=2 fd=4 live=34
+seconds=540.050 Rss:                5708 kB Pss:                3224 kB user_ticks=21170 sys_ticks=290 threads=2 fd=4 live=34
+seconds=555.024 Rss:                5708 kB Pss:                3223 kB user_ticks=21676 sys_ticks=302 threads=2 fd=4 live=34
+seconds=570.057 Rss:                5708 kB Pss:                3223 kB user_ticks=22159 sys_ticks=313 threads=2 fd=4 live=34
+seconds=585.034 Rss:                5708 kB Pss:                3221 kB user_ticks=22661 sys_ticks=325 threads=2 fd=4 live=34
+mode=current editors=32 candidates=188679968 attempts=188679968 changed_tx=47169992 keys=141509976 conflicts=47169992 idempotent=47169992 rejected=47169992 version=47169992 reader_checks=68609254
+seconds=600.002 Rss:                5708 kB Pss:                3222 kB user_ticks=23169 sys_ticks=335 threads=2 fd=4 live=0
+test config::tables::transaction::tests::soak::stability ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 44 filtered out; finished in 600.00s
