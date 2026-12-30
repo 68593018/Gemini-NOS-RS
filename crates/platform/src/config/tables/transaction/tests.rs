@@ -554,3 +554,47 @@ fn independent_centers_and_read_scope() {
         Err(ConfigError::AlreadyStarted)
     );
 }
+
+#[test]
+fn exact_idempotent_view_and_preimage() {
+    struct Labels;
+    #[derive(Clone)]
+    struct Label(u64, u64);
+    impl PartialEq for Label {
+        fn eq(&self, other: &Self) -> bool {
+            self.0 == other.0
+        }
+    }
+    impl TableSpec for Labels {
+        type Key = u64;
+        type Entry = Label;
+        const NAME: &'static str = "labels";
+    }
+    let mut b = ConfigTables::default();
+    let token = b
+        .register::<Labels, _>(HashMap::new(), |_, _| Ok(()))
+        .unwrap();
+    let mut c = b.freeze().unwrap();
+    let labels = c.table(&token).unwrap();
+    let check = c.table(&token).unwrap();
+    c.add_validator(move |v| {
+        if v.with_entry(&check, &2, |v| v.is_some())? {
+            assert_eq!(v.with_entry(&check, &1, |v| v.unwrap().1)?, 99);
+        }
+        Ok(())
+    })
+    .unwrap();
+    let mut mixed = c.begin();
+    mixed.edit(&labels, 1, Some(Label(1, 12))).unwrap();
+    mixed.edit(&labels, 2, Some(Label(2, 34))).unwrap();
+    let mut first = c.begin();
+    first.edit(&labels, 1, Some(Label(1, 99))).unwrap();
+    c.commit(&mut first).unwrap();
+    assert_eq!(c.commit(&mut mixed).unwrap().changed, 1);
+    let mut undo = c.begin();
+    undo.edit(&labels, 2, Some(Label(3, 78))).unwrap();
+    probe::FAIL.set(Some(1));
+    assert_eq!(c.commit(&mut undo), Err(ConfigError::Execution));
+    probe::FAIL.set(None);
+    assert_eq!(labels.with_entry(&2, |v| v.unwrap().1), Ok(34));
+}

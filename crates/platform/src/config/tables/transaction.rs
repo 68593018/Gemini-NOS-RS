@@ -134,7 +134,7 @@ pub struct Validation<'a> {
     plans: &'a [Box<dyn Work + 'a>],
 }
 impl Validation<'_> {
-    pub fn with_entry<S: TableSpec<Key: Eq + Hash> + 'static, R>(
+    pub fn with_entry<S: TableSpec<Key: Eq + Hash, Entry: PartialEq> + 'static, R>(
         &self,
         t: &ConfigTable<S>,
         key: &S::Key,
@@ -142,10 +142,20 @@ impl Validation<'_> {
     ) -> Result<R> {
         self.running.check(t)?;
         (t.check)(key, None).map_err(ConfigError::Invalid)?;
-        if let Some(slot) = self.candidate.changes.get(&TypeId::of::<S>())
+        let spec = TypeId::of::<S>();
+        if let Some(slot) = self.candidate.changes.get(&spec)
             && let Some(change) = slot.delta::<S>().get(key)
+            && let Some(plan) = self.plans.iter().find(|p| p.spec() == spec)
         {
-            return Ok(visit(change.desired.as_ref()));
+            let desired = change.desired.as_ref();
+            if plan.len() == slot.delta::<S>().len() {
+                return Ok(visit(desired));
+            }
+            // Mixed plan: PartialEq may ignore fields. A skipped row keeps
+            // its exact stored value, even if the proposed value compares equal.
+            return self.running.lookup(t, key, |current| {
+                visit(if current == desired { current } else { desired })
+            });
         }
         self.running.lookup(t, key, visit)
     }
