@@ -1,7 +1,7 @@
 name: Verify
 on:
   push:
-    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21]
+    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22]
   pull_request:
   workflow_dispatch:
 
@@ -57,6 +57,15 @@ jobs:
           done
       - name: RS-T15 Release smoke
         run: ./scripts/verify-perf.sh --profile quick --only core,route,interface,product,management,config
+      - name: RS-T22 Release sample
+        run: |
+          set -o pipefail
+          python3 scripts/t21-build.py
+          for round in 0 1 2 3; do
+            for backend in hash tree trie prefix; do
+              target/t21-measure 32 10000 "$backend" random | sed "s/^/$round,$backend,/"
+            done
+          done | tee target/verification/t22-sample.log
       - name: Record verified revision
         run: |
           {

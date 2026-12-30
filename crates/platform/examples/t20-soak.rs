@@ -24,6 +24,9 @@ impl<const T: bool> TableSpec for Rows<T> {
     const NAME: &'static str = if T { "tree" } else { "hash" };
 }
 const N: u32 = 64;
+fn sample(epoch: u64) -> u32 {
+    (epoch.wrapping_mul(6364136223846793005) >> 32) as u32
+}
 const STEP: u64 = N as u64 + 2;
 
 fn check<const T: bool>(s: &mut PublicSubscription<Rows<T>>) -> u64 {
@@ -47,7 +50,7 @@ async fn load<const T: bool, B: Storage<Key = u32, Entry = u64>>(
     ordered: Option<OrderedReader<Rows<T>>>,
     duration: Duration,
 ) {
-    let mut fast = r.subscribe(Size::new(N as usize + 1).unwrap()).unwrap();
+    let mut fast = r.subscribe(Size::new(N as usize + 32).unwrap()).unwrap();
     let mut slow = r.subscribe(Size::MIN).unwrap();
     assert_eq!(check(&mut fast), 0);
     assert_eq!(check(&mut slow), 0);
@@ -58,8 +61,8 @@ async fn load<const T: bool, B: Storage<Key = u32, Entry = u64>>(
                 SubscriptionUpdate::Closed => return (last, deliveries),
                 SubscriptionUpdate::Changes { version, keys } => {
                     assert!(version > last && version % STEP == 0);
-                    assert_eq!(keys.len(), N as usize + 1);
-                    assert!(keys.iter().all(|k| *k <= N));
+                    assert!(keys.len() > N as usize && (0..N).all(|k| keys.contains(&k)));
+                    assert!(keys.iter().all(|k| *k < N + 32));
                     last = version;
                     deliveries += 1;
                 }
@@ -115,9 +118,14 @@ async fn load<const T: bool, B: Storage<Key = u32, Entry = u64>>(
     while start.elapsed() < duration {
         epoch += 1;
         let mut batch: Vec<_> = (0..N).map(|k| Mutation::Upsert(k, epoch)).collect();
-        batch.extend([Mutation::Insert(N, epoch), Mutation::Remove(N)]);
+        let temp = N + sample(epoch) % 32;
+        batch.rotate_left((sample(epoch) % N) as usize);
+        batch.extend([Mutation::Insert(temp, epoch), Mutation::Remove(temp)]);
         assert_eq!(w.apply_batch(batch).unwrap().len(), STEP as usize);
-        assert_eq!(r.with_entry(&0, |x| x.copied()).unwrap(), Some(epoch));
+        assert_eq!(
+            r.with_entry(&(sample(epoch) % N), |x| x.copied()).unwrap(),
+            Some(epoch)
+        );
         if epoch % 8 == 0 {
             sleep(Duration::from_millis(1)).await;
         } else {

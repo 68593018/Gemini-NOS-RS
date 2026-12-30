@@ -608,3 +608,7 @@ pub(super) fn near_wrap<S: TableSpec, B: Storage<Key = S::Key, Entry = S::Entry>
 ) {
     r.0.data.write().unwrap().version = u64::MAX - 1;
 }
+
+#[cfg(test)]
+#[path = "../../../../tools/t22/faults.rs"]
+mod faults;

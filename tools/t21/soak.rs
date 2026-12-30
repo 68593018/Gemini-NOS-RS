@@ -23,17 +23,16 @@ pub fn launch<const W: u16>(
                 let mut ops: Vec<_> = (0..64)
                     .map(|i| Mutation::Upsert(Net::host(i), epoch))
                     .collect();
-                let temp = Net::host(128 + (epoch % 32) as u128);
+                let temp = Net::host(128 + (sample(epoch) % 32) as u128);
                 ops.extend([
                     Mutation::Upsert(root, epoch),
                     Mutation::Insert(temp, epoch),
                     Mutation::Remove(temp),
                 ]);
                 w.apply_batch(ops).unwrap();
-                r.longest_match(&Net::host(9), |v| {
-                    assert_eq!(v, Some((&Net::host(9), &epoch)))
-                })
-                .unwrap();
+                let probe = Net::host((sample(epoch) % 64) as u128);
+                r.longest_match(&probe, |v| assert_eq!(v, Some((&probe, &epoch))))
+                    .unwrap();
                 r.parent(&Net::host(4), |v| assert_eq!(v, Some((&root, &epoch))))
                     .unwrap();
                 let mut count = 0;
