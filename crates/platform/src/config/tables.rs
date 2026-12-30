@@ -8,6 +8,10 @@ use std::{
     sync::Arc,
 };
 
+mod transaction;
+use transaction::{Boundary, Pending, Prepare, Rule, prepare};
+pub use transaction::{CommitResult, Running, Validation};
+
 type Slots = HashMap<TypeId, Box<dyn Any + Send + Sync>>;
 type Check<S> =
     fn(&<S as TableSpec>::Key, Option<&<S as TableSpec>::Entry>) -> Result<(), &'static str>;
@@ -18,6 +22,14 @@ pub enum ConfigError {
     Invalid(&'static str),
     ForeignInstance,
     Poisoned,
+    Reentrant,
+    Conflict(&'static str),
+    VersionExhausted,
+    Execution,
+    UndoFailed,
+    Panicked,
+    Unavailable,
+    AlreadyStarted,
 }
 
 /// Initialization only. Freeze consumes the builder.
@@ -37,6 +49,7 @@ pub struct ConfigTables {
 pub struct Registration<S: TableSpec> {
     request: Request<Reader<S>>,
     check: Check<S>,
+    prepare: Prepare,
 }
 
 impl ConfigTables {
@@ -64,14 +77,15 @@ impl ConfigTables {
         Ok(Registration {
             request: self.directory.require::<S>(),
             check,
+            prepare: prepare::<S, B>,
         })
     }
 
     pub fn freeze(self) -> Result<ConfigCenter, Vec<DirectoryError>> {
         Ok(ConfigCenter {
             directory: self.directory.prepare()?,
-            writers: self.writers,
-            instance: Arc::new(()),
+            instance: Arc::new(Boundary::new(self.writers)),
+            rules: Vec::new(),
         })
     }
 }
@@ -83,9 +97,8 @@ impl ConfigTables {
 /// ```
 pub struct ConfigCenter {
     directory: Prepared,
-    #[allow(dead_code)] // Retain the unique writers for the future transaction boundary.
-    writers: Slots,
-    instance: Arc<()>,
+    rules: Vec<Rule>,
+    instance: Arc<Boundary>,
 }
 
 impl ConfigCenter {
@@ -97,6 +110,7 @@ impl ConfigCenter {
             instance: self.instance.clone(),
             reader: self.directory.reader(&registration.request)?,
             check: registration.check,
+            prepare: registration.prepare,
         })
     }
 
@@ -111,9 +125,10 @@ impl ConfigCenter {
 
 /// Cache once. Visitors must be short, synchronous, and non-reentrant.
 pub struct ConfigTable<S: TableSpec> {
-    instance: Arc<()>,
+    instance: Arc<Boundary>,
     reader: Reader<S>,
     check: Check<S>,
+    prepare: Prepare,
 }
 
 impl<S: TableSpec> ConfigTable<S> {
@@ -122,10 +137,7 @@ impl<S: TableSpec> ConfigTable<S> {
         key: &S::Key,
         visit: impl FnOnce(Option<&S::Entry>) -> R,
     ) -> Result<R, ConfigError> {
-        (self.check)(key, None).map_err(ConfigError::Invalid)?;
-        self.reader
-            .with_entry(key, visit)
-            .map_err(|_| ConfigError::Poisoned)
+        self.instance.read(|view| view.with_entry(self, key, visit))
     }
 }
 
@@ -143,8 +155,8 @@ type Delta<S> = HashMap<<S as TableSpec>::Key, Change<<S as TableSpec>::Entry>>;
 /// }
 /// ```
 pub struct Candidate {
-    instance: Arc<()>,
-    changes: Slots,
+    instance: Arc<Boundary>,
+    changes: HashMap<TypeId, Pending>,
     len: usize,
 }
 
@@ -166,6 +178,7 @@ impl Candidate {
         if !Arc::ptr_eq(&self.instance, &table.instance) {
             return Err(ConfigError::ForeignInstance);
         }
+        self.instance.available()?;
         (table.check)(key, value).map_err(ConfigError::Invalid)
     }
 
@@ -184,7 +197,7 @@ impl Candidate {
         self.validate(table, &key, desired.as_ref())?;
         let id = TypeId::of::<S>();
         if let Some(slot) = self.changes.get_mut(&id) {
-            let delta = slot.downcast_mut::<Delta<S>>().expect("slot keyed by spec");
+            let delta = slot.delta_mut::<S>();
             if let Some(change) = delta.get_mut(&key) {
                 if desired == change.original {
                     delta.remove(&key);
@@ -201,15 +214,13 @@ impl Candidate {
             }
         }
         let original = table
-            .reader
-            .get_cloned(&key)
-            .map_err(|_| ConfigError::Poisoned)?;
+            .instance
+            .read(|view| view.lookup(table, &key, |v| v.cloned()))?;
         if desired != original {
             self.changes
                 .entry(id)
-                .or_insert_with(|| Box::<Delta<S>>::default())
-                .downcast_mut::<Delta<S>>()
-                .expect("slot keyed by spec")
+                .or_insert_with(|| Pending::new(table))
+                .delta_mut::<S>()
                 .insert(key, Change { original, desired });
             self.len += 1;
         }
@@ -225,17 +236,11 @@ impl Candidate {
     ) -> Result<R, ConfigError> {
         self.validate(table, key, None)?;
         if let Some(slot) = self.changes.get(&TypeId::of::<S>())
-            && let Some(change) = slot
-                .downcast_ref::<Delta<S>>()
-                .expect("slot keyed by spec")
-                .get(key)
+            && let Some(change) = slot.delta::<S>().get(key)
         {
             return Ok(visit(change.desired.as_ref()));
         }
-        table
-            .reader
-            .with_entry(key, visit)
-            .map_err(|_| ConfigError::Poisoned)
+        table.instance.read(|view| view.lookup(table, key, visit))
     }
 }
 

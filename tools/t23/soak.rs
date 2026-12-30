@@ -46,14 +46,8 @@ fn stability() {
         _ => panic!("mode"),
     }
     .unwrap();
-    let (mut center, ports, routes) = setup(1000);
+    let (center, ports, routes) = setup(1000);
     let (foreign, other, _) = setup(1);
-    let mut updates = center
-        .writers
-        .remove(&TypeId::of::<Ports>())
-        .unwrap()
-        .downcast::<WriteHandle<Ports>>()
-        .unwrap();
     let center = Arc::new(center);
     let ports = Arc::new(ports);
     let routes = Arc::new(routes);
@@ -68,7 +62,9 @@ fn stability() {
             let mut value = 1;
             while !stop.load(Relaxed) && start.elapsed().as_secs() < secs + 5 {
                 value += 1;
-                updates.upsert(1, value).unwrap();
+                let mut update = center.begin();
+                update.edit(&ports, 1, Some(value)).unwrap();
+                center.commit(&mut update).unwrap();
                 std::thread::sleep(Duration::from_micros(500));
             }
             value

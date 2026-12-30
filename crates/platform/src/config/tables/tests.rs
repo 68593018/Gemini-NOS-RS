@@ -1,5 +1,5 @@
 use super::*;
-use crate::data::WriteHandle;
+
 use std::collections::BTreeMap;
 
 struct Ports;
@@ -108,20 +108,15 @@ fn merge_overlay_cancel() {
     assert_eq!(Arc::strong_count(&c.instance), 4);
 }
 
-fn writer(c: &mut ConfigCenter) -> &mut WriteHandle<Ports> {
-    c.writers
-        .get_mut(&TypeId::of::<Ports>())
-        .unwrap()
-        .downcast_mut()
-        .unwrap()
-}
 #[test]
 fn live_fallback_and_recapture() {
-    let (mut c, t, _) = setup(2);
+    let (c, t, _) = setup(2);
     let mut a = c.begin();
     a.edit(&t, 1, Some(3)).unwrap();
-    writer(&mut c).upsert(1, 4).unwrap();
-    writer(&mut c).upsert(2, 5).unwrap();
+    let mut other = c.begin();
+    other.edit(&t, 1, Some(4)).unwrap();
+    other.edit(&t, 2, Some(5)).unwrap();
+    c.commit(&mut other).unwrap();
     assert_eq!(read(&a, &t, 1), Some(3));
     assert_eq!(read(&a, &t, 2), Some(5));
     a.edit(&t, 1, None).unwrap();
