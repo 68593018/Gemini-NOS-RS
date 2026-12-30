@@ -1,0 +1,5 @@
+before fibmatch: 198.51.100.0/24 via 192.0.2.2 dev test0 proto 242 metric 4242
+198.51.100.0/24 via 192.0.2.2 dev test0 proto 242 metric 4242
+after fibmatch: 198.51.100.0/24 via 192.0.2.2 dev test0 proto 242 metric 4242
+198.51.100.0/24 via 192.0.2.2 dev test0 proto 242 metric 4242
+198.51.100.0/24 via 192.0.2.3 dev test0 proto static metric 5000

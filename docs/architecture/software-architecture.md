@@ -269,3 +269,7 @@ Query 原有 get 和 all 保留。reader().prefixes() 提供最长覆盖、父�
 Route 在 Manager 内维护配置候选、网关到目的的反向依赖及接口拓扑。普通配置变化仅调整变化键，按目的前缀去重，重新比较同一目的的完整候选集合。接口变化通过新旧直连范围和本地地址差集定位受影响网关。未选中与不可达的配置也参与依赖维护。只有实际优选结果变化时才调用原唯一写者的 apply_batch。
 
 首次 Ready、订阅溢出和有效性恢复保留全量路径。配置订阅、Interface 实例替换、RIB 与 FIB 版本及独立存储职责不变。Forwarding 仍执行全量协调与内核回读。详见[事件与恢复设计](../reports/RS-T29-incremental-design.md)。
+
+### RS-T30 修改前审计
+
+RS-T29 已快进合入。当前 Forwarding 丢弃变化键，全量读取 RIB、Linux 路由和链路，再与私有 FIB 副本双向比较。静态确认需要 main 同前缀唯一且具有本实例所有权，单次选路无法排除其他路径。保持现行确认、恢复与唯一写者边界。[局部确认裁决申请](../reports/RS-T30-kernel-consistency-report.md)待审，[增量设计](../reports/RS-T30-incremental-design.md)尚未实施。

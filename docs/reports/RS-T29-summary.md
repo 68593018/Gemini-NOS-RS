@@ -1,6 +1,6 @@
 # RS-T29 Route 增量计算与发布
 
-**建议 CONDITIONAL READY，等待正式架构审核。** 普通单目的变更已消除全表选路、全 RIB 复制和双向全表比较。万路由计时超过建议的 80% 降幅。大范围接口变化耗时增加，产品订阅溢出仍会重建。CFG-L1～CFG-L8 正式逐号原文未找到，V2 保持 NOT VERIFIED。
+**正式审核 CONDITIONAL READY，已快进合入 main。** V45、V46、V49、V50 的提交后回执已补入[矩阵](RS-T29-verification.md)。 普通单目的变更已消除全表选路、全 RIB 复制和双向全表比较。万路由计时超过建议的 80% 降幅。大范围接口变化耗时增加，产品订阅溢出仍会重建。CFG-L1～CFG-L8 正式逐号原文未找到，V2 保持 NOT VERIFIED。
 
 ## 审核问题与实测
 
@@ -40,15 +40,15 @@
 |审定 RS-T28 和本次 main|aa117b2f0c52b0a2ae89e52ccdba64c823501813，[RS-T28 CI 52754250810](https://github.com/68593018/Gemini-NOS-RS/actions/runs/52754250810)、[main CI 52764231091](https://github.com/68593018/Gemini-NOS-RS/actions/runs/52764231091)|
 |生产变更前基线|cb9d1a2|
 |实现版本|30f7e7b5f55d5748017fdd88f615ccefdd755517，[实现 CI 52766627032](https://github.com/68593018/Gemini-NOS-RS/actions/runs/52766627032)|
-|最终提交|[rs-t29](https://github.com/68593018/Gemini-NOS-RS/tree/rs-t29)。归档推送后生成精确 SHA、原生 CI 和远端回执，见交付包 RS-T29-final.md|
+|最终提交|[rs-t29](https://github.com/68593018/Gemini-NOS-RS/tree/rs-t29)。7eee16ea89664bde3ec6beea6252bd94f951bf63，见[原生 CI](evidence/RS-T30/final.json)和[远端回执](evidence/RS-T30/remote)|
 
 [基线](RS-T29-baseline-report.md) · [增量设计](RS-T29-incremental-design.md) · [差分](RS-T29-compatibility-report.md) · [性能](RS-T29-performance-report.md) · [稳定性](RS-T29-stability-report.md) · [未关闭事项](RS-T29-known-limitations.md) · [矩阵](RS-T29-verification.md)
 
-生产变更限于 nos-route 的 lib.rs、select.rs 和 impact.rs，合计新增 301 行、删除 67 行。独立测试文件 218 行。Config Center、Data Core、Patricia、Forwarding、Product、CLI、Tokio 部署及依赖均未修改。未合入 main，未启动 RS-T30。
+生产变更限于 nos-route 的 lib.rs、select.rs 和 impact.rs，合计新增 301 行、删除 67 行。独立测试文件 218 行。Config Center、Data Core、Patricia、Forwarding、Product、CLI、Tokio 部署及依赖均未修改。原交付时尚未合入 main，后续合入记录见矩阵。
 
 ## 证据复算
 
-使用完整 Git 历史，工作目录为仓库根目录。解包基线后再解包验收归档。打开交付包时另有 final.json 和 remote，复制到解包目录后可复算最终矩阵。使用 Git 检出版本时可按下列命令重新获取回执，RUN_ID 为交付回执的最终运行编号。
+使用完整 Git 历史，在原交付 SHA 的干净检出根目录运行。请从补充记录复制合入前的 remote 和 final.json，当前 main 已前进。解包基线后再解包验收归档。打开交付包时另有 final.json 和 remote，复制到解包目录后可复算最终矩阵。使用 Git 检出版本时可按下列命令重新获取回执，RUN_ID 为交付回执的最终运行编号。
 
 ```bash
 e=docs/reports/evidence/RS-T29
