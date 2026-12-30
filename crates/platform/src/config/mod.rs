@@ -1,6 +1,5 @@
 //! Typed configuration. Commits publish desired state without waiting for business logic.
 mod persistence;
-pub mod tables;
 
 pub use persistence::{LoadTimes, StartupError};
 use std::sync::{Arc, Mutex};
@@ -175,3 +174,5 @@ impl<C> Subscription<C> {
         Some(Arc::clone(&self.0.borrow_and_update()))
     }
 }
+
+pub mod tables;
