@@ -54,7 +54,7 @@ Linux 上 nos-forwarding 引用 route、nos-model-forwarding 和 Platform linux-
 
 ### Management 与 CLI
 
-独立 nos-cli 通过本地 UDS 连接 Management Server。服务运行在调用方 Runtime，连接数受限，每连接一个会话。管理端使用 Config<Running> 为每个会话创建独立事务，Interface、Route 共用一次提交。Running 版本和业务应用分别查询。管理端直接读取注入的业务 Query，完成格式化后才进行 Socket 写入。管理停止只结束会话并清理自身端点。
+独立 nos-cli 通过本地 UDS 连接 Management Server。服务运行在调用方 Runtime，连接数受限，每连接一个会话。管理端在进入配置模式时用 ConfigCenter::begin 创建独立增量 Candidate，Interface、Route 共用一次提交。Running 版本和业务应用分别查询。管理端直接读取注入的业务 Query，完成格式化后才进行 Socket 写入。管理停止结束会话、等待已进入阻塞调用的磁盘操作并清理自身端点。
 
 UDS 仅服务外部本地管理。优先面向盒式设备，保留未来框式多板卡扩展空间，不引入跨节点协议。业务命令及 Query 依赖跟随特性裁剪。详见 [RS-T13 设计](../reports/RS-T13-design.md)和[命令参考](../user-guide/cli-reference.md)。
 
@@ -205,9 +205,9 @@ NOS Data
 
 #### 配置数据中心
 
-Candidate 是待编辑配置，Running 是已提交意图，Startup 是启动恢复来源。建议事务以 Running 版本为基准，先做类型和域内校验，再执行跨域约束检查（如引用的网络实例是否存在）。并发冲突或校验失败应保留旧 Running。提交成功产生新版本并通知业务，实际应用进度和失败原因独立回报，允许按版本重试和对账。
+Candidate 是待编辑配置，Running 是已提交意图，Startup 是启动恢复来源。RS-T27 以首次编辑每个键时读取的原值检测冲突，先做类型和域内校验，再执行跨域约束检查（如引用的网络实例是否存在）。并发冲突或校验失败应保留旧 Running。提交成功产生新版本并通知业务，实际应用进度和失败原因独立回报，允许按版本重试和对账。
 
-持久化需要记录模式版本、配置版本及恢复点，明确掉电时的提交边界。建议显式保存 Running 到 Startup，自动保存策略、迁移和回退流程留至 RS-T5 验证。不得将提交成功解释为硬件已生效。
+持久化需要记录模式版本、配置版本及恢复点，明确掉电时的提交边界。只有显式 Save 将 Running 写入 Format 2 Startup，旧文件通过离线工具转换。不得将提交成功解释为硬件已生效。
 
 #### 订阅与增量处理
 
@@ -252,3 +252,7 @@ M0 建立工程与约束，M1 验证数据核心，M2 打通最小配置到转�
 ## 配置表
 
 [Config Center 事务、历史和 Startup](config/config-center.md) · [使用指南](../user-guide/config-center.md)
+
+### RS-T27 产品配置路径
+
+Product 指定历史预算、启动文件和 Runtime。Management 的 Configuration 组装强类型句柄，Interface 和 Route 各自注册配置表、存储和校验。目录冻结并恢复成功后才启动业务，随后开放 UDS。CLI 在一个 Candidate 内同时编辑两张表。实例提交时登记变化，业务分别读取本表的新值或删除标记。接口发布实际状态，Route 结合接口状态与静态意图计算完整 RIB，Forwarding 协调 FIB 与 Linux。运行态表继续使用 Data Core，跨表配置原子性只覆盖配置事务。见 [RS-T27 设计](../reports/RS-T27-design.md)。

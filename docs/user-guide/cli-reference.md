@@ -48,9 +48,12 @@ Commit 返回 Running 版本。接口和路由收敛需要时间。重新查询�
 |`show running-config`|最新已提交配置|
 |`show startup-config`|读取并验证磁盘 Startup，缺失、损坏或不可读时返回错误|
 |`show configuration diff`|以当前 Running 为参照，显示 Candidate 新增和移除的配置行及两个版本号|
-|`commit`|整体验证并提交，成功后刷新 Candidate 并退出接口上下文。版本冲突后请 abort 并重新编辑|
+|`commit`|跨表提交，成功后清空 Candidate 并退出接口上下文。同键冲突保留编辑，可调整后再提交|
 |`abort`|丢弃本会话 Candidate 并返回执行模式|
-|`rollback`、`rollback VERSION`|将最近一次管理提交的前一份快照恢复为新版本。VERSION 指预期当前 Running 版本。恢复一次后消耗快照，存在未提交修改时先 abort|
+|`rollback`、`rollback VERSION`|回退一版。VERSION 指预期当前 Running 版本。存在未提交修改时先 abort|
+|`rollback to VERSION`|按有界历史恢复目标版本内容，有效变更生成新版本|
+|`show configuration history`|查询历史边界、记录数和键数|
+|`no interface NAME`|删除接口配置意图|
 |`save`|保存执行时的 Running，返回实际写入的版本。不会保存 Candidate|
 
 配置输出使用带接口名的逐行摘要，仅用于查看。差异按行集合计算，重复行与顺序变化不单独显示。断开连接即释放未提交的修改。传输失败时，提交或保存可能已经完成，请先核对 Running 或 Startup 版本，避免盲目重试。

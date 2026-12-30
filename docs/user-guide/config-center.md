@@ -25,3 +25,19 @@ oldest_target 是能回到的最早状态。能查询元数据的记录范围为
 ## 保存和故障
 
 在读写作用域外显式调用 `center.save(path)`，返回文件对应的版本。同步调用会阻塞调用者，业务自行选择调用上下文。Product 须保证 Startup 目录可信且目标归属唯一。DirectorySync 表示新文件已可见，掉电耐久性未知。保留错误，检查文件系统后可显式重新保存最新配置。Unavailable 或不可恢复事务故障要求隔离该实例，重新创建并从已核实的 Startup 启动。内存历史和未保存的修改不会跨重启保留。
+
+## RS-T27 路由产品
+
+从仓库根目录构建离线工具，准备两个不同的路径。输出必须尚不存在，所在目录应可信且支持硬链接。先停止使用旧文件的实例，保留原件。
+
+```sh
+cargo build --locked --release -p nos-management --features interface,route --bin nos-startup-convert
+target/release/nos-startup-convert startup.v1 startup.v2
+target/release/nos-startup-convert check startup.v2
+```
+
+核对版本后用新文件冷启动。原始文件损坏、未知字段、重复键或目标已存在时停止迁移并检查输入。DirectorySync 错误可能发生在文件已可见之后，需要先检查目标及文件系统。
+
+在同一个 nos-cli 连接执行 `configure terminal`，编辑接口与路由，使用 `commit` 一起提交。用 `no interface NAME` 删除该接口的配置意图。进入模式时显示的 base 仅记录起始版本，实际冲突按首次编辑的键判断。提交冲突保留编辑，可将冲突项改成当前值再提交其余项，或 `abort` 取消。断开连接丢弃未提交编辑。提交后仍可在配置模式继续编辑。显示完整配置和差异会遍历配置。
+
+`show configuration history` 查询当前及最早可达版本、记录数和键数。先清空未提交编辑，再用 `rollback` 回退一版，`rollback VERSION` 同时要求当前版本等于 VERSION。回到指定目标用 `rollback to VERSION`。有效回滚产生新版本。核对业务应用状态，执行 `save` 才会更新 Startup。重启后历史为空。产品通过 NOS_HISTORY_RECORDS 和 NOS_HISTORY_KEYS 调整预算，默认分别为 128 和 10000。

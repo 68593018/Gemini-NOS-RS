@@ -13,4 +13,10 @@
 
 配置表全部选择 register_persistent 才能 Save。显式 Save 先取实例 Save 互斥锁，再取事务读锁完成序列化。释放读锁后计算 CRC 并原子替换文件。每个目标路径由一个实例独占。startup 消耗构建器，在空存储上绑定校验规则并恢复。校验成功前禁止通过表句柄读或订阅。恢复文件版本后从空历史开始，订阅者首次执行完整同步。
 
-旧 Config<C> 的 watch 快照、旧格式和现有产品路径仍可使用。参见[使用指南](../../user-guide/config-center.md)和[RS-T26 设计](../../reports/RS-T26-design.md)。
+## RS-T27 业务接入
+
+接口表以接口名索引 Settings。静态路由表以目的网络和网关组成的 StaticRoute 索引单元值。两张表由各自业务选择 BTreeMap。Candidate::update 在一次取值中建立编辑起点。Validation::len 使用表长和本次有效变化计算投影视图大小。显示命令用 Running::for_each 和候选覆盖项按需生成输出。
+
+订阅者先 Resync。next_with 在受保护的读视图内处理 Changed Keys，业务保留用于计算的输入。回调不得做 I/O。返回变化即确认，应用失败后业务需保留待处理意图。接口缺失场景在设备恢复后重试。关闭后退出消费，重新接入需要新订阅和初始同步。Save 在 Tokio 阻塞任务中执行，磁盘许可随闭包存活，Management 退出等待其释放。
+
+旧文件只在转换工具内解析。参见[使用指南](../../user-guide/config-center.md)和[迁移映射](../../reports/RS-T27-migration-report.md)。
