@@ -207,7 +207,7 @@ def compare(tag):
                 lab.cli("r2",EDIT+"interface link21\nip address 10.0.42.2/30\ncommit")
             change(lab,cmd,n,gw)
             record(op)
-        lab.ip(R,"route add 198.18.0.1/32 dev link12 metric 18")
+        lab.ip(R,"route add 198.18.0.1/32 dev link12 metric 4242")
         lab.cli(R,EDIT+routes(1,2)+"commit")
         wait(lambda:"198.18.0.1/32 Conflict" in lab.cli(R,"show ip forwarding failures"))
         record("foreign")
@@ -225,7 +225,7 @@ def compare(tag):
                     print(line)
         for node in NODES:
             finish(lab,node)
-        assert "metric 18" in lab.ip(R,"route show 198.18.0.1/32")
+        assert "metric 4242" in lab.ip(R,"route show 198.18.0.1/32")
 
 
 def stability(mode, seconds):

@@ -236,7 +236,8 @@ fn kernel_lifecycle() {
         let j = tokio::spawn(m.run(rx));
         until(&q, |r| r.state == fw::State::Ready).await;
         assert_eq!(q.application(p), Some(fw::Application::Conflict));
-        assert_eq!(q.report().stats.writes, 0);
+        assert_eq!(q.report().stats.writes, 1);
+        // Exclusive Add refuses the unclaimed startup row.
         println!("history and local {:?}", q.report());
         stop.send(()).unwrap();
         j.await.unwrap().unwrap();
@@ -247,5 +248,117 @@ fn kernel_lifecycle() {
                 .iter()
                 .any(|r| r.protocol == fw::PROTOCOL)
         );
+    });
+}
+
+pub(super) enum Fault {
+    Reject,
+    LoseAck,
+}
+thread_local! {
+    pub(super) static FAULT:std::cell::Cell<Option<Fault>>=const {std::cell::Cell::new(None)};
+}
+
+#[test]
+#[ignore = "requires disposable t12probe namespace"]
+fn r2_ack() {
+    runtime().block_on(async {
+        let mut l = Linux::connect().unwrap();
+        let index = l.link_named("t12probe").await.unwrap().index;
+        assert_eq!(l.links().await.unwrap().len(), 2);
+        l.set_up(index, true).await.unwrap();
+        l.add_address(
+            index,
+            linux::Prefix::new("192.0.2.1".parse().unwrap(), 24).unwrap(),
+        )
+        .await
+        .unwrap();
+        let (mut w, tx, input) = source();
+        let (_binding, rx) = watch::channel(input);
+        let (writer, t) = create_fib();
+        let (m, q) = Manager::new(rx, NonZeroUsize::MIN, writer, t, open).unwrap();
+        let (stop, rx) = oneshot::channel();
+        let j = tokio::spawn(m.run(rx));
+        signal(&tx, Sync::Ready, 0);
+        until(&q, |r| r.state == State::Ready).await;
+        let p = Prefix::new("0.0.0.0".parse().unwrap(), 0).unwrap();
+        let entry = |ip| Entry {
+            destination: p,
+            source: Source::Static,
+            next_hop: NextHop {
+                gateway: Some(std::net::Ipv4Addr::new(192, 0, 2, ip)),
+                interface: "t12probe".into(),
+                index,
+            },
+        };
+        let mut foreign = path(&entry(10));
+        foreign.protocol = 77;
+        foreign.metric = Some(18);
+        l.add_route(&foreign).await.unwrap();
+        let mut version = 0;
+        macro_rules! drive {
+            ($row:expr,$fault:expr,$expected:expr) => {{
+                FAULT.set($fault);
+                let row: Option<Entry> = $row;
+                if let Some(e) = row {
+                    w.upsert(p, e).unwrap();
+                } else {
+                    w.remove(&p).unwrap();
+                }
+                version += 1;
+                signal(&tx, Sync::Ready, version);
+                until(&q, |r| {
+                    r.state == State::Ready && r.version == Some(version)
+                })
+                .await;
+                let expected: Option<Entry> = $expected;
+                assert_eq!(q.get(p).unwrap().map(|c| c.path), expected);
+                let routes = l.routes(Some(254)).await.unwrap();
+                assert!(routes.contains(&foreign));
+                assert_eq!(
+                    routes
+                        .into_iter()
+                        .filter(|r| r.protocol == PROTOCOL)
+                        .collect::<Vec<_>>(),
+                    expected.as_ref().map(path).into_iter().collect::<Vec<_>>()
+                );
+                println!("step {version} {:?}", q.report());
+            }};
+        }
+        drive!(Some(entry(2)), None, Some(entry(2)));
+        let v = q.table.ordered.version().unwrap();
+        drive!(Some(entry(2)), None, Some(entry(2)));
+        assert_eq!(q.table.ordered.version().unwrap(), v);
+        assert_eq!(q.report().stats.writes, 1);
+        drive!(Some(entry(3)), Some(Fault::Reject), Some(entry(2)));
+        drive!(Some(entry(4)), None, Some(entry(4)));
+        drive!(None, Some(Fault::Reject), Some(entry(4)));
+        drive!(Some(entry(5)), None, Some(entry(5)));
+        drive!(None, None, None);
+        assert_eq!(q.report().stats.dumps, 1);
+        drive!(Some(entry(2)), Some(Fault::LoseAck), Some(entry(2)));
+        drive!(Some(entry(3)), Some(Fault::LoseAck), Some(entry(3)));
+        drive!(None, Some(Fault::LoseAck), None);
+        assert_eq!(q.report().stats.losses, 3);
+        FAULT.set(Some(Fault::LoseAck));
+        w.upsert(p, entry(5)).unwrap();
+        signal(&tx, Sync::Ready, 11);
+        until(&q, |r| r.stats.losses == 4).await;
+        version = 11;
+        drive!(Some(entry(6)), None, Some(entry(6)));
+        l.delete_gateway_path(&path(&entry(6))).await.unwrap();
+        until(&q, |r| {
+            r.stats.losses >= 5 && r.state == State::Ready && r.remaining == 1
+        })
+        .await;
+        assert!(
+            l.routes(Some(254))
+                .await
+                .unwrap()
+                .contains(&path(&entry(6)))
+        );
+        stop.send(()).unwrap();
+        j.await.unwrap().unwrap();
+        assert!(l.routes(Some(254)).await.unwrap().contains(&foreign));
     });
 }

@@ -11,3 +11,6 @@ if [[ ${1:-functional} == functional ]]; then
     runner="CARGO_TARGET_$(rustc -vV | sed -n 's/^host: //p' | tr '[:lower:]-' '[:upper:]_')_RUNNER"
     env "$runner=$PWD/scripts/forwarding-probe.sh" cargo test --locked -p nos-forwarding --lib kernel_lifecycle -- --ignored --nocapture
 fi
+if [[ ${1:-functional} == functional ]]; then
+    bash tools/t30/r2/ack.sh
+fi

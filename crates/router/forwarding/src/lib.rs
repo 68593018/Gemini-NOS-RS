@@ -1,8 +1,8 @@
 #![cfg(target_os = "linux")]
-//! Single-writer IPv4 reconciliation. Notifications invalidate snapshots.
+//! Single-writer IPv4 reconciliation. Managed paths commit on ACK.
 mod kernel;
 pub use kernel::PROTOCOL;
-use kernel::{Owned, Snapshot, path};
+use kernel::{Snapshot, confirmed, path};
 use nos_model_forwarding::{Confirmed, FibTable};
 use nos_model_route::{Entry, Prefix, Source};
 use nos_platform::{
@@ -13,10 +13,15 @@ use nos_platform::{
     linux::{self, Events, Linux},
 };
 use nos_route::{Status, Sync};
-use std::{collections::BTreeMap, num::NonZeroUsize, sync::Arc, time::Duration};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    num::NonZeroUsize,
+    sync::Arc,
+    time::Duration,
+};
 use tokio::{
     sync::{oneshot, watch},
-    time::{sleep, timeout},
+    time::sleep,
 };
 
 #[derive(Clone)]
@@ -158,8 +163,6 @@ impl From<linux::Error> for Error {
         Self::Linux(e)
     }
 }
-type Fib = BTreeMap<Prefix, Confirmed>;
-type Rib = BTreeMap<Prefix, Entry>;
 type Open = fn() -> linux::Result<(Linux, Events)>;
 pub struct Manager {
     inputs: watch::Receiver<Input>,
@@ -168,8 +171,11 @@ pub struct Manager {
     open: Open,
     tx: watch::Sender<Report>,
     report: Report,
-    published: Fib,
-    owned: Owned,
+    fib: FibReader,
+    retry: BTreeSet<Prefix>,
+    // Only populated during loss/shutdown, while the live FIB is invalid.
+    recovery: Vec<Confirmed>,
+    uncertain: Option<Entry>,
 }
 impl Manager {
     pub fn new(
@@ -180,10 +186,10 @@ impl Manager {
         open: Open,
     ) -> Result<(Self, Query), Error> {
         let (tx, rx) = watch::channel(Report::default());
-        let mut published = Fib::new();
-        table.ordered.with_all(|p, e| {
-            published.insert(*p, e.clone());
-        })?;
+        let mut stale = vec![];
+        table
+            .ordered
+            .with_all(|p, _| stale.push(Mutation::Remove(*p)))?;
         let mut m = Self {
             inputs,
             capacity,
@@ -191,32 +197,27 @@ impl Manager {
             open,
             tx,
             report: Report::default(),
-            published,
-            owned: Owned::new(),
+            fib: table.clone(),
+            retry: BTreeSet::new(),
+            recovery: vec![],
+            uncertain: None,
         };
-        m.publish(Fib::new())?;
+        m.publish(stale)?;
         Ok((m, Query { table, rx }))
     }
-    fn publish(&mut self, fib: Fib) -> Result<(), Error> {
-        let mut ops = vec![];
-        for p in self.published.keys().filter(|p| !fib.contains_key(*p)) {
-            ops.push(Mutation::Remove(*p))
-        }
-        for (p, e) in &fib {
-            if self.published.get(p) != Some(e) {
-                ops.push(Mutation::Upsert(*p, e.clone()))
-            }
-        }
+    fn publish(&mut self, ops: Vec<Mutation<Prefix, Confirmed>>) -> Result<(), Error> {
         if !ops.is_empty() {
             self.writer.apply_batch(ops)?;
         }
-        self.published = fib;
         Ok(())
     }
     fn notify(&mut self, state: State) {
         self.report.state = state;
-        self.report.remaining = self.owned.len();
-        self.tx.send_replace(self.report.clone());
+        self.tx.send_modify(|r| {
+            let apps = std::mem::take(&mut r.applications);
+            *r = self.report.clone();
+            r.applications = apps;
+        });
     }
     pub async fn run(mut self, mut stop: oneshot::Receiver<()>) -> Result<(), Error> {
         let mut delay = 100;
@@ -227,12 +228,12 @@ impl Manager {
                     self.report.stats.losses += 1;
                     self.report.last_loss = Some(e.to_string());
                     if self.report.stats.passes != passes {
-                        delay = 100;
+                        delay = 0;
                     }
                     self.invalidate()?;
                     self.notify(State::Lost(e.to_string()));
                     tokio::select! {_= &mut stop=>break,_=sleep(Duration::from_millis(delay))=>{}}
-                    delay = (delay * 2).min(2000);
+                    delay = (delay * 2).clamp(100, 2000);
                 }
                 Ok(()) => break,
                 Err(e) => return Err(e),
@@ -248,239 +249,395 @@ impl Manager {
         result
     }
     fn invalidate(&mut self) -> Result<(), Error> {
-        self.report.applications = Arc::default();
         self.report.version = None;
-        self.publish(Fib::new())
+        self.tx.send_modify(|r| r.applications = Arc::default());
+        let mut ops = vec![];
+        self.fib.ordered.with_all(|p, c| {
+            if c.path.source == Source::Static {
+                self.recovery.push(c.clone());
+            }
+            ops.push(Mutation::Remove(*p));
+        })?;
+        self.publish(ops)
     }
+
+    // A dump can validate an earlier ACK or an in-flight request. Never
+    // infer ownership of unrelated rows (including identical startup rows).
+    fn verify(&mut self, s: &Snapshot) {
+        self.recovery.retain(|c| s.matches(&c.path));
+        if let Some(e) = self.uncertain.take().filter(|e| s.matches(e)) {
+            self.recovery
+                .retain(|c| c.path.destination != e.destination);
+            self.recovery.push(confirmed(e));
+        }
+        self.report.remaining = self.recovery.len();
+    }
+
     async fn cleanup(&mut self) -> Result<(), Error> {
-        if self.owned.is_empty() {
+        if self.recovery.is_empty() && self.uncertain.is_none() {
             return Ok(());
         }
         let (mut l, _events) = (self.open)()?;
-        Snapshot::read(&mut l, &mut self.report.stats)
-            .await?
-            .retain(&mut self.owned);
+        let snapshot = Snapshot::read(&mut l, &mut self.report.stats).await?;
+        self.verify(&snapshot);
         let mut failed = BTreeMap::new();
-        for (p, (r, _)) in &self.owned {
+        for c in &self.recovery {
             self.report.stats.writes += 1;
-            if let Err(e) = l.delete_gateway_path(r).await {
-                failed.insert(*p, e.to_string());
+            if let Err(e) = l.delete_gateway_path(&path(&c.path)).await {
+                failed.insert(c.path.destination, e.to_string());
             }
         }
         self.report.withdrawals = Arc::new(failed);
-        Snapshot::read(&mut l, &mut self.report.stats)
-            .await?
-            .retain(&mut self.owned);
-        if !self.owned.is_empty() {
+        let snapshot = Snapshot::read(&mut l, &mut self.report.stats).await?;
+        self.verify(&snapshot);
+        if !self.recovery.is_empty() {
             return Err(Error::Cleanup);
         }
         Ok(())
     }
+
+    fn event(&mut self, event: linux::Event, dirty: &mut Dirty) -> Result<(), Error> {
+        self.report.stats.events += 1;
+        let deleted = matches!(event, linux::Event::RouteDeleted(_));
+        let r = match event {
+            linux::Event::RouteDeleted(r) | linux::Event::RouteUpsert(r) if r.table == 254 => r,
+            _ => return Ok(()),
+        };
+        let p =
+            Prefix::new(r.destination.ip, r.destination.length()).map_err(linux::Error::Invalid)?;
+        if r.metric == Some(4242) {
+            let managed = self.fib.ordered.with_entry(&p, |c| {
+                c.filter(|c| c.path.source == Source::Static)
+                    .map(|c| path(&c.path))
+            })?;
+            if managed.is_some_and(|old| if deleted { old == r } else { old != r }) {
+                return Err(linux::Error::Resync(format!("managed path changed {p:?}")).into());
+            }
+            if deleted && self.retry.contains(&p) {
+                dirty.keys.insert(p);
+            }
+        }
+        if r.protocol == 2 && r.gateway.is_none() {
+            dirty.connected.insert(p);
+            dirty.keys.insert(p);
+        }
+        Ok(())
+    }
+
     async fn drive(&mut self, stop: &mut oneshot::Receiver<()>) -> Result<(), Error> {
         let (mut l, mut events) = (self.open)()?;
+        let initial = Snapshot::read(&mut l, &mut self.report.stats).await?;
+        self.verify(&initial);
+        drop(initial);
+        let restored = self
+            .recovery
+            .drain(..)
+            .map(|c| Mutation::Upsert(c.path.destination, c))
+            .collect();
+        self.publish(restored)?;
         let mut replace = true;
+        let mut retry_at = tokio::time::Instant::now() + Duration::from_secs(2);
         loop {
             let mut input = self.inputs.borrow_and_update().clone();
             let mut sub = input.table.ordered().subscribe(self.capacity)?;
             let mut closed = false;
+            let mut dirty = Dirty::default();
+            let mut version = sub.resync(|p, _| {
+                dirty.keys.insert(*p);
+            })?;
+            self.full(&mut dirty)?;
+            let mut withdrawn = false;
             loop {
                 if stop.try_recv() != Err(oneshot::error::TryRecvError::Empty) {
                     return Ok(());
+                }
+                if matches!(self.inputs.has_changed(), Ok(true)) {
+                    break;
                 }
                 let report = input.status.snapshot();
                 closed |= input.status.closed();
                 let sync = if closed { Sync::Stopped } else { report.sync };
                 self.report.route = sync.clone();
-                let mut rib = Rib::new();
-                let version = sub.resync(|p, e| {
-                    rib.insert(*p, e.clone());
-                })?;
                 let ready = sync == Sync::Ready;
-                if !ready {
-                    rib.clear();
+                let hold = matches!(sync, Sync::Computing | Sync::Starting);
+                if ready && withdrawn {
+                    version = sub.resync(|p, _| {
+                        dirty.keys.insert(*p);
+                    })?;
+                    self.full(&mut dirty)?;
+                    withdrawn = false;
                 }
-                if ready && version != report.rib_version {
-                    self.report.version = None;
-                    self.notify(State::Waiting);
-                } else {
-                    let hold = matches!(sync, Sync::Computing | Sync::Starting);
-                    let binding = self.inputs.clone();
-                    let valid = || {
-                        if matches!(binding.has_changed(), Ok(true)) {
-                            return false;
-                        }
-                        if closed {
-                            return true;
-                        }
-                        let now = input.status.current();
-                        !input.status.closed()
-                            && now.sync == sync
-                            && (!ready
-                                || (now.rib_version == version
-                                    && input.table.ordered().version() == Ok(version)))
-                    };
+                let binding = self.inputs.clone();
+                let valid = || {
+                    !matches!(binding.has_changed(), Ok(true))
+                        && (closed
+                            || (!input.status.closed()
+                                && input.status.current().sync == sync
+                                && (!ready
+                                    || (version == input.status.current().rib_version
+                                        && input.table.ordered().version() == Ok(version)))))
+                };
+                self.report.version = None;
+                if !hold && valid() {
+                    if !ready && !withdrawn {
+                        self.full(&mut dirty)?;
+                        withdrawn = true;
+                    }
                     self.report.version = ready.then_some(version);
-                    self.notify(State::Reconciling);
-                    if !self.reconcile(&mut l, &rib, hold, valid, stop).await? {
-                        if stop.is_terminated() {
-                            return Ok(());
+                    if !dirty.keys.is_empty() {
+                        self.notify(State::Reconciling);
+                        let mut snapshot = None;
+                        while !dirty.keys.is_empty() {
+                            if stop.try_recv() != Err(oneshot::error::TryRecvError::Empty) {
+                                return Ok(());
+                            }
+                            if !valid() {
+                                break;
+                            }
+                            self.chunk(
+                                &mut l,
+                                ready.then_some(&input.table),
+                                &mut dirty,
+                                &mut snapshot,
+                            )
+                            .await?;
+                            // Bound multicast backlog during long serial ACK runs.
+                            for _ in 0..128 {
+                                tokio::select! {biased;
+                                    event=events.recv()=>{self.event(event?,&mut dirty)?;if !dirty.connected.is_empty(){snapshot=None;}},
+                                    _=std::future::ready(())=>break
+                                }
+                            }
                         }
-                        if matches!(self.inputs.has_changed(), Ok(true)) {
-                            break;
+                        if !dirty.keys.is_empty() {
+                            continue;
                         }
+                        self.report.stats.passes += 1;
+                    }
+                    if !valid() {
                         continue;
                     }
                     self.notify(if ready { State::Ready } else { State::Waiting });
+                } else {
+                    self.notify(State::Waiting);
                 }
                 tokio::select! {
                     biased;
-                    _ = &mut *stop => return Ok(()),
-                    r = self.inputs.changed(), if replace => {
-                        if r.is_ok() { break }
-                        replace = false;
-                    }
-                    change = sub.next(), if !closed => match change? {
-                        SubscriptionUpdate::Closed => closed = true,
-                        SubscriptionUpdate::ResyncRequired => self.report.stats.overflows += 1,
-                        SubscriptionUpdate::Changes { .. } => {}
-                    },
-                    live = input.status.changed(), if !closed => closed = !live,
-                    e = events.recv() => {
-                        e?;
-                        self.report.stats.events += 1;
-                        // Drain bursts, including echoes of our own changes.
-                        let drain = async {
-                            loop {
-                                match events.recv().await {
-                                    Ok(_) => self.report.stats.events += 1,
-                                    Err(e) => break e,
-                                }
-                            }
-                        };
-                        if let Ok(err) = timeout(Duration::from_millis(3), drain).await {
-                            return Err(err.into());
+                    _=&mut *stop=>return Ok(()),
+                    r=self.inputs.changed(),if replace=>{if r.is_ok(){break}replace=false;}
+                    change=sub.next(),if !closed=>match change?{
+                        SubscriptionUpdate::Closed=>closed=true,
+                        SubscriptionUpdate::ResyncRequired=>{
+                            self.report.stats.overflows+=1;
+                            version=sub.resync(|p,_|{dirty.keys.insert(*p);})?;
+                            self.full(&mut dirty)?;
                         }
-                    }
-                    _ = sleep(Duration::from_secs(2)) => {}
+                        SubscriptionUpdate::Changes{keys,version:v}=>{version=v;dirty.keys.extend(keys);}
+                    },
+                    live=input.status.changed(),if !closed=>closed = !live,
+                    event=events.recv()=>self.event(event?,&mut dirty)?,
+                    _ = tokio::time::sleep_until(retry_at), if !self.retry.is_empty() => {
+                        dirty.keys.extend(&self.retry);
+                        retry_at=tokio::time::Instant::now()+Duration::from_secs(2);
+                    },
                 }
             }
         }
     }
-    async fn reconcile(
+
+    fn full(&self, d: &mut Dirty) -> Result<(), Error> {
+        self.fib.ordered.with_all(|p, _| {
+            d.keys.insert(*p);
+        })?;
+        d.keys.extend(&self.retry);
+        d.keys.extend(self.tx.borrow().applications.keys());
+        Ok(())
+    }
+    async fn chunk(
         &mut self,
         l: &mut Linux,
-        rib: &Rib,
-        hold: bool,
-        valid: impl Fn() -> bool,
-        stop: &mut oneshot::Receiver<()>,
-    ) -> Result<bool, Error> {
-        let mut s = Snapshot::read(l, &mut self.report.stats).await?;
-        s.retain(&mut self.owned);
-        let mut live = self.published.clone();
-        live.retain(|_, c| s.confirm(&c.path, &self.owned).is_ok());
-        self.publish(live)?;
-        if !valid() {
-            return Ok(false);
-        }
-        if hold {
-            Arc::make_mut(&mut self.report.applications)
-                .retain(|p, _| self.published.contains_key(p));
-            return Ok(true);
-        }
-        let mut applications = BTreeMap::new();
-        let mut withdrawn = BTreeMap::new();
-        let before = self.report.stats.writes;
-        for (p, e) in rib {
-            applications.insert(
-                *p,
-                if self.published.get(p).is_some_and(|c| c.path == *e) {
-                    Application::Installed
-                } else {
-                    Application::Pending
-                },
-            );
-        }
-        self.report.applications = Arc::new(applications.clone());
-        self.notify(State::Reconciling);
-        // REPLACE cannot compare the old owner. Use exact delete + EXCL in a
-        // namespace shared with other writers, accepting a short forwarding gap.
-        for (p, (old, _)) in self.owned.clone() {
-            if rib.get(&p).is_some_and(|e| {
-                e.source == Source::Static && path(e) == old && !s.foreign(&p, &self.owned)
-            }) {
-                continue;
-            }
-            if !valid() || stop.try_recv() != Err(oneshot::error::TryRecvError::Empty) {
-                return Ok(false);
-            }
-            self.report.stats.writes += 1;
-            match l.delete_gateway_path(&old).await {
-                Ok(()) => {
-                    self.owned.remove(&p);
-                    if self.published.remove(&p).is_some() {
-                        self.writer.remove(&p)?;
+        rib: Option<&nos_route::RibReader>,
+        dirty: &mut Dirty,
+        snapshot: &mut Option<Snapshot>,
+    ) -> Result<(), Error> {
+        let mut ops = vec![];
+        let mut outcomes = vec![];
+        let mut loss = None;
+        for _ in 0..64 {
+            let Some(p) = dirty.keys.pop_first() else {
+                break;
+            };
+            let refresh = dirty.connected.remove(&p);
+            let desired = match rib {
+                Some(r) => r.ordered().with_entry(&p, |e| e.cloned())?,
+                None => None,
+            };
+            let old = self.fib.ordered.with_entry(&p, |c| c.cloned())?;
+            let op = operation(desired.as_ref(), old.as_ref());
+            let connected = desired
+                .as_ref()
+                .is_some_and(|e| e.source == Source::Connected);
+            let mut next = old.clone();
+            let mut result = desired.as_ref().map(|_| Application::Installed);
+            self.retry.remove(&p);
+            Arc::make_mut(&mut self.report.withdrawals).remove(&p);
+            if let Some(op) = op {
+                self.report.stats.writes += 1;
+                #[cfg(test)]
+                let injected = lifecycle::FAULT.take();
+                #[cfg(test)]
+                let reply = match injected {
+                    Some(lifecycle::Fault::Reject) => Err(linux::Error::Permission(1)),
+                    Some(lifecycle::Fault::LoseAck) => op
+                        .send(l)
+                        .await
+                        .and(Err(linux::Error::Resync("injected ACK loss".into()))),
+                    None => op.send(l).await,
+                };
+                #[cfg(not(test))]
+                let reply = op.send(l).await;
+                match reply {
+                    Ok(()) => {
+                        match op {
+                            Operation::Add(_) => self.report.remaining += 1,
+                            Operation::Delete(_) => self.report.remaining -= 1,
+                            Operation::Replace(_) => {}
+                        }
+                        next = desired
+                            .clone()
+                            .filter(|e| e.source == Source::Static)
+                            .map(confirmed);
                     }
-                    if let Some(rows) = s.rows.get_mut(&p) {
-                        rows.retain(|r| r != &old)
+                    Err(e) if unknown(&e) => {
+                        if !matches!(op, Operation::Delete(_)) {
+                            self.uncertain = desired;
+                        }
+                        loss = Some(e);
+                        break;
+                    }
+                    Err(e) => {
+                        self.report.stats.rejected += 1;
+                        if matches!(e, linux::Error::NotFound(_))
+                            && !matches!(op, Operation::Add(_))
+                        {
+                            loss = Some(linux::Error::Resync(format!("old path missing: {e}")));
+                            break;
+                        }
+                        self.retry.insert(p);
+                        if matches!(op, Operation::Delete(_)) {
+                            Arc::make_mut(&mut self.report.withdrawals).insert(p, e.to_string());
+                        }
+                        result = desired.as_ref().map(|_| {
+                            if matches!(e, linux::Error::Exists(_)) {
+                                Application::Conflict
+                            } else {
+                                Application::Failed(e.to_string())
+                            }
+                        });
+                        if old
+                            .as_ref()
+                            .is_some_and(|c| c.path.source == Source::Connected)
+                        {
+                            next = None;
+                        }
                     }
                 }
-                Err(e) => {
-                    self.report.stats.rejected += 1;
-                    withdrawn.insert(p, e.to_string());
-                }
+            } else if desired.is_none() {
+                next = None;
             }
-        }
-        for (p, e) in rib {
-            if e.source != Source::Static
-                || self.owned.contains_key(p)
-                || !s.active(e)
-                || s.foreign(p, &self.owned)
+            if connected
+                && !self.retry.contains(&p)
+                && (refresh || next.as_ref().map(|c| &c.path) != desired.as_ref())
             {
-                continue;
-            }
-            if !valid() || stop.try_recv() != Err(oneshot::error::TryRecvError::Empty) {
-                return Ok(false);
-            }
-            let r = path(e);
-            self.report.stats.writes += 1;
-            match l.add_route(&r).await {
-                Ok(()) => {
-                    self.owned.insert(*p, (r, e.next_hop.interface.clone()));
+                if snapshot.is_none() {
+                    match Snapshot::read(l, &mut self.report.stats).await {
+                        Ok(s) => *snapshot = Some(s),
+                        Err(e) => {
+                            loss = Some(e);
+                            if next != old {
+                                ops.push(Mutation::Remove(p));
+                            }
+                            break;
+                        }
+                    }
                 }
-                Err(err) => {
-                    self.report.stats.rejected += 1;
-                    applications.insert(*p, Application::Failed(err.to_string()));
-                }
+                next = match snapshot
+                    .as_ref()
+                    .unwrap()
+                    .connected(desired.as_ref().unwrap())
+                {
+                    Ok(c) => Some(c),
+                    Err(a) => {
+                        result = Some(a);
+                        None
+                    }
+                };
             }
+            if next != old {
+                ops.push(match next {
+                    Some(c) => Mutation::Upsert(p, c),
+                    None => Mutation::Remove(p),
+                });
+            }
+            outcomes.push((p, result));
         }
-        if before != self.report.stats.writes {
-            s = Snapshot::read(l, &mut self.report.stats).await?;
-            s.retain(&mut self.owned);
-        }
-        if !valid() {
-            return Ok(false);
-        }
-        let mut fib = Fib::new();
-        for (p, e) in rib {
-            match s.confirm(e, &self.owned) {
-                Ok(c) => {
-                    fib.insert(*p, c);
-                    applications.insert(*p, Application::Installed);
-                }
-                Err(a) => {
-                    if a == Application::Conflict
-                        || !matches!(applications[p], Application::Failed(_))
-                    {
-                        applications.insert(*p, a);
+        self.publish(ops)?;
+        self.tx.send_modify(|r| {
+            let apps = Arc::make_mut(&mut r.applications);
+            for (p, result) in outcomes {
+                match result {
+                    Some(a) => {
+                        apps.insert(p, a);
+                    }
+                    None => {
+                        apps.remove(&p);
                     }
                 }
             }
+        });
+        if let Some(e) = loss {
+            return Err(e.into());
         }
-        self.publish(fib)?;
-        self.report.applications = Arc::new(applications);
-        self.report.withdrawals = Arc::new(withdrawn);
-        self.report.stats.passes += 1;
-        Ok(true)
+        Ok(())
+    }
+}
+#[derive(Default)]
+struct Dirty {
+    keys: BTreeSet<Prefix>,
+    connected: BTreeSet<Prefix>,
+}
+
+fn unknown(e: &linux::Error) -> bool {
+    matches!(
+        e,
+        linux::Error::Connection(_)
+            | linux::Error::Parse(_)
+            | linux::Error::Io(_)
+            | linux::Error::Resync(_)
+    )
+}
+#[derive(Debug, PartialEq)]
+enum Operation {
+    Add(linux::Route),
+    Replace(linux::Route),
+    Delete(linux::Route),
+}
+fn operation(desired: Option<&Entry>, old: Option<&Confirmed>) -> Option<Operation> {
+    let current = old.map(|c| &c.path).filter(|e| e.source == Source::Static);
+    match (desired.filter(|e| e.source == Source::Static), current) {
+        (Some(e), None) => Some(Operation::Add(path(e))),
+        (None, Some(e)) => Some(Operation::Delete(path(e))),
+        (Some(e), Some(o)) if e != o => Some(Operation::Replace(path(e))),
+        _ => None,
+    }
+}
+impl Operation {
+    async fn send(&self, l: &mut Linux) -> linux::Result<()> {
+        match self {
+            Self::Add(r) => l.add_route(r).await,
+            Self::Delete(r) => l.delete_gateway_path(r).await,
+            Self::Replace(r) => l.replace_gateway_path(r).await,
+        }
     }
 }
 impl Drop for Manager {

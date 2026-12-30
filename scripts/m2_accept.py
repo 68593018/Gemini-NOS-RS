@@ -115,9 +115,9 @@ def exercise(mode):
         udp(lab)
         # Foreign conflict fixture only. No host traffic uses this prefix.
         target = "198.51.100.0/24"
-        lab.ip("r1", f"route add {target} dev link12 metric 18")
+        lab.ip("r1", f"route add {target} dev link12 metric 4242")
         foreign = lab.ip("r1", "route show "+target)
-        assert "metric 18" in foreign
+        assert "metric 4242" in foreign
         lab.cli("r1", EDIT+f"ip route {target} 10.0.12.2\ncommit")
         wait(lambda: target+" Conflict" in lab.cli("r1", "show ip forwarding failures"))
         assert "not found" in lab.cli("r1", "show ip fib "+target)

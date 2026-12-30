@@ -148,8 +148,19 @@ impl Linux {
 }
 
 impl Linux {
-    /// Submit a fully specified delete after a caller's dump. Avoid a second
-    /// full dump per row. Linux matches protocol, priority, gateway and OIF.
+    /// Direct, non-creating replacement. Caller must already control the
+    /// destination/priority in this table. Linux does not compare old owners.
+    pub async fn replace_gateway_path(&mut self, r: &Route) -> Result<()> {
+        if r.gateway.is_none() || r.output.is_none() || r.metric.unwrap_or_default() == 0 {
+            return Err(Error::Invalid(
+                "require gateway, interface and nonzero metric",
+            ));
+        }
+        self.change(Msg::NewRoute(r.message()?), NLM_F_REPLACE)
+            .await
+    }
+
+    /// Exact delete. Linux matches protocol, priority, gateway and OIF.
     pub async fn delete_gateway_path(&mut self, r: &Route) -> Result<()> {
         if r.gateway.is_none() || r.output.is_none() || r.metric.unwrap_or_default() == 0 {
             return Err(Error::Invalid(

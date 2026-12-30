@@ -3,7 +3,6 @@ use linux::Route;
 
 pub const PROTOCOL: u8 = 242;
 const MAIN: u32 = 254;
-pub(super) type Owned = BTreeMap<Prefix, (Route, String)>;
 
 pub(super) fn path(e: &Entry) -> Route {
     let p = e.destination;
@@ -44,56 +43,47 @@ impl Snapshot {
             l.name == e.next_hop.interface && l.admin_up && matches!(l.oper_state, Some(0 | 6))
         })
     }
-    pub fn retain(&self, owned: &mut Owned) {
-        owned.retain(|p, (r, name)| {
-            self.links
-                .get(&r.output.unwrap_or_default())
-                .is_some_and(|l| l.name == *name)
-                && self
-                    .rows
-                    .get(p)
-                    .is_some_and(|rs| rs.iter().filter(|x| x.metric == r.metric).eq([&*r]))
-        });
+    pub fn matches(&self, e: &Entry) -> bool {
+        let r = path(e);
+        self.links
+            .get(&e.next_hop.index)
+            .is_some_and(|l| l.name == e.next_hop.interface)
+            && self
+                .rows
+                .get(&e.destination)
+                .is_some_and(|rs| rs.iter().filter(|x| x.metric == r.metric).eq([&r]))
     }
-    pub fn foreign(&self, p: &Prefix, owned: &Owned) -> bool {
-        self.rows
-            .get(p)
-            .is_some_and(|rs| rs.iter().any(|r| owned.get(p).is_none_or(|(x, _)| x != r)))
-    }
-    pub fn confirm(&self, e: &Entry, owned: &Owned) -> Result<Confirmed, Application> {
-        let p = &e.destination;
-        if e.source == Source::Static && self.foreign(p, owned) {
-            return Err(Application::Conflict);
-        }
+
+    pub fn connected(&self, e: &Entry) -> Result<Confirmed, Application> {
         if !self.active(e) {
             return Err(Application::Failed("output absent, changed or down".into()));
         }
         let rows = self
             .rows
-            .get(p)
+            .get(&e.destination)
             .ok_or_else(|| Application::Failed("missing main route".into()))?;
-        let [r] = rows.as_slice() else {
-            return Err(Application::Conflict);
-        };
-        let ok = match e.source {
-            Source::Static => owned.contains_key(p) && *r == path(e),
-            Source::Connected => {
-                r.supported
-                    && r.protocol == 2
-                    && r.scope == 253
-                    && r.gateway.is_none()
-                    && r.output == Some(e.next_hop.index)
-            }
-        };
-        if !ok {
-            return Err(Application::Conflict);
-        }
+        let mut paths = rows
+            .iter()
+            .filter(|r| r.protocol == 2 && r.scope == 253 && r.gateway.is_none());
+        let r = paths
+            .next()
+            .filter(|r| r.supported && r.output == Some(e.next_hop.index) && paths.next().is_none())
+            .ok_or(Application::Conflict)?;
         Ok(Confirmed {
             path: e.clone(),
             table: r.table,
             protocol: r.protocol,
             metric: r.metric.unwrap_or_default(),
         })
+    }
+}
+
+pub(super) fn confirmed(e: Entry) -> Confirmed {
+    Confirmed {
+        path: e,
+        table: MAIN,
+        protocol: PROTOCOL,
+        metric: 4242,
     }
 }
 
@@ -128,35 +118,30 @@ mod tests {
     #[test]
     fn connected_needs_unique_matching_main_path() {
         let (mut s, e) = fixture();
-        let o = Owned::new();
         let p = e.destination;
-        assert!(s.confirm(&e, &o).is_err());
+        assert!(s.connected(&e).is_err());
         let mut r = path(&e);
         r.scope = 253;
         r.protocol = 2;
         r.metric = None;
         s.rows.insert(p, vec![r.clone()]);
-        assert!(s.confirm(&e, &o).is_ok());
+        assert!(s.connected(&e).is_ok());
         r.output = Some(2);
         s.rows.get_mut(&p).unwrap().push(r.clone());
-        assert_eq!(s.confirm(&e, &o), Err(Application::Conflict));
+        assert_eq!(s.connected(&e), Err(Application::Conflict));
         s.rows.insert(p, vec![r]);
-        assert_eq!(s.confirm(&e, &o), Err(Application::Conflict));
+        assert_eq!(s.connected(&e), Err(Application::Conflict));
     }
     #[test]
-    fn neither_protocol_nor_reused_ifindex_grants_ownership() {
+    fn reused_ifindex_breaks_recovery_match() {
         let (mut s, mut e) = fixture();
         e.source = Source::Static;
         e.next_hop.gateway = Some("192.0.2.1".parse().unwrap());
         let r = path(&e);
         let p = e.destination;
         s.rows.insert(p, vec![r.clone()]);
-        assert!(s.foreign(&p, &Owned::new()));
-        let mut o = Owned::from([(p, (r, "lo".into()))]);
-        s.retain(&mut o);
-        assert!(s.confirm(&e, &o).is_ok());
+        assert!(s.matches(&e));
         s.links.get_mut(&1).unwrap().name = "other".into();
-        s.retain(&mut o);
-        assert!(o.is_empty());
+        assert!(!s.matches(&e));
     }
 }

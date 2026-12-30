@@ -123,12 +123,12 @@ def failure():
         emit(case="kernel_install", report=cli(cmd), kernel=lab.ip(R,"route"))
         lab.ip(R,"route add 10.0.12.0/30 dev link12 scope link")
         wait(lambda: "protocol=242" in cli("show ip fib 198.18.0.0/32"))
-        lab.ip(R,"route add 198.18.0.1/32 dev link12 metric 18")
+        lab.ip(R,"route add 198.18.0.1/32 dev link12 metric 4242")
         cli(EDIT+routes(1,2)+"commit")
         wait(lambda: "198.18.0.1/32 Conflict" in cli(cmd))
         emit(case="foreign", report=cli(cmd), kernel=lab.ip(R,"route"))
         lab.stop(R)
-        assert "metric 18" in lab.ip(R,"route")
+        assert "metric 4242" in lab.ip(R,"route")
 
 
 def ready(lab, n, node=R):
