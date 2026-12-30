@@ -1,0 +1,14 @@
+[
+  {
+    "path": ".github",
+    "blob_href": "https://github.com/68593018/Gemini-NOS-RS/blob/2ced7cdaf12b3c8ddbe5d8d042aba60a551a1c8b/.github",
+    "start_line": 555,
+    "start_column": null,
+    "end_line": 555,
+    "end_column": null,
+    "annotation_level": "failure",
+    "title": "",
+    "message": "Process completed with exit code 1.",
+    "raw_details": ""
+  }
+]
