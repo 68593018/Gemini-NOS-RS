@@ -1,0 +1,11 @@
+PASS rs-t21 8202a49b12ae9fc04c6b9552810aeb4887659f15 52646040669
+PASS main 8202a49b12ae9fc04c6b9552810aeb4887659f15 52648695399
+PASS rs-t22 99ca0aa58401f94e6d082585889c4fa9e769593b 52651402399
+PASS architecture, production delta zero
+PASS cargo test --workspace --locked 134 including 130 historical
+PASS cargo test --workspace --all-features --locked 134 including 130 historical
+PASS cargo test --workspace --release --locked 134 including 130 historical
+PASS cargo test --workspace --all-features --release --locked 134 including 130 historical
+PASS regression, independent builds, compile checks, injected faults, Patricia traces
+PASS both 1800 s runs, source hashes and drain
+PASS four scales, contention, A/B cursor counts, allocation controls

@@ -1,0 +1,16 @@
+0 target/t22-base ord 1000000 forward
+0 target/t22-last ord 1000000 forward
+0 target/t22-base prefix 1000000 forward
+0 target/t22-last prefix 1000000 forward
+1 target/t22-last prefix 1000000 reverse
+1 target/t22-base prefix 1000000 reverse
+1 target/t22-last ord 1000000 reverse
+1 target/t22-base ord 1000000 reverse
+2 target/t22-base ord 1000000 forward
+2 target/t22-last ord 1000000 forward
+2 target/t22-base prefix 1000000 forward
+2 target/t22-last prefix 1000000 forward
+3 target/t22-last prefix 1000000 reverse
+3 target/t22-base prefix 1000000 reverse
+3 target/t22-last ord 1000000 reverse
+3 target/t22-base ord 1000000 reverse

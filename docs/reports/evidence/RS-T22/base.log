@@ -1,0 +1,85 @@
+8202a49b12ae9fc04c6b9552810aeb4887659f15
+## main...origin/main
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               ARM
+Model name:                              Neoverse-N1
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                r3p1
+BogoMIPS:                                50.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+100
+c36910ccbb2f69ed9ba50bcdae3f5f14ddab17a1dec20fa0275df0e896d801d5  crates/platform/src/data/directory.rs
+559fae80e16dd24cc2da7d8a3280e97cf8a3cc4246051700f5659f11206a397c  crates/platform/src/data/mod.rs
+e7792d4a843e6f37976b04bd0688de646c2d6a3fc0885439467c0d6a580315d6  crates/platform/src/data/patricia.rs
+a4650f3ae38678eb9ed7babe1ee5c890e5aa74fdb41a9187257c197f622bd85a  crates/platform/src/data/reader.rs
+5902402f7ada7a8a06a15f26dea7184a7bb57f612871ae651876e66819954b77  crates/platform/src/data/shared.rs
+7543f9edcc8cead0d53e5feb688a4c5eb4b8ef84252b60540112fb68b8467501  crates/platform/src/data/storage.rs
+3b843489273d7a30d0072ae2839783691be3776b955bbfec7be8c4c1d08b1721  crates/platform/src/data/subscription.rs
+272792d9482fe3423f60dc14fcc0acfc784b9f7799fcac0b5b07198cf0481f6b  Cargo.lock
+13c4ae498db48e1c9d06cc62e704d484417b26716cb401ca886995c5b26586f4  docs/reports/evidence/RS-T21/raw.csv
+4f3d469116532da54da113d23aaf8c9636ea81ea247bbf3b056596b36fb4d1ee  docs/reports/evidence/RS-T21/median.csv
+nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+├── nos-contract v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/contract)
+├── serde v1.0.230
+│   └── serde_core v1.0.230
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+└── tokio v1.55.1
+    └── pin-project-lite v0.2.19
+  230 crates/platform/src/data/directory.rs
+  222 crates/platform/src/data/mod.rs
+  256 crates/platform/src/data/patricia.rs
+  322 crates/platform/src/data/reader.rs
+  610 crates/platform/src/data/shared.rs
+  144 crates/platform/src/data/storage.rs
+  470 crates/platform/src/data/subscription.rs
+ 2254 total
+
+ Performance counter stats for 'true':
+
+   <not supported>      cpu-cycles:u                     #      nan GHz  cycles_frequency     
+
+       0.003368701 seconds time elapsed
+
+       0.000827000 seconds user
+       0.000827000 seconds sys
+
+

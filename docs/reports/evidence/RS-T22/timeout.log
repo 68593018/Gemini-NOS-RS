@@ -1,0 +1,207 @@
+./scripts/verify.sh
+Log: target/verification/20261230T005634Z-4gI5TC.log
+Wed Dec 30 00:56:34 UTC 2026
+Linux instance-20261208-1928 7.0.0-1017-oracle #21-Ubuntu SMP PREEMPT Fri Nov 13 03:06:21 UTC 2026 aarch64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+8202a49b12ae9fc04c6b9552810aeb4887659f15
+## rs-t22
+ M .github/workflows/verify.yml
+ M crates/platform/examples/t20-soak.rs
+ M crates/platform/src/data/shared.rs
+ M tools/t21/soak.rs
+?? docs/reports/evidence/RS-T22/
+?? scripts/t22-soak.sh
+?? tools/t22/
+rustc 1.101.0 (4fe83d837 2026-12-22)
+binary: rustc
+commit-hash: 4fe83d837d4fb63f0c49e9bf5c74ea07cb8ced25
+commit-date: 2026-12-22
+host: aarch64-unknown-linux-gnu
+release: 1.101.0
+LLVM version: 23.1.8
+cargo 1.101.0 (6b5fa4792 2026-12-16)
+rustfmt 1.12.0-stable (4fe83d837d 2026-12-22)
+clippy 0.1.101 (4fe83d837d 2026-12-22)
+
+$ python3 scripts/check-workspace.py
+nos-contract lib
+nos-forwarding lib
+   normal nos-model-forwarding required
+   normal nos-model-route required
+   normal nos-platform required
+   normal nos-route required
+   normal tokio required
+   dev nos-interface required
+   dev nos-model-interface required
+   dev nos-route required
+   dev serde required
+nos-interface lib
+   normal nos-model-interface required
+   normal nos-platform required
+   normal tokio required
+nos-management lib
+   normal nos-contract optional
+   normal nos-forwarding optional
+   normal nos-interface optional
+   normal nos-model-interface optional
+   normal nos-model-route optional
+   normal nos-platform optional
+   normal nos-route optional
+   normal serde optional
+   normal serde_json optional
+   normal tokio optional
+   dev nos-model-forwarding required
+nos-model-forwarding lib
+   normal nos-contract required
+   normal nos-model-route required
+nos-model-interface lib
+   normal nos-contract required
+   normal serde required
+nos-model-route lib
+   normal nos-contract required
+   normal serde required
+nos-platform lib
+   normal nos-contract required
+   normal serde required
+   normal serde_json required
+   normal tokio required
+   dev serde required
+   dev tokio required
+   normal rtnetlink optional
+nos-route lib
+   normal nos-model-interface required
+   normal nos-model-route required
+   normal nos-platform required
+   normal tokio required
+nos-router bin
+   normal nos-forwarding required
+   normal nos-interface required
+   normal nos-management required
+   normal nos-model-forwarding required
+   normal nos-model-interface required
+   normal nos-model-route required
+   normal nos-platform required
+   normal nos-route required
+   normal tokio required
+   dev nos-contract required
+   dev serde required
+PASS python3 scripts/check-workspace.py
+
+$ cargo fmt --all -- --check
+PASS cargo fmt --all -- --check
+
+$ cargo check --workspace --all-targets --locked
+    Checking nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Checking nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+    Checking nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+    Checking nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+    Checking nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Checking nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.39s
+PASS cargo check --workspace --all-targets --locked
+
+$ cargo check -p nos-forwarding --locked
+    Checking nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Checking nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+    Checking nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.01s
+PASS cargo check -p nos-forwarding --locked
+
+$ cargo build -p nos-management --features client --bin nos-cli --locked
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+PASS cargo build -p nos-management --features client --bin nos-cli --locked
+
+$ cargo test --locked -p nos-management --features server --lib
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.61s
+     Running unittests src/lib.rs (target/debug/build/nos-management/139d2f98ffc319e3/out/nos_management-139d2f98ffc319e3)
+
+running 2 tests
+test cli::tests::selected_commands_only ... ok
+test server::tests::protect_active_stale_and_replaced_paths ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+PASS cargo test --locked -p nos-management --features server --lib
+
+$ cargo test --locked -p nos-management --features interface --lib
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.47s
+     Running unittests src/lib.rs (target/debug/build/nos-management/a804b2d4f730fef1/out/nos_management-a804b2d4f730fef1)
+
+running 1 test
+test cli::tests::selected_commands_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+PASS cargo test --locked -p nos-management --features interface --lib
+
+$ cargo test --locked -p nos-management --features route --lib
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.90s
+     Running unittests src/lib.rs (target/debug/build/nos-management/881b4ccdcaa59e2b/out/nos_management-881b4ccdcaa59e2b)
+
+running 1 test
+test cli::tests::selected_commands_only ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+PASS cargo test --locked -p nos-management --features route --lib
+
+$ cargo test --locked -p nos-management --features forwarding --lib
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.00s
+     Running unittests src/lib.rs (target/debug/build/nos-management/9ba9b513b1055516/out/nos_management-9ba9b513b1055516)
+
+running 2 tests
+test cli::tests::selected_commands_only ... ok
+test cli::forwarding::tests::separate_application_and_withdrawal_errors ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+PASS cargo test --locked -p nos-management --features forwarding --lib
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+    Checking nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Checking nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+    Checking nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+    Checking nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+    Checking nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Checking nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.91s
+PASS cargo clippy --workspace --all-targets --locked -- -D warnings
+
+$ cargo check --workspace --all-targets --all-features --locked
+    Checking nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Checking nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+    Checking nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+    Checking nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+    Checking nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Checking nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.50s
+PASS cargo check --workspace --all-targets --all-features --locked
+
+$ cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+    Checking nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Checking nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+    Checking nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+    Checking nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+    Checking nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+    Checking nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.59s
+PASS cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+
+$ timeout 180s cargo test --workspace --locked
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+FAIL (124) timeout 180s cargo test --workspace --locked

@@ -23,7 +23,7 @@ def cases():
         for mode in ("ord","prefix"):
             for build in ("base","last"):
                 yield build,mode,1000000
-    elif phase == "load":
+    elif phase in ("load","idle"):
         for n in (1000,10000,100000,1000000):
             for op in ("borrow","copy"):
                 yield "profile","load",n,"sync",op
@@ -54,7 +54,10 @@ def cases():
 with (out/f"{phase}.csv").open("w") as f:
     writer=csv.writer(f,lineterminator="\n")
     for trial in range(4):
-        for build,mode,n,*rest in list(cases())[::(-1 if trial%2 else 1)]:
+        order = -1 if trial%2 else 1
+        if phase=="idle":
+            order *= -1
+        for build,mode,n,*rest in list(cases())[::order]:
             if phase=="repeat" and trial%2:
                 build={"profile":"profile-last","profile-last":"profile"}[build] if rest[0]!="hash" else build
             args=["target/t22-"+build,mode,str(n),*rest,"reverse" if trial%2 else "forward"]

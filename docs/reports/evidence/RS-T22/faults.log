@@ -1,0 +1,49 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.58s
+     Running unittests src/lib.rs (target/debug/build/nos-platform/88f02e449ee3c462/out/nos_platform-88f02e449ee3c462)
+
+running 4 tests
+test data::shared::faults::invalid_order_is_detectable ... ok
+
+thread 'data::shared::faults::invalid_single_and_interrupted_batch' (1870558) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+Key(9, 0) batch=false rows=0 version=0 record=0 wake=1
+
+thread 'data::shared::faults::invalid_single_and_interrupted_batch' (1870558) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+Key(9, 0) batch=true rows=1 version=1 record=0 wake=1
+
+thread 'data::shared::faults::invalid_single_and_interrupted_batch' (1870558) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+Key(1, 1) batch=false rows=0 version=0 record=0 wake=1
+
+thread 'data::shared::faults::invalid_single_and_interrupted_batch' (1870558) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+Key(1, 1) batch=true rows=1 version=1 record=0 wake=1
+
+thread 'data::shared::faults::invalid_single_and_interrupted_batch' (1870558) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+Key(7, 0) batch=false rows=0 version=0 record=0 wake=1
+
+thread 'data::shared::faults::invalid_single_and_interrupted_batch' (1870558) panicked at crates/platform/src/data/patricia.rs:201:9:
+noncanonical prefix
+Key(7, 0) batch=true rows=1 version=1 record=0 wake=1
+test data::shared::faults::invalid_single_and_interrupted_batch ... ok
+
+thread 'data::shared::faults::unwinding_tasks_and_callback_isolation' (1870560) panicked at crates/platform/src/data/../../../../tools/t22/faults.rs:142:75:
+reader
+
+thread 'data::shared::faults::unwinding_tasks_and_callback_isolation' (1870560) panicked at crates/platform/src/data/../../../../tools/t22/faults.rs:155:21:
+outside write lock
+test data::shared::faults::ingress ... ok
+
+thread 'data::shared::faults::unwinding_tasks_and_callback_isolation' (1870560) panicked at crates/platform/src/data/../../../../tools/t22/faults.rs:142:75:
+reader
+
+thread 'data::shared::faults::unwinding_tasks_and_callback_isolation' (1870560) panicked at crates/platform/src/data/../../../../tools/t22/faults.rs:112:9:
+comparison
+test data::shared::faults::unwinding_tasks_and_callback_isolation ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.01s
+

@@ -1,0 +1,346 @@
+   Compiling nos-platform v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/platform)
+   Compiling nos-route v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/route)
+   Compiling nos-interface v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/network/interface)
+   Compiling nos-forwarding v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/router/forwarding)
+   Compiling nos-management v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/crates/syscomp/management)
+   Compiling nos-router v0.1.0 (/home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/products/router)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 35s
+     Running unittests src/lib.rs (target/debug/build/nos-contract/b68c85f53a3cd53b/out/nos_contract-b68c85f53a3cd53b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nos-forwarding/b9a70b9dcc4446b5/out/nos_forwarding-b9a70b9dcc4446b5)
+
+running 4 tests
+test kernel::tests::connected_needs_unique_matching_main_path ... ok
+test kernel::tests::neither_protocol_nor_reused_ifindex_grants_ownership ... ok
+test lifecycle::kernel_lifecycle ... ignored, requires disposable t12probe namespace
+test lifecycle::empty_rib_validity_reconnect_and_abort ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running unittests src/lib.rs (target/debug/build/nos-interface/652611d421fc85f0/out/nos_interface-652611d421fc85f0)
+
+running 2 tests
+test reconcile::tests::admin_is_independent_of_oper ... ok
+test reconcile::tests::duplicate_events_do_not_republish_or_transfer_ownership ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nos-management/ce6f5554d647c9bd/out/nos_management-ce6f5554d647c9bd)
+
+running 2 tests
+test cli::forwarding::tests::separate_application_and_withdrawal_errors ... ok
+test cli::tests::selected_commands_only ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nos-model-forwarding/53d1d445658b2d48/out/nos_model_forwarding-53d1d445658b2d48)
+
+running 1 test
+test tests::confirmed_path_uses_rib_types ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nos-model-interface/b5ca220124c43672/out/nos_model_interface-b5ca220124c43672)
+
+running 2 tests
+test tests::names_and_mtu ... ok
+test tests::unicast_unique_per_link ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nos-model-route/4512ba68746b39b4/out/nos_model_route-4512ba68746b39b4)
+
+running 2 tests
+test tests::canonical_and_length ... ok
+test tests::gateway_validation_and_normalized_duplicates ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/nos-platform/95dbd399de44f7e6/out/nos_platform-95dbd399de44f7e6)
+
+running 26 tests
+test config::persistence::tests::lossy_serialization_never_replaces_startup ... ok
+test config::persistence::tests::overlapping_saves_choose_snapshot_under_save_lock ... ok
+test config::persistence::tests::every_save_stage_and_directory_uncertainty ... ok
+
+running 1 test
+test config::persistence::tests::process_exit_before_rename_leaves_only_untrusted_temp ... ok
+test config::persistence::tests::startup_default_save_commit_rollback_and_restart ... ok
+test config::persistence::tests::reject_corruption_incompatible_invalid_and_handle_exhaustion ... ok
+test data::patricia::check::all_lengths_and_compression ... ok
+test data::patricia::check::differential_v4 ... ok
+test data::patricia::check::logical_changes_only_and_independent_instances ... ok
+test data::patricia::check::million_visits ... ignored, release measurement
+test data::patricia::check::route_examples_and_equal_bounds ... ok
+test data::patricia::check::views_and_live_subtree ... ok
+test data::patricia::check::wrap_and_cancel ... ok
+test data::shared::batch_tests::locks_registration_notifications_and_mid_batch_wrap ... ok
+test data::shared::public_wrap::btree_single_and_mid_batch_wrap ... ok
+test data::shared::public_wrap::erased_subscribers_recover_after_single_and_mid_batch_wrap ... ok
+test data::shared::tests::conditional_writes_exclude_readers_during_check_and_change ... ok
+test data::shared::version_tests::version_wrap_requires_full_sync ... ok
+test data::subscription::tests::dropped_subscribers_release_pending_keys_and_registry_entries ... ok
+test linux::tests::cancelled_dump_requires_new_socket ... ok
+test linux::tests::interrupted_or_truncated_dump_returns_no_partial_data ... ok
+test linux::tests::no_runtime_is_an_error ... ok
+test linux::tests::prefix_boundaries ... ok
+test linux::tests::unrepresented_paths_cannot_be_written ... ok
+test tests::version_includes_cargo_release_components ... ok
+test data::patricia::check::differential_v6 ... ok
+
+test result: ok. 25 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 12.65s
+
+     Running tests/batch.rs (target/debug/build/nos-platform/6cb813675861c6fd/out/batch-6cb813675861c6fd)
+
+running 7 tests
+test explicit_suppression_preserves_original_and_plain_upsert_still_changes ... ok
+test independent_tokio_consumers_and_slow_overflow ... ok
+test mixed_results_borrow_non_clone_and_scan ... ok
+test panic_wakes_waiter_and_drops_unexecuted_inputs ... ok
+test readers_registration_and_resync_during_batch ... ok
+test resync_holding_read_lock_then_batch_wakes_after_unlock ... ok
+test million_exact_values ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.25s
+
+     Running tests/btree.rs (target/debug/build/nos-platform/bff991ccae19de75/out/btree-bff991ccae19de75)
+
+running 8 tests
+test borrowed_storage_returns_old_values ... ok
+test coexistence_and_same_spec_cross_instance_isolation ... ok
+test generic_and_public_readers_share_existing_contract ... ok
+test differential_batches_versions_sets_and_snapshots ... ok
+test native_trait_and_public_ranges_match_predicate ... ok
+test pages_are_live_and_bounded ... ok
+test unsupported_capabilities_fail_before_start ... ok
+test million_tail_uses_index ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+
+     Running tests/capabilities.rs (target/debug/build/nos-platform/1487ed6874adc548/out/capabilities-1487ed6874adc548)
+
+running 4 tests
+test combined_backend_exposes_same_data_and_version ... ok
+test capabilities_are_not_inferred_or_emulated ... ok
+test ordered_range_seek_next_deleted_cursor_and_gaps ... ok
+test independent_prefix_family_bounds_and_matches ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/config.rs (target/debug/build/nos-platform/fbff18ad848ef4a8/out/config-fbff18ad848ef4a8)
+
+running 7 tests
+test closing_wakes_already_waiting_consumer ... ok
+test initial_candidate_cancel_commit_and_foreign_identity ... ok
+test latest_cancel_rollback_close_and_release ... ok
+test publication_during_validation_rejects_stale_candidate ... ok
+test rollback_revalidates_before_publishing ... ok
+test validation_and_conflict_leave_running_and_watch_unchanged ... ok
+test concurrent_readers_only_see_complete_revisions ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+     Running tests/config_dataflow.rs (target/debug/build/nos-platform/90c29f201ed60446/out/config_dataflow-90c29f201ed60446)
+
+running 1 test
+test successful_commit_precedes_business_and_public_state ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/contracts.rs (target/debug/build/nos-platform/7d33956c1f4587ce/out/contracts-7d33956c1f4587ce)
+
+running 1 test
+test legacy_and_contract_paths_are_interchangeable ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/public_tables.rs (target/debug/build/nos-platform/ff11512bb281e34c/out/public_tables-ff11512bb281e34c)
+
+running 7 tests
+test actual_wake_cancel_and_writer_drop ... ok
+test last_subscription_owns_non_clone_values_without_writer ... ok
+test partial_and_simultaneous_overflow_independent_acknowledgements ... ok
+test racing_batch_read_resync_and_drop ... ok
+test registration_errors_aggregated_and_private_table_invisible ... ok
+test same_spec_isolated_even_after_drop ... ok
+test differential_single_batch_hot_reject_overflow_resync_close ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+     Running tests/registration.rs (target/debug/build/nos-platform/a50c909619bf477b/out/registration-a50c909619bf477b)
+
+running 5 tests
+test full_slot_duplicate_new_key_and_recovery ... ok
+test detached_view_and_following_changes_cover_deletions ... ok
+test newer_window_does_not_prove_absence_in_an_older_window ... ok
+test repeated_cycles_keep_first_key_and_last_delete_and_detect_a_new_tail ... ok
+test owned_key_one_hash_and_no_duplicate_replacement ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/shared_table.rs (target/debug/build/nos-platform/f56d66517395262c/out/shared_table-f56d66517395262c)
+
+running 8 tests
+test existing_non_clone_entries_are_borrowed_from_one_table ... ok
+test last_handle_releases_each_table_independently ... ok
+test read_panic_releases_without_poisoning ... ok
+test simultaneous_readers_and_independent_tables ... ok
+test racing_reads_and_writer_transfer ... ok
+test write_panic_poisons_only_its_table ... ok
+test writes_keep_table_semantics ... ok
+test three_readers_check_every_one_of_100000_entries ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+
+     Running tests/subscription.rs (target/debug/build/nos-platform/948d0a88edfc2e3a/out/subscription-948d0a88edfc2e3a)
+
+running 10 tests
+test cancel_before_and_after_wakeup_then_wait_again ... ok
+test concurrent_writes_while_consuming_detached_batch ... ok
+test independent_consumers_coalesce_and_read_latest_non_clone_values ... ok
+test independent_versions_and_close_after_drain_or_resync ... ok
+test overflow_is_local_sticky_and_recoverable ... ok
+test registration_gap_and_sync_races_preserve_final_state ... ok
+test successful_and_rejected_writes_have_exact_versions ... ok
+test tokio_waiter_wakes_to_overflow_not_an_event_count ... ok
+test write_panic_wakes_waiters_and_invalidates_pending_changes ... ok
+test hundred_thousand_keys_converge ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+
+     Running tests/table.rs (target/debug/build/nos-platform/98bfed534ddf57bb/out/table-98bfed534ddf57bb)
+
+running 9 tests
+test conditional_writes_preserve_original_on_failure ... ok
+test empty_and_missing ... ok
+test drop_follows_ownership ... ok
+test independent_models_and_instances ... ok
+test interchangeable_storage_without_hash_or_default ... ok
+test iteration_matches_contents_in_any_order ... ok
+test non_clone_entry_is_borrowed_in_place ... ok
+test upsert_and_remove_return_owned_entries ... ok
+test hundred_thousand_entries ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.23s
+
+     Running unittests src/lib.rs (target/debug/build/nos-route/c9eadab094d7deea/out/nos_route-c9eadab094d7deea)
+
+running 3 tests
+test select::tests::direct_longest_match_and_point_to_point ... ok
+test select::tests::unusable_and_unknown_oper ... ok
+test select::tests::ambiguous_local_broadcast_and_network ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/nos-router/39f3677bc1e33cd4/out/nos_router-39f3677bc1e33cd4)
+
+running 3 tests
+test args::tests::runtime_modes ... ok
+test tests::drain_rejects_live_task ... ok
+test tests::join_precedes_scheduler_release ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/identity.rs (target/debug/build/nos-router/838e10f124bcf03b/out/identity-838e10f124bcf03b)
+
+running 1 test
+test router_prints_identity_and_exits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running tests/model.rs (target/debug/build/nos-router/b88721c1dca5d88f/out/model-b88721c1dca5d88f)
+
+running 1 test
+test model_contracts_work_with_platform ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/runtime_data.rs (target/debug/build/nos-router/23449401753948f3/out/runtime_data-23449401753948f3)
+
+running 1 test
+test single_writer_four_readers ... ignored, release runtime measurement, set NOS_BENCH_MODE
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_forwarding
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_interface
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_management
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_model_forwarding
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_model_interface
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_model_route
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests nos_platform
+
+running 4 tests
+test crates/platform/src/data/shared.rs - data::shared::share_table (line 32) ... ok
+test crates/platform/src/data/mod.rs - data (line 3) ... ok
+test crates/platform/src/data/subscription.rs - data::subscription::ReadHandle<S,B>::subscribe (line 251) ... ok
+test crates/platform/src/lib.rs - VERSION (line 8) ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 14 tests
+test crates/platform/src/config/mod.rs - config::Snapshot<C>::value (line 25) - compile fail ... ok
+test crates/platform/src/config/mod.rs - config::Transaction<C>::edit (line 49) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 51) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 42) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 60) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 69) - compile fail ... ok
+test crates/platform/src/data/mod.rs - data::Table (line 79) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 62) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 55) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle (line 69) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entries (line 122) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::ReadHandle<S,B>::with_entry (line 103) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 191) - compile fail ... ok
+test crates/platform/src/data/shared.rs - data::shared::WriteHandle (line 198) - compile fail ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
+
+all doctests ran in 6.50s; merged doctests compilation took 4.43s
+   Doc-tests nos_route
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,3 @@
+python3 scripts/check-management.py /home/ubuntu/work/wsl-agy-workspace/Gemini-NOS-RS/docs/reports/evidence/RS-T22/management.log
+functional
+PASS functional

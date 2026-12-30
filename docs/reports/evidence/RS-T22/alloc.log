@@ -1,0 +1,62 @@
+    Finished `release` profile [optimized] target(s) in 0.20s
+warning: method `last` is never used
+  --> tools/t22/../t21/key.rs:17:12
+   |
+ 5 | impl<const W: u16> Net<W> {
+   | ------------------------- method in this implementation
+...
+17 |     pub fn last(self) -> Self {
+   |            ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
+public 1000
+windows=1 allocations=0 positive=100
+copy 1000
+windows=1 allocations=0 positive=100
+generic 1000
+windows=1 allocations=0 positive=100
+trie 1000
+windows=1 allocations=3 positive=100
+reader 1000
+windows=1 allocations=0 positive=100
+ancestors 1000
+windows=1 allocations=4 positive=100
+public 10000
+windows=1 allocations=0 positive=100
+copy 10000
+windows=1 allocations=0 positive=100
+generic 10000
+windows=1 allocations=0 positive=100
+trie 10000
+windows=1 allocations=3 positive=100
+reader 10000
+windows=1 allocations=0 positive=100
+ancestors 10000
+windows=1 allocations=4 positive=100
+public 100000
+windows=1 allocations=0 positive=100
+copy 100000
+windows=1 allocations=0 positive=100
+generic 100000
+windows=1 allocations=0 positive=100
+trie 100000
+windows=1 allocations=4 positive=100
+reader 100000
+windows=1 allocations=0 positive=100
+ancestors 100000
+windows=1 allocations=4 positive=100
+public 1000000
+windows=1 allocations=0 positive=100
+copy 1000000
+windows=1 allocations=0 positive=100
+generic 1000000
+windows=1 allocations=0 positive=100
+trie 1000000
+windows=1 allocations=4 positive=100
+reader 1000000
+windows=1 allocations=0 positive=100
+ancestors 1000000
+windows=1 allocations=4 positive=100
