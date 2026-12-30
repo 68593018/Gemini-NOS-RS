@@ -236,3 +236,15 @@ fn owned_values_released_on_revert_cancel_and_drop() {
 #[cfg(target_os = "linux")]
 #[path = "../../../../../tools/t23/soak.rs"]
 mod soak;
+
+#[test]
+fn empty_candidate_never_reserves_a_delta() {
+    let (c, _, _) = setup(1_000);
+    let tx = c.begin();
+    assert_eq!(tx.changes.capacity(), 0);
+    assert_eq!(tx.len(), 0);
+    println!(
+        "candidate_inline={} delta_capacity=0",
+        size_of::<Candidate>()
+    );
+}

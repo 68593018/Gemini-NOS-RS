@@ -5,11 +5,13 @@ out=${2:-target/verification/t23}
 mkdir -p "$out"
 case "$1" in
  baseline)
-    cargo build --release --locked -p nos-platform
-    rustc -O --edition 2024 tools/t23/standalone.rs --extern nos_platform=target/release/libnos_platform.rlib \
-      $(find target/release/build -name '*.rlib' -printf '-Ldependency=%h\n' | sort -u) \
-      -Ldependency=target/release/deps -o target/t23-legacy
-    target/t23-legacy >"$out/legacy.csv"
+    # Compile the retired whole-model caller only against its audited source.
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    git archive 4bd5b0797968bd09ee82f116057e8ffe3bcb17b5 Cargo.toml Cargo.lock crates products tools | tar -xC "$tmp"
+    printf '\n[[example]]\nname="legacy23"\npath="../../tools/t23/standalone.rs"\n' >>"$tmp/crates/platform/Cargo.toml"
+    cargo build --manifest-path "$tmp/Cargo.toml" --release --locked -p nos-platform --example legacy23
+    "$tmp/target/release/examples/legacy23" >"$out/legacy.csv"
     ;;
  check)
     cargo test --locked --release -p nos-platform --lib config::tables -- --nocapture | tee "$out/tests.log"

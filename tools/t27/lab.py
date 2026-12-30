@@ -1,4 +1,7 @@
 """Identical before/after production UDS workload in the M2 lab."""
+import os
+from pathlib import Path
+import nos_lab
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -7,6 +10,17 @@ from perf_lab import sandbox, seed, start, resources, emit, routes, ready, R
 from perf_uds import connect, call
 
 now = time.perf_counter_ns
+if "TRACE27" in os.environ:
+    nos_lab.ROUTER=Path(os.environ["TRACE27"]).resolve()
+
+
+def trace(lab,meta,operation,offset):
+    if "TRACE27" not in os.environ:
+        return
+    stamps=re.findall(r"^T27 (\w+) (\d+)",lab.log(R)[offset:],re.M)
+    assert stamps,(operation,meta)
+    emit(case="trace_"+operation,**meta,events=stamps)
+
 
 
 def query(path):
@@ -23,6 +37,7 @@ def measure(lab, meta):
         for remove in (True, False):
             _, begin = call(s, "configure terminal")
             reply, edit = call(s, routes(n-1, n, remove).strip())
+            offset=len(lab.log(R)) if "TRACE27" in os.environ else 0
             t = now()
             result, commit = call(s, "commit")
             version = re.search(r"version=(\d+)", result["output"])[1]
@@ -41,17 +56,20 @@ def measure(lab, meta):
             emit(case="delete" if remove else "insert", **meta, begin=begin, edit=edit,
                  edit_server=reply["execute_ns"], commit=commit, commit_server=result["execute_ns"],
                  rib=rib, fib=elapsed, confirmed=now()-t, **resources(lab))
+            trace(lab,meta,"delete" if remove else "insert",offset)
             call(s, "abort")
         call(s, "configure terminal")
         call(s, "interface lan")
         mtu = 1499 if meta["trial"] % 2 == 0 else 1500
         _, edit = call(s, f"mtu {mtu}")
+        offset=len(lab.log(R)) if "TRACE27" in os.environ else 0
         t = now()
         result, commit = call(s, "commit")
         while f"mtu {mtu} " not in lab.ip(R, "link show lan"):
             assert now()-t < 30e9
         emit(case="interface", **meta, edit=edit, commit=commit,
              commit_server=result["execute_ns"], confirmed=now()-t, **resources(lab))
+        trace(lab,meta,"interface",offset)
         call(s, "save")
     ready(lab,n)
 

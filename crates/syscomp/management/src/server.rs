@@ -200,4 +200,93 @@ mod tests {
                 fs::remove_dir(dir).unwrap();
             });
     }
+
+    #[test]
+    fn shutdown_waits_for_disconnected_blocking_save() {
+        use crate::transport::{self, Request};
+        use nos_platform::{config::tables::ConfigTables, data::TableSpec};
+        use std::sync::atomic::{AtomicBool, Ordering};
+        static ENTERED: AtomicBool = AtomicBool::new(false);
+        static RELEASE: AtomicBool = AtomicBool::new(false);
+        #[derive(Clone, PartialEq, serde::Deserialize)]
+        struct Gated(u32);
+        impl serde::Serialize for Gated {
+            fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+                ENTERED.store(true, Ordering::Release);
+                let start = std::time::Instant::now();
+                while !RELEASE.load(Ordering::Acquire) {
+                    assert!(start.elapsed() < Duration::from_secs(10));
+                    std::thread::sleep(Duration::from_millis(2));
+                }
+                s.serialize_u32(self.0)
+            }
+        }
+        struct Ports;
+        impl TableSpec for Ports {
+            type Key = u32;
+            type Entry = Gated;
+            const NAME: &'static str = "test";
+        }
+        tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap()
+            .block_on(async {
+                let dir = std::env::temp_dir().join(format!("nos-save27-{}", std::process::id()));
+                fs::create_dir(&dir).unwrap();
+                fs::set_permissions(&dir, fs::Permissions::from_mode(0o700)).unwrap();
+                let mut b = ConfigTables::default();
+                b.register_persistent::<Ports, _>(
+                    std::collections::BTreeMap::from([(1, Gated(7))]),
+                    |_, _| Ok(()),
+                )
+                .unwrap();
+                let cfg = Configuration {
+                    center: b.freeze().unwrap(),
+                };
+                let startup = dir.join("startup");
+                let path = dir.join("socket");
+                let m = Arc::new(Management::new(Arc::new(cfg), Queries {}, startup.clone()));
+                let server = Server::bind(&path, m, 1).await.unwrap();
+                let (tx, rx) = oneshot::channel();
+                let job = tokio::spawn(server.run(rx));
+                let mut s = UnixStream::connect(&path).await.unwrap();
+                transport::write(
+                    &mut s,
+                    &Request {
+                        id: 1,
+                        command: "save".into(),
+                    },
+                    transport::REQUEST,
+                )
+                .await
+                .unwrap();
+                timeout(Duration::from_secs(5), async {
+                    while !ENTERED.load(Ordering::Acquire) {
+                        tokio::time::sleep(Duration::from_millis(1)).await;
+                    }
+                })
+                .await
+                .unwrap();
+                drop(s);
+                tx.send(()).unwrap();
+                tokio::time::sleep(Duration::from_millis(30)).await;
+                assert!(!job.is_finished() && !startup.exists());
+                RELEASE.store(true, Ordering::Release);
+                job.await.unwrap().unwrap();
+                assert!(startup.exists() && !path.exists());
+                let mut b = ConfigTables::default();
+                let token = b
+                    .register_persistent::<Ports, _>(std::collections::BTreeMap::new(), |_, _| {
+                        Ok(())
+                    })
+                    .unwrap();
+                let cold = b.startup(&startup, |_| Ok(())).unwrap();
+                assert_eq!(
+                    cold.table(&token).unwrap().with_entry(&1, |v| v.unwrap().0),
+                    Ok(7)
+                );
+                fs::remove_dir_all(dir).unwrap();
+            });
+    }
 }

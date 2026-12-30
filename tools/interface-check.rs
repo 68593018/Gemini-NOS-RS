@@ -482,7 +482,17 @@ async fn functional() {
         Application::Failed(_)
     ));
     assert_eq!(r.q.report().writes, writes);
-    r.applied(commit(&c, base())).await;
+    // An identical edit no longer publishes a revision. Prove that it
+    // stays silent, then explicitly reapply through a real edit and rollback.
+    let target = c.version();
+    assert_eq!(commit(&c, base()), target);
+    assert_eq!(r.q.report().writes, writes);
+    let mut retry = base();
+    retry.mtu = Some(1499);
+    r.applied(commit(&c, retry)).await;
+    r.applied(c.c.rollback(target).unwrap().version).await;
+    assert_eq!(r.row().admin, Admin::Up);
+    assert_eq!(r.row().mtu, 1500);
     println!("PASS V20 V21 V24");
     ip("link set race name renamed");
     r.wait(|| r.q.get("renamed").unwrap().is_some() && r.q.get("race").unwrap().is_none())
