@@ -211,6 +211,14 @@ def pause(lab,meta):
         assert receive_frame(s)["more"]
         m.emit(**meta,kind="stop",shutdown=m.finish(lab,R))
 
+def consistent(lab,n):
+    m.ready(lab,n)
+    with m.connect(lab.file(R,"sock")) as s:
+        for prefix in ("10.0.12.0/30","192.168.1.0/24"):
+            for cmd in (rib,fib):
+                m.wait(lambda: " Connected via " in m.call(s,cmd+" "+prefix)[0]["output"],10)
+    print("confirmed",n,"static and both connected prefixes",lab.ip(R,"route show proto kernel"))
+
 def run(n,mode):
     with m.sandbox() as lab:
         lab.ip("r2","link set link21 up")
@@ -219,7 +227,7 @@ def run(n,mode):
         m.nos_lab.CLIENT=root/"B/nos-cli"
         lab.start(R)
         lab.cli(R,m.configuration(R).rsplit("\n",1)[0]+"\n"+m.routes(0,n)+"commit\nsave")
-        m.ready(lab,n)
+        consistent(lab,n)
         m.finish(lab,R)
         digests={}
         for trial in range(1 if mode in ("smoke","pause") else 6):
@@ -229,7 +237,7 @@ def run(n,mode):
                 m.nos_lab.ROUTER=root/tag/"nos-router"
                 m.nos_lab.CLIENT=root/side/"nos-cli"
                 lab.start(R)
-                m.ready(lab,n)
+                consistent(lab,n)
                 m.sleep(.08)
                 if mode=="pause":
                     pause(lab,meta)

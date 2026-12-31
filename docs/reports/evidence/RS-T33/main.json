@@ -1,0 +1,457 @@
+{
+  "branch": "main",
+  "commit": "e11e651ec8e7b213869846d32796c2a835fda515",
+  "url": "https://github.com/68593018/Gemini-NOS-RS/actions/runs/52885616457",
+  "jobs": [
+    {
+      "id": 163724871010,
+      "name": "verify (ubuntu-24.04-arm)",
+      "conclusion": "success",
+      "started_at": "2026-12-31T02:21:26Z",
+      "completed_at": "2026-12-31T02:31:38Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-31T02:21:27Z",
+          "completed_at": "2026-12-31T02:21:28Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-31T02:21:28Z",
+          "completed_at": "2026-12-31T02:21:30Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-31T02:21:30Z",
+          "completed_at": "2026-12-31T02:21:39Z"
+        },
+        {
+          "name": "Workspace verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-31T02:21:39Z",
+          "completed_at": "2026-12-31T02:26:48Z"
+        },
+        {
+          "name": "Run python3 scripts/t19-compile.py > target/verification/t19-compile.log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-31T02:26:48Z",
+          "completed_at": "2026-12-31T02:26:50Z"
+        },
+        {
+          "name": "Run python3 scripts/t18-build.py target/verification/selections",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-31T02:26:50Z",
+          "completed_at": "2026-12-31T02:27:05Z"
+        },
+        {
+          "name": "Linux namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-31T02:27:05Z",
+          "completed_at": "2026-12-31T02:27:06Z"
+        },
+        {
+          "name": "Interface namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-31T02:27:06Z",
+          "completed_at": "2026-12-31T02:27:10Z"
+        },
+        {
+          "name": "Route namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-31T02:27:10Z",
+          "completed_at": "2026-12-31T02:27:17Z"
+        },
+        {
+          "name": "Forwarding namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-31T02:27:17Z",
+          "completed_at": "2026-12-31T02:27:35Z"
+        },
+        {
+          "name": "Management CLI namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-31T02:27:35Z",
+          "completed_at": "2026-12-31T02:28:11Z"
+        },
+        {
+          "name": "Router product namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-31T02:28:11Z",
+          "completed_at": "2026-12-31T02:28:13Z"
+        },
+        {
+          "name": "M2 forwarding path and external ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-31T02:28:13Z",
+          "completed_at": "2026-12-31T02:28:15Z"
+        },
+        {
+          "name": "Product runtime modes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-31T02:28:15Z",
+          "completed_at": "2026-12-31T02:28:15Z"
+        },
+        {
+          "name": "RS-T15 Release smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-31T02:28:15Z",
+          "completed_at": "2026-12-31T02:28:48Z"
+        },
+        {
+          "name": "RS-T22 Release sample",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-31T02:28:48Z",
+          "completed_at": "2026-12-31T02:28:59Z"
+        },
+        {
+          "name": "RS-T23 configuration probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-31T02:28:59Z",
+          "completed_at": "2026-12-31T02:29:13Z"
+        },
+        {
+          "name": "RS-T24 transaction probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-31T02:29:13Z",
+          "completed_at": "2026-12-31T02:29:30Z"
+        },
+        {
+          "name": "RS-T25 subscription probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-31T02:29:30Z",
+          "completed_at": "2026-12-31T02:30:36Z"
+        },
+        {
+          "name": "RS-T26 history and startup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-31T02:30:36Z",
+          "completed_at": "2026-12-31T02:31:17Z"
+        },
+        {
+          "name": "RS-T27 production configuration and conversion",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-31T02:31:17Z",
+          "completed_at": "2026-12-31T02:31:26Z"
+        },
+        {
+          "name": "RS-T28 RIB and FIB Patricia verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-31T02:31:26Z",
+          "completed_at": "2026-12-31T02:31:30Z"
+        },
+        {
+          "name": "RS-T29 incremental Route replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-31T02:31:30Z",
+          "completed_at": "2026-12-31T02:31:33Z"
+        },
+        {
+          "name": "Record verified revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-31T02:31:33Z",
+          "completed_at": "2026-12-31T02:31:33Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-31T02:31:33Z",
+          "completed_at": "2026-12-31T02:31:35Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-12-31T02:31:35Z",
+          "completed_at": "2026-12-31T02:31:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-31T02:31:35Z",
+          "completed_at": "2026-12-31T02:31:35Z"
+        }
+      ]
+    },
+    {
+      "id": 163724871162,
+      "name": "verify (ubuntu-24.04)",
+      "conclusion": "success",
+      "started_at": "2026-12-31T02:21:22Z",
+      "completed_at": "2026-12-31T02:33:54Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-31T02:21:22Z",
+          "completed_at": "2026-12-31T02:21:23Z"
+        },
+        {
+          "name": "Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-31T02:21:23Z",
+          "completed_at": "2026-12-31T02:21:26Z"
+        },
+        {
+          "name": "Run rustup toolchain install stable --profile minimal --component rustfmt,clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-31T02:21:26Z",
+          "completed_at": "2026-12-31T02:21:36Z"
+        },
+        {
+          "name": "Workspace verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-31T02:21:36Z",
+          "completed_at": "2026-12-31T02:28:09Z"
+        },
+        {
+          "name": "Run python3 scripts/t19-compile.py > target/verification/t19-compile.log",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-31T02:28:09Z",
+          "completed_at": "2026-12-31T02:28:11Z"
+        },
+        {
+          "name": "Run python3 scripts/t18-build.py target/verification/selections",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-31T02:28:11Z",
+          "completed_at": "2026-12-31T02:28:27Z"
+        },
+        {
+          "name": "Linux namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-31T02:28:27Z",
+          "completed_at": "2026-12-31T02:28:28Z"
+        },
+        {
+          "name": "Interface namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-31T02:28:28Z",
+          "completed_at": "2026-12-31T02:28:32Z"
+        },
+        {
+          "name": "Route namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-31T02:28:32Z",
+          "completed_at": "2026-12-31T02:28:40Z"
+        },
+        {
+          "name": "Forwarding namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-31T02:28:40Z",
+          "completed_at": "2026-12-31T02:29:02Z"
+        },
+        {
+          "name": "Management CLI namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-31T02:29:02Z",
+          "completed_at": "2026-12-31T02:29:45Z"
+        },
+        {
+          "name": "Router product namespace integration",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-31T02:29:45Z",
+          "completed_at": "2026-12-31T02:29:47Z"
+        },
+        {
+          "name": "M2 forwarding path and external ownership",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-31T02:29:47Z",
+          "completed_at": "2026-12-31T02:29:50Z"
+        },
+        {
+          "name": "Product runtime modes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-31T02:29:50Z",
+          "completed_at": "2026-12-31T02:29:51Z"
+        },
+        {
+          "name": "RS-T15 Release smoke",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-31T02:29:51Z",
+          "completed_at": "2026-12-31T02:30:27Z"
+        },
+        {
+          "name": "RS-T22 Release sample",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-31T02:30:27Z",
+          "completed_at": "2026-12-31T02:30:43Z"
+        },
+        {
+          "name": "RS-T23 configuration probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-31T02:30:43Z",
+          "completed_at": "2026-12-31T02:31:00Z"
+        },
+        {
+          "name": "RS-T24 transaction probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-31T02:31:00Z",
+          "completed_at": "2026-12-31T02:31:21Z"
+        },
+        {
+          "name": "RS-T25 subscription probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-31T02:31:21Z",
+          "completed_at": "2026-12-31T02:32:42Z"
+        },
+        {
+          "name": "RS-T26 history and startup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-31T02:32:42Z",
+          "completed_at": "2026-12-31T02:33:30Z"
+        },
+        {
+          "name": "RS-T27 production configuration and conversion",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-31T02:33:30Z",
+          "completed_at": "2026-12-31T02:33:42Z"
+        },
+        {
+          "name": "RS-T28 RIB and FIB Patricia verification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-31T02:33:42Z",
+          "completed_at": "2026-12-31T02:33:47Z"
+        },
+        {
+          "name": "RS-T29 incremental Route replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-31T02:33:47Z",
+          "completed_at": "2026-12-31T02:33:51Z"
+        },
+        {
+          "name": "Record verified revision",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-31T02:33:51Z",
+          "completed_at": "2026-12-31T02:33:51Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-31T02:33:51Z",
+          "completed_at": "2026-12-31T02:33:52Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 50,
+          "started_at": "2026-12-31T02:33:52Z",
+          "completed_at": "2026-12-31T02:33:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 51,
+          "started_at": "2026-12-31T02:33:52Z",
+          "completed_at": "2026-12-31T02:33:52Z"
+        }
+      ]
+    }
+  ]
+}
