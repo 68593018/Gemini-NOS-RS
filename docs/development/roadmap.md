@@ -61,6 +61,8 @@ M2 暂时保留 nos-network 单 Crate，Interface、Route、Forwarding 按内部
 
 ## M3 · Scalable NOS
 
+当前以 [RS-T36 送审基线](../reports/RS-T36-summary.md)、[任务追溯](../reports/RS-T36-task-traceability.md)与[裁决核查](../reports/RS-T36-architecture-audit.md)为准。T35 已带限制关闭。M3 等待正式审核，M4 仅做差距分析。下表保留 T20 时点记录。
+
 |任务|范围|实际状态|
 |---|---|---|
 |RS-T17|架构原型验证|已关闭，[独立原型](../../prototypes/rs-t17/README.md)|

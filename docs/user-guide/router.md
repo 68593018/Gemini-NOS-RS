@@ -1,4 +1,6 @@
-# 在 Linux 上运行 nos-router
+# Gemini-NOS-RS 产品构建及运行指南
+
+M3 固定 Router 在 Linux ARM64 和 x86_64 上使用 stable、rustfmt、Clippy 和 Cargo.lock。测试需要 Python 3、iproute2、网络命名空间及非交互 sudo。产品和管理域选配见[版本清单](../reports/RS-T36-version.md)。先核对[容量](../reports/RS-T36-product-capability.md)和[部署限制](../reports/RS-T36-known-limitations.md)，特别是路由位置独占与 T31 V32。
 
 ## 构建与启动
 

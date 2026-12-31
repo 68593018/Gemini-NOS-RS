@@ -2,7 +2,7 @@
 
 面向 Linux ARM64 和 x86_64 的 Rust 工程。M0/M1 数据核心已验收并保留已知限制。M2 的 RS-T14 将 Interface、IPv4 Route、Forwarding 和本地 Management 集成到正式 nos-router。见 [Router 使用指南](docs/user-guide/router.md) 和 [验收报告](docs/reports/RS-T14-summary.md)。
 
-M3 Scalable NOS 的正式 Workspace 含 10 个成员。[目录和职责](docs/reports/RS-T18-crate-structure.md) · [依赖与裁剪](docs/reports/RS-T18-dependency-report.md) · [验证状态](docs/reports/RS-T18-verification.md)。独立原型保存在 `prototypes/rs-t17`，不参与正式构建。
+M3 Scalable NOS 正式 Workspace 含 11 个成员。[送审及发布说明](docs/reports/RS-T36-summary.md) · [目录与依赖](docs/reports/RS-T36-version.md) · [历史限制](docs/reports/RS-T36-known-limitations.md)。独立原型保存在 `prototypes/rs-t17`，不参与正式构建。
 
 安装 Git、Bash、Python 3、rustup 和系统 C 链接器后，在仓库根目录执行
 
