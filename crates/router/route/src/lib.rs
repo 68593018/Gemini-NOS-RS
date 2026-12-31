@@ -8,7 +8,7 @@ use nos_model_interface::InterfaceTable;
 use nos_model_interface::status::{Report as InterfaceReport, SyncState};
 use nos_model_route::{Entry, NextHop, Prefix, RibTable, StaticRoute, StaticRouteConfigTable};
 use nos_platform::{
-    config::tables::{ConfigError, ConfigSubscription, ConfigTables, Registration},
+    config::tables::{ConfigError, ConfigSubscription, ConfigTable, ConfigTables, Registration},
     data::{
         Mutation, OrderedReader, PatriciaTrie, Poisoned, PrefixReader, ReadHandle,
         SubscriptionUpdate, Tables, WriteHandle,
@@ -190,6 +190,7 @@ pub struct Input {
 pub enum Error {
     Table,
     ConfigClosed,
+    Subscription(ConfigError),
 }
 impl From<Poisoned> for Error {
     fn from(_: Poisoned) -> Self {
@@ -216,6 +217,17 @@ pub struct Manager {
 }
 
 impl Manager {
+    /// Subscribe to running configuration and own a fresh RIB.
+    pub fn prepare(
+        config: &ConfigTable<StaticRouteConfigTable>,
+        inputs: watch::Receiver<Input>,
+    ) -> Result<(Self, Query), Error> {
+        let capacity = NonZeroUsize::new(256).unwrap();
+        let subscription = config.subscribe(capacity).map_err(Error::Subscription)?;
+        let (writer, reader) = create_rib();
+        Self::new(subscription, inputs, capacity, writer, reader)
+    }
+
     pub fn new(
         config: ConfigSubscription<StaticRouteConfigTable>,
         inputs: watch::Receiver<Input>,

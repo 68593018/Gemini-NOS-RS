@@ -11,14 +11,14 @@ workspace = true
 nos-interface = { path = "../../crates/network/interface" }
 nos-route = { path = "../../crates/router/route" }
 nos-forwarding = { path = "../../crates/router/forwarding" }
-nos-model-interface = { path = "../../crates/model/network/interface" }
-nos-model-route = { path = "../../crates/model/router/route" }
-nos-model-forwarding = { path = "../../crates/model/router/forwarding" }
 nos-platform = { path = "../../crates/platform", features = ["linux-access"] }
 nos-management = { path = "../../crates/syscomp/management", features = ["interface", "route", "forwarding"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "sync", "time"] }
 
 [dev-dependencies]
+nos-model-interface = { path = "../../crates/model/network/interface" }
+nos-model-route = { path = "../../crates/model/router/route" }
+nos-model-forwarding = { path = "../../crates/model/router/forwarding" }
 nos-contract = { path = "../../crates/contract" }
 serde = { version = "1", features = ["derive"] }
 

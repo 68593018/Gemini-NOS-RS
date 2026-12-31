@@ -1,7 +1,7 @@
 name: Verify
 on:
   push:
-    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26, rs-t27, rs-t28, rs-t29, rs-t30, rs-t31, rs-t32, rs-t33]
+    branches: [main, rs-t18, rs-t19, rs-t20, rs-t21, rs-t22, rs-t23, rs-t24, rs-t25, rs-t26, rs-t27, rs-t28, rs-t29, rs-t30, rs-t31, rs-t32, rs-t33, rs-t34]
   pull_request:
   workflow_dispatch:
 

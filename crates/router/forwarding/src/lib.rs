@@ -144,6 +144,21 @@ pub struct Query {
     rx: watch::Receiver<Report>,
 }
 impl Query {
+    /// Initial convergence observation only. Report and table are separate reads.
+    pub fn confirmed_rows(&self, rib_version: u64) -> Option<usize> {
+        let report = self.report();
+        let count = report.applications.len();
+        (report.state == State::Ready
+            && report.version == Some(rib_version)
+            && report.withdrawals.is_empty()
+            && report
+                .applications
+                .values()
+                .all(|a| *a == Application::Installed)
+            && self.table.ordered().len().ok() == Some(count))
+        .then_some(count)
+    }
+
     pub fn reader(&self) -> &FibReader {
         &self.table
     }
@@ -208,6 +223,18 @@ pub struct Manager {
     uncertain: Option<Entry>,
 }
 impl Manager {
+    /// Prepare a fresh FIB. Kernel access begins in run.
+    pub fn prepare(inputs: watch::Receiver<Input>, open: Open) -> Result<(Self, Query), Error> {
+        let (writer, reader) = create_fib();
+        Self::new(
+            inputs,
+            NonZeroUsize::new(256).unwrap(),
+            writer,
+            reader,
+            open,
+        )
+    }
+
     pub fn new(
         inputs: watch::Receiver<Input>,
         capacity: NonZeroUsize,

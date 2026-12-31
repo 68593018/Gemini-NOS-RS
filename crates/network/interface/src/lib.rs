@@ -3,8 +3,8 @@
 mod reconcile;
 use nos_model_interface::{Address, InterfaceConfigTable, InterfaceTable, Interfaces, State};
 use nos_platform::{
-    config::tables::{ConfigError, ConfigSubscription, ConfigTables, Registration},
-    data::{Mutation, Poisoned, ReadHandle, SubscriptionUpdate, WriteHandle},
+    config::tables::{ConfigError, ConfigSubscription, ConfigTable, ConfigTables, Registration},
+    data::{Mutation, Poisoned, ReadHandle, SubscriptionUpdate, Table, WriteHandle, share_table},
     linux::{self, Event, Events, Linux},
 };
 use std::{
@@ -26,6 +26,10 @@ pub struct Query {
     status: watch::Receiver<Report>,
 }
 impl Query {
+    pub fn reader(&self) -> &ReadHandle<InterfaceTable> {
+        &self.reader
+    }
+
     /// Latest-state notifications. A closed sender means Stopped.
     pub fn subscribe(&self) -> watch::Receiver<Report> {
         self.status.clone()
@@ -56,6 +60,7 @@ pub enum Error {
     Linux(linux::Error),
     Table,
     ConfigClosed,
+    Subscription(ConfigError),
 }
 impl From<linux::Error> for Error {
     fn from(e: linux::Error) -> Self {
@@ -137,6 +142,18 @@ pub struct Manager {
     failures: BTreeMap<String, String>,
 }
 impl Manager {
+    /// Prepare a fresh instance before spawning the writer task.
+    pub fn prepare(
+        config: &ConfigTable<InterfaceConfigTable>,
+        open: fn() -> linux::Result<Sockets>,
+    ) -> Result<(Self, Query), Error> {
+        let subscription = config
+            .subscribe(256.try_into().unwrap())
+            .map_err(Error::Subscription)?;
+        let (writer, reader) = share_table(Table::<InterfaceTable>::new());
+        Self::new(subscription, writer, reader, open)
+    }
+
     /// Supply both handles from the same table and a namespace-local socket opener.
     pub fn new(
         config: ConfigSubscription<InterfaceConfigTable>,

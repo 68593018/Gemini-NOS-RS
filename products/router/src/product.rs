@@ -3,10 +3,8 @@ use nos_forwarding as forwarding;
 use nos_interface as interface;
 use nos_management::Configuration;
 use nos_management::server::{Management, Queries, Server};
-use nos_model_interface::InterfaceTable;
 use nos_platform::{
     config::tables::HistoryLimits,
-    data::{Table, share_table},
     linux::{self, Events, Linux},
 };
 use nos_route as route;
@@ -124,43 +122,24 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
     }
     let (config, source) = load(&startup, start)?;
     let version = config.version()?;
-    let (iw, it) = share_table(Table::<InterfaceTable>::new());
-    let (im, iq) = interface::Manager::new(
-        config
-            .interfaces
-            .subscribe(256.try_into().unwrap())
-            .map_err(|e| format!("Interface subscription: {e:?}"))?,
-        iw,
-        it.clone(),
-        sockets,
-    )
-    .map_err(|e| format!("Interface: {e:?}"))?;
+    let (im, iq) = interface::Manager::prepare(&config.interfaces, sockets)
+        .map_err(|e| format!("Interface: {e:?}"))?;
     let mut interfaces = iq.subscribe();
+    let it = iq.reader().clone();
     let (_interface_source, inputs) = watch::channel(route::Input {
         table: it.clone(),
         status: iq.subscribe(),
     });
-    let (rw, rt) = route::create_rib();
-    let (rm, rq) = route::Manager::new(
-        config
-            .routes
-            .subscribe(256.try_into().unwrap())
-            .map_err(|e| format!("Route subscription: {e:?}"))?,
-        inputs,
-        256.try_into().unwrap(),
-        rw,
-        rt.clone(),
-    )
-    .map_err(|e| format!("Route: {e:?}"))?;
+    let (rm, rq) =
+        route::Manager::prepare(&config.routes, inputs).map_err(|e| format!("Route: {e:?}"))?;
     let mut routes = rq.subscribe();
+    let rt = rq.reader().clone();
     let (_route_source, inputs) = watch::channel(forwarding::Input {
         table: rt.clone(),
         status: rq.subscribe(),
     });
-    let (fw, ft) = forwarding::create_fib();
     let (fm, fq) =
-        forwarding::Manager::new(inputs, 256.try_into().unwrap(), fw, ft.clone(), sockets)
-            .map_err(|e| format!("Forwarding: {e:?}"))?;
+        forwarding::Manager::prepare(inputs, sockets).map_err(|e| format!("Forwarding: {e:?}"))?;
     let epoch = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|e| e.to_string())?
@@ -209,7 +188,6 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
         if observing {
             let i = interfaces.borrow_and_update().clone();
             let r = routes.snapshot();
-            let f = fq.report();
             let ready = i.sync == interface::SyncState::Ready && i.version == Some(version);
             if ready && !seen_interface {
                 eprintln!(
@@ -233,19 +211,13 @@ pub async fn run(args: Args, start: Instant) -> Result<(), String> {
                 seen_rib = true;
             }
             if selected
-                && f.state == forwarding::State::Ready
-                && f.version == Some(r.rib_version)
-                && f.withdrawals.is_empty()
-                && f.applications
-                    .values()
-                    .all(|a| *a == forwarding::Application::Installed)
-                && rt.ordered().len().ok() == Some(f.applications.len())
-                && ft.ordered().len().ok() == Some(f.applications.len())
+                && let Some(rows) = fq.confirmed_rows(r.rib_version)
+                && rt.ordered().len().ok() == Some(rows)
             {
                 eprintln!(
                     "fib_us={} confirmed_rows={} rib_version={}",
                     start.elapsed().as_micros(),
-                    f.applications.len(),
+                    rows,
                     r.rib_version
                 );
                 observing = false;
