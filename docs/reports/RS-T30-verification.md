@@ -1,6 +1,6 @@
 # RS-T30 验收矩阵
 
-沿用 V1～V56。原始 NOT READY 见 [摘要](RS-T30-summary.md)，R1 旧矩阵见 e4000273。下表按 R2 裁决核验。V51、V52 的库内依据为相同生产代码与测试的验证提交。V55、V56 需推送后以交付复核为准。证据路径相对 [R2](evidence/RS-T30/R2) 或其 raw.tar.gz。可运行 tools/t30/r2/verify.py 传入含 final.json 与 remote 的目录生成交付版。
+[正式审核和关闭](RS-T30-architecture-review.md) · [交付复核](evidence/RS-T30/closure/matrix)。原始证据路径相对 [R2](evidence/RS-T30/R2) 或其 raw.tar.gz。交付引用和 CI 见 [closure](evidence/RS-T30/closure)。
 
 |编号|内容|结论|依据|
 |---|---|---|---|
@@ -54,12 +54,12 @@
 |V48|百次启停及零残留|PASS|两模式各 50 次重启，退出任务 0|
 |V49|三路由器两主机|PASS|topology、TCP、UDP、Ping|
 |V50|历史完整回归|PASS|regression/history/results、prefix、replay.log|
-|V51|ARM64-CI|PASS|验证提交 714716c 双架构回执，交付版另核|
-|V52|x86_64-CI|PASS|验证提交 714716c 双架构回执，交付版另核|
+|V51|ARM64-CI|PASS|交付复核 53344841b1c8fcada1c968bb147e45391089d7d6，remote、final.json 与 Verify 52861325572|
+|V52|x86_64-CI|PASS|交付复核 53344841b1c8fcada1c968bb147e45391089d7d6，remote、final.json 与 Verify 52861325572|
 |V53|架构及限制文档|PASS|总体说明、正式裁决、已知限制|
 |V54|原始证据完整可复算|PASS|原始归档、SHA256SUMS、stats.py 复算|
-|V55|最终远端及CI|NOT VERIFIED|推送后依最终远端引用和 CI 复核|
-|V56|边界及工作区|NOT VERIFIED|交付提交后核对允许目录及工作区|
+|V55|最终远端及CI|PASS|交付复核 53344841b1c8fcada1c968bb147e45391089d7d6，remote、final.json 与 Verify 52861325572|
+|V56|边界及工作区|PASS|交付复核 53344841b1c8fcada1c968bb147e45391089d7d6，remote、final.json 与 Verify 52861325572|
 
 ## R2 修订映射
 

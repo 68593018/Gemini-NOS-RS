@@ -1,6 +1,6 @@
 # RS-T30 Forwarding 增量下发验收
 
-**R2 建议 CONDITIONAL READY，等待正式架构审核。** 未合入 main，未启动 RS-T31。原始阶段结论保留在下方。CFG-L1～L8 与 T29-L1～L7 正式逐号原文尚缺，V2 保持 NOT VERIFIED。最终分支和工作区以推送后的回执及矩阵为准。
+正式审核 **CONDITIONAL READY**，已快进合入并关闭，状态 **CLOSED WITH KNOWN LIMITATIONS**。见[审核记录](RS-T30-architecture-review.md)。
 
 |阶段|提交|说明|
 |---|---|---|
