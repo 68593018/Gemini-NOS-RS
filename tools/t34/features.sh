@@ -2,7 +2,7 @@
 set -euo pipefail
 for domains in server interface route forwarding interface,route interface,forwarding route,forwarding interface,route,forwarding; do
     echo "Management $domains"
-    cargo test --locked -p nos-management --features "$domains" --lib selected_commands_only
+    cargo test --locked -p nos-management --features "$domains" --lib --test selection34 selected_
     cargo tree --locked -p nos-management --features "$domains" -e normal --depth 1
 done
 for entry in 'nos-router forwarding' 'nos-route interface' 'nos-management unknown'; do
