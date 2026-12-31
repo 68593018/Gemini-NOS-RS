@@ -1,6 +1,6 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · RS-T32（待审核）
+## 当前实现 · RS-T33（待审核）
 
 Cargo Workspace 使用 edition 2024 和 resolver 3，共十一个成员。Router 在单进程中显式装配四个主任务，使用单个 Tokio Runtime，支持 current 和多线程模式。CLI 客户端独立编译。目录与职责见[工程结构](../reports/RS-T18-crate-structure.md)。
 
@@ -56,6 +56,8 @@ Linux 上 nos-forwarding 引用 route、nos-model-forwarding 和 Platform linux-
 ### Management 与 CLI
 
 [RS-T32 声明式 CLI](../reports/RS-T32-cli-design.md) 使用无外部依赖的 nos-cli-spec。Management 在创建时按选配注册业务 Crate 的命令和 Handler，会话按模式从共享不可变定义匹配、校验、帮助及补全。业务只通过既有 Candidate 编辑配置。show system status 独立读取版本和业务摘要，[平台只读边界](../reports/RS-T32-platform-view.md) 沿用现有访问能力。
+
+[RS-T33](../reports/RS-T33-pagination-design.md) 的完整 RIB 和 FIB 显示由业务按 IPv4 前缀严格后继读取，每页默认 256 条，锁外格式化。调用位置仅保留在当前响应循环。Management 逐帧异步写入，同 id 续帧标记 more，客户端逐批刷新。无跨页读锁、快照或独立查询任务。详见[会话与兼容性](../reports/RS-T33-cli-streaming-design.md)。
 
 独立 nos-cli 通过本地 UDS 连接 Management Server。服务运行在调用方 Runtime，连接数受限，每连接一个会话。管理端在进入配置模式时用 ConfigCenter::begin 创建独立增量 Candidate，Interface、Route 共用一次提交。Running 版本和业务应用分别查询。业务 Handler 通过注入的 Query 完成查询与格式化，管理端随后写入 Socket。管理停止结束会话、等待已进入阻塞调用的磁盘操作并清理自身端点。
 
@@ -264,7 +266,7 @@ Product 指定历史预算、启动文件和 Runtime。Management 的 Configurat
 
 Route 调用 create_rib 选择 PatriciaTrie<Prefix, Entry>。Forwarding 调用 create_fib 选择独立的 PatriciaTrie<Prefix, Confirmed>。两个入口由 Product 调用，创建时分别取得有序和前缀读能力，唯一写句柄分别交给本业务。两表均通过 Data Core 原有批次、版本、订阅及重同步机制更新。Route 按接口实际状态与配置意图选路，Forwarding 使用静态写 ACK 与直连实际观察确认路径。内核独立执行逐包转发。
 
-Query 原有 get 和 all 保留。reader().prefixes() 提供最长覆盖、父级、祖先和后代。reader().ordered() 提供范围、定位、后继与实时弱一致分页。完整显示直接复制有序结果，格式化仍在读锁外。大子树通过有限页读取，CLI 协议保持原样。详见[装配图与访问路径](../reports/RS-T28-rib-fib-migration.md)及[查询契约](../reports/RS-T28-prefix-query-report.md)。
+Query 原有 get 和 all 保留。reader().prefixes() 提供最长覆盖、父级、祖先和后代。reader().ordered() 提供范围、定位、后继与实时弱一致分页。T28 原有完整显示复制有序结果，T33 对 CLI 的变更见上文。详见[装配图与访问路径](../reports/RS-T28-rib-fib-migration.md)及[查询契约](../reports/RS-T28-prefix-query-report.md)。
 
 
 ## RS-T29 Route 增量计算

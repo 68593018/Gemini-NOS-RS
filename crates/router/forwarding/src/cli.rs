@@ -115,6 +115,23 @@ mod tests {
     use super::*;
     use crate::State;
     #[test]
+    fn continuation_checks_current_forwarding_status() {
+        let (_writer, table) = crate::create_fib();
+        let (tx, rx) = tokio::sync::watch::channel(Report::default());
+        let query = Query { table, rx };
+        let last = Some(Prefix::new(0.into(), 0).unwrap());
+        tx.send_modify(|v| v.state = State::Lost("socket".into()));
+        assert_eq!(
+            page(&query, last, 1, &mut 0).unwrap_err(),
+            "FIB unavailable"
+        );
+        tx.send_modify(|v| v.state = State::Ready);
+        assert_eq!(
+            page(&query, last, 1, &mut 0).unwrap(),
+            (String::new(), None)
+        );
+    }
+    #[test]
     fn separate_application_and_withdrawal_errors() {
         let mut report = Report {
             state: State::Lost("socket".into()),

@@ -1,6 +1,6 @@
 use nos_model_forwarding::Confirmed;
 use nos_model_route::{Entry, NextHop, Prefix, Source};
-use nos_platform::data::Mutation;
+use nos_platform::data::{Mutation, SubscriptionUpdate};
 use std::{num::NonZeroUsize, ops::Bound::Unbounded};
 
 fn prefix(i: u32, len: u8) -> Prefix {
@@ -28,8 +28,8 @@ fn fib(p: Prefix, index: u32) -> Confirmed {
 
 macro_rules! cases {
     ($test:ident,$new:path,$make:ident) => {
-        #[test]
-        fn $test() {
+        #[tokio::test]
+        async fn $test() {
             let (mut w, r) = $new();
             for size in [0, 1025, usize::MAX] {
                 assert!(r.page(None, size).is_err())
@@ -72,6 +72,8 @@ macro_rules! cases {
                     assert_eq!(got, expected);
                 }
             }
+            let mut sub = r.ordered().subscribe(NonZeroUsize::MIN).unwrap();
+            sub.resync(|_, _| {}).unwrap();
             let (_, last) = r.page(None, 4).unwrap();
             assert_eq!(last, Some(keys[3]));
             let before = prefix(1, 32);
@@ -91,6 +93,18 @@ macro_rules! cases {
                     None
                 )
             );
+            assert!(matches!(
+                sub.next().await.unwrap(),
+                SubscriptionUpdate::ResyncRequired
+            ));
+            let mut recovered = Vec::new();
+            sub.resync(|p, _| recovered.push(*p)).unwrap();
+            recovered.sort();
+            assert_eq!(
+                recovered,
+                [keys[0], keys[1], keys[2], before, keys[4], later, keys[6]]
+            );
+            assert_eq!(r.page(last, 1).unwrap().1, Some(keys[4]));
             assert_eq!(r.page(Some(keys[6]), 2).unwrap(), (vec![], None));
         }
     };

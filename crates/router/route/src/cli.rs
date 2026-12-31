@@ -144,3 +144,22 @@ pub fn path(e: &Entry) -> String {
         h.index
     )
 }
+
+#[cfg(test)]
+#[test]
+fn continuation_checks_current_route_status() {
+    let (_writer, reader) = crate::create_rib();
+    let (tx, view) = tokio::sync::watch::channel(crate::View::default());
+    let query = Query { reader, view };
+    let last = Some(Prefix::new(0.into(), 0).unwrap());
+    tx.send_modify(|v| v.report.sync = crate::Sync::Stopped);
+    assert_eq!(
+        page(&query, last, 1, &mut 0).unwrap_err(),
+        "RIB unavailable"
+    );
+    tx.send_modify(|v| v.report.sync = crate::Sync::Ready);
+    assert_eq!(
+        page(&query, last, 1, &mut 0).unwrap(),
+        (String::new(), None)
+    );
+}
