@@ -13,7 +13,7 @@ import time
 
 import nos_lab
 from verify_router import Lab, NODES, EDIT, DEST, initial, ping, wait, configuration
-from perf_uds import connect, frame, receive, call
+from perf_uds import incomplete, connect, frame, receive, call
 from threading import Event, Barrier
 
 clock = time.monotonic
@@ -388,7 +388,7 @@ def management(sizes,rounds):
                         parts.append(chunk)
                     data=b"".join(parts)
                     size=int.from_bytes(data[:4],"big")
-                    assert 4<len(data)<size+4
+                    assert incomplete(data)
                     emit(case="timeout",n=n,bytes=len(data),expected=size)
                 with connect(lab.file(R,"sock")) as gone:
                     gone.sendall(frame("show ip route"))

@@ -1,6 +1,8 @@
 use crate::Query;
 use crate::{Application, Report};
 use nos_cli_spec::{Command, Mode::*, Output, Param, Value, timed};
+use nos_model_forwarding::Confirmed;
+use nos_model_route::Prefix;
 use nos_route::cli as path;
 #[derive(Clone, Copy)]
 pub enum Handler {
@@ -53,36 +55,60 @@ fn results(r: &Report, mode: &str) -> String {
 impl Handler {
     pub fn execute(self, q: &Query, args: &[Value<'_>], ns: &mut u64) -> Output {
         let report = timed(ns, || q.report());
-        let prefix = match (self, args) {
-            (Self::Report, [Value::Choice(mode)]) => return Ok(results(&report, mode)),
-            (Self::Fib, []) => None,
-            (Self::Fib, [Value::Prefix(ip, len)]) => Some(nos_model_route::Prefix::new(*ip, *len)?),
-            _ => return Err("invalid forwarding arguments".into()),
-        };
-        let mut out = vec![format!(
-            "FIB confirmed NOS IPv4 single paths only (Linux main subset) sync={:?} rib={:?}",
-            report.state, report.version
-        )];
-
-        let rows = match prefix {
-            None => timed(ns, || q.all()),
-            Some(p) => timed(ns, || q.get(p)).map(|row| row.into_iter().collect()),
+        match (self, args) {
+            (Self::Report, [Value::Choice(mode)]) => Ok(results(&report, mode)),
+            (Self::Fib, [Value::Prefix(ip, len)]) => {
+                let prefix = Prefix::new(*ip, *len)?;
+                let row = timed(ns, || q.get(prefix)).map_err(|_| "FIB unavailable")?;
+                Ok(format!(
+                    "{}\n{}",
+                    header(&report),
+                    row.as_ref().map(line).unwrap_or_else(|| "not found".into())
+                ))
+            }
+            _ => Err("invalid forwarding arguments".into()),
         }
-        .map_err(|_| "FIB unavailable")?;
-        if rows.is_empty() && prefix.is_some() {
-            out.push("not found".into())
-        }
-        for row in rows {
-            out.push(format!(
-                "{} table={} protocol={} metric={}",
-                path::path(&row.path),
-                row.table,
-                row.protocol,
-                row.metric
-            ))
-        }
-        Ok(out.join("\n"))
     }
+}
+fn header(report: &Report) -> String {
+    format!(
+        "FIB confirmed NOS IPv4 single paths only (Linux main subset) sync={:?} rib={:?}",
+        report.state, report.version
+    )
+}
+fn line(row: &Confirmed) -> String {
+    format!(
+        "{} table={} protocol={} metric={}",
+        path::path(&row.path),
+        row.table,
+        row.protocol,
+        row.metric
+    )
+}
+pub fn page(
+    q: &Query,
+    after: Option<Prefix>,
+    size: usize,
+    ns: &mut u64,
+) -> Result<(String, Option<Prefix>), String> {
+    let mut lines = Vec::with_capacity(size.min(1024) + 1);
+    {
+        let report = timed(ns, || q.report());
+        if after.is_none() {
+            lines.push(header(&report));
+        } else if matches!(
+            report.state,
+            crate::State::Lost(_)
+                | crate::State::Stopped
+                | crate::State::Aborted
+                | crate::State::Waiting
+        ) {
+            return Err("FIB unavailable".into());
+        }
+    }
+    let (rows, next) = timed(ns, || q.reader().page(after, size))?;
+    lines.extend(rows.iter().map(line));
+    Ok((lines.join("\n"), next))
 }
 #[cfg(test)]
 mod tests {

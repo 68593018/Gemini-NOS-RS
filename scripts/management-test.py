@@ -9,7 +9,7 @@ import sys
 import tempfile
 import time
 import uuid
-from perf_uds import call, connect, frame, receive
+from perf_uds import incomplete, call, connect, frame, receive
 from concurrent.futures import ThreadPoolExecutor
 
 mode, binary, client = sys.argv[1:]
@@ -460,7 +460,7 @@ def scale():
                 while part:=slow.recv(65536):
                     chunks.append(part)
                 buf=b"".join(chunks)
-                assert 4<len(buf)<struct.unpack("!I",buf[:4])[0]+4
+                assert incomplete(buf)
                 print("slow response timeout",len(buf))
         start=clock()
         cli("r1","rollback")

@@ -61,9 +61,9 @@ impl Handler {
         use Handler::*;
         match (self, args) {
             (Status, []) => status(q, ns),
-            (Show, []) => show(q, None, false, ns),
-            (Candidates, []) => show(q, None, true, ns),
-            (Show, [Value::Prefix(ip, len)]) => show(q, Some(Prefix::new(*ip, *len)?), false, ns),
+
+            (Candidates, []) => candidates(q, ns),
+            (Show, [Value::Prefix(ip, len)]) => point(q, Prefix::new(*ip, *len)?, ns),
             (Add | Delete, [Value::Prefix(ip, len), Value::Address(gateway)]) => {
                 let tx = candidate.ok_or("configure terminal first")?;
                 let r = StaticRoute {
@@ -93,26 +93,40 @@ pub fn status(q: &Query, ns: &mut u64) -> Output {
         r.sync, r.rib_version, r.config_version, r.interface_version
     ))
 }
-fn show(q: &Query, prefix: Option<Prefix>, candidates: bool, ns: &mut u64) -> Output {
+fn candidates(q: &Query, ns: &mut u64) -> Output {
     let mut out = vec![status(q, ns)?];
-    if candidates {
-        let statics = timed(ns, || q.statics());
-        for (s, d) in statics.iter() {
-            out.push(format!("{} via {} {d:?}", key(s.destination), s.gateway))
-        }
-        return Ok(out.join("\n"));
+    let statics = timed(ns, || q.statics());
+    for (s, d) in statics.iter() {
+        out.push(format!("{} via {} {d:?}", key(s.destination), s.gateway))
     }
-
-    let rows = match prefix {
-        None => timed(ns, || q.all()),
-        Some(p) => timed(ns, || q.get(p)).map(|row| row.into_iter().collect()),
-    }
-    .map_err(|_| "RIB unavailable")?;
-    if rows.is_empty() && prefix.is_some() {
-        out.push("not found".into())
-    }
-    out.extend(rows.iter().map(path));
     Ok(out.join("\n"))
+}
+fn point(q: &Query, p: Prefix, ns: &mut u64) -> Output {
+    let header = status(q, ns)?;
+    let row = timed(ns, || q.get(p)).map_err(|_| "RIB unavailable")?;
+    Ok(format!(
+        "{header}\n{}",
+        row.as_ref().map(path).unwrap_or_else(|| "not found".into())
+    ))
+}
+pub fn page(
+    q: &Query,
+    after: Option<Prefix>,
+    size: usize,
+    ns: &mut u64,
+) -> Result<(String, Option<Prefix>), String> {
+    let mut lines = Vec::with_capacity(size.min(1024) + 1);
+    if after.is_none() {
+        lines.push(status(q, ns)?);
+    } else if matches!(
+        q.report().sync,
+        crate::Sync::Stopped | crate::Sync::Waiting(_)
+    ) {
+        return Err("RIB unavailable".into());
+    }
+    let (rows, next) = timed(ns, || q.reader().page(after, size))?;
+    lines.extend(rows.iter().map(path));
+    Ok((lines.join("\n"), next))
 }
 pub fn key(p: Prefix) -> String {
     format!("{}/{}", p.network(), p.length())

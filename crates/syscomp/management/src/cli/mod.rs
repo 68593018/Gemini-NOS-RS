@@ -137,7 +137,13 @@ impl Session {
             Exec
         }
     }
-    pub async fn execute(&mut self, m: &Management, line: &str, ns: &mut u64) -> Output {
+    pub async fn execute(
+        &mut self,
+        m: &Management,
+        line: &str,
+        ns: &mut u64,
+        _frames: &mut crate::session::Frames<'_>,
+    ) -> Output {
         if line.chars().any(|c| c.is_control() && c != '\t') {
             return Err("control character".into());
         }
@@ -164,6 +170,14 @@ impl Session {
                 ns,
             ),
             #[cfg(feature = "route")]
+            Action::Route(nos_route::cli::Handler::Show) if args.is_empty() => {
+                _frames
+                    .pages(ns, |after, size, ns| {
+                        nos_route::cli::page(&m.queries.route, after, size, ns)
+                    })
+                    .await
+            }
+            #[cfg(feature = "route")]
             Action::Route(h) => h.execute(
                 &m.queries.route,
                 &m.config.routes,
@@ -171,6 +185,14 @@ impl Session {
                 args,
                 ns,
             ),
+            #[cfg(feature = "forwarding")]
+            Action::Forwarding(nos_forwarding::cli::Handler::Fib) if args.is_empty() => {
+                _frames
+                    .pages(ns, |after, size, ns| {
+                        nos_forwarding::cli::page(&m.queries.forwarding, after, size, ns)
+                    })
+                    .await
+            }
             #[cfg(feature = "forwarding")]
             Action::Forwarding(h) => h.execute(&m.queries.forwarding, args, ns),
             Action::Base(base) => match base {

@@ -17,7 +17,7 @@ def frame(line,i=1):
     return struct.pack("!I",len(data))+data
 
 
-def receive(s):
+def receive_frame(s):
     def read(n):
         data=bytearray()
         while len(data)<n:
@@ -27,6 +27,39 @@ def receive(s):
         return data
     size,=struct.unpack("!I",read(4))
     return json.loads(read(size))
+
+
+def receive(s):
+    # Legacy assertions need the full text. Only this test adapter joins frames.
+    reply=receive_frame(s)
+    if not reply.get("more"):
+        return reply
+    request_id=reply["id"]
+    lines=[]
+    while reply.get("more"):
+        assert reply["ok"] and not reply["close"] and reply["output"]
+        lines.append(reply["output"])
+        reply=receive_frame(s)
+        assert reply["id"]==request_id
+    if reply["output"]:
+        lines.append(reply["output"])
+    reply["output"]="\n".join(lines)
+    return reply
+
+
+def incomplete(data):
+    """No terminal response was delivered (partial legacy frame or streamed pages)."""
+    offset=0
+    while len(data)-offset>=4:
+        size,=struct.unpack_from("!I",data,offset)
+        offset+=4
+        if offset+size>len(data):
+            return True
+        part=json.loads(data[offset:offset+size])
+        if not part.get("more"):
+            return False
+        offset+=size
+    return len(data)>4
 
 
 def call(s,line,i=1):

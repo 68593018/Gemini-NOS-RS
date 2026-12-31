@@ -73,6 +73,36 @@ impl RibReader {
     pub fn ordered(&self) -> &OrderedReader<RibTable> {
         &self.ordered
     }
+    /// Live ordered page. Resume strictly after the returned key, even if deleted.
+    /// A missing continuation means this read reached the end of the table.
+    pub fn page(
+        &self,
+        after: Option<Prefix>,
+        size: usize,
+    ) -> Result<(Vec<Entry>, Option<Prefix>), &'static str> {
+        use std::ops::Bound::Unbounded;
+        if !(1..=1024).contains(&size) {
+            return Err("page size must be 1..1024");
+        }
+        let mut rows = Vec::with_capacity(size);
+        let mut last = None;
+        // Look ahead under the same guard without cloning the extra row.
+        let page = self
+            .ordered
+            .page(
+                (Unbounded, Unbounded),
+                after.as_ref(),
+                NonZeroUsize::new(size + 1).unwrap(),
+                |key, row| {
+                    if rows.len() < size {
+                        rows.push(row.clone());
+                        last = Some(*key);
+                    }
+                },
+            )
+            .map_err(|_| "RIB unavailable")?;
+        Ok((rows, if page.count > size { last } else { None }))
+    }
     pub fn prefixes(&self) -> &PrefixReader<RibTable> {
         &self.prefixes
     }

@@ -70,13 +70,20 @@ fn run(path: &str, mut one: Option<&str>) -> io::Result<bool> {
             ));
         }
         id += 1;
-        let response = rt.block_on(exchange(
+        let mut response = rt.block_on(exchange(
             &mut stream,
             &Request {
                 id,
                 command: line.trim().to_owned(),
             },
         ))?;
+        while response.more {
+            let mut out = io::stdout().lock();
+            writeln!(out, "{}", response.output)?;
+            out.flush()?;
+            drop(out);
+            response = rt.block_on(nos_management::transport::response(&mut stream, id))?;
+        }
         if !response.ok {
             eprintln!(
                 "error: {}",
@@ -86,7 +93,7 @@ fn run(path: &str, mut one: Option<&str>) -> io::Result<bool> {
                 return Ok(false);
             }
         } else if !response.output.is_empty() {
-            println!("{}", response.output.trim_end());
+            writeln!(io::stdout(), "{}", response.output.trim_end())?;
         }
         if single || response.close {
             break;
