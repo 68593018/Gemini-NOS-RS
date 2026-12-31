@@ -256,6 +256,7 @@ async fn stress() {
     assert_eq!(resources(), before);
     println!("PASS V34")
 }
+include!("t31/bench.rs");
 fn main() {
     assert_eq!(
         fs::read_link("/proc/self/ns/net").unwrap().to_str(),
@@ -266,6 +267,9 @@ fn main() {
         .build()
         .unwrap();
     runtime.block_on(async {
+        if let Ok(n) = std::env::var("T31_COUNT") {
+            return bench(n.parse().unwrap()).await;
+        }
         if std::env::args().nth(1).as_deref() == Some("stress") {
             stress().await
         } else {
@@ -525,11 +529,65 @@ async fn functional() {
     assert!(r.q.all().unwrap().is_empty());
     change(&mut r.fast, NAME).await;
     ip("link del newdev");
-    r.applied(c.version()).await;
+    let recovery = commit(
+        &c,
+        Settings {
+            mtu: Some(1431),
+            ..base()
+        },
+    );
+    r.applied(recovery).await;
+    assert_eq!(r.row().mtu, 1431);
+    r.applied(commit(&c, base())).await;
+    println!("PASS T31 commit while Lost");
     assert!(r.q.get("newdev").unwrap().is_none());
     assert!(r.q.report().recoveries >= 1);
     change(&mut r.fast, NAME).await;
     println!("PASS V27");
+    // The manager has a 256-key subscription. Overflow it twice, including
+    // removals, and verify both the latest target and stale retries.
+    for add in [true, false] {
+        let mut tx = c.c.begin();
+        for i in 0..257 {
+            tx.edit(&c.t, format!("missing{i}"), add.then(Settings::default))
+                .unwrap();
+        }
+        let report = r.settled(c.c.commit(&mut tx).unwrap().version).await;
+        assert_eq!(report.applications.len(), if add { 258 } else { 1 });
+    }
+    println!("PASS T31 config overflow");
+    ip("link add dev restore31 index 79 type dummy");
+    let mut tx = c.c.begin();
+    tx.edit(
+        &c.t,
+        "restore31".into(),
+        Some(Settings {
+            mtu: Some(1470),
+            admin: Some(Admin::Up),
+            addresses: vec![addr("203.0.113.1")],
+        }),
+    )
+    .unwrap();
+    r.settled(c.c.commit(&mut tx).unwrap().version).await;
+    for i in [80, 80] {
+        ip("link del restore31");
+        ip(&format!("link add dev restore31 index {i} type dummy"));
+        r.wait(|| {
+            r.q.get("restore31").unwrap().is_some_and(|row| {
+                row.index == i
+                    && row.mtu == 1470
+                    && row.admin == Admin::Up
+                    && row.addresses.contains(&addr("203.0.113.1"))
+            }) && ip("-4 addr show restore31").contains("203.0.113.1/24")
+        })
+        .await;
+    }
+    let mut tx = c.c.begin();
+    tx.edit(&c.t, "restore31".into(), None).unwrap();
+    r.settled(c.c.commit(&mut tx).unwrap().version).await;
+    assert!(r.q.get("restore31").unwrap().unwrap().addresses.is_empty());
+    ip("link del restore31");
+    println!("PASS T31 restore following changed and reused ifindex");
     let path = std::path::PathBuf::from(std::env::var("T10_STARTUP").unwrap());
     let v = c.c.save(&path).unwrap();
     r.stop().await;
