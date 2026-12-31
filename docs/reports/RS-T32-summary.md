@@ -1,6 +1,6 @@
 # RS-T32 声明式 CLI 与平台诊断
 
-**建议 CONDITIONAL READY，等待正式架构审核。** 39 种历史输入均已迁移并在两版执行。四会话吞吐未见稳定超阈值退化。声明式检查增加了服务端固定耗时，10K 单会话长批复测执行中位数增加 0.40 µs。T31 V32 仍为 FAIL。本分支未合入 main，未启动下一阶段。
+**[正式裁决](RS-T32-architecture-review.md) CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS。** 39 种历史输入均已迁移并在两版执行。四会话吞吐未见稳定超阈值退化。声明式检查增加了服务端固定耗时，10K 单会话长批复测执行中位数增加 0.40 µs。T31 V32 仍为 FAIL。已快进合入 main。
 
 [审计](RS-T32-cli-audit.md) · [设计与两例](RS-T32-cli-design.md) · [逐条迁移](RS-T32-command-migration.md) · [平台边界](RS-T32-platform-view.md) · [性能](RS-T32-performance-report.md) · [回归](RS-T32-regression-report.md) · [限制](RS-T32-known-limitations.md) · [V1～V40](RS-T32-verification.md) · [证据](evidence/RS-T32) · [复核步骤](../../tools/t32/README.md)
 
