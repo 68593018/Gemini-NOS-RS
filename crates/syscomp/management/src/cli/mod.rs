@@ -217,7 +217,32 @@ impl Session {
 mod tests {
     #[test]
     fn selected_commands_only() {
-        let text = super::registry().unwrap().help(super::Exec);
+        let r = super::registry().unwrap();
+        let text = r.help(super::Exec);
+        for (word, selected) in [
+            ("interface", cfg!(feature = "interface")),
+            ("route", cfg!(feature = "route")),
+            ("fib", cfg!(feature = "forwarding")),
+        ] {
+            let prefix = if word == "interface" {
+                "show "
+            } else {
+                "show ip "
+            };
+            assert_eq!(
+                r.complete(super::Exec, prefix).lines().any(|s| s == word),
+                selected
+            );
+            let words = format!("{prefix}{word}");
+            assert_eq!(
+                r.resolve(super::Exec, &words.split_whitespace().collect::<Vec<_>>())
+                    .is_ok(),
+                selected
+            );
+        }
+        let words = ["rollback", "to"];
+        let cmd = r.resolve(super::Exec, &words).unwrap();
+        assert!(matches!(cmd.validate(&words),Err(e) if e.contains("expected version")));
         assert_eq!(text.contains("show interface"), cfg!(feature = "interface"));
         assert_eq!(text.contains("show ip route"), cfg!(feature = "route"));
         assert_eq!(text.contains("show ip fib"), cfg!(feature = "forwarding"));

@@ -125,10 +125,17 @@ impl<H> Command<H> {
         s
     }
 }
-pub struct Registry<H>(Vec<Command<H>>);
+/// Arity buckets hold indices, never independent syntax or handler copies.
+pub struct Registry<H> {
+    commands: Vec<Command<H>>,
+    by_len: Vec<Vec<usize>>,
+}
 impl<H: Copy> Default for Registry<H> {
     fn default() -> Self {
-        Self(Vec::new())
+        Self {
+            commands: Vec::new(),
+            by_len: Vec::new(),
+        }
     }
 }
 impl<H: Copy> Registry<H> {
@@ -165,7 +172,7 @@ impl<H: Copy> Registry<H> {
                 return Err("invalid command declaration".into());
             }
             if self
-                .0
+                .commands
                 .iter()
                 .chain(&pending)
                 .any(|old| old.words == words && (old.mode.accepts(mode) || mode.accepts(old.mode)))
@@ -174,11 +181,25 @@ impl<H: Copy> Registry<H> {
             }
             pending.push(c);
         }
-        self.0.extend(pending);
+        for c in pending {
+            let max = c.words.len() + c.params.len();
+            if self.by_len.len() <= max {
+                self.by_len.resize_with(max + 1, Vec::new);
+            }
+            // Include missing arguments so a literal like "rollback to" wins
+            // over the shorter head with an optional value.
+            for len in c.words.len()..=max {
+                self.by_len[len].push(self.commands.len());
+            }
+            self.commands.push(c);
+        }
+        for bucket in &mut self.by_len {
+            bucket.sort_by_key(|&i| std::cmp::Reverse(self.commands[i].words.len()));
+        }
         Ok(())
     }
     pub fn help(&self, mode: Mode) -> String {
-        self.0
+        self.commands
             .iter()
             .filter(|c| c.mode.accepts(mode))
             .map(|c| format!("{}  {}", c.syntax(), c.help))
@@ -193,7 +214,7 @@ impl<H: Copy> Registry<H> {
             words.pop().unwrap_or("")
         };
         let mut result = BTreeSet::new();
-        for c in self.0.iter().filter(|c| c.mode.accepts(mode)) {
+        for c in self.commands.iter().filter(|c| c.mode.accepts(mode)) {
             let n = c.words.len().min(words.len());
             if words[..n] != c.words[..n] {
                 continue;
@@ -225,53 +246,53 @@ impl<H: Copy> Registry<H> {
                 result.insert("<cr>".into());
             }
         }
+        if !part.is_empty() && result.iter().any(|s| !s.starts_with('<')) {
+            result.retain(|s| !s.starts_with('<'));
+        }
         result.into_iter().collect::<Vec<_>>().join("\n")
     }
     pub fn resolve(&self, mode: Mode, words: &[&str]) -> Result<&Command<H>, String> {
         // Prefer literal keywords to values (e.g. "show interface status").
-        let mut best: Option<&Command<H>> = None;
+        if let Some(bucket) = self.by_len.get(words.len()) {
+            for &index in bucket {
+                let c = &self.commands[index];
+                if c.mode.accepts(mode) && words.starts_with(c.words) {
+                    return Ok(c);
+                }
+            }
+        }
+        Err(self.diagnostic(mode, words))
+    }
+
+    fn diagnostic(&self, mode: Mode, words: &[&str]) -> String {
         let mut inactive = None;
         let mut missing = false;
-        for c in &self.0 {
+        for c in &self.commands {
             if !c.mode.accepts(mode) {
                 if words.starts_with(c.words) {
                     inactive = Some(c.mode)
                 }
-                continue;
-            }
-            if !words.starts_with(c.words) {
-                missing |= c.words.starts_with(words);
-                continue;
-            }
-            let n = words.len() - c.words.len();
-            if n > c.params.len() {
-                continue;
-            }
-            if n < c.params.len() - usize::from(c.optional) {
+            } else if c.words.starts_with(words) {
                 missing = true;
             }
-            if best.is_none_or(|b| b.words.len() < c.words.len()) {
-                best = Some(c)
-            }
         }
-        best.ok_or_else(|| {
-            if missing {
-                format!(
-                    "expected {}",
-                    self.complete(mode, &format!("{} ", words.join(" ")))
-                        .replace('\n', " or ")
-                )
-            } else if let Some(required) = inactive {
-                match (mode, required) {
-                    (_, Mode::Exec) => "candidate already open",
-                    (Mode::Config, Mode::Interface) => "select interface first",
-                    _ => "configure terminal first",
-                }
-                .into()
-            } else {
-                "unknown command or arguments, use help".into()
+
+        if missing {
+            format!(
+                "expected {}",
+                self.complete(mode, &format!("{} ", words.join(" ")))
+                    .replace('\n', " or ")
+            )
+        } else if let Some(required) = inactive {
+            match (mode, required) {
+                (_, Mode::Exec) => "candidate already open",
+                (Mode::Config, Mode::Interface) => "select interface first",
+                _ => "configure terminal first",
             }
-        })
+            .into()
+        } else {
+            "unknown command or arguments, use help".into()
+        }
     }
 }
 impl<H: Copy> Command<H> {

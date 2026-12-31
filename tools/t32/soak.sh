@@ -1,6 +1,6 @@
 #!/bin/bash
 set -eu
-d=target/t32/raw
+d=${OUT:-target/t32/raw}
 mkdir -p "$d"
 pids=()
 for mode in current 2; do
