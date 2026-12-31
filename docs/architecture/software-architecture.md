@@ -1,10 +1,10 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · M3 RS-T20
+## 当前实现 · RS-T32（待审核）
 
-Cargo Workspace 使用 edition 2024 和 resolver 3，共十个成员。Router 在单进程中显式装配四个主任务，使用单个 Tokio Runtime，支持 current 和多线程模式。CLI 客户端独立编译。目录与职责见[工程结构](../reports/RS-T18-crate-structure.md)。
+Cargo Workspace 使用 edition 2024 和 resolver 3，共十一个成员。Router 在单进程中显式装配四个主任务，使用单个 Tokio Runtime，支持 current 和多线程模式。CLI 客户端独立编译。目录与职责见[工程结构](../reports/RS-T18-crate-structure.md)。
 
-下图省略 nos- 前缀和第三方库，列出全功能产品的直接依赖。Management 到业务 Query 的可选依赖保留到 RS-T33。Running 暂由服务端托管，Router 选择业务并注入 Config。
+下图省略 nos- 前缀和第三方库，列出全功能产品的直接依赖。Router 选择业务并注入配置与 Query 句柄。
 
 ```text
 router → management, platform, interface, route, forwarding, 三个 Model
@@ -14,6 +14,7 @@ route → platform, model-interface, model-route
 forwarding → platform (linux-access), route, model-route, model-forwarding
 model-forwarding → model-route, contract
 model-interface, model-route, platform → contract
+management (server), interface/route/forwarding (cli) → cli-spec
 nos-cli → management (client)
 ```
 
@@ -54,13 +55,15 @@ Linux 上 nos-forwarding 引用 route、nos-model-forwarding 和 Platform linux-
 
 ### Management 与 CLI
 
-独立 nos-cli 通过本地 UDS 连接 Management Server。服务运行在调用方 Runtime，连接数受限，每连接一个会话。管理端在进入配置模式时用 ConfigCenter::begin 创建独立增量 Candidate，Interface、Route 共用一次提交。Running 版本和业务应用分别查询。管理端直接读取注入的业务 Query，完成格式化后才进行 Socket 写入。管理停止结束会话、等待已进入阻塞调用的磁盘操作并清理自身端点。
+[RS-T32 声明式 CLI](../reports/RS-T32-cli-design.md) 使用无外部依赖的 nos-cli-spec。Management 在创建时按选配注册业务 Crate 的命令和 Handler，会话按模式从共享不可变定义匹配、校验、帮助及补全。业务只通过既有 Candidate 编辑配置。show system status 独立读取版本和业务摘要，[平台只读边界](../reports/RS-T32-platform-view.md) 沿用现有访问能力。
+
+独立 nos-cli 通过本地 UDS 连接 Management Server。服务运行在调用方 Runtime，连接数受限，每连接一个会话。管理端在进入配置模式时用 ConfigCenter::begin 创建独立增量 Candidate，Interface、Route 共用一次提交。Running 版本和业务应用分别查询。业务 Handler 通过注入的 Query 完成查询与格式化，管理端随后写入 Socket。管理停止结束会话、等待已进入阻塞调用的磁盘操作并清理自身端点。
 
 UDS 仅服务外部本地管理。优先面向盒式设备，保留未来框式多板卡扩展空间，不引入跨节点协议。业务命令及 Query 依赖跟随特性裁剪。详见 [RS-T13 设计](../reports/RS-T13-design.md)和[命令参考](../user-guide/cli-reference.md)。
 
 ### 规划与未实现范围
 
-[RS-T14](../reports/RS-T14-design.md) 从 Startup 恢复统一 Running，并将三个公共表的唯一写者分别交给 Interface、Route、Forwarding。正常退出顺序为 Management、Forwarding、Route、Interface。RS-T15 和 RS-T16 尚未启动。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
+[RS-T14](../reports/RS-T14-design.md) 从 Startup 恢复统一 Running，并将三个公共表的唯一写者分别交给 Interface、Route、Forwarding。正常退出顺序为 Management、Forwarding、Route、Interface。HAL 用于真实硬件适配，M2 暂不建设。历史 T0 目标图不表示现有依赖。
 
 ### 延续的限制
 
@@ -276,8 +279,8 @@ Route 在 Manager 内维护配置候选、网关到目的的反向依赖及接�
 
 NOS 独占命名空间内 IPv4 main、TOS 0、目的前缀及长度、metric 4242 的普通单播位置。protocol 242 仅作标识。禁止外部抢占、替换、删除和冒用。不同 metric 可共存，实际选路仍由 Linux 决定。普通多播回声无需再协调。RIB 溢出重比两表，内核状态失信才执行异常恢复。冷启动不接管未确认残留。直连按需观察，local 不下发。[历史反例](../reports/RS-T30-R1-netlink-operation-report.md)继续约束部署。
 
-### RS-T31 接口同步（待审核）
+### RS-T31 接口同步（带已知限制关闭）
 
 Interface 仍是 Interface 表的唯一写者。interface.config 的键为接口名，地址属于 Settings。正常提交只对订阅变化键读取并协调。内核观察按 ifindex 定位，按名发布实际 State。删除地址前以严格过滤的 RTM_GETADDR 查询该接口，保护同网段从地址。静态路由的 ACK 裁决不适用于接口物理状态。操作回执用于判断写入结果和地址所有权，运行态取自 Link 和 IPv4 地址事件。初始发现、失步恢复保留全量读取。报告、表和下游订阅分别可见，不能当作跨表事务。
 
-[RS-T31 反例](../reports/RS-T31-known-limitations.md)显示，同网段唯一主地址更换可能令 Linux 清空网关路由，而未变化的下一跳没有引起 FIB 更新。此时各组件 Ready 不能证明转发已收敛。待审核前保留该限制，不改变 RS-T29、RS-T30 的实现与职责。
+[RS-T31 反例](../reports/RS-T31-known-limitations.md)显示，同网段唯一主地址更换可能令 Linux 清空网关路由，而未变化的下一跳没有引起 FIB 更新。此时各组件 Ready 不能证明转发已收敛。正式裁决保留 V32 FAIL，不改变 RS-T29、RS-T30 的实现与职责。

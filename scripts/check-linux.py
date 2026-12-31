@@ -29,6 +29,9 @@ def cases(log, flags):
             prefix = prefixes.get(target[1], "") if target else ""
         if test := re.fullmatch(r"test (.+) \.\.\. ok", line):
             name = prefix+"::"+test[1] if prefix else test[1]
+            # T32 moved this exact test with the CLI handler to nos-forwarding.
+            if name == "forwarding::cli::tests::separate_application_and_withdrawal_errors":
+                name = "cli::forwarding::tests::separate_application_and_withdrawal_errors"
             # RS-T27 retires Snapshot and the consuming whole-model Transaction.
             # Match both generations to the same two compile-fail contracts.
             for api,contract in [
