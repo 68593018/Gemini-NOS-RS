@@ -13,6 +13,7 @@ use std::{
 };
 use tokio::sync::{oneshot, watch};
 
+type Keys = BTreeSet<String>;
 type Rows = BTreeMap<String, State>;
 type Sockets = (Linux, Events);
 type Owned = (String, u32, Address);
@@ -84,7 +85,8 @@ impl Intent {
     async fn refresh(
         &mut self,
         sub: &mut ConfigSubscription<InterfaceConfigTable>,
-    ) -> Result<(), Error> {
+    ) -> Result<Keys, Error> {
+        let mut changed = Keys::new();
         match sub
             .next_with(|k, v| match v {
                 Some(s) => {
@@ -98,18 +100,23 @@ impl Intent {
             .map_err(|_| Error::ConfigClosed)?
         {
             SubscriptionUpdate::Closed => return Err(Error::ConfigClosed),
-            SubscriptionUpdate::Changes { version, .. } => self.version = version,
+            SubscriptionUpdate::Changes { version, keys } => {
+                self.version = version;
+                changed.extend(keys)
+            }
             SubscriptionUpdate::ResyncRequired => {
+                changed.extend(self.ports.0.keys().cloned());
                 self.ports.0.clear();
                 self.version = sub
                     .resync(|k, s| {
+                        changed.insert(k.clone());
                         self.ports.0.insert(k.clone(), s.clone());
                         Ok(())
                     })
                     .map_err(|_| Error::ConfigClosed)?;
             }
         }
-        Ok(())
+        Ok(changed)
     }
 }
 
@@ -118,7 +125,11 @@ pub struct Manager {
     writer: WriteHandle<InterfaceTable>,
     status: watch::Sender<Report>,
     open: fn() -> linux::Result<Sockets>,
-    published: Rows,
+    reader: ReadHandle<InterfaceTable>,
+    observed: Rows,
+    names: BTreeMap<u32, String>,
+    dirty: Keys,
+    retry: Keys,
     owned: BTreeSet<Owned>,
     // Retained for diagnostics only. Never used to authorize deletion.
     uncertain: BTreeSet<Owned>,
@@ -144,7 +155,11 @@ impl Manager {
                 writer,
                 status,
                 open,
-                published,
+                dirty: published.keys().cloned().collect(),
+                observed: published,
+                names: BTreeMap::new(),
+                retry: Keys::new(),
+                reader: reader.clone(),
                 owned: BTreeSet::new(),
                 uncertain: BTreeSet::new(),
                 secondary: BTreeSet::new(),
@@ -164,88 +179,90 @@ impl Manager {
     async fn drive(&mut self) -> Result<(), Error> {
         let mut running = Intent::default();
         running.refresh(&mut self.config).await?;
-        let mut sockets = (self.open)()?;
-        self.pending(&running);
-        // No writes before successful discovery. Initial failure is visible to the caller.
-        let rows = self.discover(&mut sockets).await?;
-        let mut cycle = self.apply(&mut sockets, &running, rows).await;
+        let mut sockets = self.open_interfaces()?;
+        // Initial discovery failures are visible to the caller.
+        self.pending(&running, &running.ports.0.keys().cloned().collect());
+        self.discover(&mut sockets).await?;
         loop {
-            match cycle {
-                Ok(rows) => self.confirm(&running, rows)?,
-                Err(e) => {
-                    self.invalidate(e)?;
-                    drop(sockets);
-                    loop {
-                        tokio::time::sleep(Duration::from_millis(100)).await;
-                        match self.reopen().await {
-                            Ok((fresh, rows)) => {
-                                sockets = fresh;
-                                let applied = self.apply(&mut sockets, &running, rows).await;
-                                match applied {
-                                    Ok(confirmed) => self.confirm(&running, confirmed)?,
-                                    Err(e) => {
-                                        self.invalidate(e)?;
-                                        drop(sockets);
-                                        continue;
-                                    }
-                                }
-                                break;
-                            }
-                            Err(e) => self
-                                .status
-                                .send_modify(|r| r.sync = SyncState::Lost(e.to_string())),
-                        }
+            match self.process(&mut sockets, &mut running).await {
+                Err(Error::Linux(e)) => self.invalidate(e)?,
+                result => return result,
+            }
+            drop(sockets);
+            loop {
+                tokio::time::sleep(Duration::from_millis(100)).await;
+                match self.reopen().await {
+                    Ok(fresh) => {
+                        sockets = fresh;
+                        break;
                     }
+                    Err(e) => self
+                        .status
+                        .send_modify(|r| r.sync = SyncState::Lost(e.to_string())),
                 }
             }
-            let retry = self.status.borrow().applications.iter().any(|(name, app)| {
-                matches!(app, Application::Failed(_))
-                    && (self.failures.contains_key(name) || !self.published.contains_key(name))
-            });
-            cycle = loop {
-                tokio::select! {
-                    revision = running.refresh(&mut self.config) => {
-                        revision?;
-                        self.pending(&running);
-                        break match self.discover(&mut sockets).await {
-                            Ok(rows) => self.apply(&mut sockets, &running, rows).await,
-                            Err(e) => Err(e),
-                        };
-                    },
-                    _ = tokio::time::sleep(Duration::from_millis(500)), if retry => {
-                        self.pending(&running);
-                        break match self.discover(&mut sockets).await {
-                            Ok(rows)=>self.apply(&mut sockets,&running,rows).await,
-                            Err(e)=>Err(e),
-                        };
-                    },
-                    event = sockets.1.recv() => match event {
-                        Ok(e) => if self.observe(e) {
-                            break self.discover(&mut sockets).await;
-                        },
-                        Err(e) => break Err(e),
-                    }
-                }
-            };
+            // A commit may have arrived while the socket was unavailable.
+            tokio::select! {
+                biased;
+                revision=running.refresh(&mut self.config)=>{revision?;}
+                _=std::future::ready(())=>{}
+            }
         }
     }
-    async fn reopen(&mut self) -> linux::Result<(Sockets, Rows)> {
-        let mut fresh = (self.open)()?;
-        let rows = self.discover(&mut fresh).await?;
-        Ok((fresh, rows))
+    fn open_interfaces(&self) -> linux::Result<Sockets> {
+        let mut pair = (self.open)()?;
+        pair.1.interfaces_only()?;
+        Ok(pair)
     }
-
-    fn pending(&mut self, r: &Intent) {
-        self.failures.clear();
+    async fn reopen(&mut self) -> linux::Result<Sockets> {
+        let mut fresh = self.open_interfaces()?;
+        self.discover(&mut fresh).await?;
+        Ok(fresh)
+    }
+    async fn process(&mut self, sockets: &mut Sockets, r: &mut Intent) -> Result<(), Error> {
+        let mut keys: Keys = r
+            .ports
+            .0
+            .keys()
+            .chain(self.status.borrow().applications.keys())
+            .cloned()
+            .collect();
+        let mut deadline = tokio::time::Instant::now() + Duration::from_millis(500);
+        loop {
+            self.drain(&mut sockets.1)?;
+            if !keys.is_empty() {
+                self.pending(r, &keys);
+                for name in &keys {
+                    self.apply(sockets, r, name).await?;
+                }
+            }
+            if self.status.borrow().sync != SyncState::Ready {
+                // Allow cancellation between initial writes and publication.
+                tokio::task::yield_now().await;
+                self.drain(&mut sockets.1)?;
+            }
+            keys.append(&mut self.dirty);
+            self.confirm(r, keys)?;
+            keys = tokio::select! {
+                revision=r.refresh(&mut self.config)=>revision?,
+                _=tokio::time::sleep_until(deadline), if !self.retry.is_empty()=>{
+                    deadline=tokio::time::Instant::now()+Duration::from_millis(500);
+                    std::mem::take(&mut self.retry)
+                }
+                event=sockets.1.recv()=>{self.observe(event?)?;Keys::new()}
+            };
+            if self.retry.is_empty() {
+                deadline = tokio::time::Instant::now() + Duration::from_millis(500);
+            }
+        }
+    }
+    fn pending(&mut self, r: &Intent, keys: &Keys) {
         self.status.send_modify(|s| {
             s.version = Some(r.version);
-            s.applications = r
-                .ports
-                .0
-                .keys()
-                .chain(self.owned.iter().map(|(n, _, _)| n))
-                .map(|n| (n.clone(), Application::Pending))
-                .collect();
+            for n in keys {
+                self.failures.remove(n);
+                s.applications.insert(n.clone(), Application::Pending);
+            }
         });
     }
     fn invalidate(&mut self, e: linux::Error) -> Result<(), Error> {
@@ -257,16 +274,25 @@ impl Manager {
                 .for_each(|a| *a = Application::Pending);
         });
         self.uncertain.append(&mut self.owned);
-        self.publish(Rows::new())
+        self.clear()
     }
-    fn publish(&mut self, rows: Rows) -> Result<(), Error> {
+    fn clear(&mut self) -> Result<(), Error> {
+        self.dirty
+            .extend(std::mem::take(&mut self.observed).into_keys());
+        self.names.clear();
+        self.retry.clear();
+        let keys = std::mem::take(&mut self.dirty);
+        self.publish(&keys)
+    }
+    fn publish(&mut self, keys: &Keys) -> Result<(), Error> {
         let mut ops = Vec::new();
-        for name in self.published.keys().filter(|k| !rows.contains_key(*k)) {
-            ops.push(Mutation::Remove(name.clone()));
-        }
-        for (name, s) in &rows {
-            if self.published.get(name) != Some(s) {
-                ops.push(Mutation::Upsert(name.clone(), s.clone()));
+        for name in keys {
+            let row = self.observed.get(name);
+            if self.reader.with_entry(name, |old| old != row)? {
+                ops.push(match row {
+                    Some(s) => Mutation::Upsert(name.clone(), s.clone()),
+                    None => Mutation::Remove(name.clone()),
+                });
             }
         }
         if !ops.is_empty() {
@@ -274,14 +300,13 @@ impl Manager {
             self.writer.apply_batch(ops)?;
             self.status.send_modify(|r| r.updates += count as u64);
         }
-        self.published = rows;
         Ok(())
     }
 }
 impl Drop for Manager {
     fn drop(&mut self) {
         self.status.send_modify(|s| s.sync = SyncState::Stopped);
-        let _ = self.publish(Rows::new());
+        let _ = self.clear();
     }
 }
 

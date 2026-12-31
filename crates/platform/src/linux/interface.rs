@@ -111,16 +111,18 @@ impl Linux {
         .await
     }
     pub async fn addresses(&mut self, index: Option<u32>) -> Result<Vec<Address>> {
-        if let Some(i) = index {
-            self.link(i).await?;
-        }
         let mut result = Vec::new();
-        for m in self
-            .dump(Msg::GetAddress(
-                AddressMessageBuilder::<Ipv4Addr>::new().build(),
-            ))
-            .await?
-        {
+        let mut request = AddressMessageBuilder::<Ipv4Addr>::new().build();
+        let messages = if let Some(i) = index {
+            if i == 0 {
+                return Err(Error::NotFound(None));
+            }
+            request.header.index = i;
+            self.filtered_addresses(Msg::GetAddress(request)).await?
+        } else {
+            self.dump(Msg::GetAddress(request)).await?
+        };
+        for m in messages {
             let Msg::NewAddress(a) = m else {
                 return Err(Error::Parse("expected address".into()));
             };

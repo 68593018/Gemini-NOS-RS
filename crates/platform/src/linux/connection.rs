@@ -19,6 +19,19 @@ pub(super) fn socket(groups: u32) -> Result<TokioSocket> {
 
 pub(super) async fn receive(s: &TokioSocket) -> Result<Vec<Packet>> {
     let (bytes, from) = s.recv_from_full().await.map_err(Error::socket)?;
+    datagram(bytes, from)
+}
+
+// TokioSocket is nonblocking. Read queued multicast directly after ACK,
+// even if the reactor has not yet signalled readability.
+pub(super) fn queued(socket: &TokioSocket) -> Result<Option<Vec<Packet>>> {
+    match socket.socket_ref().recv_from_full() {
+        Ok((bytes, from)) => datagram(bytes, from).map(Some),
+        Err(e) if e.kind() == std::io::ErrorKind::WouldBlock => Ok(None),
+        Err(e) => Err(Error::socket(e)),
+    }
+}
+fn datagram(bytes: Vec<u8>, from: SocketAddr) -> Result<Vec<Packet>> {
     if from.port_number() != 0 || bytes.is_empty() {
         return Err(Error::Resync("non-kernel or empty datagram".into()));
     }
@@ -56,6 +69,19 @@ impl Linux {
             seq: 0,
             pending: false,
         })
+    }
+    pub(super) async fn filtered_addresses(&mut self, msg: Msg) -> Result<Vec<Msg>> {
+        // Linux only honours ifa_index on strict RTM_GETADDR dumps.
+        self.socket
+            .socket_ref()
+            .set_netlink_get_strict_chk(true)
+            .map_err(Error::socket)?;
+        let result = self.dump(msg).await;
+        self.socket
+            .socket_ref()
+            .set_netlink_get_strict_chk(false)
+            .map_err(Error::socket)?;
+        result
     }
     pub(super) async fn dump(&mut self, msg: Msg) -> Result<Vec<Msg>> {
         self.request(msg, NLM_F_DUMP).await
