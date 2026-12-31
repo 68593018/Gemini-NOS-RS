@@ -59,4 +59,4 @@
 |V53|格式、Clippy、Workspace|verify.sh、all-targets 全特性|见兼容性报告|history/verify.log、final-clippy|PASS|
 |V54|九份报告和总架构|检索交付树|说明覆盖正常、异常和阻断项|docs/reports/RS-T31-*、software-architecture.md|PASS|
 |V55|证据可复算|校验哈希并重算两份 CSV|见离线复核工具|SHA256SUMS、tools/t31/verify.py|PASS|
-|V56|最终远端和 CI 绑定且工作区干净|交付后核对引用、CI、状态|以推送后交付回执为准|交付回执|NOT VERIFIED|
+|V56|最终远端和 CI 绑定且工作区干净|切分支前 git status --porcelain 无输出，核对远端及 Verify|da47470，52874402611 双成功|[引用](evidence/RS-T32/refs)、[作业](evidence/RS-T32/t31.json)|PASS|

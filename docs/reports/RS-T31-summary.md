@@ -1,6 +1,6 @@
 # RS-T31 Interface 增量同步及状态管理
 
-**NOT READY，等待正式架构审核。** 不建议合入。V32 在 RS-T30 基线和本分支均可复现。唯一主地址在同网段内更换时，真实 Linux main 表会失去经原网关的静态路由，而 RIB、FIB 仍显示已安装。缺口可能影响实际转发。详见[反例与最小建议](RS-T31-known-limitations.md)。
+**[正式审核](RS-T31-architecture-review.md) CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS。** V32 在 RS-T30 基线和本分支均可复现。唯一主地址在同网段内更换时，真实 Linux main 表会失去经原网关的静态路由，而 RIB、FIB 仍显示已安装。缺口可能影响实际转发。详见[反例与最小建议](RS-T31-known-limitations.md)。
 
 [前置关闭记录](RS-T30-architecture-review.md) · [基线](RS-T31-baseline-report.md) · [现状审计](RS-T31-interface-audit.md) · [设计](RS-T31-incremental-design.md) · [性能](RS-T31-performance-report.md) · [稳定性](RS-T31-stability-report.md) · [兼容性](RS-T31-compatibility-report.md) · [V1～V56](RS-T31-verification.md) · [原始证据](evidence/RS-T31) · [复现步骤](../../tools/t31/README.md)
 
@@ -11,7 +11,7 @@
 |Interface 和 Linux 适配|b49b527ed68f10faf988e48821357309ba5ed86f|
 |可共存地址先加后删|4b839e3614f2afe180c94954981d095efb8b1604|
 |实现和验证工具|1c8aad97f10f7ab262b49dc70c3d9f8cfd3503cf，[Verify 52871094201](https://github.com/68593018/Gemini-NOS-RS/actions/runs/52871094201) 双通过|
-|证据归档|最终 SHA、工作区与对应 CI 见推送后交付回执|
+|证据归档|da47470，Verify 52874402611，见 V56|
 
 ## 审核问题
 
@@ -31,4 +31,4 @@
 |12 新机制|复用已有副本，新增私有索引和键集合。未新增公共表、Storage、线程、进程或完整镜像。|
 |13 余下成本|串行请求、删除保护、行内地址比较、Route 拓扑重建和真实的大范围依赖变更。首要风险仍为 V32。|
 
-500 批随机差分及其重放均通过。随机分布没有覆盖 V32 中同网段的第二个主机地址，独立定向失败优先。未合入 rs-t31，未启动 RS-T32。
+500 批随机差分及其重放均通过。随机分布没有覆盖 V32 中同网段的第二个主机地址，独立定向失败优先。已快进合入 main。
