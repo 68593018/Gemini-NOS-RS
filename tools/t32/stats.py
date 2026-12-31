@@ -5,12 +5,20 @@ from statistics import median
 import json, math, sys, csv
 
 data=defaultdict(dict)
+seen=set()
 for name in ("perf","trace","links"):
     for line in (Path(sys.argv[1])/name).read_text().splitlines():
         if not line.startswith("DATA "):
             continue
         r=json.loads(line[5:])
-        if not r.get("trial"):
+        if "trial" not in r:
+            continue
+        sample=(r["tag"],r["kind"],r["n"],r["trial"])
+        assert sample not in seen,sample
+        seen.add(sample)
+        expected={"single":256,"four":1024,"mixed":512,"if1024":256,"stages":256}
+        assert len(r["samples"])==expected[r["kind"]]
+        if r["trial"]==0:
             continue
         key=r["kind"],r["n"]
         side=r["tag"][0],r["trial"]
@@ -20,7 +28,7 @@ for name in ("perf","trace","links"):
         if key[0]!="stages":
             for label in ("rate","cpu","rss","pss"):
                 data[key+(label,)][side]=[r[label]]
-assert len(data)==55
+assert len(seen)==108 and len(data)==55
 def stats(rows):
     v=sorted(rows)
     return [len(v)]+[round(v[math.ceil(len(v)*p)-1],3) for p in (.5,.95,.99,1)]

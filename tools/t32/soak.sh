@@ -11,4 +11,4 @@ t.stress(sys.argv[1],600)' "$mode" >"$d/soak-$mode" 2>&1 &
  pids+=("$!")
 done
 for pid in "${pids[@]}"; do wait "$pid"; done
-python3 tools/t29/stability.py "$d" > "$d/stability.md"
+python3 -B tools/t29/stability.py "$d" > "$d/stability.md"
