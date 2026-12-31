@@ -1,12 +1,36 @@
-use super::*;
-use nos_forwarding::{Application, Query, Report};
+use crate::Query;
+use crate::{Application, Report};
+use nos_cli_spec::{Command, Mode::*, Output, Param, Value, timed};
+use nos_route::cli as path;
+#[derive(Clone, Copy)]
+pub enum Handler {
+    Fib,
+    Report,
+}
+pub const COMMANDS: &[Command<Handler>] = &[
+    Command::new(
+        Any,
+        &["show", "ip", "fib"],
+        &[Param::Prefix],
+        "Confirmed IPv4 routes",
+        Handler::Fib,
+    )
+    .optional(),
+    Command::new(
+        Any,
+        &["show", "ip", "forwarding"],
+        &[Param::Choice(&["status", "failures", "differences"])],
+        "Forwarding applications",
+        Handler::Report,
+    ),
+];
 fn summary(r: &Report) -> String {
     format!(
         "Forwarding sync={:?} route={:?} rib={:?} owned={} last_loss={:?} {:?}\nReady indicates observation only",
         r.state, r.route, r.version, r.remaining, r.last_loss, r.stats
     )
 }
-pub(super) fn status(q: &Query, ns: &mut u64) -> String {
+pub fn status(q: &Query, ns: &mut u64) -> String {
     summary(&timed(ns, || q.report()))
 }
 fn results(r: &Report, mode: &str) -> String {
@@ -25,46 +49,45 @@ fn results(r: &Report, mode: &str) -> String {
     }
     out.join("\n")
 }
-pub(super) fn show(q: &Query, domain: &str, args: &[&str], ns: &mut u64) -> Output {
-    let report = timed(ns, || q.report());
-    if domain == "forwarding" {
-        return match args {
-            [mode @ ("status" | "failures" | "differences")] => Ok(results(&report, mode)),
-            _ => Err("expected status, failures or differences".into()),
-        };
-    }
-    let mut out = vec![format!(
-        "FIB confirmed NOS IPv4 single paths only (Linux main subset) sync={:?} rib={:?}",
-        report.state, report.version
-    )];
-    let rows = match args {
-        [] => timed(ns, || q.all()),
-        [p] => {
-            let p = path::prefix(p)?;
-            timed(ns, || q.get(p)).map(|row| row.into_iter().collect())
-        }
-        _ => return Err("expected optional prefix".into()),
-    }
-    .map_err(|_| "FIB unavailable")?;
-    if rows.is_empty() && !args.is_empty() {
-        out.push("not found".into())
-    }
-    for row in rows {
-        out.push(format!(
-            "{} table={} protocol={} metric={}",
-            path::path(&row.path),
-            row.table,
-            row.protocol,
-            row.metric
-        ))
-    }
-    Ok(out.join("\n"))
-}
 
+impl Handler {
+    pub fn execute(self, q: &Query, args: &[Value<'_>], ns: &mut u64) -> Output {
+        let report = timed(ns, || q.report());
+        let prefix = match (self, args) {
+            (Self::Report, [Value::Choice(mode)]) => return Ok(results(&report, mode)),
+            (Self::Fib, []) => None,
+            (Self::Fib, [Value::Prefix(ip, len)]) => Some(nos_model_route::Prefix::new(*ip, *len)?),
+            _ => return Err("invalid forwarding arguments".into()),
+        };
+        let mut out = vec![format!(
+            "FIB confirmed NOS IPv4 single paths only (Linux main subset) sync={:?} rib={:?}",
+            report.state, report.version
+        )];
+
+        let rows = match prefix {
+            None => timed(ns, || q.all()),
+            Some(p) => timed(ns, || q.get(p)).map(|row| row.into_iter().collect()),
+        }
+        .map_err(|_| "FIB unavailable")?;
+        if rows.is_empty() && prefix.is_some() {
+            out.push("not found".into())
+        }
+        for row in rows {
+            out.push(format!(
+                "{} table={} protocol={} metric={}",
+                path::path(&row.path),
+                row.table,
+                row.protocol,
+                row.metric
+            ))
+        }
+        Ok(out.join("\n"))
+    }
+}
 #[cfg(test)]
 mod tests {
     use super::*;
-    use nos_forwarding::State;
+    use crate::State;
     #[test]
     fn separate_application_and_withdrawal_errors() {
         let mut report = Report {

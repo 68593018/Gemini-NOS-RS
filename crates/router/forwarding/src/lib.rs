@@ -651,3 +651,6 @@ impl Drop for Manager {
 
 #[cfg(test)]
 mod lifecycle;
+
+#[cfg(feature = "cli")]
+pub mod cli;

@@ -23,7 +23,8 @@ case ${1:-all} in
     ;;
  check)
     git merge-base --is-ancestor "$base" HEAD
-    git diff --exit-code "$base" -- Cargo.lock crates/contract crates/platform/src/data
+    git diff --exit-code "$base" -- crates/contract crates/platform/src/data
+    python3 scripts/check-lock.py "$base"
     python3 scripts/check-workspace.py > "$out/workspace"
     python3 tools/t27/conversion.py > "$out/conversion.log" 2>&1
     cargo test --locked --release -p nos-platform --lib config::tables -- --nocapture > "$out/tables.log" 2>&1

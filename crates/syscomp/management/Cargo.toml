@@ -8,21 +8,23 @@ publish.workspace = true
 workspace = true
 
 [features]
-client = ["dep:serde", "dep:serde_json", "dep:tokio"]
-server = ["dep:serde", "dep:serde_json", "dep:tokio", "tokio/sync", "tokio/macros", "dep:nos-contract", "dep:nos-platform"]
+client = ["dep:nix", "dep:serde", "dep:serde_json", "dep:tokio"]
+server = ["dep:nos-cli-spec", "dep:serde", "dep:serde_json", "dep:tokio", "tokio/sync", "tokio/macros", "dep:nos-contract", "dep:nos-platform"]
 interface = ["server", "dep:nos-model-interface", "dep:nos-interface"]
 route = ["server", "dep:nos-model-route", "dep:nos-route"]
 forwarding = ["server", "dep:nos-model-route", "dep:nos-forwarding"]
 
 [dependencies]
+nos-cli-spec = { path = "../cli", optional = true }
+nix = { version = "0.31", features = ["term"], optional = true }
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = { version = "1", optional = true }
 tokio = { version = "1", features = ["net", "io-util", "time", "rt"], optional = true }
 nos-contract = { path = "../../contract", optional = true }
 nos-platform = { path = "../../platform", optional = true }
-nos-interface = { path = "../../network/interface", optional = true }
-nos-route = { path = "../../router/route", optional = true }
-nos-forwarding = { path = "../../router/forwarding", optional = true }
+nos-interface = { features = ["cli"], path = "../../network/interface", optional = true }
+nos-route = { features = ["cli"], path = "../../router/route", optional = true }
+nos-forwarding = { features = ["cli"], path = "../../router/forwarding", optional = true }
 nos-model-interface = { path = "../../model/network/interface", optional = true }
 nos-model-route = { path = "../../model/router/route", optional = true }
 

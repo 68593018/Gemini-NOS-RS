@@ -1,6 +1,7 @@
 [workspace]
 members = [
     "crates/contract",
+    "crates/syscomp/cli",
     "crates/platform",
     "crates/syscomp/management",
     "crates/network/interface",

@@ -30,11 +30,11 @@ pub(super) async fn disk(m: &Management, save: bool) -> Output {
     .map_err(|e| e.to_string())?
 }
 impl Session {
-    pub(super) fn config(&mut self, m: &Management, args: &[&str]) -> Output {
+    pub(super) fn config(&mut self, m: &Management, action: Base, args: &[Value]) -> Output {
         let cfg = &m.config;
         let c = &cfg.center;
-        match args {
-            ["configure", "terminal"] => {
+        match action {
+            Base::Begin => {
                 if self.candidate.is_some() {
                     return Err("candidate already open".into());
                 }
@@ -44,8 +44,8 @@ impl Session {
                 self.candidate = Some(tx);
                 Ok(format!("Candidate base={base}"))
             }
-            ["show", "running-config"] => cfg.display(),
-            ["show", "configuration", "history"] => c
+            Base::Running => cfg.display(),
+            Base::History => c
                 .with_running(|v| {
                     let h = v.history();
                     let mut lines = vec![format!(
@@ -63,11 +63,11 @@ impl Session {
                     Ok(lines.join("\n"))
                 })
                 .map_err(error),
-            ["show", "candidate-config"] | ["show", "configuration", "diff"] => {
+            Base::Candidate | Base::Diff => {
                 let tx = self.candidate.as_ref().ok_or("no candidate")?;
                 c.with_running(|v| {
                     let desired = cfg.lines(v, Some(tx))?;
-                    if args.len() == 2 {
+                    if matches!(action, Base::Candidate) {
                         return Ok(format!(
                             "Candidate version={}\n{}",
                             self.base,
@@ -87,7 +87,7 @@ impl Session {
                 })
                 .map_err(error)
             }
-            ["abort"] => {
+            Base::Abort => {
                 self.candidate.take().ok_or("no candidate")?;
                 #[cfg(feature = "interface")]
                 {
@@ -95,7 +95,7 @@ impl Session {
                 }
                 Ok("candidate discarded".into())
             }
-            ["commit"] => {
+            Base::Commit => {
                 let tx = self.candidate.as_mut().ok_or("no candidate")?;
                 let next = c.commit(tx).map_err(error)?;
                 self.base = next.version;
@@ -108,17 +108,18 @@ impl Session {
                     next.version
                 ))
             }
-            ["rollback"] | ["rollback", _] | ["rollback", "to", _] => {
+            Base::Previous | Base::Restore => {
                 if self.candidate.as_ref().is_some_and(|t| !t.is_empty()) {
                     return Err("abort edits before rollback".into());
                 }
-                let next = if let ["rollback", "to", v] = args {
-                    c.rollback(v.parse().map_err(|_| "invalid version")?)
+                let cli = match args {
+                    [Value::Integer(n)] => Some(*n),
+                    [] => None,
+                    _ => return Err("invalid version".into()),
+                };
+                let next = if matches!(action, Base::Restore) {
+                    c.rollback(cli.ok_or("invalid version")?)
                 } else {
-                    let cli = args
-                        .get(1)
-                        .map(|s| s.parse().map_err(|_| "invalid version"))
-                        .transpose()?;
                     let base = self.candidate.as_ref().map(|_| self.base);
                     if cli.zip(base).is_some_and(|(a, b)| a != b) {
                         return Err("Conflict: stale rollback".into());

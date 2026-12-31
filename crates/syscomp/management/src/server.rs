@@ -25,6 +25,7 @@ pub struct Queries {
 }
 /// Share the same configuration handles among listeners.
 pub struct Management {
+    pub(crate) commands: nos_cli_spec::Registry<crate::cli::Action>,
     pub(crate) identity: String,
     pub(crate) config: Arc<Configuration>,
     pub(crate) queries: Queries,
@@ -34,6 +35,7 @@ pub struct Management {
 impl Management {
     pub fn new(config: Arc<Configuration>, queries: Queries, startup: PathBuf) -> Self {
         Self {
+            commands: crate::cli::registry().expect("invalid static CLI registry"),
             identity: format!("Gemini NOS {}", env!("CARGO_PKG_VERSION")),
             config,
             queries,

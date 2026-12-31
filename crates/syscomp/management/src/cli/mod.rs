@@ -1,109 +1,223 @@
 mod config;
-#[cfg(feature = "forwarding")]
-mod forwarding;
-#[cfg(feature = "interface")]
-mod interface;
-#[cfg(any(feature = "route", feature = "forwarding"))]
-mod path;
-#[cfg(feature = "route")]
-mod route;
 use crate::{server::Management, session::Session};
-type Output = Result<String, String>;
+use nos_cli_spec::{
+    Command,
+    Mode::{self, *},
+    Output, Param, Registry, Value,
+};
+#[derive(Clone, Copy)]
+pub(crate) enum Base {
+    Begin,
+    Running,
+    History,
+    Candidate,
+    Diff,
+    Abort,
+    Commit,
+    Previous,
+    Restore,
+    Save,
+    Startup,
+    Help,
+    Exit,
+    Version,
+    System,
+}
+const VERSION: Param = Param::Integer("version", 0, u64::MAX);
+const COMMANDS: &[Command<Base>] = &[
+    Command::new(
+        Exec,
+        &["configure", "terminal"],
+        &[],
+        "Begin candidate",
+        Base::Begin,
+    ),
+    Command::new(
+        Any,
+        &["show", "running-config"],
+        &[],
+        "Current configuration",
+        Base::Running,
+    ),
+    Command::new(
+        Any,
+        &["show", "configuration", "history"],
+        &[],
+        "Commit history",
+        Base::History,
+    ),
+    Command::new(
+        Config,
+        &["show", "candidate-config"],
+        &[],
+        "Pending configuration",
+        Base::Candidate,
+    ),
+    Command::new(
+        Config,
+        &["show", "configuration", "diff"],
+        &[],
+        "Compare with Running",
+        Base::Diff,
+    ),
+    Command::new(Config, &["abort"], &[], "Discard edits", Base::Abort),
+    Command::new(Config, &["commit"], &[], "Commit candidate", Base::Commit),
+    Command::new(
+        Any,
+        &["rollback"],
+        &[VERSION],
+        "Undo previous commit with optional expected version",
+        Base::Previous,
+    )
+    .optional(),
+    Command::new(
+        Any,
+        &["rollback", "to"],
+        &[VERSION],
+        "Restore version",
+        Base::Restore,
+    ),
+    Command::new(Any, &["save"], &[], "Save Running to Startup", Base::Save),
+    Command::new(
+        Any,
+        &["show", "startup-config"],
+        &[],
+        "Read Startup",
+        Base::Startup,
+    ),
+    Command::new(Any, &["help"], &[], "Available commands", Base::Help),
+    Command::new(Any, &["?"], &[], "Available commands", Base::Help),
+    Command::new(Any, &["exit"], &[], "Leave current mode", Base::Exit),
+    Command::new(
+        Any,
+        &["show", "version"],
+        &[],
+        "Product identity",
+        Base::Version,
+    ),
+    Command::new(
+        Any,
+        &["show", "system", "status"],
+        &[],
+        "Configuration and synchronization",
+        Base::System,
+    ),
+];
 
-fn help() -> String {
-    [
-        "help | ? | exit | show version | show system status",
-        "configure terminal | commit | abort | rollback [VERSION] | rollback to VERSION | show configuration history | save",
-        "show candidate-config | show running-config | show startup-config | show configuration diff",
-        #[cfg(feature = "interface")]
-        "interface NAME | [no] ip address IPv4/LEN | mtu N | [no] shutdown\nshow interface [NAME|status] | show ip interface brief",
-        #[cfg(feature = "route")]
-        "[no] ip route PREFIX GATEWAY | show ip route [PREFIX|candidates|status]",
-        #[cfg(feature = "forwarding")]
-        "show ip fib [PREFIX] | show ip forwarding status|failures|differences",
-    ].join("\n")
+#[derive(Clone, Copy)]
+pub(crate) enum Action {
+    Base(Base),
+    #[cfg(feature = "interface")]
+    Interface(nos_interface::cli::Handler),
+    #[cfg(feature = "route")]
+    Route(nos_route::cli::Handler),
+    #[cfg(feature = "forwarding")]
+    Forwarding(nos_forwarding::cli::Handler),
 }
-#[cfg(any(feature = "interface", feature = "route", feature = "forwarding"))]
-fn timed<T>(ns: &mut u64, f: impl FnOnce() -> T) -> T {
-    let start = std::time::Instant::now();
-    let value = f();
-    *ns += start.elapsed().as_nanos() as u64;
-    value
-}
-#[cfg(any(feature = "interface", feature = "route", feature = "forwarding"))]
-fn cidr(text: &str) -> Result<(std::net::Ipv4Addr, u8), String> {
-    let (ip, len) = text.split_once('/').ok_or("expected IPv4/LEN")?;
-    Ok((
-        ip.parse().map_err(|_| "invalid IPv4 address")?,
-        len.parse().map_err(|_| "invalid prefix length")?,
-    ))
+pub(crate) fn registry() -> Result<Registry<Action>, String> {
+    let mut r = Registry::default();
+    r.register(COMMANDS, Action::Base)?;
+    #[cfg(feature = "interface")]
+    r.register(nos_interface::cli::COMMANDS, Action::Interface)?;
+    #[cfg(feature = "route")]
+    r.register(nos_route::cli::COMMANDS, Action::Route)?;
+    #[cfg(feature = "forwarding")]
+    r.register(nos_forwarding::cli::COMMANDS, Action::Forwarding)?;
+    Ok(r)
 }
 impl Session {
+    fn mode(&self) -> Mode {
+        #[cfg(feature = "interface")]
+        if self.interface.is_some() {
+            return Interface;
+        }
+        if self.candidate.is_some() {
+            Config
+        } else {
+            Exec
+        }
+    }
     pub async fn execute(&mut self, m: &Management, line: &str, ns: &mut u64) -> Output {
         if line.chars().any(|c| c.is_control() && c != '\t') {
             return Err("control character".into());
         }
+        let mode = self.mode();
+        let registry = &m.commands;
+        if let Some(input) = line
+            .strip_suffix('\t')
+            .or_else(|| line.strip_suffix('?').filter(|s| s.ends_with(' ')))
+        {
+            return Ok(registry.complete(mode, input));
+        }
         let words: Vec<_> = line.split_whitespace().collect();
-        let args = words.as_slice();
-        match args {
-            ["help"] | ["?"] => Ok(help()),
-            ["exit"] => {
-                #[cfg(feature = "interface")]
-                if self.interface.take().is_some() {
-                    return Ok("configuration mode".into());
-                }
-                if self.candidate.take().is_some() {
-                    return Ok("candidate discarded".into());
-                }
-                self.close = true;
-                Ok("bye".into())
-            }
-            ["show", "version"] => Ok(m.identity.clone()),
-            ["show", "system", "status"] => {
-                let mut lines = vec![
-                    format!("Running version={}", m.config.version()?),
-                    m.identity.clone(),
-                ];
-                #[cfg(feature = "interface")]
-                lines.push(interface::show(&m.queries.interface, &["status"], ns)?);
-                #[cfg(feature = "route")]
-                lines.push(route::show(&m.queries.route, &["status"], ns)?);
-                #[cfg(feature = "forwarding")]
-                lines.push(forwarding::status(&m.queries.forwarding, ns));
-                let _ = (&mut lines, ns, &m.queries);
-                Ok(lines.join("\n"))
-            }
-            ["save"] | ["show", "startup-config"] => config::disk(m, args == ["save"]).await,
+        let command = registry.resolve(mode, &words)?;
+        let (action, values) = command.validate(&words)?;
+        let args = values.as_slice();
+        match action {
             #[cfg(feature = "interface")]
-            ["show", "interface", rest @ ..] => interface::show(&m.queries.interface, rest, ns),
-            #[cfg(feature = "interface")]
-            ["show", "ip", "interface", "brief"] => interface::show(&m.queries.interface, &[], ns),
+            Action::Interface(h) => h.execute(
+                &m.queries.interface,
+                &m.config.interfaces,
+                self.candidate.as_mut(),
+                &mut self.interface,
+                args,
+                ns,
+            ),
             #[cfg(feature = "route")]
-            ["show", "ip", "route", rest @ ..] => route::show(&m.queries.route, rest, ns),
+            Action::Route(h) => h.execute(
+                &m.queries.route,
+                &m.config.routes,
+                self.candidate.as_mut(),
+                args,
+                ns,
+            ),
             #[cfg(feature = "forwarding")]
-            ["show", "ip", domain @ ("fib" | "forwarding"), rest @ ..] => {
-                forwarding::show(&m.queries.forwarding, domain, rest, ns)
-            }
-            #[cfg(feature = "interface")]
-            ["interface", _]
-            | ["no", "interface", _]
-            | ["ip", "address", _]
-            | ["no", "ip", "address", _]
-            | ["mtu", _]
-            | ["shutdown"]
-            | ["no", "shutdown"] => self.edit_interface(m, args),
-            #[cfg(feature = "route")]
-            ["ip", "route", _, _] | ["no", "ip", "route", _, _] => self.edit_route(m, args),
-            _ => self.config(m, args),
+            Action::Forwarding(h) => h.execute(&m.queries.forwarding, args, ns),
+            Action::Base(base) => match base {
+                Base::Help => Ok(registry.help(mode)),
+                Base::Exit => {
+                    #[cfg(feature = "interface")]
+                    if self.interface.take().is_some() {
+                        return Ok("configuration mode".into());
+                    }
+                    if self.candidate.take().is_some() {
+                        return Ok("candidate discarded".into());
+                    }
+                    self.close = true;
+                    Ok("bye".into())
+                }
+                Base::Version => Ok(m.identity.clone()),
+                Base::System => {
+                    let mut lines = vec![
+                        format!("Running version={}", m.config.version()?),
+                        m.identity.clone(),
+                    ];
+                    #[cfg(feature = "interface")]
+                    lines.push(nos_interface::cli::show(
+                        &m.queries.interface,
+                        None,
+                        true,
+                        ns,
+                    )?);
+                    #[cfg(feature = "route")]
+                    lines.push(nos_route::cli::status(&m.queries.route, ns)?);
+                    #[cfg(feature = "forwarding")]
+                    lines.push(nos_forwarding::cli::status(&m.queries.forwarding, ns));
+                    let _ = (&mut lines, ns, &m.queries);
+                    Ok(lines.join("\n"))
+                }
+
+                Base::Save | Base::Startup => config::disk(m, matches!(base, Base::Save)).await,
+                _ => self.config(m, base, args),
+            },
         }
     }
 }
-
 #[cfg(test)]
 mod tests {
     #[test]
     fn selected_commands_only() {
-        let text = super::help();
+        let text = super::registry().unwrap().help(super::Exec);
         assert_eq!(text.contains("show interface"), cfg!(feature = "interface"));
         assert_eq!(text.contains("show ip route"), cfg!(feature = "route"));
         assert_eq!(text.contains("show ip fib"), cfg!(feature = "forwarding"));

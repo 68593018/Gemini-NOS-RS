@@ -14,6 +14,9 @@ allowed = {
     "nos-route": {"nos-platform", "nos-model-interface", "nos-model-route"},
     "nos-forwarding": {"nos-platform", "nos-route", "nos-model-route", "nos-model-forwarding"},
 }
+allowed["nos-cli-spec"] = set()
+for business in ("nos-interface", "nos-route", "nos-forwarding"):
+    allowed[business].add("nos-cli-spec")
 allowed["nos-management"] = set(allowed)
 allowed["nos-router"] = set(allowed)
 test_edges = {"nos-forwarding": {"nos-interface", "nos-model-interface"}}

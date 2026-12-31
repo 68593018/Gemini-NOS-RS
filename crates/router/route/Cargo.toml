@@ -8,9 +8,11 @@ publish.workspace = true
 workspace = true
 
 [features]
+cli = ["dep:nos-cli-spec"]
 test-support = []
 
 [dependencies]
+nos-cli-spec = { path = "../../syscomp/cli", optional = true }
 nos-platform = { path = "../../platform" }
 nos-model-route = { path = "../../model/router/route" }
 nos-model-interface = { path = "../../model/network/interface" }

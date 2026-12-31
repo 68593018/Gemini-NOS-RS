@@ -31,6 +31,8 @@ for package, feature, expected in [
     ("management", "interface,route,forwarding", full),
     ("router", "", full | {"router"}),
 ]:
+    if package == "router" or (package == "management" and feature != "client"):
+        expected = expected | {"cli-spec"}
     args = ["--locked", "-p", "nos-"+package]
     if feature:
         args.extend(["--features", feature])

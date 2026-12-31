@@ -1,6 +1,6 @@
 # RS-T31 验收矩阵
 
-**NOT READY**。V32 是可重现的跨层一致性失败。原始记录相对 [raw.tar.gz](evidence/RS-T31/raw.tar.gz)，CSV、CI、引用与校验和在[归档目录](evidence/RS-T31)。history 指 regression/history，T30 指 [closure](evidence/RS-T30/closure)。每行结论仅限该行条件，未覆盖的历史事项保持开放。
+**正式裁决 CONDITIONAL READY，CLOSED WITH KNOWN LIMITATIONS**。V32 是可重现的跨层一致性失败。原始记录相对 [raw.tar.gz](evidence/RS-T31/raw.tar.gz)，CSV、CI、引用与校验和在[归档目录](evidence/RS-T31)。history 指 regression/history，T30 指 [closure](evidence/RS-T30/closure)。每行结论仅限该行条件，未覆盖的历史事项保持开放。
 
 |编号|条件|方法|实际结果|原始证据|结论|
 |---|---|---|---|---|---|

@@ -324,3 +324,6 @@ pub fn validate_capacity(
     });
     Ok(())
 }
+
+#[cfg(feature = "cli")]
+pub mod cli;
