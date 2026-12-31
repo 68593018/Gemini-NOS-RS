@@ -275,3 +275,9 @@ Route 在 Manager 内维护配置候选、网关到目的的反向依赖及接�
 按 [RS-ADJ-33～36](../reports/RS-T30-R2-implementation-report.md)，Config → Route → RIB → Forwarding → Linux → FIB 复用唯一写者及原有订阅。按变更键比较 RIB 和 FIB，释放读锁后串行发送排他 Add、直接 Replace 或精确 Delete。正常静态写不查询内核。只发布成功 ACK 对应的真实变化。
 
 NOS 独占命名空间内 IPv4 main、TOS 0、目的前缀及长度、metric 4242 的普通单播位置。protocol 242 仅作标识。禁止外部抢占、替换、删除和冒用。不同 metric 可共存，实际选路仍由 Linux 决定。普通多播回声无需再协调。RIB 溢出重比两表，内核状态失信才执行异常恢复。冷启动不接管未确认残留。直连按需观察，local 不下发。[历史反例](../reports/RS-T30-R1-netlink-operation-report.md)继续约束部署。
+
+### RS-T31 接口同步（待审核）
+
+Interface 仍是 Interface 表的唯一写者。interface.config 的键为接口名，地址属于 Settings。正常提交只对订阅变化键读取并协调。内核观察按 ifindex 定位，按名发布实际 State。删除地址前以严格过滤的 RTM_GETADDR 查询该接口，保护同网段从地址。静态路由的 ACK 裁决不适用于接口物理状态。操作回执用于判断写入结果和地址所有权，运行态取自 Link 和 IPv4 地址事件。初始发现、失步恢复保留全量读取。报告、表和下游订阅分别可见，不能当作跨表事务。
+
+[RS-T31 反例](../reports/RS-T31-known-limitations.md)显示，同网段唯一主地址更换可能令 Linux 清空网关路由，而未变化的下一跳没有引起 FIB 更新。此时各组件 Ready 不能证明转发已收敛。待审核前保留该限制，不改变 RS-T29、RS-T30 的实现与职责。

@@ -7,6 +7,7 @@ for tag in ${@:-B A};do
  rev=HEAD
  if [[ $tag == A ]];then rev=53344841;fi
  git archive "$rev" Cargo.toml Cargo.lock products crates tools |tar xC "$tmp"
+ touch "$tmp/crates/platform/src/linux/interface.rs"
  mkdir -p "$tmp/tools/t31" target/t31/"$tag"-trace
  cp tools/interface-check.rs "$tmp/tools/"
  cp tools/t31/bench.rs "$tmp/tools/t31/"
