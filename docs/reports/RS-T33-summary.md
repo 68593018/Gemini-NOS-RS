@@ -1,6 +1,6 @@
 # RS-T33 CLI 分页及流式查询
 
-**建议 CONDITIONAL READY，等待正式架构审核。** T32 已正式关闭。T33 保留历史限制，旧协议消费者需配套升级。未合入 main，未启动 T34。
+**CLOSED WITH KNOWN LIMITATIONS**。正式架构审核为 CONDITIONAL READY，已快进合入 main，详见[审核及双架构证据](RS-T33-architecture-review.md)。以下为提交审核时的技术记录。
 
 |版本|提交和证据|
 |---|---|

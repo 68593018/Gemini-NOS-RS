@@ -45,3 +45,18 @@ python3 tools/t34/stats.py "$scratch/raw/perf" >"$scratch/table" 2>"$scratch/rou
 cmp "$scratch/table" "$scratch/raw/metrics.md"
 cmp "$scratch/rounds" "$scratch/raw/rounds"
 ```
+
+首组出现波动后按相同配置补跑两组。将上述 paired.py 的输出分别保存为 perf2、perf3，保留各自预热轮。合并复算执行以下命令。
+
+```bash
+python3 tools/t34/stats.py "$scratch/raw"/perf{,2,3} >"$scratch/combined" 2>"$scratch/all-rounds"
+cmp "$scratch/combined" "$scratch/raw/combined.md"
+cmp "$scratch/all-rounds" "$scratch/raw/combined-rounds"
+```
+
+并发新增诊断保持 T33 的 mutations 和轮询间隔。A 与 C 加载同一个基线文件，B 加载实现，三种顺序轮换。该组只用于定位，不混入正式配对。
+
+```bash
+bash tools/t30/r2/net.sh tools/t34/polls.py >"$d/polls" 2>&1
+python3 tools/t34/inspect_polls.py "$d/polls" >"$d/poll-stats"
+```

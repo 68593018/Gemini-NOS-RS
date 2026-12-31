@@ -1,13 +1,13 @@
 # Gemini-NOS-RS 软件架构
 
-## 当前实现 · RS-T33（待审核）
+## 当前实现 · RS-T34（待审核）
 
 Cargo Workspace 使用 edition 2024 和 resolver 3，共十一个成员。Router 在单进程中显式装配四个主任务，使用单个 Tokio Runtime，支持 current 和多线程模式。CLI 客户端独立编译。目录与职责见[工程结构](../reports/RS-T18-crate-structure.md)。
 
 下图省略 nos- 前缀和第三方库，列出全功能产品的直接依赖。Router 选择业务并注入配置与 Query 句柄。
 
 ```text
-router → management, platform, interface, route, forwarding, 三个 Model
+router → management, platform, interface, route, forwarding
 management → contract, platform, model-interface, model-route, interface, route, forwarding
 interface → platform (linux-access), model-interface
 route → platform, model-interface, model-route
@@ -19,7 +19,7 @@ nos-cli → management (client)
 ```
 
 ### Data Core 公共表
-n默认后端仍为 HashMap。需要有序访问的所有者可显式选用标准库 BTreeMap，复用现有读写句柄、版本与订阅。详见 [BTreeMap 接入和边界](../reports/RS-T20-storage-report.md)。
+默认后端仍为 HashMap。需要有序访问的所有者可显式选用标准库 BTreeMap，复用现有读写句柄、版本与订阅。详见 [BTreeMap 接入和边界](../reports/RS-T20-storage-report.md)。
 
 每个可信实例在初始化时建立独立 Tables。业务所有者选定后端、注册表并独占 Writer。消费者声明所需能力，统一检查成功后缓存只读句柄。目录冻结后可立即释放。普通访问和订阅直接复用 M1 的表、锁、版本与通知槽，私有表无需注册。当前 Router 仍使用下述 M2 显式装配。
 
@@ -27,7 +27,7 @@ n默认后端仍为 HashMap。需要有序访问的所有者可显式选用标�
 
 ### M2 已确认的设计方向
 
-Product 负责创建和管理 Tokio Runtime、配置中心与公共表，组装业务对象，显式注入依赖并组织启动退出。业务使用普通 Rust 对象和 Tokio Task。Contract 定义最小契约，Model 定义公共业务类型、表规格及配置规则。私有运行状态留在业务内部。Platform 承担通用数据管理与可选 Linux 适配，保持对业务模型无感知。
+Product 创建 Tokio Runtime，指定配置恢复参数，显式连接依赖并组织启动退出。Interface、Route、Forwarding 分别在 Manager::prepare 中创建运行表并保留唯一写者。三个 Model 仅作为 Router 测试和示例的直接依赖。见 [RS-T34 装配与生命周期](../reports/RS-T34-assembly-design.md)。业务使用普通 Rust 对象和 Tokio Task。Contract 定义最小契约，Model 定义公共业务类型、表规格及配置规则。私有运行状态留在业务内部。Platform 承担通用数据管理与可选 Linux 适配，保持对业务模型无感知。
 
 各业务 Crate 拥有业务查询语义。Management 调用业务 Query API，避免绑定业务表的存储布局。查询可直接调用普通方法，无须统一 Query Trait、任务转发、Actor 或服务注册。允许的依赖方向与已用依赖分开管理，见[依赖检查](../../scripts/check-workspace.py)。
 
@@ -173,7 +173,7 @@ flowchart TD
     H --> A[设备 SDK 与 ASIC]
 ```
 
-- Product 选择业务集合、部署位置和具体适配器，创建运行时、资源和数据对象，按构造参数注入强类型 Handle。启动时检查依赖完整性，按依赖顺序就绪，停止时先关闭入口再释放资源。
+- Product 选择业务集合、部署位置和具体适配器，创建运行时和平台资源，按构造参数注入强类型 Handle。启动时检查依赖完整性，按依赖顺序就绪，停止时先关闭入口再释放资源。
 - Management 将 CLI、NETCONF、gNMI 请求转换成模型操作，分别展示期望值和实际值。Network 负责协议计算与网络策略，两者通过公开契约交互。
 - Model 定义网络标识、键值、配置约束和共享状态语义，保持独立于具体协议实现和存储后端。Platform 只面向通用类型与机制，禁止反向依赖 Model、Network 或产品。
 - HAL 适配真实硬件。建议由消费侧定义窄接口，Product 绑定实现，业务不持有厂商 SDK 对象。图中 HAL 对 Model 的依赖仅用于必要的公共语义转换。
@@ -206,7 +206,7 @@ NOS Data
 
 统一强类型 Table Framework 约束键、值、访问语义与错误。接口、端口、路由、MAC、VLAN、邻居、下一跳、FIB 等表可独立选择存储，例如精确查询与前缀匹配有不同需求。表定义和网络规则属于 Model 与业务，Platform 不理解路由优选。
 
-建议 Product 将写权限授予明确的所有者，读者只获得限定范围的读句柄。进程内优先借用或共享不可变引用，避免为每个读者复制整表。跨线程可考虑 Arc，需评估旧版本滞留。批量写入必须定义可见边界和失败语义，不能默认多表原子性。仅对有恢复或跨板需求的表设计复制策略。
+业务在建表时保留唯一写权限，读者只获得限定范围的读句柄。进程内优先借用或共享不可变引用，避免为每个读者复制整表。跨线程可考虑 Arc，需评估旧版本滞留。批量写入必须定义可见边界和失败语义，不能默认多表原子性。仅对有恢复或跨板需求的表设计复制策略。
 
 #### 配置数据中心
 
@@ -264,7 +264,7 @@ Product 指定历史预算、启动文件和 Runtime。Management 的 Configurat
 
 ## RS-T28 路由表与确认转发表
 
-Route 调用 create_rib 选择 PatriciaTrie<Prefix, Entry>。Forwarding 调用 create_fib 选择独立的 PatriciaTrie<Prefix, Confirmed>。两个入口由 Product 调用，创建时分别取得有序和前缀读能力，唯一写句柄分别交给本业务。两表均通过 Data Core 原有批次、版本、订阅及重同步机制更新。Route 按接口实际状态与配置意图选路，Forwarding 使用静态写 ACK 与直连实际观察确认路径。内核独立执行逐包转发。
+Route 调用 create_rib 选择 PatriciaTrie<Prefix, Entry>。Forwarding 调用 create_fib 选择独立的 PatriciaTrie<Prefix, Confirmed>。两个入口分别由本业务的 prepare 调用，创建时取得有序和前缀读能力，唯一写句柄留在 Manager 内。两表均通过 Data Core 原有批次、版本、订阅及重同步机制更新。Route 按接口实际状态与配置意图选路，Forwarding 使用静态写 ACK 与直连实际观察确认路径。内核独立执行逐包转发。
 
 Query 原有 get 和 all 保留。reader().prefixes() 提供最长覆盖、父级、祖先和后代。reader().ordered() 提供范围、定位、后继与实时弱一致分页。T28 原有完整显示复制有序结果，T33 对 CLI 的变更见上文。详见[装配图与访问路径](../reports/RS-T28-rib-fib-migration.md)及[查询契约](../reports/RS-T28-prefix-query-report.md)。
 

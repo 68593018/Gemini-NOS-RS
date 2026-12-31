@@ -6,14 +6,22 @@ from statistics import median
 import sys
 
 samples = defaultdict(lambda: defaultdict(list))
-for line in Path(sys.argv[1]).read_text().splitlines():
-    if not line.startswith("DATA "):
-        continue
-    row = json.loads(line[5:])
+
+
+def records():
+    for group, path in enumerate(sys.argv[1:]):
+        for line in Path(path).read_text().splitlines():
+            if line.startswith("DATA "):
+                row = json.loads(line[5:])
+                if "affinity" not in row:
+                    yield group, row
+
+
+for group, row in records():
     side, n, trial, kind = (row[k] for k in ("side", "n", "trial", "kind"))
 
     def record(label, value):
-        samples[f"{n} {label}"][side, trial].append(value)
+        samples[f"{n} {label}"][side, group, trial].append(value)
 
     if kind == "boot":
         for milestone in ("running", "listening", "interface", "rib", "fib"):
@@ -32,6 +40,8 @@ for line in Path(sys.argv[1]).read_text().splitlines():
         record("requests/s", row["rate"])
     elif kind in ("P6-del", "P6-add", "P6-mod"):
         record(kind + " visible ms", row["visible"] / 1e6)
+        record(kind + " commit ms", row["commit"] / 1e6)
+        record(kind + " after commit ms", (row["visible"] - row["commit"]) / 1e6)
     elif kind == "P9":
         record("disconnect ms", row["release"] / 1e6)
     elif kind == "writers":
@@ -40,10 +50,11 @@ for line in Path(sys.argv[1]).read_text().splitlines():
 print("|指标|A|B|变化|不利超 10% 轮数|")
 print("|---|---:|---:|---:|---:|")
 for key, pairs in samples.items():
-    assert set(pairs) == {(s, i) for s in "AB" for i in range(6)}
-    a, b = [[median(pairs[s, i]) for i in range(1, 6)] for s in "AB"]
+    groups = range(len(sys.argv) - 1)
+    assert set(pairs) == {(s, g, i) for s in "AB" for g in groups for i in range(6)}
+    a, b = [[median(pairs[s, g, i]) for g in groups for i in range(1, 6)] for s in "AB"]
     delta = (median(b) / median(a) - 1) * 100
     bad = sum(y < x * .9 if key.endswith("/s") else y > x * 1.1 for x, y in zip(a, b))
     print(f"|{key}|{median(a):.5g}|{median(b):.5g}|{delta:+.1f}%|{bad}|")
     print(key, a, b, file=sys.stderr)
-assert len(samples) == 29, len(samples)
+assert len(samples) == 35, len(samples)
