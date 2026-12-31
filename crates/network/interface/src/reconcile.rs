@@ -28,6 +28,10 @@ fn address(p: Prefix) -> Address {
         length: p.length(),
     }
 }
+fn same_subnet(a: Address, b: Address) -> bool {
+    a.length == b.length
+        && (u32::from(a.ip) ^ u32::from(b.ip)).leading_zeros() >= u32::from(a.length)
+}
 fn satisfies(row: &State, s: &Settings) -> bool {
     s.admin.is_none_or(|a| a == row.admin)
         && s.mtu.is_none_or(|m| m == row.mtu)
@@ -201,6 +205,19 @@ impl Manager {
             .map(|t| t.2)
             .collect();
         obsolete.sort_by_key(|a| !self.secondary.contains(&(i, *a)));
+        // Removing the last IPv4 address can silently flush gateway routes.
+        // Install independent prefixes first. A replacement in the same
+        // subnet would become a secondary and block safe primary deletion.
+        let mut early = BTreeSet::new();
+        if let Some(s) = desired.filter(|_| !obsolete.is_empty()) {
+            for a in &s.addresses {
+                if obsolete.iter().any(|old| same_subnet(*old, *a)) {
+                    continue;
+                }
+                early.insert(*a);
+                self.ensure_address(linux, events, name, i, *a).await?;
+            }
+        }
         for a in obsolete {
             if !self.owned.contains(&(name.clone(), i, a)) {
                 continue;
@@ -224,18 +241,33 @@ impl Manager {
         }
         self.drain(events)?;
         for a in &s.addresses {
-            let Some(actual) = self.observed.get(name).filter(|row| row.index == i) else {
-                break;
-            };
-            if !actual.addresses.contains(a) {
-                if self.outcome(
-                    name,
-                    linux.add_address(i, Prefix::new(a.ip, a.length)?).await,
-                )? {
-                    self.owned.insert((name.clone(), i, *a));
-                }
-                self.drain(events)?;
+            if !early.contains(a) {
+                self.ensure_address(linux, events, name, i, *a).await?;
             }
+        }
+        Ok(())
+    }
+
+    async fn ensure_address(
+        &mut self,
+        linux: &mut Linux,
+        events: &mut Events,
+        name: &str,
+        i: u32,
+        a: Address,
+    ) -> linux::Result<()> {
+        if self
+            .observed
+            .get(name)
+            .is_some_and(|row| row.index == i && !row.addresses.contains(&a))
+        {
+            if self.outcome(
+                name,
+                linux.add_address(i, Prefix::new(a.ip, a.length)?).await,
+            )? {
+                self.owned.insert((name.to_owned(), i, a));
+            }
+            self.drain(events)?;
         }
         Ok(())
     }
