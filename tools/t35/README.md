@@ -40,6 +40,9 @@ tar xzf "$ev/raw.tar.gz" -C "$tmp"
 (cd "$tmp" && sha256sum -c raw.sha256)
 python3 -B tools/t35/stats.py "$tmp/raw" memory linux >"$tmp/metrics.csv"
 python3 -B tools/t35/extra.py "$tmp/raw" >"$tmp/extra.csv"
+python3 -B tools/t35/raw.py "$tmp/raw" >"$tmp/linux.csv"
+cmp "$tmp/linux.csv" "$tmp/raw/linux.csv"
+python3 -B tools/t35/tables.py "$tmp/metrics.csv" >"$tmp/tables.md"
 python3 -B tools/t35/stats.py "$tmp/raw" soak >"$tmp/stability.txt"
 for f in metrics.csv extra.csv stability.txt; do cmp "$ev/$f" "$tmp/$f";done
 ```

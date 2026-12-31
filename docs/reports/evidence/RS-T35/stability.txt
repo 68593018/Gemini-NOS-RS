@@ -1,0 +1,28 @@
+current {'at': 1798710915.415498, 'case': 'finish', 'mode': 'current', 'cycles': 5163, 'queries': 1961229, 'seconds': 1800.0579292749753, 'live': 0} restart fd Counter({14: 50})
+Rss 4720 6984 [6952.0, 6976.0, 6976.0, 6980.0] last 6984
+Pss 895 3835 [3089.5, 3188.0, 3268.0, 3270.0] last 3835
+fd 14 15 [14.0, 14.0, 14.0, 14.0] last 14
+threads 2 2 [2.0, 2.0, 2.0, 2.0] last 2
+cpu_s 0.08 77.4 [9.57, 29.575, 48.385000000000005, 67.265] last 77.4
+Running version=25807
+nos-router 0.1.0 started_unix=1798709115 startup=file initial_version=1
+Interface sync=Ready config=Some(25806) writes=10323 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=56775 config=Some(25807) interface=Some(10631)
+Forwarding sync=Ready route=Ready rib=Some(56775) owned=1 last_loss=Some("Resync(\"old path missing: NotFound(Some(3))\")") Stats { writes: 30967, dumps: 25199, losses: 5161, rejected: 5161, overflows: 0, events: 56776, passes: 30969 }
+Ready indicates observation only
+2 {'at': 1798710914.9250143, 'case': 'finish', 'mode': '2', 'cycles': 5144, 'queries': 2188410, 'seconds': 1800.3936729120323, 'live': 0} restart fd Counter({14: 50})
+Rss 8872 10916 [10916.0, 10916.0, 10916.0, 10916.0] last 10916
+Pss 4939 7110 [6969.0, 7015.0, 7095.0, 7098.0] last 7101
+fd 14 15 [14.0, 14.0, 14.0, 14.0] last 14
+threads 4 4 [4.0, 4.0, 4.0, 4.0] last 4
+cpu_s 0.11 89.0 [10.87, 34.155, 55.92, 77.65] last 89.0
+Running version=25707
+nos-router 0.1.0 started_unix=1798709114 startup=file initial_version=1
+Interface sync=Ready config=Some(25706) writes=10283 recoveries=0
+lan Applied
+link12 Applied
+RIB sync=Ready version=56555 config=Some(25707) interface=Some(10556)
+Forwarding sync=Ready route=Ready rib=Some(56555) owned=1 last_loss=Some("Resync(\"old path missing: NotFound(Some(3))\")") Stats { writes: 30847, dumps: 24136, losses: 5141, rejected: 5141, overflows: 0, events: 57010, passes: 30815 }
+Ready indicates observation only

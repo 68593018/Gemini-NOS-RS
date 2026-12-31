@@ -6,7 +6,7 @@ from statistics import median
 
 from stats import percentile, records, root
 
-out = csv.writer(sys.stdout)
+out = csv.writer(sys.stdout, lineterminator="\n")
 out.writerow(["case", "unit", "count", "median", "p95", "p99", "max"])
 
 

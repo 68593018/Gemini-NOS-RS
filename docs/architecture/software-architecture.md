@@ -286,3 +286,11 @@ NOS 独占命名空间内 IPv4 main、TOS 0、目的前缀及长度、metric 424
 Interface 仍是 Interface 表的唯一写者。interface.config 的键为接口名，地址属于 Settings。正常提交只对订阅变化键读取并协调。内核观察按 ifindex 定位，按名发布实际 State。删除地址前以严格过滤的 RTM_GETADDR 查询该接口，保护同网段从地址。静态路由的 ACK 裁决不适用于接口物理状态。操作回执用于判断写入结果和地址所有权，运行态取自 Link 和 IPv4 地址事件。初始发现、失步恢复保留全量读取。报告、表和下游订阅分别可见，不能当作跨表事务。
 
 [RS-T31 反例](../reports/RS-T31-known-limitations.md)显示，同网段唯一主地址更换可能令 Linux 清空网关路由，而未变化的下一跳没有引起 FIB 更新。此时各组件 Ready 不能证明转发已收敛。正式裁决保留 V32 FAIL，不改变 RS-T29、RS-T30 的实现与职责。
+
+## M3 性能和容量（RS-T35 评估，待审核）
+
+审定产品基线为 `73e5bf5`。固定 nos-router 默认 CurrentThread。Management 业务域选配不生成新的 Router SKU。静态路由配置最多 16384 条，接口配置最多 1024 个，产品同时接入最多 16 个管理会话，默认配置历史 128 条记录及 10000 个键。RIB/FIB 实时分页默认 256 行，无跨页快照。内存算法的百万条实验不改变产品上限。
+
+ARM64 Neoverse-N1 双核普通 Release，默认空配置进程 RSS/PSS 为 4612/3038 KiB，空载为单核的 0.0224%。默认万条及 16384 条静态路由 RSS 中位数分别为 13684 和 18568 KiB。未包含系统、内核路由对象或其他进程。双 Worker 万条批增从发出提交到 FIB 可见约 170.5 ms，万条共享下一跳 Admin Up 约 179.5 ms。四路全读期间新增可见 P99 约 8.10 ms，独立持续写约 0.40 ms。四 Worker 属超额线程配置。
+
+容量规划需要分别核算编辑、提交、依赖重算、逐条 Netlink 应答和管理查询。初始 Ready、FIB 报告、内核选路、端到端可达性分别验证。T31 V32 保留 FAIL，T34 V33 版本归因未验证。以上为共享测试机样本，不是服务承诺。详见 [M3 基线](../reports/RS-T35-summary.md)、[验收矩阵](../reports/RS-T35-verification.md)与[限制](../reports/RS-T35-known-limitations.md)。

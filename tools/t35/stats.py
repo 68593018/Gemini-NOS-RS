@@ -239,7 +239,7 @@ if __name__ == "__main__":
         else:
             process_linux(root / part)
     if groups:
-        out = csv.writer(sys.stdout)
+        out = csv.writer(sys.stdout, lineterminator="\n")
         out.writerow("case metric unit rounds n p50 p95 p99 p999 max".split())
         for key, values in sorted(groups.items()):
             v = sorted(values)
